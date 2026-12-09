@@ -6371,7 +6371,12 @@ function a4Page17Sum(d){
     `<table class="rp-tbl rp-17tbl">
       <thead><tr><th style="width:6%">#</th><th style="width:23%">항목</th><th style="width:47%">핵심 결론</th><th style="width:24%">오행 근거</th></tr></thead>
       <tbody>${rows}</tbody>
-    </table>`
+    </table>` +
+    (function(){
+      const keys = [c.items[14], c.items[15], c.items[16]];
+      return a4Card('지금 가장 먼저 볼 3가지',
+        keys.map(it => `<p><b>${A4_CIRC[it.n - 1]} ${it.title}</b> — ${it.one}<br /><span class="rp-sub">→ ${it.todo}</span></p>`).join(''));
+    })()
   );
 }
 
