@@ -1002,7 +1002,7 @@
   .modal-body textarea:focus{outline:none;border-color:#C9A45C;box-shadow:0 0 0 3px rgba(184,134,45,.12);}
   .modal-body input[type=text]{background:#FFFAF0;}
   .modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;}
-  .m-btn{height:44px;padding:0 18px;border-radius:10px;border:1px solid #E4D7BF;background:var(--paper);font-size:calc(14px*var(--fs)*var(--fx));font-weight:700;color:var(--ink-3);}
+  .m-btn{height:auto;min-height:44px;padding:9px 18px;line-height:1.32;border-radius:10px;border:1px solid #E4D7BF;background:var(--paper);font-size:calc(14px*var(--fs)*var(--fx));font-weight:700;color:var(--ink-3);}
   .m-btn.primary{background:linear-gradient(180deg,#7A5227,#5B3B1D);border-color:transparent;color:#FFF3DC;}
   .m-note{font-size:calc(12px*var(--fs)*var(--fx));color:#9C8B72;line-height:1.75;background:#FAF3E4;border:1px solid #EEE1C9;border-radius:10px;padding:12px 14px;margin-top:4px;}
   .modal-body select{height:44px;font-size:calc(14px*var(--fs)*var(--fx));}
@@ -2067,11 +2067,17 @@
   .op-row.now{background:linear-gradient(90deg,#FFF4E2,#FFFBF2);}
   .op-row.now span{color:#8C5E1A;}
   .op-row.now b{font-size:calc(23px*var(--fs));color:#A63428;}
+  .op-rate{display:inline-flex;align-items:center;height:23px;padding:0 8px;margin-left:2px;border-radius:999px;
+    background:#FDE7E1;border:1px solid #F0C0B3;color:#A63428;font-size:calc(12.5px*var(--fs));font-weight:800;letter-spacing:0;vertical-align:1px;}
   .op-cta{width:100%;height:52px;font-size:calc(16.5px*var(--fs));font-weight:800;}
   .op-foot{display:flex;justify-content:center;margin-top:10px;}
   .op-skip{border:none;background:none;padding:6px 8px;color:#8C7B62;font-size:calc(13px*var(--fs));font-weight:700;font-family:inherit;text-decoration:underline;text-underline-offset:3px;}
   .op-skip:hover{color:#5B3B1D;}
 
+  /* 정회원 안내 — 신청 버튼은 한 줄에 들어가도록 세로로 */
+  #authPane-intro .modal-actions{flex-wrap:wrap;gap:8px;}
+  #authPane-intro .modal-actions .m-btn{flex:1 1 100%;}
+  .modal{word-break:keep-all;}
   /* 한글 단어가 줄 끝에서 쪼개지지 않게 */
   .a4prev,.counsel,.share-box,.openpop,.guide,.about,.services,.fortune,.promo,.hero,.site-head .mobile-menu{word-break:keep-all;}
   .op-lead,.op-title,.a4prev-head p,.counsel-head p,.cs-q,.cs-row dd p,.cs-one,.share-tx span{word-break:keep-all;overflow-wrap:break-word;}
@@ -2982,18 +2988,18 @@
 <div class="modal-bg" id="openPop" role="presentation">
   <div class="modal openpop" role="dialog" aria-modal="true" aria-labelledby="openPopTitle">
     <div class="op-top">
-      <span class="op-badge">🔥 오픈 특가</span>
+      <span class="op-badge">🎉 오픈 기념 특별할인</span>
       <button class="modal-close" type="button" onclick="closePop()" aria-label="닫기">×</button>
     </div>
     <div class="modal-body">
-      <h3 class="op-title" id="openPopTitle">지금 신청하면 <b>월 9,900원</b></h3>
+      <h3 class="op-title" id="openPopTitle">특별할인가 <b>월 9,900원</b></h3>
       <p class="op-lead">24시간 AI 음성·채팅 상담 + 웹 심층 풀이 전체</p>
       <div class="op-prices">
         <div class="op-row"><span>정가 (24시간 AI 상담 · 정회원)</span><s>월 19,000원</s></div>
-        <div class="op-row now"><span>오픈 특가</span><b>월 9,900원</b></div>
+        <div class="op-row now"><span>특별할인 <b class="op-rate">48%</b></span><b>월 9,900원</b></div>
         <div class="op-row"><span>단건 A4 17쪽 PDF</span><b>19,000원</b></div>
       </div>
-      <button class="m-btn primary op-cta" type="button" onclick="popGo()">지금 특가로 신청하기</button>
+      <button class="m-btn primary op-cta" type="button" onclick="popGo()">지금 특별할인가로 신청하기</button>
       <div class="op-foot"><button class="op-skip" type="button" onclick="popSkipToday()">오늘 하루 보지 않기</button></div>
     </div>
   </div>
