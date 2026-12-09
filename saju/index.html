@@ -2303,7 +2303,7 @@
             <button class="rep-tab" type="button" role="tab" aria-selected="false" data-pane="love"><span class="t-full">💗 연애 · 결혼</span><span class="t-short">💗 연애</span></button>
             <button class="rep-tab" type="button" role="tab" aria-selected="false" data-pane="job"><span class="t-full">💼 직업 · 사업</span><span class="t-short">💼 직업</span></button>
             <button class="rep-tab" type="button" role="tab" aria-selected="false" data-pane="care"><span class="t-full">🌿 건강 · 주의</span><span class="t-short">🌿 건강</span></button>
-            <button class="rep-tab" type="button" role="tab" aria-selected="false" data-pane="flow"><span class="t-full">🧭 대운 · 흐름</span><span class="t-short">🧭 대운</span></button>
+            <button class="rep-tab" type="button" role="tab" aria-selected="false" data-pane="flow"><span class="t-full">📅 연·월 · 대운</span><span class="t-short">📅 연·월</span></button>
             <button class="rep-tab" type="button" role="tab" aria-selected="false" data-pane="needs"><span class="t-full">🎯 맞춤 고민</span><span class="t-short">🎯 고민</span></button>
           </div>
 
@@ -6825,13 +6825,13 @@ function yfVoiceTable(a){
   });
   out.push('세운: ' + ylines.join(' | '));
   const mlines = [];
-  [now.year, now.year + 1].forEach(function (y){
+  years.forEach(function (y){
     for (let m = 1; m <= 12; m++){
       const M = yfMonthInfo(a, y, m, m + '월');
-      mlines.push(y + '-' + (m < 10 ? '0' + m : m) + ' ' + STEM_KO[M.cur.mS] + BRANCH_KO[M.cur.mB] + '(' + M.godS + '/' + M.godB + (M.score >= 2 ? '·좋음' : M.score <= -1 ? '·주의' : '') + ')');
+      mlines.push(y + '-' + (m < 10 ? '0' + m : m) + ' ' + STEM_KO[M.cur.mS] + BRANCH_KO[M.cur.mB] + ' ' + M.godS + '/' + M.godB + (M.score >= 2 ? '·좋' : M.score <= -1 ? '·주의' : ''));
     }
   });
-  out.push('월운: ' + mlines.join(' | '));
+  out.push('월운(' + YF_MIN_YEAR + '~' + YF_MAX_YEAR + '): ' + mlines.join(' | '));
   return out.join('\n');
 }
 
