@@ -653,6 +653,26 @@
   .qa:active{transform:scale(.97);}
   .qa:first-child{margin-left:0;}
 
+  .voice-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:4px 20px 0;}
+  .voice-btn{
+    display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 15px;border-radius:999px;
+    border:1px solid #DCC79F;background:linear-gradient(180deg,#FFFDF6,#FBF1DC);
+    font-size:12.6px;font-weight:800;color:#7A4C12;box-shadow:0 3px 9px rgba(140,94,26,.10);transition:.16s;
+  }
+  .voice-btn:hover{background:#FBF1DC;border-color:#C9A45C;}
+  .voice-btn.on{background:linear-gradient(180deg,#7A5227,#5B3B1D);border-color:#5B3B1D;color:#FFF3DC;box-shadow:0 5px 14px rgba(91,59,29,.28);}
+  .voice-cut{
+    height:34px;padding:0 12px;border-radius:999px;border:1px solid #F0CFC6;background:#FCEDE8;
+    font-size:11.8px;font-weight:800;color:#A63428;
+  }
+  .voice-cut:hover{background:#FADFD8;}
+  .voice-state{font-size:11.4px;font-weight:600;color:#A3927A;line-height:1.5;}
+  .voice-state.listening{color:#2E6B4F;}
+  .voice-state.thinking{color:#8C5E1A;}
+  .voice-state.notice{color:#A63428;}
+  .bubble.ai .vx-lead{font-weight:800;color:#3A2E1C;}
+  .bubble.ai .vx-more{margin-top:6px;font-size:11.6px;color:#9C8B72;}
+
   .chat-input{display:flex;gap:10px;padding:12px 20px 18px;align-items:center;}
   .chat-input input{flex:1;height:48px;border-radius:12px;font-size:14px;padding:0 16px;}
   .send-btn{width:48px;height:48px;flex:0 0 48px;border-radius:50%;border:none;background:linear-gradient(180deg,#C9A45C,#A97922);display:flex;align-items:center;justify-content:center;box-shadow:0 5px 14px rgba(140,94,26,.3);transition:.16s;}
@@ -862,6 +882,8 @@
     .oheng-grid{grid-template-columns:1fr;gap:16px;}
     .chat-body{min-height:420px;padding:16px 14px 6px;}
     .quick-asks{padding:0 14px 2px;}
+    .voice-bar{padding:4px 14px 0;}
+    .voice-state{flex-basis:100%;}
     .chat-input{padding:12px 14px 16px;}
     .cta-call{margin:0 14px 16px;padding:15px 16px;gap:12px;}
     .cta-call strong{font-size:16px;}
@@ -1244,6 +1266,12 @@
           <button class="qa" type="button" onclick="askQuick('love','연애·인연')">💗 연애·인연</button>
           <button class="qa" type="button" onclick="askQuick('year','올해 운세')">📅 올해 운세</button>
           <button class="qa" type="button" onclick="askQuick('care','부족한 기운 보완')">🌿 부족한 기운</button>
+        </div>
+
+        <div class="voice-bar">
+          <button class="voice-btn" id="voiceBtn" type="button" aria-pressed="false">🎙️ 음성 대화 시작</button>
+          <button class="voice-cut" id="voiceCut" type="button" hidden>✋ 말 끝고 질문</button>
+          <span class="voice-state" id="voiceState"></span>
         </div>
 
         <div class="chat-input">
@@ -3769,9 +3797,12 @@ function wongukCoreHTML(a){
   const gy = g.gyeok;
   const dn = g.daeun;
   const patTop = g.patterns.slice(0, 3).map(p => p.d.name).join(' · ') || '뚜렷한 구도 없음(원국 자체로 중화)';
+  const ys = g.ys;
+  const yGodS = tenGod(r.dS, ys.yS), yGodB = tenGod(r.dS, BRANCH_MAIN[ys.yB]);
   const verdict = `일간 <b>${STEM_KO[r.dS]}${EL_NAME[a.de]}(${STEM_H[r.dS]})</b>${josa(EL_NAME[a.de], '이', '가')} 월지 <b>${BRANCH_KO[r.branches[1]]}${EL_NAME[a.mEl]}</b>에서 <b>${gy ? gy.name : '격을 이루지 못한 중화'}${gy ? '(' + gy.hanja + ')' : ''}</b>을 이루고, <b>${a.level}</b>입니다. ` +
     `계절은 <b>${g.joohu ? g.joohu.label + '·' + g.joohu.season : '—'}</b>이고, 원국의 중심 구도는 <b>${patTop}</b>입니다. ` +
-    (dn && dn.current ? `지금은 <b>${dn.current.name}(${dn.current.godStem}) 대운</b> 안에 있습니다.` : '');
+    (dn && dn.current ? `지금은 <b>${dn.current.name}(${dn.current.godStem}) 대운</b> 안에 있습니다. ` : '') +
+    `2026 <b>${STEM_H[ys.yS]}${BRANCH_H[ys.yB]}년</b>은 <b>${yGodS}·${yGodB}</b> 세운으로, ${yGodS === yGodB ? '겉과 속이 같은 방향' : '겉과 속이 다른 방향'}의 한 해입니다.`;
 
   const chips = [
     { label: '격국', text: gy ? gy.name : '중화', hot: true },
@@ -3782,6 +3813,7 @@ function wongukCoreHTML(a){
     { label: '합충', text: `${groupRels(g.rels).length}건` }
   ];
   if (dn && dn.current) chips.push({ label: '현재 대운', text: dn.current.name, hot: true });
+  chips.push({ label: '2026', text: `${STEM_KO[ys.yS]}${BRANCH_KO[ys.yB]}년 ${yGodS}·${yGodB}` });
 
   return verdictHTML('원국 정밀 판독', verdict) + chipsHTML(chips) +
     (gy ? pcardHTML(1, `격국 — ${gy.name}(${gy.hanja})`, `<p>${gy.read}</p><p><b>재물</b> — ${gy.wealth}</p><p><b>조언</b> — ${gy.advice}</p>`) : '') +
@@ -4102,6 +4134,374 @@ function wongukChatSection(a, topic){
   if (!parts.length) return '';
   return `<h5>🔎 원국 8자 근거</h5>` + parts.slice(0, topic === 'year' ? 2 : 3).join('');
 }
+
+</script>
+<script>
+/* =========================================================
+   명운사주 음성 대화 — 연속 턴 · 끼어들기 · 사람 말투
+   SpeechRecognition(ko-KR) → 원국 기반 답변 → SpeechSynthesis(ko-KR)
+   음성 출력이 끝나면 자동으로 다시 듣는다. "그만"·"종료"로 끝.
+   ========================================================= */
+const VX = {
+  on: false, supported: false, tts: false, SR: null, rec: null,
+  speaking: false, processing: false, seq: 0, retry: 0, listenSeq: 0, errCount: 0, started: false
+};
+
+function vxEl(id){ return document.getElementById(id); }
+function vxSetState(txt, cls){
+  const el = vxEl('voiceState');
+  if (!el) return;
+  el.textContent = txt || '';
+  el.className = 'voice-state' + (cls ? ' ' + cls : '');
+}
+function vxSetBtn(on){
+  const b = vxEl('voiceBtn');
+  if (!b) return;
+  b.classList.toggle('on', on);
+  b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  b.innerHTML = on ? '⏹️ 음성 대화 종료' : '🎙️ 음성 대화 시작';
+}
+function vxCut(show){
+  const b = vxEl('voiceCut');
+  if (!b) return;
+  b.hidden = !show;
+}
+
+/* ---------- TTS ---------- */
+let VX_VOICES = [];
+function vxLoadVoices(){
+  if (!('speechSynthesis' in window)) return;
+  try { VX_VOICES = window.speechSynthesis.getVoices() || []; } catch (e){ VX_VOICES = []; }
+}
+function vxPickVoice(){
+  if (!VX_VOICES.length) vxLoadVoices();
+  const ko = VX_VOICES.filter(v => /^ko([-_]|$)/i.test(v.lang || ''));
+  if (!ko.length) return null;
+  const rank = ['yuna', '유나', 'sora', '소라', 'nari', '나리', 'heami', '희미', 'sunhi', '선희', 'jimin', '지민', 'google', 'natural', 'female', '여성'];
+  let best = null, bestScore = 1e9;
+  ko.forEach(v => {
+    const n = (v.name || '').toLowerCase();
+    let s = 50;
+    rank.forEach((k, i) => { if (n.indexOf(k) >= 0) s = Math.min(s, i); });
+    if (v.localService) s += 3;          // 오프라인에서도 안정
+    if (!v.localService) s -= 2;         // 네트워크 음성은 끊길 수 있음
+    if (s < bestScore){ bestScore = s; best = v; }
+  });
+  return best;
+}
+function vxClean(s){
+  return String(s == null ? '' : s)
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/[\*#_`>|~^]/g, '')
+    .replace(/[\[\]{}]/g, ' ')
+    .replace(/\(([^)]*)\)/g, ' ')
+    .replace(/[·•∙]/g, ', ')
+    .replace(/…/g, '. ')
+    .replace(/[“”"]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+function vxSpeakChunks(chunks, done){
+  if (!VX.tts || !chunks || !chunks.length){ if (done) done(); return; }
+  const seq = ++VX.seq;
+  VX.speaking = true;
+  vxCut(true);
+  if (VX.on) vxSetState('제가 말씀드리고 있어요. 말 끊고 질문을 누르면 바로 멈춥니다.', 'thinking');
+  let i = 0;
+  const next = () => {
+    if (seq !== VX.seq || !VX.on){ VX.speaking = false; vxCut(false); return; }
+    if (i >= chunks.length){
+      VX.speaking = false; vxCut(false);
+      if (VX.on) vxSetState('듣고 있어요. 편하게 말씀하세요.', 'listening');
+      if (done) done();
+      return;
+    }
+    const text = vxClean(chunks[i++]);
+    if (!text){ next(); return; }
+    let u;
+    try { u = new SpeechSynthesisUtterance(text); } catch (e){ next(); return; }
+    u.lang = 'ko-KR';
+    const v = vxPickVoice();
+    if (v) u.voice = v;
+    u.rate = 1.02;
+    u.pitch = 1.0;
+    u.volume = 1;
+    let advanced = false;
+    const go = () => {
+      if (advanced || seq !== VX.seq) return;
+      advanced = true;
+      setTimeout(() => { if (seq === VX.seq) next(); }, 170);
+    };
+    /* 발화가 끝나지 않는 브라우저(백그라운드 탭·오디오 장치 없음) 대비 안전장치 */
+    const guard = setTimeout(go, Math.min(20000, 1400 + text.length * 95));
+    u.onend = () => { clearTimeout(guard); go(); };
+    u.onerror = () => { clearTimeout(guard); go(); };
+    try { window.speechSynthesis.speak(u); } catch (e){ clearTimeout(guard); go(); }
+  };
+  next();
+}
+
+/* ---------- 원국 기반 사람 말투 답변 (2~3문장) ---------- */
+function vxName(){
+  const nm = (state.last && state.last.name) || '';
+  return (nm && nm !== '고객') ? nm + '님' : '고객님';
+}
+function vxVoiceAnswerScript(a, q){
+  const call = vxName();
+  const topic = (typeof topicOf === 'function') ? topicOf(q) : 'all';
+  if (!a) return ['먼저 위에서 생년월일과 태어난 시간을 넣어 주시면, 제가 그 원국을 하나하나 읽어 드릴게요.'];
+  const r = a.r, wg = a.wg, de = STEM_KO[r.dS] + EL_NAME[a.de];
+  const openers = {
+    money: ['아, 재물운이 궁금하시군요.', '네, 돈의 그릇부터 바로 짚어 볼게요.', '재물은 사주에서 재성으로 봅니다.'],
+    job: ['네, 일과 직업의 방향을 볼게요.', '아, 어떤 일이 맞는지 궁금하시군요.', '일의 그릇은 관성과 식상으로 읽습니다.'],
+    love: ['네, 인연 이야기를 해 볼게요.', '아, 배우자 자리가 궁금하시군요.', '연애와 결혼은 배우자궁부터 봅니다.'],
+    health: ['건강은 계절의 기운부터 살펴야 합니다.', '네, 몸의 신호를 원국에서 볼게요.', '아, 요즘 몸이 어떠신지 먼저 여쭤볼게요.'],
+    year: ['네, 올해 흐름을 짚어 드릴게요.', '올해는 대운과 세운을 같이 봐야 합니다.', '아, 2026년이 궁금하시군요.'],
+    care: ['지금 필요한 기운부터 말씀드릴게요.', '네, 부족한 기운을 채우는 방법을 알려 드릴게요.', '개운은 계절과 균형을 함께 봅니다.'],
+    all: ['네, 원국을 전체로 읽어 드릴게요.', '아, 사주 전체가 궁금하시군요.', '제가 원국 여덟 글자를 하나씩 볼게요.']
+  };
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  const out = [pick(openers[topic] || openers.all)];
+  const gy = wg && wg.gyeok ? wg.gyeok.name : null;
+  const jh = wg && wg.joohu ? wg.joohu : null;
+  const dn = wg && wg.daeun && wg.daeun.current ? wg.daeun.current : null;
+  const jaeW = wg ? (wg.gWeights['편재'] + wg.gWeights['정재']) : 0;
+  const sikW = wg ? (wg.gWeights['식신'] + wg.gWeights['상관']) : 0;
+  const gwanW = wg ? (wg.gWeights['편관'] + wg.gWeights['정관']) : 0;
+  const inW = wg ? (wg.gWeights['편인'] + wg.gWeights['정인']) : 0;
+  const daeunLine = dn ? `지금은 ${dn.name} 대운, ${dn.godStem}의 시기입니다` : '';
+
+  if (topic === 'money'){
+    out.push(`${call}은 ${de} 일간에 ${a.level}이라, 돈이 들어와도 감당하는 힘이 관건입니다.`);
+    out.push(jaeW >= 2 ? `재성이 ${jaeW.toFixed(1)}로 두터우니 벌어들이는 힘은 좋습니다. 다만 벌 줄 아는 만큼 남기는 장치를 먼저 만드셔야 해요.`
+      : `재성은 ${jaeW.toFixed(1)}로 많지 않아, 기술이나 신용을 거쳐 돈이 들어오는 구조입니다.`);
+    out.push(`1순위로 ${EL_NAME[a.yong]} 기운을 채우시면 돈이 남는 자리가 생깁니다. ${daeunLine ? daeunLine + '.' : ''}`);
+  } else if (topic === 'job'){
+    out.push(gy ? `월지가 ${gy}이라, ${gy === '정관격' || gy === '편관격' ? '책임과 직책이 있는 자리' : gy === '정재격' || gy === '편재격' ? '거래와 숫자가 보이는 자리' : gy === '식신격' || gy === '상관격' ? '만들고 표현하는 자리' : '배움과 전문성이 무기인 자리'}가 맞습니다.`
+      : `원국이 한쪽으로 치우치지 않아, ${sikW >= gwanW ? '기술과 표현' : '관리와 책임'} 쪽이 편합니다.`);
+    out.push(gwanW >= 1.8 ? '관성이 있어 조직에서 인정받는 힘이 있습니다. 다만 윗사람과 부딪히지 않게 말을 아끼세요.'
+      : '관성이 약해 조직의 틀보다 자기 이름을 거는 일이 잘 맞습니다.');
+    out.push(dn ? `${daeunLine}. 이 10년은 ${dn.godStem === '편관' || dn.godStem === '정관' ? '책임을 맡아 실력을 증명하는 때' : dn.godStem === '편재' || dn.godStem === '정재' ? '돈이 도는 판에서 이름을 만드는 때' : '실력을 쌓아 다음을 준비하는 때'}입니다.` : '');
+  } else if (topic === 'love'){
+    const sb = BRANCH_KO[r.branches[2]], sg = r.gods.day.branch;
+    out.push(`배우자 자리인 일지에 ${sb}${EL_NAME[BRANCH_EL[r.branches[2]]]}가 앉아 있고, 십성으로는 ${sg}입니다.`);
+    if (wg && wg.stage['일'] && WG && WG.twelve[wg.stage['일']]) out.push(`12운성으로는 ${wg.stage['일']} 자리라, ${WG.twelve[wg.stage['일']].love}`);
+    out.push(dn ? `${daeunLine}. ${dn.godStem === '편관' || dn.godStem === '정관' ? '책임과 약속이 인연을 만드는 시기입니다.' : '생활의 틀을 정리할수록 인연이 또렷해집니다.'}` : '인연은 서두르지 않을수록 오래갑니다.');
+  } else if (topic === 'health'){
+    out.push(jh ? `태어나신 계절은 ${jh.label}, ${jh.season}입니다. ${jh.text.split('.')[0]}.` : `${de} 일간의 균형을 봅니다.`);
+    out.push(jh ? `그래서 ${jh.needText} 기운이 약이 됩니다. ${EL_INFO[jh.primary].food}을 챙기시고, ${EL_INFO[jh.primary].dir} 쪽에서 몸을 쉬게 해 주세요.`
+      : `부족한 ${EL_NAME[a.yong]} 기운을 채우는 것이 예방입니다.`);
+    out.push('특히 잠과 식사 시간을 흔들지 마세요. 몸이 먼저 신호를 보냅니다.');
+  } else if (topic === 'year'){
+    const ys = wg.ys;
+    out.push(`2026년은 ${STEM_KO[ys.yS]}${BRANCH_KO[ys.yB]}년, 천간이 ${tenGod(r.dS, ys.yS)}이고 지지가 ${tenGod(r.dS, BRANCH_MAIN[ys.yB])}${josa(tenGod(r.dS, BRANCH_MAIN[ys.yB]), '으로', '로')} 들어옵니다.`);
+    out.push(dn ? `${daeunLine}. 대운이 판을 깔고, 올해 세운이 방아쇠를 당기는 해입니다.` : '올해 세운이 직접 판을 흔드는 해입니다.');
+    out.push('큰 결정은 서두르지 마시고, 상반기에 실력을 쌓고 하반기에 매듭짓는 흐름이 좋습니다.');
+  } else if (topic === 'care'){
+    out.push(jh ? `${jh.label}의 ${jh.season}이라, ${jh.needText} 기운을 먼저 채우셔야 합니다.` : `지금은 ${EL_NAME[a.yong]} 기운이 필요합니다.`);
+    out.push(`색은 ${EL_INFO[jh ? jh.primary : a.yong].color}, 방위는 ${EL_INFO[jh ? jh.primary : a.yong].dir}, 음식은 ${EL_INFO[jh ? jh.primary : a.yong].food}입니다.`);
+    out.push('큰 것을 바꾸지 않아도, 매일의 작은 습관이 운을 바꿉니다.');
+  } else {
+    out.push(`${call}은 ${de} 일간에 ${a.level}${gy ? ', ' + gy : ''}입니다.`);
+    out.push(`가장 강한 기운은 ${hEl(a.strongEl)}이고, 필요한 기운은 ${hEl(a.yong)}입니다.`);
+    out.push(dn ? `${daeunLine}. 지금 10년의 방향을 알고 움직이시면 훨씬 편합니다.` : '원국의 균형을 알고 움직이시면 훨씬 편합니다.');
+  }
+  return out.filter(Boolean).slice(0, 3);
+}
+function vxVoiceHtml(script, q){
+  const head = `<p class="vx-lead">${vxClean(script[0])}</p>`;
+  const rest = script.slice(1).map(s => `<p>${vxClean(s)}</p>`).join('');
+  const more = `<p class="vx-more">말로 더 물어보시려면 <b>🎙️ 음성 대화 시작</b>을 눌러 주세요.</p>`;
+  return head + rest + more;
+}
+
+/* ---------- 인식 ---------- */
+function vxInit(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  VX.supported = !!SR;
+  VX.SR = SR || null;
+  VX.tts = ('speechSynthesis' in window) && (typeof SpeechSynthesisUtterance === 'function');
+  if (VX.tts){
+    vxLoadVoices();
+    try { window.speechSynthesis.onvoiceschanged = vxLoadVoices; } catch (e){}
+  }
+  vxSetBtn(false);
+  vxSetState(VX.supported ? '마이크를 누르면 사주 선생님과 말로 상담합니다' : '이 브라우저는 음성 인식을 지원하지 않아 텍스트 상담으로 안내합니다');
+  if (!VX.supported) vxEl('voiceBtn').title = '음성 인식 미지원 — 텍스트로 상담해 주세요';
+}
+
+function vxListen(){
+  if (!VX.on || !VX.supported) return;
+  clearTimeout(VX.retry);
+  const mySeq = ++VX.listenSeq;
+  if (VX.rec){ try { VX.rec.abort(); } catch (e){} VX.rec = null; }
+  let rec;
+  try { rec = new VX.SR(); } catch (e){ vxFallback('음성 인식을 시작하지 못했어요. 텍스트로 질문해 주세요.'); return; }
+  VX.rec = rec;
+  rec.lang = 'ko-KR';
+  rec.continuous = false;
+  rec.interimResults = true;
+  rec.maxAlternatives = 1;
+  rec.onstart = () => { if (VX.on && mySeq === VX.listenSeq) vxSetState('듣고 있어요. 편하게 말씀하세요.', 'listening'); };
+  rec.onresult = e => {
+    if (mySeq !== VX.listenSeq || !VX.on) return;
+    let finalTxt = '', interim = '';
+    for (let i = e.resultIndex; i < e.results.length; i++){
+      const t = e.results[i][0] ? e.results[i][0].transcript : '';
+      if (e.results[i].isFinal) finalTxt += t; else interim += t;
+    }
+    if (interim) vxSetState('“' + interim.trim() + '”', 'listening');
+    if (finalTxt.trim()){
+      VX.errCount = 0;
+      VX.processing = true;
+      try { rec.stop(); } catch (e){}
+      vxTakeTurn(finalTxt.trim());
+    }
+  };
+  rec.onerror = e => {
+    if (mySeq !== VX.listenSeq) return;
+    const err = (e && e.error) || '';
+    if (err === 'aborted' || err === 'interrupted') return;
+    if (err === 'no-speech'){
+      if (!VX.on || VX.processing) return;
+      if (++VX.errCount >= 5){ vxStop(false); vxNotice('소리가 잘 들리지 않아요. 마이크 위치를 확인하시거나, 아래 입력창에 질문을 적어 주세요.'); return; }
+      VX.retry = setTimeout(vxListen, 700);
+      return;
+    }
+    if (err === 'network'){
+      if (++VX.errCount >= 2){ vxStop(false); vxNotice('음성 인식 서버에 연결하지 못했어요. 아래 입력창에 질문을 적어 주시면 바로 답변드릴게요.'); return; }
+      VX.retry = setTimeout(vxListen, 900);
+      return;
+    }
+    if (err === 'not-allowed' || err === 'service-not-allowed'){
+      vxStop(false);
+      vxNotice('마이크 권한이 꺼져 있어요. 주소창의 마이크 아이콘에서 허용하신 뒤 다시 눌러 주세요.');
+      return;
+    }
+    if (!VX.on || VX.processing) return;
+    if (++VX.errCount >= 4){ vxStop(false); vxNotice('음성 인식을 계속할 수 없어요. 아래 입력창에 질문을 적어 주세요.'); return; }
+    VX.retry = setTimeout(vxListen, 900);
+  };
+  rec.onend = () => {
+    if (mySeq !== VX.listenSeq) return;
+    if (VX.on && !VX.processing && !VX.speaking) VX.retry = setTimeout(vxListen, 350);
+  };
+  try { rec.start(); } catch (e){ if (VX.on) VX.retry = setTimeout(vxListen, 800); }
+}
+
+function vxTakeTurn(text){
+  if (!text) { VX.processing = false; vxListen(); return; }
+  if (/^(그만|종료|멈춰|멈춰요|끝|그만해|그만해요|종료해|종료할게|꺼줘|그만할게)/.test(text.replace(/\s+/g, ''))){
+    vxStop(true);
+    return;
+  }
+  if (typeof addMsg === 'function') addMsg('user', text.replace(/</g, '&lt;'), (typeof nowStamp === 'function' ? nowStamp() : ''));
+  const last = state.last;
+  let a = state.analysis;
+  if (!a && last) a = (typeof analyse === 'function') ? analyse(last.result, last.meta) : null;
+  vxSetState('답변을 준비하고 있어요…', 'thinking');
+  const script = vxVoiceAnswerScript(a, text);
+  window.setTimeout(() => {
+    if (!VX.on) return;
+    if (typeof addMsg === 'function') addMsg('ai', vxVoiceHtml(script, text));
+    vxSpeakChunks(script, () => {
+      VX.processing = false;
+      /* 말끝 메아리가 마이크로 다시 들어오지 않게 잠깐 쉰 뒤 듣는다 */
+      setTimeout(() => { if (VX.on) vxListen(); }, 450);
+    });
+  }, 380);
+}
+
+function vxStart(){
+  if (!state.last){
+    vxNotice('먼저 위쪽 <b>무료 사주풀이</b>에서 생년월일과 태어난 시간을 넣어 주세요. 원국이 세워지면 그 팔자를 직접 읽어 드립니다.');
+    const inp = vxEl('chatInput');
+    if (inp) inp.focus();
+    return;
+  }
+  if (!VX.supported){ vxFallback(); return; }
+  VX.on = true;
+  VX.processing = false;
+  vxSetBtn(true);
+  vxSetState('사주 선생님이 인사하고 있어요…', 'thinking');
+  if (typeof addMsg === 'function'){
+    const hello = `안녕하세요, 명운사주입니다. ${vxName()}의 원국을 제가 직접 읽어 드릴게요. 어떤 점이 가장 궁금하신가요?`;
+    addMsg('ai', `<p class="vx-lead">${hello}</p><p class="vx-more">말로 편하게 물어보세요. “그만”이라고 하시면 끝납니다.</p>`);
+    if (VX.tts) vxSpeakChunks([hello], () => { setTimeout(() => { if (VX.on) vxListen(); }, 450); });
+    else vxListen();
+  } else {
+    vxListen();
+  }
+}
+
+function vxStop(sayBye){
+  VX.on = false;
+  VX.seq++;
+  VX.listenSeq++;
+  VX.speaking = false;
+  VX.processing = false;
+  clearTimeout(VX.retry);
+  if (VX.rec){ try { VX.rec.abort(); } catch (e){} }
+  try { if (VX.tts) window.speechSynthesis.cancel(); } catch (e){}
+  vxCut(false);
+  vxSetBtn(false);
+  vxSetState('음성 대화가 끝났어요. 다시 하시려면 마이크를 눌러 주세요.');
+  if (sayBye && VX.tts){
+    try {
+      const u = new SpeechSynthesisUtterance('네, 여기까지 들을게요. 필요하실 때 다시 불러 주세요.');
+      u.lang = 'ko-KR'; u.rate = 1.02; u.pitch = 1.0;
+      const v = vxPickVoice(); if (v) u.voice = v;
+      window.speechSynthesis.speak(u);
+    } catch (e){}
+  }
+}
+
+function vxToggle(){
+  if (VX.on) vxStop(true);
+  else vxStart();
+}
+
+/* 말 끊고 다시 듣기 */
+function vxBarge(){
+  if (!VX.on) return;
+  VX.seq++;
+  VX.listenSeq++;
+  VX.speaking = false;
+  VX.processing = false;
+  try { if (VX.tts) window.speechSynthesis.cancel(); } catch (e){}
+  if (VX.rec){ try { VX.rec.abort(); } catch (e){} }
+  vxCut(false);
+  vxSetState('말씀하세요.', 'listening');
+  setTimeout(() => { if (VX.on) vxListen(); }, 220);
+}
+
+function vxNotice(html){
+  if (typeof addMsg === 'function') addMsg('ai', html);
+  vxSetState('텍스트로 질문하시면 똑같이 답변드립니다.', 'notice');
+  const inp = vxEl('chatInput');
+  if (inp) inp.focus();
+}
+function vxFallback(msg){
+  VX.on = false;
+  vxSetBtn(false);
+  vxCut(false);
+  vxNotice(msg || '이 브라우저에서는 음성 대화를 쓸 수 없어요. 아래 입력창에 질문을 적어 주시면 바로 답변드릴게요.');
+}
+
+/* 초기화 */
+(function vxBoot(){
+  if (typeof document === 'undefined') return;
+  const run = () => {
+    if (!vxEl('voiceBtn')) return;
+    vxInit();
+    const b = vxEl('voiceBtn');
+    b.addEventListener('click', vxToggle);
+    const cut = vxEl('voiceCut');
+    if (cut) cut.addEventListener('click', vxBarge);
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
+})();
 
 </script>
 </body>
