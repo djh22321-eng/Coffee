@@ -2542,14 +2542,14 @@ function answerHTML(r, meta, topic){
       <li>식상(표현·창작) <b>${sik}개</b>, 관성(조직·책임) <b>${gwan}개</b>, 인성(배움·전문성) <b>${inSung}개</b>입니다. ${sik >= gwan
         ? '내 재능을 직접 드러내는 일 — 기획, 콘텐츠, 전문직, 사업 — 에서 강점이 살아납니다.'
         : '조직 안에서 책임과 신뢰를 쌓는 자리에서 인정받기 쉬운 구성입니다.'}</li>
-      <li>일간 ${STEM_KO[r.dS]}${EL_NAME[dayEl]}의 ${ILGAN_TRAIT[r.dS]}이 강점이라, ${EL_TRAIT[dayEl]}이 필요한 일에서 존재감이 커집니다.</li>
+      <li>일간 ${STEM_KO[r.dS]}${EL_NAME[dayEl]}의 ${ILGAN_TRAIT[r.dS]}${josa(ILGAN_TRAIT[r.dS], '이', '가')} 강점이라, ${EL_TRAIT[dayEl]}${josa(EL_TRAIT[dayEl], '이', '가')} 필요한 일에서 존재감이 커집니다.</li>
       <li>${strong === 0 ? '성장·기획 쪽' : strong === 1 ? '표현·영업·교육 쪽' : strong === 2 ? '중재·관리·부동산 쪽' : strong === 3 ? '판단·기술·금융 쪽' : '분석·상담·연구 쪽'}으로 방향을 잡으면 흐름이 빨라집니다.</li>
     </ul>`;
 
   const love = `
     <h5>💗 인연운</h5>
     <ul>
-      <li>배우자 자리(일지)는 ${BRANCH_KO[r.branches[2]]}${EL_NAME[BRANCH_EL[r.branches[2]]]}(${BRANCH_H[r.branches[2]]})로, ${EL_TRAIT[BRANCH_EL[r.branches[2]]]}을 함께 나누는 사람과 인연이 깊습니다.</li>
+      <li>배우자 자리(일지)는 ${BRANCH_KO[r.branches[2]]}${EL_NAME[BRANCH_EL[r.branches[2]]]}(${BRANCH_H[r.branches[2]]}) 자리로, ${EL_TRAIT[BRANCH_EL[r.branches[2]]]}${josa(EL_TRAIT[BRANCH_EL[r.branches[2]]], '을', '를')} 함께 나누는 사람과 인연이 깊습니다.</li>
       <li>${meta && meta.gender === '여' ? '관성(夫星)' : '재성(妻星)'}이 ${meta && meta.gender === '여' ? gwan : jae}개 — ${(meta && meta.gender === '여' ? gwan : jae) >= 1
         ? '인연의 실마리가 사주 안에 또렷하게 자리하고 있습니다.'
         : '인연이 늦게 무르익는 편이라 서두르기보다 신뢰를 쌓는 쪽이 오래갑니다.'}</li>
