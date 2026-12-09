@@ -8649,7 +8649,15 @@ async function vrtStart(){
       VRT.lastError = VRT.lastError || String((e && e.message) || e);
       vrtTeardown();
     }
-    if (!VRT.on) await vrtWs();
+    if (!VRT.on) {
+      try { await vrtWs(); } catch (e1) {
+        VRT.lastError = String((e1 && e1.message) || e1);
+        vrtTeardown();
+        await new Promise(function (r){ setTimeout(r, 650); });
+        await vrtSession();
+        await vrtWs();
+      }
+    }
     VRT.on = true;
     return true;
   } catch (e) {
