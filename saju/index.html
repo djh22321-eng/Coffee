@@ -4907,6 +4907,11 @@ function sendChat(){
   if (!q) return;
   addMsg('user', q.replace(/</g,'&lt;'), nowStamp());
   input.value = '';
+  /* 실시간 음성 상담이 열려 있으면 글도 같은 목소리로 답합니다. */
+  if (typeof VRT !== 'undefined' && VRT.on && typeof vrtAskText === 'function'){
+    if (!vrtAskText(q)) addMsg('ai', '음성 연결이 잠시 끊겼어요. 음성 대화 버튼을 다시 눌러 주세요.');
+    return;
+  }
 
   const last = state.last;
   window.setTimeout(() => {
@@ -4926,6 +4931,10 @@ $id('chatInput').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.pr
 function askQuick(topic, label){
   const text = label || '질문';
   addMsg('user', text, nowStamp());
+  if (typeof VRT !== 'undefined' && VRT.on && typeof vrtAskText === 'function'){
+    vrtAskText(text);
+    return;
+  }
   const last = state.last;
   window.setTimeout(() => {
     if (!last){
