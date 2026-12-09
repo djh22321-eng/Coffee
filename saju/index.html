@@ -87,6 +87,11 @@
   .master-card img{width:96px;height:96px;border-radius:12px;object-fit:cover;object-position:top center;border:1px solid var(--gold-line);}
   .master-card strong{display:block;font-size:15.5px;font-weight:900;margin-bottom:3px;}
   .master-card p{font-size:13px;color:var(--muted);line-height:1.55;}
+  .basis-card{margin-top:14px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;}
+  .basis-card strong{display:block;font-size:13px;font-weight:900;color:var(--ink);margin-bottom:10px;}
+  .basis-card ul{list-style:none;display:grid;gap:7px;}
+  .basis-card li{font-size:12.8px;color:var(--muted);display:flex;gap:9px;align-items:flex-start;line-height:1.5;}
+  .basis-card li b{flex:0 0 52px;font-size:11.5px;font-weight:900;color:var(--gold);background:var(--gold-pale);border:1px solid var(--gold-line);border-radius:6px;text-align:center;padding:2px 0;}
 
   /* ---------- form card ---------- */
   .calc-card{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:0;overflow:hidden;box-shadow:0 18px 48px rgba(24,24,27,.08);}
@@ -299,6 +304,16 @@
           <p>안심번호 비대면 전화상담 · 24시간 AI 자동 풀이 연동<br>스마트스토어 후기로 검증된 상담 이력</p>
         </div>
       </div>
+
+      <div class="basis-card">
+        <strong>이 계산기의 4가지 정밀 기준</strong>
+        <ul>
+          <li><b>입춘</b> 년주 — 입춘 절입 전에 태어났다면 전년도 사주로 계산</li>
+          <li><b>절기</b> 월주 — 24절기 절입 시각을 분 단위까지 반영</li>
+          <li><b>기준일</b> 일주 — 율리우스일 오프셋으로 누적 오차 없이</li>
+          <li><b>시주</b> — 야자시·정자시 선택, 서머타임 1시간 자동 보정</li>
+        </ul>
+      </div>
     </div>
 
     <div class="calc-card">
@@ -440,6 +455,7 @@
         <h3>십성(十星) 구성</h3>
         <p class="sub">일간(나)을 기준으로 본 여덟 글자의 역할입니다.</p>
         <div class="ten-list" id="tenList"></div>
+        <p class="hint" id="tenNote" style="margin-top:12px;"></p>
       </div>
     </div>
 
@@ -1057,6 +1073,12 @@ function renderSaju(r, name, input, lunarInfo){
   const order = ['비견','겁재','식신','상관','편재','정재','편관','정관','편인','정인'];
   const items = order.filter(k => r.godCount[k]).map(k => `<span>${k} ${r.godCount[k]}</span>`);
   $('tenList').innerHTML = items.length ? items.join('') : '<span>—</span>';
+  const TEN_MEAN = {'비견':'자립심과 주관','겁재':'추진력과 승부욕','식신':'표현력과 여유','상관':'재능과 변화',
+    '편재':'활동력과 재테크','정재':'성실함과 관리','편관':'책임감과 돌파력','정관':'질서와 신뢰','편인':'직관과 전문성','정인':'배움과 보호'};
+  const top2 = order.filter(k => r.godCount[k]).sort((a,b) => r.godCount[b]-r.godCount[a]).slice(0,2);
+  $('tenNote').innerHTML = top2.length
+    ? `가장 두드러진 역할은 <b style="color:var(--gold)">${top2.map(k => `${k}(${TEN_MEAN[k]})`).join(' · ')}</b>입니다.`
+    : '';
 
   /* --- 무료 30% 요약 --- */
   const dS = r.dS;
