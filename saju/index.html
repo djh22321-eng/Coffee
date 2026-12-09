@@ -2019,16 +2019,10 @@ function positionsOf(r, names){
 }
 function posText(pos){
   if (!pos.length) return '천간·지지에 드러난 자리가 없습니다';
-  const young = pos.filter(p => p.startsWith('년')).length;
-  const mid = pos.filter(p => p.startsWith('월')).length;
-  const self = pos.filter(p => p === '일지').length;
-  const late = pos.filter(p => p.startsWith('시')).length;
-  const parts = [];
-  if (young) parts.push(`년주(${young}) — 집안·초년의 환경`);
-  if (mid) parts.push(`월주(${mid}) — 사회 초년·직장`);
-  if (self) parts.push('일지 — 내 자리(배우자궁)');
-  if (late) parts.push(`시주(${late}) — 말년·자녀·투자`);
-  return parts.join(' · ');
+  const toPillar = p => p.startsWith('년') ? '년주' : p.startsWith('월') ? '월주' : p === '일지' ? '일지' : '시주';
+  const desc = { 년주:'집안·초년의 환경', 월주:'사회 초년·직장', '일지':'내 자리(배우자궁)', 시주:'말년·자녀·투자' };
+  const groups = ['년주','월주','일지','시주'].filter(k => pos.some(p => toPillar(p) === k));
+  return groups.map(g => `${g} — ${desc[g]}`).join(' · ');
 }
 function levelText(a){
   const p = Math.round(a.strength * 100);
