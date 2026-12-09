@@ -97,19 +97,27 @@
   }
   .llano-bar-in{display:flex;align-items:center;height:38px;}
   .llano-link{
-    display:inline-flex;align-items:center;gap:8px;min-width:0;
+    display:inline-flex;align-items:center;gap:9px;min-width:0;
     font-size:12.8px;font-weight:700;letter-spacing:-.01em;color:#6E4823;
     transition:color .15s;
   }
-  .llano-link .ico{font-size:13.5px;line-height:1;}
+  .llano-link .pill{
+    display:inline-flex;align-items:center;gap:7px;height:26px;padding:0 12px;
+    border-radius:999px;border:1px solid #E2CC9C;
+    background:linear-gradient(165deg,#FFFCF4 0%,#F8EDD6 100%);
+    box-shadow:0 1px 4px rgba(150,105,40,.10),inset 0 1px 0 rgba(255,255,255,.9);
+    white-space:nowrap;transition:border-color .15s,background .15s,box-shadow .15s;
+  }
+  .llano-link .ico{font-size:13px;line-height:1;}
   .llano-link b{font-weight:800;color:#3B2A16;letter-spacing:.05em;}
   .llano-link .lb{font-weight:700;color:#7A5525;white-space:nowrap;}
   .llano-link .tag{
-    padding-left:9px;margin-left:1px;border-left:1px solid rgba(201,164,92,.5);
+    padding-left:9px;border-left:1px solid rgba(201,164,92,.5);
     font-weight:500;color:#9A8360;letter-spacing:-.02em;white-space:nowrap;
   }
   .llano-link .go{color:var(--gold);font-size:12px;line-height:1;transition:transform .15s,color .15s;}
   .llano-link:hover{color:#3B2A16;}
+  .llano-link:hover .pill{border-color:var(--gold-2);background:linear-gradient(165deg,#FFFAEC 0%,#F4E4C2 100%);box-shadow:0 2px 8px rgba(150,105,40,.16),inset 0 1px 0 rgba(255,255,255,.95);}
   .llano-link:hover b{color:#8A5A14;}
   .llano-link:hover .go{color:#8A5A14;transform:translate(1px,-1px);}
 
@@ -879,7 +887,8 @@
     .brand strong{font-size:22px;}
     .brand-ceo{width:34px;height:34px;}
     .llano-bar-in{height:34px;}
-    .llano-link{font-size:12.2px;gap:6px;}
+    .llano-link{font-size:12.2px;gap:7px;}
+    .llano-link .pill{height:24px;padding:0 10px;gap:6px;}
     .llano-link .tag{display:none;}
     .hero{padding-top:22px;}
     .hero-top{min-height:0;padding-bottom:16px;position:relative;display:block;}
@@ -955,7 +964,8 @@
     .brand-ceo{width:30px;height:30px;padding:1.5px;}
     .brand-ceo img{border-width:1px;}
     .llano-bar-in{height:32px;}
-    .llano-link{font-size:11.6px;gap:5px;}
+    .llano-link{font-size:11.6px;gap:6px;}
+    .llano-link .pill{height:23px;padding:0 9px;gap:5px;}
     .llano-link .ico{font-size:12px;}
     .panel-head h2{font-size:18px;}
     .bubble{font-size:12.8px;padding:11px 13px;}
@@ -971,7 +981,8 @@
     .brand-mark{width:34px;height:34px;flex:0 0 34px;}
     .brand-ceo{width:27px;height:27px;}
     .llano-bar-in{height:30px;}
-    .llano-link{font-size:11px;gap:4px;}
+    .llano-link{font-size:11px;gap:5px;}
+    .llano-link .pill{height:21px;padding:0 8px;gap:4px;}
     .llano-link .ico{font-size:11.5px;}
   }
   @media (prefers-reduced-motion:reduce){
@@ -987,9 +998,7 @@
 <div class="llano-bar">
   <div class="wrap llano-bar-in">
     <a class="llano-link" href="https://llano.co.kr" target="_blank" rel="noopener" title="라노 LLANO — 경매·NPL 분석 포털 바로가기 (새 창)" aria-label="라노 LLANO 경매·NPL 포털 바로가기 (새 창 열림)">
-      <span class="ico" aria-hidden="true">🏛️</span>
-      <b>LLANO</b>
-      <span class="lb">라노 경매·NPL</span>
+      <span class="pill"><span class="ico" aria-hidden="true">🏛️</span><b>LLANO</b><span class="lb">라노 경매·NPL</span></span>
       <span class="tag">전국 저평가 경매·공매·급매 24시 포털</span>
       <span class="go" aria-hidden="true">↗</span>
     </a>
