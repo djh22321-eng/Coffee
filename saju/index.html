@@ -2599,7 +2599,7 @@
         </ul>
         <p class="pb-tip">아래 <b>서버로 접수</b>를 누르면 접수번호와 <b>입금 계좌가 바로 표시</b>되고, <b>입금 확인 즉시(보통 1분 안에) 자동으로 정회원이 열립니다.</b> 복사·이메일 접수도 그대로 쓸 수 있습니다.</p>
       </div>
-      <div class="field"><label for="payName">신청자 성함</label><input type="text" id="payName" placeholder="홍길동" autocomplete="name" /></div>
+      <div class="field"><label for="payName">신청자 성함</label><input type="text" id="payName" placeholder="성함을 입력해 주세요" autocomplete="name" /></div>
       <div class="field"><label for="payPhone">연락처 (안내 수신)</label><input type="text" id="payPhone" placeholder="010-0000-0000" inputmode="tel" autocomplete="tel" /></div>
       <div class="field-row">
         <div class="field"><label for="payBirth">생년월일</label><input type="text" id="payBirth" placeholder="예) 1969-07-23 (양력)" /></div>
@@ -2608,12 +2608,12 @@
       <div class="field"><label for="payWhen">상담 희망 시간</label><input type="text" id="payWhen" placeholder="예) 12월 11일(금) 저녁 8시 이후" /></div>
       <div id="payAccBox">
         <div class="field-row">
-          <div class="field"><label for="payEmail">로그인 아이디(이메일)</label><input type="email" id="payEmail" placeholder="name@example.com" autocomplete="email" /></div>
-          <div class="field"><label for="payPw">비밀번호 (6자 이상)</label><input type="password" id="payPw" placeholder="입금 확인 후 로그인할 비밀번호" autocomplete="new-password" /></div>
+          <div class="field"><label for="payEmail">로그인 아이디 (이메일 주소)</label><input type="email" id="payEmail" placeholder="예) abc@naver.com" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" /></div>
+          <div class="field"><label for="payPw">비밀번호 (6자 이상)</label><input type="password" id="payPw" placeholder="6자 이상 입력" autocomplete="new-password" /></div>
         </div>
         <p class="pb-tip" style="margin-top:-4px;">이 계정으로 어느 기기에서든 로그인해 정회원 자료를 열람합니다. 비밀번호는 해시로만 저장됩니다.</p>
       </div>
-      <div class="field"><label for="payDepositor">입금자명 (은행에 표시될 이름)</label><input type="text" id="payDepositor" placeholder="예) 홍길동 — 가족 이름으로 입금하시면 그 이름을 적어 주세요" /></div>
+      <div class="field"><label for="payDepositor">입금자명 (은행에 표시될 이름)</label><input type="text" id="payDepositor" placeholder="예) 김서연 · 가족 이름도 가능" /></div>
       <input type="text" id="payHp" name="hp" tabindex="-1" autocomplete="off" style="position:fixed;left:-9999px;width:1px;height:1px;opacity:0;" aria-hidden="true" />
       <div class="field"><label>집중 분석을 원하는 고민 (복수 선택)</label>
         <div class="pay-focus" id="payFocus">
