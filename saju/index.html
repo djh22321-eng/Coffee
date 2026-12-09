@@ -3966,7 +3966,7 @@ function daeunTableHTML(a){
   return `<div class="daeun-list">` + dn.list.map(d => `<div class="daeun-row${dn.current && dn.current.k === d.k ? ' cur' : ''}">
       <div class="dr-no"><b>${d.k}운</b><span class="role-chip role-${d.roleB}">${d.roleB}</span></div>
       <div class="dr-ganji"><b>${d.hanja}</b><span>${d.name}</span></div>
-      <div class="dr-age"><b>${d.fromAge}~${d.toAge}세</b><span>${d.fromYear}~${d.toYear}</span></div>
+      <div class="dr-age"><b>${d.k === 1 && dn.startRem ? `${d.fromAge}세${dn.startRem}개월` : `${d.fromAge}세`}~${d.toAge}세</b><span>${d.fromYear}~${d.toYear}</span></div>
       <div class="dr-god"><b>${d.godStem}·${d.godBranch}</b><span>${d.stage}</span></div>
     </div>`).join('') + `</div>`;
 }
