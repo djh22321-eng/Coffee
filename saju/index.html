@@ -1353,6 +1353,8 @@
   .adm-form .full{grid-column:1 / -1;}
   .adm-check{display:inline-flex;align-items:center;gap:6px;font-size:11.6px;font-weight:700;color:#8A7454;margin-top:6px;}
   .adm-check input{width:15px;height:15px;accent-color:#8A5F2A;}
+  .adm-triple{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px;}
+  .adm-triple select{padding:0 6px;}
   .adm-note{margin-top:10px;font-size:11.6px;line-height:1.7;color:#8C7B62;background:#FAF3E4;border:1px solid #EEE1C9;border-radius:10px;padding:9px 11px;}
   .adm-note b{color:#7A4C12;}
   .adm-issue-box{margin-top:10px;border:1px dashed #C9A45C;background:#FFFBF0;border-radius:10px;padding:11px 12px;font-size:12.4px;line-height:1.85;color:#4A3E2C;}
@@ -2055,8 +2057,8 @@
           <div class="adm-form">
             <div class="field"><label for="aiName">의뢰인 이름</label><input type="text" id="aiName" placeholder="홍길동" /></div>
             <div class="field"><label for="aiGender">성별</label><select id="aiGender"><option value="남">남자</option><option value="여">여자</option></select></div>
-            <div class="field"><label for="aiBirth">생년월일 (양력)</label><input type="date" id="aiBirth" min="1900-01-01" max="2049-12-31" /></div>
-            <div class="field"><label for="aiTime">태어난 시간</label><input type="time" id="aiTime" value="10:30" /><label class="adm-check"><input type="checkbox" id="aiHourUnknown" /> 시간 모름</label></div>
+            <div class="field"><label for="aiYear">생년월일 (양력)</label><div class="adm-triple"><select id="aiYear" aria-label="출생 년"></select><select id="aiMonth" aria-label="출생 월"></select><select id="aiDay" aria-label="출생 일"></select></div></div>
+            <div class="field"><label for="aiAmpm">태어난 시간</label><div class="adm-triple"><select id="aiAmpm" aria-label="오전 오후"><option value="am">오전</option><option value="pm">오후</option></select><select id="aiHour" aria-label="시"></select><select id="aiMin" aria-label="분"></select></div><label class="adm-check"><input type="checkbox" id="aiHourUnknown" onchange="adminTimeToggle()" /> 시간 모름</label></div>
             <div class="field"><label for="aiRegion">출생 지역 (진태양시 보정)</label><select id="aiRegion"><option value="-32" selected>서울·경기 (-32분)</option><option value="-33">인천 (-33분)</option><option value="-29">대전·충청 (-29분)</option><option value="-26">대구·경북 (-26분)</option><option value="-24">부산·울산·경남 (-24분)</option><option value="-32">광주·전라 (-32분)</option><option value="-29">강원 (-29분)</option><option value="-34">제주 (-34분)</option><option value="0">보정 안 함 (표준시)</option></select></div>
             <div class="field"><label for="aiJob">현재 상황 · 일</label><select id="aiJob"><option value="" selected>전체 (일반)</option><option value="직장인">직장인</option><option value="사업·자영업">사업·자영업</option><option value="준비·전환기">준비·전환기</option></select></div>
             <div class="field"><label for="aiMarital">현재 상황 · 관계</label><select id="aiMarital"><option value="" selected>전체 (일반)</option><option value="미혼·연애중">미혼·연애중</option><option value="기혼">기혼</option></select></div>
@@ -6531,7 +6533,7 @@ function adminTab(name){
   document.querySelectorAll('#adminModal .adm-pane').forEach(p => p.classList.toggle('on', p.id === 'admPane-' + name));
   if (name === 'members') adminRenderMembers();
   if (name === 'orders') adminRenderOrders();
-  if (name === 'issue') adminRenderIssueHistory();
+  if (name === 'issue'){ adminInitIssueForm(); adminRenderIssueHistory(); }
   if (name === 'settings') adminFillSettingsUI();
 }
 
@@ -6837,16 +6839,16 @@ function adminExportCSV(){
 function adminIssueA4(printAfter){
   if (!admIsAdmin()) return;
   const name = (adm$('aiName').value || '').trim() || '고객';
-  const birth = adm$('aiBirth').value || '';
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(birth);
-  if (!m){ mysToast('생년월일을 선택해 주세요.'); adm$('aiBirth').focus(); return; }
-  const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+  const y = Number(adm$('aiYear').value);
+  const mo = Number(adm$('aiMonth').value);
+  const d = Number(adm$('aiDay').value);
+  if (!y || !mo || !d){ mysToast('생년월일을 선택해 주세요.'); return; }
   if (y < 1900 || y > 2049){ mysToast('1900~2049년 출생만 발행할 수 있습니다.'); return; }
   const hourUnknown = adm$('aiHourUnknown').checked;
-  const t = adm$('aiTime').value || '10:30';
-  const tp = /^(\d{1,2}):(\d{2})$/.exec(t);
-  const h = hourUnknown ? 12 : Number(tp ? tp[1] : 10);
-  const mi = hourUnknown ? 0 : Number(tp ? tp[2] : 30);
+  const h12 = Number(adm$('aiHour').value || 12);
+  const isPM = adm$('aiAmpm').value === 'pm';
+  const h = hourUnknown ? 12 : (h12 % 12) + (isPM ? 12 : 0);
+  const mi = hourUnknown ? 0 : Number(adm$('aiMin').value || 0);
   const regionMin = hourUnknown ? 0 : Number(adm$('aiRegion').value || 0);
   const gender = adm$('aiGender').value === '여' ? '여' : '남';
   const job = adm$('aiJob').value || '';
@@ -6904,6 +6906,42 @@ function adminRenderIssueHistory(){
   box.innerHTML = '<table class="adm-tbl" style="min-width:420px;"><thead><tr><th>발행일시</th><th>의뢰인</th><th>생년월일시</th><th>비고</th></tr></thead><tbody>' +
     rows.map(r => `<tr><td class="adm-sub">${admDate(r.at)}</td><td><b>${admEsc(r.name)}</b></td><td class="adm-sub">${admEsc([r.birth, r.time].filter(Boolean).join(' '))}</td><td class="adm-sub">${admEsc(r.memo || '-')}</td></tr>`).join('') +
     '</tbody></table>';
+}
+
+/* ---------- 발행 폼(년·월·일 / 오전·오후·시·분) 채우기 ---------- */
+function adminFillDays(){
+  const y = Number(adm$('aiYear').value) || 1980;
+  const m = Number(adm$('aiMonth').value) || 1;
+  const daySel = adm$('aiDay');
+  if (!daySel) return;
+  const prev = Number(daySel.value) || 1;
+  const last = new Date(y, m, 0).getDate();
+  daySel.innerHTML = '';
+  for (let i = 1; i <= last; i++) daySel.add(new Option(i + '일', i));
+  daySel.value = String(Math.min(prev, last));
+}
+function adminTimeToggle(){
+  const off = adm$('aiHourUnknown').checked;
+  ['aiAmpm', 'aiHour', 'aiMin'].forEach(id => { const el = adm$(id); if (el) el.disabled = off; });
+}
+function adminInitIssueForm(){
+  const y = adm$('aiYear');
+  if (!y || y.options.length) return;
+  for (let i = 1900; i <= 2049; i++) y.add(new Option(i + '년', i));
+  const m = adm$('aiMonth');
+  for (let i = 1; i <= 12; i++) m.add(new Option(i + '월', i));
+  const h = adm$('aiHour');
+  for (let i = 1; i <= 12; i++) h.add(new Option(i + '시', i));
+  const mi = adm$('aiMin');
+  for (let i = 0; i < 60; i += 5) mi.add(new Option(String(i).padStart(2, '0') + '분', i));
+  m.addEventListener('change', adminFillDays);
+  y.addEventListener('change', adminFillDays);
+  y.value = '1980';
+  adminFillDays();
+  m.value = '1';
+  h.value = '12';
+  mi.value = '0';
+  adminTimeToggle();
 }
 
 /* =========================================================
@@ -7011,6 +7049,7 @@ function adminPrefillLogin(){
     };
   }
   adminApplySettings();
+  adminInitIssueForm();
   if (admIsAdmin()) adminRenderMembers();
 })();
 
