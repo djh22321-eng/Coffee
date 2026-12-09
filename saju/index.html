@@ -2497,7 +2497,7 @@
           <li><span class="pb-k">상호</span> <b>신성플라워센터</b> <span class="pb-sub">사업자등록번호 140-90-73568</span></li>
           <li><span class="pb-k">이메일</span> <b>llanodiscovery@naver.com</b></li>
         </ul>
-        <p class="pb-tip">아래 <b>서버로 접수</b>를 누르면 접수번호가 바로 발급되고, <b>입금 확인 즉시(보통 1분 안에) 자동으로 정회원이 열립니다.</b> 복사·이메일 접수도 그대로 쓸 수 있습니다.</p>
+        <p class="pb-tip">아래 <b>서버로 접수</b>를 누르면 접수번호와 <b>입금 계좌가 바로 표시</b>되고, <b>입금 확인 즉시(보통 1분 안에) 자동으로 정회원이 열립니다.</b> 복사·이메일 접수도 그대로 쓸 수 있습니다.</p>
       </div>
       <div class="field"><label for="payName">신청자 성함</label><input type="text" id="payName" placeholder="홍길동" autocomplete="name" /></div>
       <div class="field"><label for="payPhone">연락처 (안내 수신)</label><input type="text" id="payPhone" placeholder="010-0000-0000" inputmode="tel" autocomplete="tel" /></div>
@@ -6708,12 +6708,12 @@ function yfResultHTML(a, year, month){
   if (month){
     const M = yfMonthInfo(a, year, month, month + '월');
     head += '<div class="yf-verdict sub">' + yfMonthVerdict(a, M) + '</div>' + yfMonthChips(a, M);
-    core += yfMonthGist(a, M) + yfQuickLines(a, M, true);
+    core += yfQuickLines(a, M, true);
   }
   const det = gateDeep(yfDetailHTML(a, year, month), {
     kind: 'year', lines: 6,
     title: '연·월 심층 풀이는 정회원 전용',
-    desc: '무료로는 그해·그달의 세운·월운과 <b>핵심 방향</b>까지 바로 보여 드립니다.<br />상·하반기 시기 분석과 월별 재물·직업·인연·주의 처방은 정회원에게 공개됩니다.'
+    desc: '무료로는 그해·그달의 세운·월운과 <b>핵심 방향</b>까지 바로 보여 드립니다.<br />시기별 정밀 분석과 월별 재물·직업·인연·주의 처방은 정회원에게 공개됩니다.'
   });
   return head +
     '<div class="yf-core">' + core + '</div>' +
@@ -7006,8 +7006,11 @@ function needCoreHTML(a, key){
     return `${nm}님은 표현(식상) <b>${c.식상}</b> · 책임(관성) <b>${c.관성}</b> 구성이라 ${c.식상 >= c.관성 ? '내 아이디어를 직접 펼치는 <b>독자형</b>' : '조직 안에서 신뢰를 쌓는 <b>조직형</b>'}에 강합니다. ${tail}`;
   if (key === 'money')
     return `재물의 별(재성)이 <b>${c.재성}개</b>라 ${c.재성 >= 2 ? '소득의 길이 여러 갈래로 열리는' : c.재성 === 1 ? '한 우물을 깊게 파서 버는' : '전문성·평판을 따라 돈이 오는'} 사주입니다. ${tail}`;
-  if (key === 'love')
-    return `인연의 별은 <b>${a.gender === '여' ? '관성' : '재성'}</b> 기준 <b>${a.gender === '여' ? c.관성 : c.재성}개</b>이고, 배우자 자리(일지)는 <b>${BRANCH_KO[a.r.branches[2]]}(${BRANCH_H[a.r.branches[2]]})</b>입니다. ${tail}`;
+  if (key === 'love'){
+    const starN = a.gender === '여' ? c.관성 : c.재성;
+    const starTxt = starN > 0 ? `인연의 별(${a.gender === '여' ? '관성' : '재성'})이 <b>${starN}개</b>이고` : `인연의 별(${a.gender === '여' ? '관성' : '재성'})이 원국에 뚜렷이 드러나지 않아 평판·소개를 따라 인연이 붙는 편이고`;
+    return `${starTxt}, 배우자 자리(일지)는 <b>${BRANCH_KO[a.r.branches[2]]}(${BRANCH_H[a.r.branches[2]]})</b>입니다. ${tail}`;
+  }
   if (key === 'move')
     return `문서·집·자리를 보는 <b>인성 ${c.인성}개</b>, 움직이는 기운은 태어난 해 <b>${BRANCH_KO[a.r.branches[0]]}</b> 기준으로 봅니다. ${tail}`;
   if (key === 'exam')
@@ -10762,7 +10765,7 @@ function vrtAskText(q){
         const C = needMatchCalc(a, nm.r);
         send = '[화면에서 방금 계산한 궁합 — 이 값을 근거로 답한다] 상대 ' + (nm.name || (nm.gender === '남' ? '남성' : '여성')) +
           ', 두 사람 궁합 ' + C.score + '점(' + (C.score >= 80 ? '손발이 잘 맞는 편' : C.score >= 65 ? '노력하면 오래 가는 편' : C.score >= 50 ? '맞추는 연습이 필요한 편' : '속도를 크게 조율해야 하는 편') + '). ' +
-          '일간은 ' + EL_NAME[C.e1] + '과 ' + EL_NAME[C.e2] + '이고, ' + (C.why.length ? C.why.join(' ') : '오행이 크게 부딪히지 않습니다') + ' / 의뢰인 질문: ' + t;
+          '일간은 ' + EL_NAME[C.e1] + josa(EL_NAME[C.e1], '과', '와') + ' ' + EL_NAME[C.e2] + '입니다. ' + (C.why.length ? C.why.join(' ') : '오행이 크게 부딪히지 않습니다') + ' / 의뢰인 질문: ' + t;
       }
     }
   } catch (e){}
