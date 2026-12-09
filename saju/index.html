@@ -89,6 +89,30 @@
   }
   @keyframes ceoGlow{0%,100%{box-shadow:0 0 0 1px rgba(201,164,92,.30),0 0 0 0 rgba(201,164,92,0);}50%{box-shadow:0 0 0 1px rgba(201,164,92,.55),0 0 12px 2px rgba(201,164,92,.22);}}
 
+  /* 최상단 좌측 : 라노(LLANO) 바로가기 바 */
+  .llano-bar{
+    position:relative;z-index:61;
+    background:linear-gradient(90deg,#FAF0DB 0%,#FDF8ED 52%,#FAF1DD 100%);
+    border-bottom:1px solid var(--gold-line);
+  }
+  .llano-bar-in{display:flex;align-items:center;height:38px;}
+  .llano-link{
+    display:inline-flex;align-items:center;gap:8px;min-width:0;
+    font-size:12.8px;font-weight:700;letter-spacing:-.01em;color:#6E4823;
+    transition:color .15s;
+  }
+  .llano-link .ico{font-size:13.5px;line-height:1;}
+  .llano-link b{font-weight:800;color:#3B2A16;letter-spacing:.05em;}
+  .llano-link .lb{font-weight:700;color:#7A5525;white-space:nowrap;}
+  .llano-link .tag{
+    padding-left:9px;margin-left:1px;border-left:1px solid rgba(201,164,92,.5);
+    font-weight:500;color:#9A8360;letter-spacing:-.02em;white-space:nowrap;
+  }
+  .llano-link .go{color:var(--gold);font-size:12px;line-height:1;transition:transform .15s,color .15s;}
+  .llano-link:hover{color:#3B2A16;}
+  .llano-link:hover b{color:#8A5A14;}
+  .llano-link:hover .go{color:#8A5A14;transform:translate(1px,-1px);}
+
   .nav{display:flex;align-items:center;gap:46px;height:100%;}
   .nav a{
     position:relative;display:flex;align-items:center;height:100%;
@@ -114,6 +138,13 @@
   .mobile-menu.open{display:block;}
   .mobile-menu a{display:flex;justify-content:space-between;align-items:center;padding:15px 4px;border-bottom:1px solid var(--line-2);font-size:15.5px;font-weight:600;color:var(--ink-2);}
   .mobile-menu a:last-child{border-bottom:none;color:var(--brown);}
+  .mobile-menu a.m-llano{
+    justify-content:flex-start;gap:8px;margin-top:10px;padding:13px 14px;
+    border:1px solid var(--gold-line);border-radius:12px;
+    background:linear-gradient(165deg,#FFFAEE 0%,#F9EED7 100%);
+    color:var(--brown);font-size:14.5px;
+  }
+  .mobile-menu a.m-llano .arr{margin-left:auto;color:#A98A54;}
 
   /* ================= hero ================= */
   .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#FFFCF5 0%,#FDF7EA 56%,#F8EEDD 100%);padding:46px 0 0;}
@@ -847,6 +878,9 @@
     .brand-mark img{width:100%;height:100%;}
     .brand strong{font-size:22px;}
     .brand-ceo{width:34px;height:34px;}
+    .llano-bar-in{height:34px;}
+    .llano-link{font-size:12.2px;gap:6px;}
+    .llano-link .tag{display:none;}
     .hero{padding-top:22px;}
     .hero-top{min-height:0;padding-bottom:16px;position:relative;display:block;}
     .hero-copy{position:relative;z-index:2;max-width:86%;}
@@ -920,6 +954,9 @@
     .brand-mark{width:38px;height:38px;flex:0 0 38px;}
     .brand-ceo{width:30px;height:30px;padding:1.5px;}
     .brand-ceo img{border-width:1px;}
+    .llano-bar-in{height:32px;}
+    .llano-link{font-size:11.6px;gap:5px;}
+    .llano-link .ico{font-size:12px;}
     .panel-head h2{font-size:18px;}
     .bubble{font-size:12.8px;padding:11px 13px;}
     .oh-row{grid-template-columns:24px 54px 1fr 34px;gap:6px;}
@@ -933,6 +970,9 @@
     .brand{gap:7px;}
     .brand-mark{width:34px;height:34px;flex:0 0 34px;}
     .brand-ceo{width:27px;height:27px;}
+    .llano-bar-in{height:30px;}
+    .llano-link{font-size:11px;gap:4px;}
+    .llano-link .ico{font-size:11.5px;}
   }
   @media (prefers-reduced-motion:reduce){
     *{transition:none!important;animation:none!important;}
@@ -942,6 +982,19 @@
   </style>
 </head>
 <body>
+
+<!-- ================= 최상단 : 라노(LLANO) 바로가기 ================= -->
+<div class="llano-bar">
+  <div class="wrap llano-bar-in">
+    <a class="llano-link" href="https://llano.co.kr" target="_blank" rel="noopener" title="라노 LLANO — 경매·NPL 분석 포털 바로가기 (새 창)" aria-label="라노 LLANO 경매·NPL 포털 바로가기 (새 창 열림)">
+      <span class="ico" aria-hidden="true">🏛️</span>
+      <b>LLANO</b>
+      <span class="lb">라노 경매·NPL</span>
+      <span class="tag">전국 저평가 경매·공매·급매 24시 포털</span>
+      <span class="go" aria-hidden="true">↗</span>
+    </a>
+  </div>
+</div>
 
 <!-- ================= HEADER ================= -->
 <header class="site-head" id="top">
@@ -975,6 +1028,7 @@
       <a href="#products" onclick="closeMenu()">상담예약 <span>›</span></a>
       <a href="#guide" onclick="closeMenu()">이용안내 <span>›</span></a>
       <a href="#" onclick="closeMenu(); openLogin(); return false;">로그인 <span>›</span></a>
+      <a class="m-llano" href="https://llano.co.kr" target="_blank" rel="noopener" onclick="closeMenu()"><span>🏛️ LLANO 라노 경매·NPL</span><span class="arr">↗</span></a>
     </div>
   </div>
 </header>
