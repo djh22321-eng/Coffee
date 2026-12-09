@@ -1809,6 +1809,32 @@
   .pay-focus input{width:15px;height:15px;margin:0;accent-color:#B8862D;flex:0 0 auto;}
   @media (max-width:520px){ .pay-focus{grid-template-columns:1fr;} }
 
+  /* ===== 신청서 · 집중 분석 원하는 연·월 ===== */
+  .pay-when{margin-top:10px;padding:11px 12px 12px;border:1.5px solid #E7D6B4;border-radius:11px;
+    background:linear-gradient(180deg,#FFFDF6,#FBF3E2);}
+  .pay-when-h{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin-bottom:4px;}
+  .pay-when-h b{font-size:13px;font-weight:900;color:#5B4526;letter-spacing:-.02em;}
+  .pay-when-h span{font-size:11.3px;color:#8A7757;}
+  .pay-when-row{display:flex;gap:7px;align-items:flex-start;margin-top:7px;}
+  .pay-when-k{flex:0 0 30px;padding-top:6px;font-size:11.8px;font-weight:900;color:#8A6A2E;}
+  .pay-chips{display:flex;flex-wrap:wrap;gap:5px;flex:1 1 auto;min-width:0;}
+  .pay-chip{position:relative;display:inline-flex;align-items:center;justify-content:center;
+    padding:6px 10px;border:1px solid #E3D3B4;border-radius:999px;background:#fff;
+    font-size:12px;line-height:1.2;color:#4A3E2C;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;}
+  .pay-chip input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;margin:0;}
+  .pay-chip.on{background:#B8862D;border-color:#B8862D;color:#fff;font-weight:900;box-shadow:0 2px 7px rgba(184,134,45,.3);}
+  .pay-chip:active{transform:translateY(1px);}
+  .pay-sel{flex:0 0 auto;max-width:126px;height:30px;padding:0 8px;border:1.5px dashed #D9C39A;border-radius:9px;
+    background:#FFFBF0;font-size:11.8px;color:#6B5733;line-height:1.1;}
+  .pay-when-more{display:flex;align-items:center;gap:7px;margin:7px 0 0 37px;flex-wrap:wrap;}
+  .pay-more-note{font-size:11px;color:#9A8863;line-height:1.4;}
+  .pay-when-sum{margin-top:9px;padding-top:8px;border-top:1px dashed #E0CDA6;font-size:11.6px;line-height:1.55;color:#7A6544;}
+  .pay-when-sum b{color:#8C5A10;font-weight:900;}
+  .yf-tgt{display:inline-flex;align-items:center;gap:5px;margin:0 0 8px;padding:5px 10px;border-radius:999px;
+    background:#FDF3DC;border:1px solid #E4C98A;font-size:11.8px;color:#7A5410;font-weight:800;}
+  .yf-tgt i{font-style:normal;}
+  @media (max-width:520px){ .pay-when-k{flex-basis:26px;padding-top:5px;} .pay-chip{font-size:11.6px;padding:5px 8px;} .pay-when-more{margin-left:33px;} }
+
   /* ===== 연·월 바로보기 ===== */
   .yf-panel{margin:0 0 14px;padding:14px 15px;border:1.5px solid #DCC9A6;border-radius:14px;
     background:linear-gradient(180deg,#FFFDF7,#FBF4E4);box-shadow:0 4px 14px rgba(150,110,40,.08);}
@@ -2528,6 +2554,50 @@
           <label><input type="checkbox" value="💑 궁합 (연인·부부·동업)" /> 💑 궁합 (연인·부부·동업)</label>
         </div>
         <p class="pb-tip" style="margin-top:6px;">고른 항목은 접수 내용에 함께 기록되어 상담·리포트에 반영됩니다. (선택)</p>
+      </div>
+      <div class="pay-when" id="payWhenBox">
+        <div class="pay-when-h"><b>📅 집중 분석을 원하는 연·월</b><span>복수 선택 가능 · 달을 고르지 않으면 그해 전체 흐름</span></div>
+        <div class="pay-when-row">
+          <span class="pay-when-k">연도</span>
+          <div class="pay-chips" id="payYears">
+            <label class="pay-chip"><input type="checkbox" value="2026" />2026년</label>
+            <label class="pay-chip"><input type="checkbox" value="2027" />2027년</label>
+            <label class="pay-chip"><input type="checkbox" value="2028" />2028년</label>
+            <label class="pay-chip"><input type="checkbox" value="2029" />2029년</label>
+            <label class="pay-chip"><input type="checkbox" value="2030" />2030년</label>
+          </div>
+        </div>
+        <div class="pay-when-more">
+          <select class="pay-sel" id="payYearMore" aria-label="다른 연도 추가">
+            <option value="">다른 연도 +</option>
+            <option value="2025">2025년</option>
+            <option value="2031">2031년</option>
+            <option value="2032">2032년</option>
+            <option value="2033">2033년</option>
+            <option value="2034">2034년</option>
+            <option value="2035">2035년</option>
+          </select>
+          <span class="pay-more-note">2025년·2031~2035년은 여기서 고르세요</span>
+        </div>
+        <div class="pay-when-row">
+          <span class="pay-when-k">달</span>
+          <div class="pay-chips" id="payMonths">
+            <label class="pay-chip"><input type="checkbox" value="0" data-all="1" />전체(1년 흐름)</label>
+            <label class="pay-chip"><input type="checkbox" value="1" />1월</label>
+            <label class="pay-chip"><input type="checkbox" value="2" />2월</label>
+            <label class="pay-chip"><input type="checkbox" value="3" />3월</label>
+            <label class="pay-chip"><input type="checkbox" value="4" />4월</label>
+            <label class="pay-chip"><input type="checkbox" value="5" />5월</label>
+            <label class="pay-chip"><input type="checkbox" value="6" />6월</label>
+            <label class="pay-chip"><input type="checkbox" value="7" />7월</label>
+            <label class="pay-chip"><input type="checkbox" value="8" />8월</label>
+            <label class="pay-chip"><input type="checkbox" value="9" />9월</label>
+            <label class="pay-chip"><input type="checkbox" value="10" />10월</label>
+            <label class="pay-chip"><input type="checkbox" value="11" />11월</label>
+            <label class="pay-chip"><input type="checkbox" value="12" />12월</label>
+          </div>
+        </div>
+        <div class="pay-when-sum" id="payWhenSum">원하는 해·달을 고르면 그 시기의 세운·월운을 <b>접수 즉시</b> 리포트의 <b>📅 연·월 · 대운</b> 탭에 그대로 띄워 드립니다. (선택)</div>
       </div>
       <div class="field"><label for="payMemo">질문 메모 (선택)</label><textarea id="payMemo" rows="3" placeholder="상담에서 중점적으로 보고 싶은 내용을 적어 주세요."></textarea></div>
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -4046,6 +4116,7 @@ async function memberSubmitOrder(){
   const btn = document.getElementById('paySubmitBtn');
   if (btn){ btn.disabled = true; btn.textContent = '접수 중…'; }
   const focus = memberFocusValues();
+  const target = (typeof memberTargetValues === 'function') ? memberTargetValues() : { years: [], months: [], has: false, year: 0, month: 0, label: '' };
   try {
     const pay = pw ? await mysPwPayload(email, pw) : {};
     const r = await mysApi('/saju/order', {
@@ -4054,7 +4125,8 @@ async function memberSubmitOrder(){
         depositor: depositor, birth: v.birth, time: v.time, when: v.when, memo: v.memo,
         pwHash: pay.pwHash || '', pwIter: pay.pwIter || 0, pwLegacy: pay.pwLegacy || '',
         hp: (document.getElementById('payHp') || {}).value || '', source: 'saju-site',
-        focus: focus
+        focus: focus,
+        targetYear: target.year || 0, targetMonth: target.month || 0, targets: target.label || ''
       }
     });
     if (!r || !r.ok){
@@ -4073,6 +4145,11 @@ async function memberSubmitOrder(){
     }
     memberRender();
     memberPendingWatch();
+    /* 고른 집중 연·월을 이 브라우저에 남기고, 이미 그려진 리포트도 그 시기로 맞춥니다. */
+    if (target.has){
+      try { mysTargetStore({ years: target.years, months: target.months, email: email }); } catch (e){}
+      try { mysApplyTargetToPanels(true); } catch (e){}
+    }
     memberPayResult(r, depositor);
     if (typeof adminOrderAdd === 'function'){
       adminOrderAdd({
@@ -4082,6 +4159,7 @@ async function memberSubmitOrder(){
       });
     }
     try { document.querySelectorAll('#payFocus input:checked').forEach(function (x){ x.checked = false; }); } catch (e) {}
+    try { if (typeof mysWhenReset === 'function') mysWhenReset(); } catch (e) {}
     mysToast('접수번호 ' + r.receipt + ' · 입금 확인 즉시 자동으로 정회원이 열립니다.');
   } finally {
     if (btn && btn.disabled){ btn.disabled = false; btn.textContent = '서버로 다시 접수'; }
@@ -4094,6 +4172,7 @@ function memberPayResult(r, depositor){
   MEMBER.lastAccount = acct;
   const amount = Number(r.price || 0).toLocaleString('ko-KR');
   const focus = String(r.focus || '').trim();
+  const tgt = (typeof mysTargetGet === 'function') ? mysTargetGet() : null;
   box.hidden = false;
   box.innerHTML =
     '<div class="pb-h">✅ 접수 완료 · 접수번호 <b id="payReceipt">' + mysEsc(r.receipt) + '</b></div>' +
@@ -4111,14 +4190,303 @@ function memberPayResult(r, depositor){
     '</ul>' +
     '<p class="pb-tip">입금하시면 <b>1분 안에 자동으로 정회원이 열립니다.</b> 창을 닫아도 <b>' + mysEsc(r.receipt) + '</b> 접수번호와 이 계정으로 어느 기기에서나 로그인해 확인하실 수 있습니다.</p>' +
     '<div class="modal-actions" style="margin-top:8px;">' +
+      (tgt ? '<button class="m-btn primary" type="button" onclick="mysGoTarget()">📅 신청한 시기(' + mysEsc(tgt.label) + ') 바로 보기</button>' : '') +
       '<button class="m-btn" type="button" onclick="memberCheckStatus(\'' + mysEsc(r.receipt) + '\')">입금 확인 상태 새로고침</button>' +
     '</div>';
   box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 function memberFocusValues(){
+  let list = [];
   try {
-    return Array.prototype.map.call(document.querySelectorAll('#payFocus input:checked'), function (x){ return x.value; }).join(' / ');
-  } catch (e){ return ''; }
+    list = Array.prototype.map.call(document.querySelectorAll('#payFocus input:checked'), function (x){ return x.value; });
+  } catch (e){ list = []; }
+  /* 고른 집중 연·월을 같은 집중 항목 줄에 함께 담습니다. 예) 희망시기:2027년 5월 */
+  try {
+    const t = memberTargetValues();
+    if (t && t.has) list.push('희망시기:' + t.label);
+  } catch (e){ /* 시기 선택기가 없으면 그대로 */ }
+  let out = list.join(' / ');
+  if (out.length > 236) out = out.slice(0, 235) + '…';
+  return out;
+}
+
+/* =========================================================
+   신청서 · 집중 분석을 원하는 연·월 (2026-12-09)
+   ---------------------------------------------------------
+   · 9개 집중 항목 아래에서 연도(2026~2030 칩 + 다른 연도)와
+     달(전체 또는 1~12월)을 골라 접수 내용과 리포트에 함께 넘깁니다.
+   · 고른 시기는 이 브라우저에 계정별로 남겨 두었다가,
+     리포트의 📅 연·월 · 대운 탭과 🎯 특정 연·월 집중에서
+     그 해·달이 기본 선택되어 바로 분석이 보이게 합니다.
+   ========================================================= */
+const MYS_KEY_TARGET = 'mys_saju_target_v1';
+const MYS_YM_MIN = 2025, MYS_YM_MAX = 2035;
+let MYS_WHEN_WIRED = false;
+
+function mysYearRangeText(ys){
+  const a = (ys || []).slice().sort(function (x, y){ return x - y; });
+  if (!a.length) return '';
+  if (a.length === 1) return a[0] + '년';
+  const parts = [];
+  let i = 0;
+  while (i < a.length){
+    let j = i;
+    while (j + 1 < a.length && a[j + 1] === a[j] + 1) j++;
+    if (j - i >= 2) parts.push(a[i] + '~' + a[j] + '년');
+    else parts.push(a.slice(i, j + 1).map(function (y){ return y + '년'; }).join('·'));
+    i = j + 1;
+  }
+  return parts.join(' · ');
+}
+function mysMonthRangeText(ms){
+  const a = (ms || []).filter(function (m){ return m >= 1 && m <= 12; }).sort(function (x, y){ return x - y; });
+  if (!a.length) return '';
+  if (a.length === 1) return a[0] + '월';
+  const parts = [];
+  let i = 0;
+  while (i < a.length){
+    let j = i;
+    while (j + 1 < a.length && a[j + 1] === a[j] + 1) j++;
+    if (j - i >= 2) parts.push(a[i] + '~' + a[j] + '월');
+    else parts.push(a.slice(i, j + 1).map(function (m){ return m + '월'; }).join('·'));
+    i = j + 1;
+  }
+  return parts.join(' · ');
+}
+/* 고른 연·월을 사람이 읽는 한 줄로 — 집중 항목·접수증·리포트에 같이 쓴다. */
+function mysWhenLabel(years, months){
+  const ys = (years || []).slice().sort(function (a, b){ return a - b; });
+  const ms = (months || []).filter(function (m){ return m >= 1 && m <= 12; });
+  const mt = mysMonthRangeText(ms);
+  if (!ys.length) return mt ? '매년 ' + mt : '';
+  const yt = mysYearRangeText(ys);
+  if (!mt) return yt + ' 전체';
+  return ys.length === 1 ? yt + ' ' + mt : yt + ' 각 ' + mt;
+}
+function mysWhenYearsRaw(){
+  try {
+    return Array.prototype.map.call(document.querySelectorAll('#payYears input:checked'), function (x){ return Number(x.value); })
+      .filter(function (n){ return n >= MYS_YM_MIN && n <= MYS_YM_MAX; });
+  } catch (e){ return []; }
+}
+function mysWhenMonthsRaw(){
+  try {
+    return Array.prototype.map.call(document.querySelectorAll('#payMonths input:checked'), function (x){ return Number(x.value); })
+      .filter(function (n){ return n >= 0 && n <= 12; });
+  } catch (e){ return []; }
+}
+/* 신청서에서 고른 시기 — 접수·저장·리포트 기본선택에 함께 쓰는 값 */
+function memberTargetValues(){
+  const years = mysWhenYearsRaw().slice().sort(function (a, b){ return a - b; });
+  const raw = mysWhenMonthsRaw();
+  const months = raw.filter(function (m){ return m >= 1 && m <= 12; }).sort(function (a, b){ return a - b; });
+  const cur = new Date().getFullYear();
+  return {
+    years: years, months: months, allYear: !months.length,
+    has: !!(years.length || months.length),
+    year: years[0] || (months.length ? ((cur >= MYS_YM_MIN && cur <= MYS_YM_MAX) ? cur : 2026) : 0),
+    month: months[0] || 0,
+    label: mysWhenLabel(years, months)
+  };
+}
+function mysWhenChips(boxId, checked){
+  const box = document.getElementById(boxId);
+  if (!box) return;
+  const vals = (checked || []).map(String);
+  Array.prototype.forEach.call(box.querySelectorAll('label.pay-chip'), function (lb){
+    const inp = lb.querySelector('input');
+    if (!inp) return;
+    const on = vals.indexOf(String(inp.value)) >= 0;
+    inp.checked = on;
+    lb.classList.toggle('on', on);
+  });
+}
+function mysWhenAddYear(y){
+  y = Number(y);
+  const box = document.getElementById('payYears');
+  if (!box || !(y >= MYS_YM_MIN && y <= MYS_YM_MAX)) return;
+  if (box.querySelector('input[value="' + y + '"]')) return;
+  const lb = document.createElement('label');
+  lb.className = 'pay-chip on';
+  lb.innerHTML = '<input type="checkbox" value="' + y + '" checked />' + y + '년';
+  let after = null;
+  Array.prototype.some.call(box.querySelectorAll('label.pay-chip'), function (x){
+    const inp = x.querySelector('input');
+    if (inp && Number(inp.value) > y){ after = x; return true; }
+    return false;
+  });
+  if (after) box.insertBefore(lb, after); else box.appendChild(lb);
+  const inp = lb.querySelector('input');
+  if (inp) inp.addEventListener('change', mysWhenSync);
+}
+/* 연도나 달을 고르면 '📅 특정 연·월 집중' 항목도 함께 체크해 둡니다. */
+function mysWhenTickFocusItem(){
+  if (!mysWhenYearsRaw().length && !mysWhenMonthsRaw().filter(function (m){ return m >= 1; }).length) return;
+  Array.prototype.forEach.call(document.querySelectorAll('#payFocus input'), function (x){
+    if (!x.checked && x.value && x.value.indexOf('특정 연·월') >= 0) x.checked = true;
+  });
+}
+/* 화면 상태를 한 번에 맞춥니다 — 칩 색·전체/개월 배타·접수 요약문·집중항목 체크 */
+function mysWhenSync(){
+  const ybox = document.getElementById('payYears'), mbox = document.getElementById('payMonths');
+  if (!ybox || !mbox) return;
+  const years = mysWhenYearsRaw();
+  const raw = mysWhenMonthsRaw();
+  const months = raw.filter(function (m){ return m >= 1 && m <= 12; });
+  /* 달을 하나라도 골랐으면 '전체'는 끕니다. 해만 고르면 '전체(1년 흐름)'를 켜 둡니다. */
+  Array.prototype.forEach.call(mbox.querySelectorAll('input'), function (x){
+    if (Number(x.value) !== 0) return;
+    if (months.length) x.checked = false;
+    else if (years.length) x.checked = true;
+    else x.checked = false;
+  });
+  Array.prototype.forEach.call(ybox.querySelectorAll('label.pay-chip'), function (lb){
+    const inp = lb.querySelector('input');
+    if (inp) lb.classList.toggle('on', !!inp.checked);
+  });
+  Array.prototype.forEach.call(mbox.querySelectorAll('label.pay-chip'), function (lb){
+    const inp = lb.querySelector('input');
+    if (inp) lb.classList.toggle('on', !!inp.checked);
+  });
+  mysWhenTickFocusItem();
+  const sum = document.getElementById('payWhenSum');
+  if (sum){
+    const t = memberTargetValues();
+    if (!t.has){
+      sum.innerHTML = '원하는 해·달을 고르면 그 시기의 세운·월운을 <b>접수 즉시</b> 리포트의 <b>📅 연·월 · 대운</b> 탭에 그대로 띄워 드립니다. (선택)';
+    } else {
+      const each = t.years.length > 1 && t.months.length ? ' 고른 해마다 같은 달을 봅니다.' : '';
+      sum.innerHTML = '선택한 시기 <b>' + mysEsc(t.label) + '</b> — 접수 내용과 <b>📅 연·월 · 대운</b> 리포트에 그대로 반영됩니다.' + each;
+    }
+  }
+}
+function mysWhenClearMonths(){
+  const mbox = document.getElementById('payMonths');
+  if (!mbox) return;
+  Array.prototype.forEach.call(mbox.querySelectorAll('input'), function (x){
+    if (Number(x.value) !== 0) x.checked = false;
+  });
+}
+function mysWhenClearAll(){
+  const mbox = document.getElementById('payMonths');
+  if (!mbox) return;
+  Array.prototype.forEach.call(mbox.querySelectorAll('input'), function (x){
+    if (Number(x.value) === 0) x.checked = false;
+  });
+}
+/* 신청 모달을 열 때 — 이 계정이 지난번에 고른 시기를 다시 체크해 둡니다. */
+function mysWhenInit(){
+  const box = document.getElementById('payWhenBox');
+  if (!box) return;
+  if (!MYS_WHEN_WIRED){
+    MYS_WHEN_WIRED = true;
+    Array.prototype.forEach.call(document.querySelectorAll('#payYears label.pay-chip, #payMonths label.pay-chip'), function (lb){
+      lb.addEventListener('click', function (){
+        setTimeout(function (){
+          const inp = lb.querySelector('input');
+          if (inp && inp.checked){
+            if (inp.getAttribute('data-all')) mysWhenClearMonths();
+            else mysWhenClearAll();
+          }
+          mysWhenSync();
+        }, 0);
+      });
+    });
+    const more = document.getElementById('payYearMore');
+    if (more) more.addEventListener('change', function (){
+      const y = Number(more.value);
+      more.value = '';
+      if (!y) return;
+      mysWhenAddYear(y);
+      mysWhenSync();
+    });
+  }
+  const t = mysTargetGet();
+  if (t){
+    t.years.forEach(mysWhenAddYear);
+    mysWhenChips('payYears', t.years);
+    mysWhenChips('payMonths', t.months.length ? t.months : [0]);
+  }
+  mysWhenSync();
+}
+/* 접수 후에는 칩을 비워 두고, 다시 열면 저장된 시기를 되살립니다. */
+function mysWhenReset(){
+  ['payYears', 'payMonths'].forEach(function (id){
+    const box = document.getElementById(id);
+    if (box) Array.prototype.forEach.call(box.querySelectorAll('input'), function (x){ x.checked = false; });
+  });
+  mysWhenSync();
+}
+/* 고른 시기를 이 브라우저에 계정별로 저장 — 리포트 기본 선택에 씁니다. */
+function mysTargetStore(t){
+  try {
+    const email = String((t && t.email) || (MEMBER.user && MEMBER.user.email) || '').toLowerCase();
+    let all = {};
+    try { all = JSON.parse(localStorage.getItem(MYS_KEY_TARGET) || '{}') || {}; } catch (e){ all = {}; }
+    const rec = { years: (t.years || []).slice().sort(function (a, b){ return a - b; }),
+                  months: (t.months || []).filter(function (m){ return m >= 1 && m <= 12; }).slice().sort(function (a, b){ return a - b; }),
+                  at: Date.now() };
+    if (email) all[email] = rec;
+    all._last = rec;
+    localStorage.setItem(MYS_KEY_TARGET, JSON.stringify(all));
+  } catch (e){ /* 저장이 막혀도 접수는 그대로 */ }
+}
+/* 저장된 시기 — 지금 로그인한 계정의 것을 먼저, 없으면 이 브라우저 마지막 것. */
+function mysTargetGet(){
+  let all = {};
+  try { all = JSON.parse(localStorage.getItem(MYS_KEY_TARGET) || '{}') || {}; } catch (e){ return null; }
+  const email = String((MEMBER.user && MEMBER.user.email) || '').toLowerCase();
+  const t = (email && all[email]) || all._last || null;
+  if (!t) return null;
+  const years = (t.years || []).map(Number).filter(function (y){ return y >= MYS_YM_MIN && y <= MYS_YM_MAX; }).sort(function (a, b){ return a - b; });
+  const months = (t.months || []).map(Number).filter(function (m){ return m >= 1 && m <= 12; }).sort(function (a, b){ return a - b; });
+  if (!years.length && !months.length) return null;
+  const cur = new Date().getFullYear();
+  const baseYear = years[0] || ((cur >= MYS_YM_MIN && cur <= MYS_YM_MAX) ? cur : 2026);
+  return { years: years, months: months, year: baseYear, month: months.length ? months[0] : 0,
+           label: mysWhenLabel(years, months) };
+}
+/* 이미 그려진 리포트의 연·월 선택기를 저장된 시기로 맞춥니다. */
+function mysApplyTargetToPanels(silent){
+  const t = mysTargetGet();
+  if (!t) return false;
+  let hit = false;
+  const ys = document.getElementById('yfYear'), yb = document.getElementById('yfMonth');
+  if (ys && yb && typeof yfRender === 'function'){
+    ys.value = String(t.year); yb.value = String(t.month || 0);
+    /* 이미 그려진 패널에는 안내 띠가 없으니 여기서 붙여 줍니다. */
+    const panel = document.getElementById('yfPanel');
+    if (panel){
+      let note = panel.querySelector('.yf-tgt');
+      if (!note){
+        note = document.createElement('div');
+        note.className = 'yf-tgt';
+        const quick = panel.querySelector('.yf-quick');
+        if (quick && quick.parentNode === panel) panel.insertBefore(note, quick);
+        else panel.insertBefore(note, panel.firstChild ? panel.firstChild.nextSibling : null);
+      }
+      note.innerHTML = '<i>📩</i>신청하신 희망 시기 <b>' + mysEsc(t.label) + '</b>로 맞춰 두었습니다';
+    }
+    yfRender(); hit = true;
+  }
+  const ny = document.getElementById('needYear'), nm = document.getElementById('needMonth');
+  if (ny && nm && typeof needWhenRender === 'function'){
+    ny.value = String(t.year); nm.value = String(t.month || 0); needWhenRender(); hit = true;
+  }
+  if (hit && !silent) mysToast('신청하신 희망 시기(' + t.label + ')로 맞춰 두었습니다.');
+  return hit;
+}
+/* 접수증에서 바로 — 고른 시기의 연·월 분석으로 이동 */
+function mysGoTarget(){
+  const t = mysTargetGet();
+  try { closeModal('payModal'); } catch (e){}
+  if (!t) return;
+  try { if (typeof selectPane === 'function') selectPane('flow'); } catch (e){}
+  setTimeout(function (){
+    mysApplyTargetToPanels(true);
+    const p = document.getElementById('yfPanel');
+    if (p && p.scrollIntoView) p.scrollIntoView({ behavior:'smooth', block:'center' });
+  }, 160);
 }
 function mysEsc(s){
   return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -5648,6 +6016,7 @@ function openPay(title, price, key){
     : key === 'report' ? '심층 리포트 신청' : 'AI 상담 구독 신청';
   syncPayOption();
   if (typeof memberShowPayAccount === 'function') memberShowPayAccount();
+  if (typeof mysWhenInit === 'function') mysWhenInit();
   $id('payModal').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
@@ -5710,6 +6079,8 @@ function bookingText(){
   const v = bookingFields();
   const priceLine = won(o.price) + (payKey === 'chat' ? ' / 월' : '');
   const birthLine = (v.birth || '-') + (v.time ? ' ' + v.time : '');
+  const focusLine = (typeof memberFocusValues === 'function') ? memberFocusValues() : '';
+  const nowLine = (typeof memberTargetValues === 'function') ? (memberTargetValues().label || '') : '';
   return [
     '[명운사주 예약 신청]',
     '· 상품 : ' + o.label + ' (' + priceLine + ')',
@@ -5717,11 +6088,13 @@ function bookingText(){
     '· 연락처 : ' + (v.phone || '-'),
     '· 생년월일시 : ' + birthLine,
     '· 상담 희망 시간 : ' + (v.when || '-'),
+    '· 집중 분석 : ' + (focusLine || '-'),
+    (nowLine ? '· 집중 시기 : ' + nowLine : null),
     '· 질문 메모 : ' + (v.memo || '-'),
     '· 신청일 : ' + new Date().toLocaleString('ko-KR'),
     '',
     '위 내용으로 예약 신청합니다. 상담 일정과 결제 방법을 연락처로 안내해 주세요.'
-  ].join('\n');
+  ].filter(function (x){ return x !== null; }).join('\n');
 }
 function legacyCopy(text){
   const ta = document.createElement('textarea');
@@ -6722,14 +7095,30 @@ function yfResultHTML(a, year, month){
 }
 
 /* ---------- 흐름 탭의 선택기 ---------- */
+function yfTargetPick(){
+  /* 신청서에서 고른 집중 연·월이 이 브라우저에 있으면 그 해·달을 기본으로 씁니다. */
+  try {
+    if (typeof mysTargetGet !== 'function') return null;
+    const t = mysTargetGet();
+    if (!t) return null;
+    return { year: Math.min(YF_MAX_YEAR, Math.max(YF_MIN_YEAR, t.year)),
+             month: Math.min(12, Math.max(0, t.month || 0)), label: t.label || '' };
+  } catch (e){ return null; }
+}
+function yfTargetNote(t){
+  if (!t || !t.label) return '';
+  return '<div class="yf-tgt"><i>📩</i>신청하신 희망 시기 <b>' + t.label + '</b>로 맞춰 두었습니다</div>';
+}
 function yfPanelHTML(a){
   const now = yfNow();
-  const y = now.year;
+  const tgt = (typeof yfTargetPick === 'function') ? yfTargetPick() : null;
+  const y = tgt ? tgt.year : now.year;
+  const m0 = tgt ? tgt.month : 0;
   const yearOpts = [];
   for (let i = YF_MIN_YEAR; i <= YF_MAX_YEAR; i++)
     yearOpts.push('<option value="' + i + '"' + (i === y ? ' selected' : '') + '>' + i + '년</option>');
-  const mOpts = ['<option value="0">연 전체</option>'].concat(YF_MONTH_NAMES.map(function (n, i){
-    return '<option value="' + (i + 1) + '">' + n + '</option>';
+  const mOpts = ['<option value="0"' + (m0 ? '' : ' selected') + '>연 전체</option>'].concat(YF_MONTH_NAMES.map(function (n, i){
+    return '<option value="' + (i + 1) + '"' + (i + 1 === m0 ? ' selected' : '') + '>' + n + '</option>';
   })).join('');
   return '<div class="yf-panel" id="yfPanel">' +
     '<div class="yf-head">' +
@@ -6740,12 +7129,13 @@ function yfPanelHTML(a){
         '<select id="yfMonth" aria-label="달" onchange="yfRender()">' + mOpts + '</select>' +
       '</div>' +
     '</div>' +
+    yfTargetNote(tgt) +
     '<div class="yf-quick">' +
-      [y, y + 1, y + 2].map(function (v){ return '<button type="button" onclick="yfPick(' + v + ',0)">' + v + '년</button>'; }).join('') +
-      '<button type="button" onclick="yfPick(' + y + ',' + now.month + ')">이번 달</button>' +
+      [now.year, now.year + 1, now.year + 2].map(function (v){ return '<button type="button" onclick="yfPick(' + v + ',0)">' + v + '년</button>'; }).join('') +
+      '<button type="button" onclick="yfPick(' + now.year + ',' + now.month + ')">이번 달</button>' +
       '<span class="yf-quick-note">질문창에 “2028년 3월”처럼 적어도 바로 풀어 드려요.</span>' +
     '</div>' +
-    '<div class="yf-body" id="yfBody">' + yfResultHTML(a, y, 0) + '</div>' +
+    '<div class="yf-body" id="yfBody">' + yfResultHTML(a, y, m0) + '</div>' +
   '</div>';
 }
 function yfPick(y, m){
@@ -7082,16 +7472,20 @@ function needStoryHTML(a, key){
 
 /* ---------- 특정 연·월 (니즈 메뉴) ---------- */
 function needWhenHTML(a){
-  const y = new Date().getFullYear();
+  const now = new Date().getFullYear();
+  const tgt = (typeof yfTargetPick === 'function') ? yfTargetPick() : null;
+  const y = tgt ? tgt.year : now;
+  const m0 = tgt ? tgt.month : 0;
   let yo = '';
   for (let i = YF_MIN_YEAR; i <= YF_MAX_YEAR; i++) yo += '<option value="' + i + '"' + (i === y ? ' selected' : '') + '>' + i + '년</option>';
-  let mo = '<option value="0">연 전체</option>';
-  YF_MONTH_NAMES.forEach(function (n, i){ mo += '<option value="' + (i + 1) + '">' + n + '</option>'; });
+  let mo = '<option value="0"' + (m0 ? '' : ' selected') + '>연 전체</option>';
+  YF_MONTH_NAMES.forEach(function (n, i){ mo += '<option value="' + (i + 1) + '"' + (i + 1 === m0 ? ' selected' : '') + '>' + n + '</option>'; });
   return '<div class="need-card"><div class="need-card-head"><h4>📅 특정 연·월 집중</h4><span class="need-chip">2025~2035</span></div>' +
     '<p class="need-lead">궁금한 해와 달을 고르면 그때의 세운·월운을 바로 계산합니다. 달을 비우면 그해 전체 흐름을 봅니다.</p>' +
+    ((typeof yfTargetNote === 'function') ? yfTargetNote(tgt) : '') +
     '<div class="yf-picks need-when-picks"><select id="needYear" aria-label="연도" onchange="needWhenRender()">' + yo + '</select>' +
     '<select id="needMonth" aria-label="달" onchange="needWhenRender()">' + mo + '</select></div>' +
-    '<div id="needWhenBody">' + yfResultHTML(a, y, 0) + '</div></div>';
+    '<div id="needWhenBody">' + yfResultHTML(a, y, m0) + '</div></div>';
 }
 function needWhenRender(){
   const a = state.analysis;
