@@ -1278,25 +1278,127 @@
     .rp-card,.rp-tbl,table.rp-pillars,.rp-daeun,.rp-verdict,.rp-sign{break-inside:avoid;page-break-inside:avoid;}
     *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important;}
   }
+  /* ================= 상단 안내 문구 (관리자 설정) ================= */
+  .notice-bar{background:linear-gradient(95deg,#5B3B1D 0%,#7A5227 62%,#6B4620 100%);border-bottom:1px solid #4A2F16;}
+  .notice-in{display:flex;align-items:center;gap:9px;padding:9px 0;min-height:38px;}
+  .nb-ico{font-size:13px;line-height:1;flex:0 0 auto;}
+  .nb-tx{font-size:12.7px;font-weight:600;color:#FFF4DE;line-height:1.5;letter-spacing:-.01em;word-break:keep-all;}
+  @media (max-width:600px){ .nb-tx{font-size:11.8px;} .notice-in{gap:7px;padding:8px 0;} }
+
+  /* ================= 🔑 관리자(ADMIN) ================= */
+  .mem-badge.admin{background:linear-gradient(180deg,#6E4823,#3F2711);border-color:#3F2711;}
+  .admin-btn{
+    display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:10px;
+    border:1px solid #8C5E1A;background:linear-gradient(180deg,#8A5F2A,#6B4420);color:#FFF6E4;
+    font-size:13.8px;font-weight:800;white-space:nowrap;letter-spacing:-.01em;
+    box-shadow:0 4px 12px rgba(91,59,29,.24),inset 0 1px 0 rgba(255,255,255,.16);transition:.16s;
+  }
+  .admin-btn:hover{background:linear-gradient(180deg,#946831,#71481F);border-color:#6B4420;}
+  .admin-btn .ab-ico{font-size:13.5px;line-height:1;}
+
+  .adm-modal{max-width:1040px;}
+  .admin-head{background:linear-gradient(180deg,#FFFDF6,#FBF1DA);}
+  .admin-head h3{display:flex;align-items:center;gap:8px;}
+  .adm-flag{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;
+    background:#5B3B1D;color:#FFF3DC;font-size:10.4px;font-weight:800;letter-spacing:.06em;}
+  .adm-tabs{display:flex;gap:6px;padding:10px 20px 0;background:linear-gradient(180deg,#FBF1DA,#FDF8ED);border-bottom:1px solid #EEE1C9;overflow-x:auto;}
+  .adm-tab{flex:0 0 auto;height:38px;padding:0 14px;border:1px solid #E7D8BA;border-bottom:none;border-radius:10px 10px 0 0;
+    background:#FFFDF6;color:#8A7454;font-size:12.8px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;}
+  .adm-tab.on{background:var(--brown);border-color:var(--brown);color:#FFF6E4;box-shadow:0 -2px 8px rgba(91,59,29,.14);}
+  .adm-body{padding:16px 20px 22px;background:var(--paper);}
+  .adm-pane{display:none;}
+  .adm-pane.on{display:block;}
+  .adm-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:12px;}
+  .adm-stat{background:linear-gradient(180deg,#FFFDF6,#FAF3E4);border:1px solid #EEE1C9;border-radius:12px;padding:11px 13px;}
+  .adm-stat span{display:block;font-size:11.4px;font-weight:700;color:#9C8B72;}
+  .adm-stat b{display:block;margin-top:3px;font-size:20px;font-weight:800;color:#3B2A16;letter-spacing:-.03em;}
+  .adm-stat b i{font-style:normal;font-size:11.5px;font-weight:700;color:#9C8B72;margin-left:2px;}
+  .adm-card{background:#FFFDF8;border:1px solid #EEE1C9;border-radius:13px;padding:13px 14px;margin-bottom:11px;box-shadow:0 2px 8px rgba(91,59,29,.04);}
+  .adm-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:9px;}
+  .adm-card-head h4{font-size:13.6px;font-weight:800;color:#2C241A;letter-spacing:-.02em;}
+  .adm-hint{font-size:11.4px;color:#9C8B72;font-weight:600;}
+  .adm-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  table.adm-tbl{width:100%;border-collapse:collapse;font-size:12.4px;min-width:560px;}
+  table.adm-tbl th{background:#FAF3E4;color:#7A6448;font-size:11.4px;font-weight:800;text-align:left;padding:8px 9px;white-space:nowrap;border-bottom:1px solid #E9DCC4;}
+  table.adm-tbl td{padding:9px;border-bottom:1px solid #F2E9D8;color:#4A3E2C;vertical-align:middle;line-height:1.5;}
+  table.adm-tbl tr:last-child td{border-bottom:none;}
+  table.adm-tbl td b{color:#2C241A;font-weight:800;}
+  .adm-sub{font-size:11.2px;color:#9C8B72;}
+  .adm-empty{padding:22px 8px;text-align:center;font-size:12.4px;color:#A0907A;}
+  .adm-grade{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:800;border:1px solid transparent;white-space:nowrap;}
+  .adm-grade.admin{background:#4A2F16;color:#FFF3DC;}
+  .adm-grade.member{background:linear-gradient(180deg,#C9A45C,#A97922);color:#FFF9EB;border-color:#A97922;}
+  .adm-grade.free{background:#F6EDDD;color:#7A6448;border-color:#E2D3B7;}
+  .adm-grade.pending{background:#FBF1EE;color:#A63428;border-color:#EFD6CF;}
+  .adm-st{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap;}
+  .adm-st.wait{background:#FBF3E1;color:#8A5A14;border:1px solid #EADFC2;}
+  .adm-st.done{background:#EAF3EA;color:#2E6B3A;border:1px solid #CFE3D1;}
+  .adm-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:33px;padding:0 11px;border-radius:8px;
+    border:1px solid #E0CFAE;background:#FFFDF6;font-size:12px;font-weight:800;color:#7A4C12;white-space:nowrap;transition:.14s;}
+  .adm-btn:hover{background:#FBF1DA;border-color:#C9A45C;}
+  .adm-btn.primary{background:linear-gradient(180deg,#7A5227,#5B3B1D);border-color:#5B3B1D;color:#FFF3DC;}
+  .adm-btn.primary:hover{background:linear-gradient(180deg,#8A5F2A,#6B4420);}
+  .adm-btn.ok{background:#EAF3EA;border-color:#CFE3D1;color:#2E6B3A;}
+  .adm-btn.danger{background:#FBF1EE;border-color:#EFD6CF;color:#A63428;}
+  .adm-btn.sm{height:27px;padding:0 8px;font-size:11.2px;border-radius:7px;}
+  .adm-acts{display:flex;gap:4px;justify-content:flex-end;flex-wrap:nowrap;}
+  .adm-row-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center;}
+  .adm-form{display:grid;grid-template-columns:1fr 1fr;gap:9px 10px;}
+  .adm-form .field{margin:0;}
+  .adm-form label{display:block;font-size:11.6px;font-weight:800;color:#7A6448;margin-bottom:5px;}
+  .adm-form input,.adm-form select{width:100%;height:38px;padding:0 10px;border:1px solid #E4D7BF;border-radius:9px;
+    background:#FFFAF0;font-size:13px;font-family:inherit;color:var(--ink);}
+  .adm-form input:focus,.adm-form select:focus,.adm-form textarea:focus{outline:none;border-color:#C9A45C;box-shadow:0 0 0 3px rgba(184,134,45,.12);}
+  .adm-form textarea{width:100%;padding:9px 10px;border:1px solid #E4D7BF;border-radius:9px;background:#FFFAF0;font-size:13px;font-family:inherit;resize:vertical;}
+  .adm-form .full{grid-column:1 / -1;}
+  .adm-check{display:inline-flex;align-items:center;gap:6px;font-size:11.6px;font-weight:700;color:#8A7454;margin-top:6px;}
+  .adm-check input{width:15px;height:15px;accent-color:#8A5F2A;}
+  .adm-note{margin-top:10px;font-size:11.6px;line-height:1.7;color:#8C7B62;background:#FAF3E4;border:1px solid #EEE1C9;border-radius:10px;padding:9px 11px;}
+  .adm-note b{color:#7A4C12;}
+  .adm-issue-box{margin-top:10px;border:1px dashed #C9A45C;background:#FFFBF0;border-radius:10px;padding:11px 12px;font-size:12.4px;line-height:1.85;color:#4A3E2C;}
+  .adm-issue-box .k{display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#F6EDDD;border:1px solid #E2D3B7;border-radius:5px;padding:1px 6px;font-weight:700;color:#5B3B1D;}
+  .adm-chips{display:flex;gap:5px;flex-wrap:wrap;}
+  .adm-chip{height:28px;padding:0 10px;border-radius:999px;border:1px solid #E0CFAE;background:#FFFDF6;font-size:11.6px;font-weight:800;color:#8A7454;}
+  .adm-chip.on{background:#5B3B1D;border-color:#5B3B1D;color:#FFF3DC;}
+  .adm-sep{height:1px;background:#F1E7D5;margin:11px 0;}
+  @media (max-width:900px){
+    .mem-badge.admin{display:none;}
+  }
+  @media (max-width:760px){
+    .adm-modal{max-width:100%;}
+    .adm-stats{grid-template-columns:1fr 1fr;}
+    .adm-form{grid-template-columns:1fr;}
+    .adm-body{padding:12px 12px 18px;}
+    .adm-tabs{padding:8px 10px 6px;flex-wrap:wrap;overflow:visible;gap:5px;}
+    .adm-tab{height:34px;padding:0 11px;font-size:11.8px;border-bottom:1px solid #E7D8BA;border-radius:9px;}
+    .adm-tab.on{box-shadow:none;}
+    .admin-head{padding:15px 16px;}
+    .admin-btn{padding:0 11px;font-size:12.6px;}
+  }
+  @media (max-width:560px){
+    .admin-btn{width:38px;padding:0;justify-content:center;height:34px;}
+    .admin-btn .ab-tx{display:none;}
+    .admin-btn .ab-ico{font-size:15px;}
+    .mem-badge.admin{font-size:11.4px;padding:0 9px;}
+  }
+
   @media (prefers-reduced-motion:reduce){
     *{transition:none!important;animation:none!important;}
     .reveal{opacity:1!important;transform:none!important;}
     .hero::before,.hero::after,.hero-art img,.hero-art::after,.hero-mist,.brand-mark::after,.brand-ceo::after{animation:none!important;}
   }
-  </style>
+    .adm-key-btn{width:100%;margin-top:9px;height:36px;border-radius:9px;border:1px dashed #C9A45C;background:#FFFBF0;
+    font-size:12.4px;font-weight:800;color:#7A4C12;letter-spacing:-.01em;}
+  .adm-key-btn:hover{background:#FBF1DA;border-style:solid;}
+</style>
 </head>
 <body>
 
 <!-- ================= 최상단 : 패밀리(포털) 사이트 연결 ================= -->
 <div class="llano-bar">
   <div class="wrap llano-bar-in">
-    <span class="fam-label"><span class="dot" aria-hidden="true"></span>명운사주 패밀리</span>
+    <span class="fam-label"><span class="dot" aria-hidden="true"></span>패밀리 사이트</span>
     <nav class="fam-nav" aria-label="패밀리 사이트 바로가기">
-      <a class="fam-item on" href="#top" aria-current="page" title="지금 보고 계신 명운사주">
-        <img class="fam-ico-img" src="assets/icon-192.png" alt="" />
-        <span class="fam-tx"><b>명운사주</b><i>사주풀이 · AI 상담</i></span>
-        <span class="fam-now">현재</span>
-      </a>
       <a class="fam-item" href="https://llano.co.kr" target="_blank" rel="noopener"
          title="라노 LLANO — 경매·NPL 분석 포털 (새 창)" aria-label="라노 LLANO 경매·NPL 포털 바로가기 (새 창 열림)">
         <svg class="fam-ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 9.8 12 3.8l8.4 6"/><path d="M5.8 11v7.6h12.4V11"/><path d="M10 18.6v-4.4h4v4.4"/></svg>
@@ -1346,10 +1448,19 @@
       <a href="#guide" onclick="closeMenu()">이용안내 <span>›</span></a>
       <a href="#" onclick="memberMenuAuth(); return false;"><span id="mLoginLabel">로그인 / 정회원 안내</span> <span>›</span></a>
       <a href="#" onclick="closeMenu(); installApp(); return false;">앱 설치 (홈 화면에 추가) <span>›</span></a>
+      <a href="#" id="mAdminLink" style="display:none;color:#7A4C12;font-weight:800;" onclick="closeMenu(); adminOpen(); return false;">⚙️ 관리자 메뉴 <span>›</span></a>
       <a class="m-llano" href="https://llano.co.kr" target="_blank" rel="noopener" onclick="closeMenu()"><span>🏛️ LLANO 라노 경매·NPL</span><span class="arr">↗</span></a>
     </div>
   </div>
 </header>
+
+<!-- ================= 상단 안내 문구 (관리자 설정) ================= -->
+<div class="notice-bar" id="noticeBar" hidden>
+  <div class="wrap notice-in">
+    <span class="nb-ico" aria-hidden="true">📢</span>
+    <span class="nb-tx" id="noticeTx"></span>
+  </div>
+</div>
 
 <!-- ================= HERO + 무료 사주풀이 ================= -->
 <section class="hero" id="free-saju">
@@ -1520,7 +1631,7 @@
           <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.6 12.2 2.3 2.4 4.6-4.8"/></svg>사주, 운세, 궁합 등 다양한 질문</li>
           <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.6 12.2 2.3 2.4 4.6-4.8"/></svg>빠르고 정확한 AI 분석</li>
         </ul>
-        <div class="price"><em>월</em>9,900<small>원</small></div>
+        <div class="price" id="prChat"><em>월</em>9,900<small>원</small></div>
         <button class="svc-btn" type="button" onclick="openPay('24시간 AI 채팅 상담 (월 9,900원)', 9900, 'chat')">구독하기</button>
       </article>
 
@@ -1534,7 +1645,7 @@
           <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.6 12.2 2.3 2.4 4.6-4.8"/></svg>연도별 운세 및 직업/재물</li>
           <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.6 12.2 2.3 2.4 4.6-4.8"/></svg>PDF 리포트로 평생 소장</li>
         </ul>
-        <div class="price">19,000<small>원</small></div>
+        <div class="price" id="prReport">19,000<small>원</small></div>
         <button class="svc-btn" type="button" onclick="openPay('심층 사주 분석 리포트', 19000, 'report')">리포트 받기</button>
       </article>
 
@@ -1548,12 +1659,12 @@
         </div>
         <ul class="svc-list">
           <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.6 12.2 2.3 2.4 4.6-4.8"/></svg>전문 사주 상담사 1:1 상담</li>
-          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.6 12.2 2.3 2.4 4.6-4.8"/></svg>15분 집중사주 15,000원</li>
-          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.6 12.2 2.3 2.4 4.6-4.8"/></svg>40분 무제한 사주 35,000원</li>
-          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.6 12.2 2.3 2.4 4.6-4.8"/></svg>60분 무제한 · 가족사주 50,000원</li>
+          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.6 12.2 2.3 2.4 4.6-4.8"/></svg>15분 집중사주 <span id="prCall15">15,000</span>원</li>
+          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.6 12.2 2.3 2.4 4.6-4.8"/></svg>40분 무제한 사주 <span id="prCall40">35,000</span>원</li>
+          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.6 12.2 2.3 2.4 4.6-4.8"/></svg>60분 무제한 · 가족사주 <span id="prCall60">50,000</span>원</li>
           <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.6 12.2 2.3 2.4 4.6-4.8"/></svg>예약제로 편리하게 상담</li>
         </ul>
-        <div class="price">15,000<small class="tilde">원~</small></div>
+        <div class="price" id="prCall">15,000<small class="tilde">원~</small></div>
         <button class="svc-btn gold" type="button" onclick="openPay('1:1 전문가 전화 상담', 15000, 'call')">상담 예약하기</button>
       </article>
     </div>
@@ -1617,7 +1728,7 @@
             <div class="inner">
               <span class="lock-ico"><svg viewBox="0 0 24 24"><rect x="4.8" y="10" width="14.4" height="9.6" rx="2"/><path d="M8.2 10V7.7a3.8 3.8 0 0 1 7.6 0V10"/><path d="M12 13.8v2"/></svg></span>
               <h4>정회원 전용 심층 풀이</h4>
-              <p>6대 영역(성격·재물/사업·직업·애정/가정·건강·2026 세운) 심층 본문, 대운 10년·세운 교차 정밀 처방,<br />A4 사주풀이 분석 자료 PDF는 정회원 전용입니다.<br /><b>AI 월 9,900원 · 단건 PDF 19,000원</b></p>
+              <p>6대 영역(성격·재물/사업·직업·애정/가정·건강·2026 세운) 심층 본문, 대운 10년·세운 교차 정밀 처방,<br />A4 사주풀이 분석 자료 PDF는 정회원 전용입니다.<br /><b id="prGate">AI 월 9,900원 · 단건 PDF 19,000원</b></p>
               <button class="lock-btn" type="button" onclick="openAuth('intro')">
                 <svg viewBox="0 0 24 24"><rect x="4.8" y="10" width="14.4" height="9.6" rx="2"/><path d="M8.2 10V7.7a3.8 3.8 0 0 1 7.6 0V10"/></svg>
                 정회원 안내 · 신청
@@ -1710,9 +1821,9 @@
           <h3>상품 및 이용료 <span>VAT 포함</span></h3>
           <table class="fees">
             <tr><td>무료 사주풀이 (원국·오행·6가지 해석)</td><td>무료</td></tr>
-            <tr><td>24시간 AI 채팅 상담 (월정액)</td><td>월 9,900원</td></tr>
-            <tr><td>심층 사주 분석 리포트 (PDF)</td><td>19,000원</td></tr>
-            <tr><td>1:1 전문가 전화 상담 (15분 / 40분 / 60분)</td><td>15,000원 / 35,000원 / 50,000원</td></tr>
+            <tr><td>24시간 AI 채팅 상담 (월정액)</td><td id="prGuideAi">월 9,900원</td></tr>
+            <tr><td>심층 사주 분석 리포트 (PDF)</td><td id="prGuidePdf">19,000원</td></tr>
+            <tr><td>1:1 전문가 전화 상담 (15분 / 40분 / 60분)</td><td id="prGuideCall">15,000원 / 35,000원 / 50,000원</td></tr>
           </table>
         </div>
         <div>
@@ -1797,10 +1908,11 @@
           <button class="m-btn primary" type="button" onclick="memberLogin()">로그인</button>
         </div>
         <div class="auth-hint">
-          <b>대표 · 검수용 테스트 계정</b><br />
-          아이디 <span class="k">llano7295</span> · 비밀번호 <span class="k">llano7295</span><br />
+          <b>대표 · 검수용</b><br />
+          관리자 계정으로 로그인하시면 상단에 <b>👑 관리자(ADMIN)</b> 배지와 <b>⚙️ 관리자 메뉴</b>가 나타납니다.<br />
           또는 주소 끝에 <span class="k">?member=1</span> 을 붙이면 로그인 없이 <b>정회원 전체 화면과 A4 분석 자료</b>를 바로 볼 수 있습니다.
         </div>
+        <button class="adm-key-btn" type="button" onclick="adminPrefillLogin()">🔑 관리자 로그인</button>
       </div>
 
       <!-- 회원가입 -->
@@ -1834,12 +1946,12 @@
           <li class="lock"><b>A4 사주풀이 분석 자료</b> — 인쇄·PDF 저장 (전용 서식 10쪽)</li>
         </ul>
         <div class="intro-price">
-          <div class="ip-card"><span>24시간 AI 상담 · 정회원</span><b>월 9,900원</b><small>웹 심층 풀이 전체 + AI 상담</small></div>
-          <div class="ip-card"><span>단건 분석 자료</span><b>19,000원</b><small>A4 사주풀이 PDF 1부</small></div>
+          <div class="ip-card"><span>24시간 AI 상담 · 정회원</span><b id="ipAi">월 9,900원</b><small>웹 심층 풀이 전체 + AI 상담</small></div>
+          <div class="ip-card"><span>단건 분석 자료</span><b id="ipPdf">19,000원</b><small>A4 사주풀이 PDF 1부</small></div>
         </div>
         <div class="modal-actions">
-          <button class="m-btn" type="button" onclick="memberRequest('ai')">AI 상담 신청 (월 9,900원)</button>
-          <button class="m-btn primary" type="button" onclick="memberRequest('pdf')">PDF 자료 신청 (19,000원)</button>
+          <button class="m-btn" type="button" id="btnAi" onclick="memberRequest('ai')">AI 상담 신청 (월 9,900원)</button>
+          <button class="m-btn primary" type="button" id="btnPdf" onclick="memberRequest('pdf')">PDF 자료 신청 (19,000원)</button>
         </div>
         <div class="m-note" style="margin-top:12px;">
           신청서를 접수하시면 확인 연락(문자·메일)으로 결제 방법과 정회원 개방을 안내드립니다.<br />
@@ -1868,6 +1980,120 @@
         <button class="m-btn" type="button" onclick="closeModal('installModal')">닫기</button>
         <button class="m-btn primary" type="button" onclick="closeModal('installModal'); installApp();">설치 창 열기</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= ⚙️ 관리자(ADMIN) 메뉴 ================= -->
+<div class="modal-bg" id="adminModal">
+  <div class="modal adm-modal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="modal-head admin-head">
+      <div>
+        <h3 id="adminTitle"><span aria-hidden="true">⚙️</span> 관리자 메뉴 <span class="adm-flag">ADMIN</span></h3>
+        <p id="adminSub">회원 승인 · 상담 접수 · A4 PDF 발행 · 가격·공지 설정</p>
+      </div>
+      <button class="modal-close" type="button" onclick="closeModal('adminModal')" aria-label="닫기">×</button>
+    </div>
+
+    <div class="adm-tabs" role="tablist" aria-label="관리자 기능">
+      <button class="adm-tab on" type="button" role="tab" aria-selected="true" data-atab="members" onclick="adminTab('members')">① 회원 · 정회원</button>
+      <button class="adm-tab" type="button" role="tab" aria-selected="false" data-atab="orders" onclick="adminTab('orders')">② 상담 · PDF 접수</button>
+      <button class="adm-tab" type="button" role="tab" aria-selected="false" data-atab="issue" onclick="adminTab('issue')">③ A4 PDF 발행</button>
+      <button class="adm-tab" type="button" role="tab" aria-selected="false" data-atab="settings" onclick="adminTab('settings')">④ 가격 · 공지</button>
+    </div>
+
+    <div class="modal-body adm-body">
+      <!-- ① 회원 · 정회원 -->
+      <section class="adm-pane on" id="admPane-members" role="tabpanel" aria-label="회원 관리">
+        <div class="adm-stats" id="admMemberStats"></div>
+        <div class="adm-card">
+          <div class="adm-card-head"><h4>회원 목록 · 등급 관리</h4><span class="adm-hint">등급 뱃지를 눌러 정회원 승인/해제</span></div>
+          <div class="adm-scroll"><table class="adm-tbl" id="admMemberTbl"></table></div>
+        </div>
+        <div class="adm-card">
+          <div class="adm-card-head"><h4>회원 수동 추가</h4><span class="adm-hint">의뢰인에게 아이디·비밀번호를 발급해 전달</span></div>
+          <div class="adm-form">
+            <div class="field"><label for="admNewName">이름</label><input type="text" id="admNewName" placeholder="홍길동" /></div>
+            <div class="field"><label for="admNewEmail">이메일(아이디)</label><input type="text" id="admNewEmail" placeholder="name@example.com" /></div>
+            <div class="field"><label for="admNewPw">임시 비밀번호</label><input type="text" id="admNewPw" placeholder="자동 발급 버튼을 누르세요" /></div>
+            <div class="field"><label for="admNewPlan">등급</label><select id="admNewPlan"><option value="free">무료회원</option><option value="member">정회원</option></select></div>
+          </div>
+          <div class="adm-row-acts">
+            <button class="adm-btn primary" type="button" onclick="adminAddMember()">회원 추가</button>
+            <button class="adm-btn" type="button" onclick="adminGenPw()">비밀번호 자동 발급</button>
+          </div>
+          <div class="adm-issue-box" id="admIssueBox" hidden></div>
+        </div>
+      </section>
+
+      <!-- ② 상담 · PDF 접수 -->
+      <section class="adm-pane" id="admPane-orders" role="tabpanel" aria-label="접수 내역 관리">
+        <div class="adm-stats" id="admOrderStats"></div>
+        <div class="adm-card">
+          <div class="adm-card-head">
+            <h4>상담 · PDF · 정회원 접수 내역</h4>
+            <div class="adm-chips" id="admFilters">
+              <button class="adm-chip on" type="button" data-of="all" onclick="adminOrderFilter('all')">전체</button>
+              <button class="adm-chip" type="button" data-of="대기" onclick="adminOrderFilter('대기')">대기</button>
+              <button class="adm-chip" type="button" data-of="완료" onclick="adminOrderFilter('완료')">완료</button>
+            </div>
+          </div>
+          <div class="adm-scroll"><table class="adm-tbl" id="admOrderTbl"></table></div>
+          <div class="adm-row-acts">
+            <button class="adm-btn" type="button" onclick="adminExportCSV()">CSV 내보내기</button>
+            <button class="adm-btn" type="button" onclick="adminAddTestOrder()">테스트 접수 1건</button>
+            <button class="adm-btn danger" type="button" onclick="adminClearOrders()">내역 전체 삭제</button>
+          </div>
+        </div>
+        <p class="adm-note">접수 내역은 사이트의 <b>예약·신청서</b>에서 “복사 / 이메일 접수”를 누를 때 이 브라우저에 자동 기록되고, 관리자 발행(PDF)도 함께 기록됩니다. 스마트폰·다른 PC에서 접수된 건은 이 목록에 보이지 않습니다.</p>
+      </section>
+
+      <!-- ③ A4 PDF 발행 -->
+      <section class="adm-pane" id="admPane-issue" role="tabpanel" aria-label="A4 PDF 발행">
+        <div class="adm-card">
+          <div class="adm-card-head"><h4>의뢰인 A4 사주풀이 분석 자료 발행</h4><span class="adm-hint">10쪽 A4 · 인쇄·PDF 저장</span></div>
+          <div class="adm-form">
+            <div class="field"><label for="aiName">의뢰인 이름</label><input type="text" id="aiName" placeholder="홍길동" /></div>
+            <div class="field"><label for="aiGender">성별</label><select id="aiGender"><option value="남">남자</option><option value="여">여자</option></select></div>
+            <div class="field"><label for="aiBirth">생년월일 (양력)</label><input type="date" id="aiBirth" min="1900-01-01" max="2049-12-31" /></div>
+            <div class="field"><label for="aiTime">태어난 시간</label><input type="time" id="aiTime" value="10:30" /><label class="adm-check"><input type="checkbox" id="aiHourUnknown" /> 시간 모름</label></div>
+            <div class="field"><label for="aiRegion">출생 지역 (진태양시 보정)</label><select id="aiRegion"><option value="-32" selected>서울·경기 (-32분)</option><option value="-33">인천 (-33분)</option><option value="-29">대전·충청 (-29분)</option><option value="-26">대구·경북 (-26분)</option><option value="-24">부산·울산·경남 (-24분)</option><option value="-32">광주·전라 (-32분)</option><option value="-29">강원 (-29분)</option><option value="-34">제주 (-34분)</option><option value="0">보정 안 함 (표준시)</option></select></div>
+            <div class="field"><label for="aiJob">현재 상황 · 일</label><select id="aiJob"><option value="" selected>전체 (일반)</option><option value="직장인">직장인</option><option value="사업·자영업">사업·자영업</option><option value="준비·전환기">준비·전환기</option></select></div>
+            <div class="field"><label for="aiMarital">현재 상황 · 관계</label><select id="aiMarital"><option value="" selected>전체 (일반)</option><option value="미혼·연애중">미혼·연애중</option><option value="기혼">기혼</option></select></div>
+            <div class="field"><label for="aiNote">메모 (발행 이력에 기록)</label><input type="text" id="aiNote" placeholder="예) 전화 40분 상담 후 발행" /></div>
+          </div>
+          <div class="adm-row-acts">
+            <button class="adm-btn primary" type="button" onclick="adminIssueA4()">A4 분석자료 미리보기 (10쪽)</button>
+            <button class="adm-btn" type="button" onclick="adminIssueA4(true)">미리보기 → 바로 인쇄</button>
+          </div>
+          <p class="adm-note">미리보기 창 위의 <b>PDF로 저장 / 인쇄</b> 버튼을 누르면 A4 10쪽 PDF가 만들어집니다. 발행한 건은 <b>② 접수 내역</b>에 ‘완료’로 기록됩니다.</p>
+          <div class="adm-scroll" id="admIssueHistory" style="margin-top:10px;"></div>
+        </div>
+      </section>
+
+      <!-- ④ 가격 · 공지 -->
+      <section class="adm-pane" id="admPane-settings" role="tabpanel" aria-label="가격·공지 설정">
+        <div class="adm-card">
+          <div class="adm-card-head"><h4>상품 가격 (원)</h4><span class="adm-hint">저장하면 사이트 금액 표시·신청서에 바로 반영</span></div>
+          <div class="adm-form">
+            <div class="field"><label for="stAi">AI 채팅 상담 (월)</label><input type="number" id="stAi" min="0" step="100" /></div>
+            <div class="field"><label for="stPdf">심층 리포트 PDF (단건)</label><input type="number" id="stPdf" min="0" step="100" /></div>
+            <div class="field"><label for="stCall15">전화 상담 15분</label><input type="number" id="stCall15" min="0" step="100" /></div>
+            <div class="field"><label for="stCall40">전화 상담 40분</label><input type="number" id="stCall40" min="0" step="100" /></div>
+            <div class="field"><label for="stCall60">전화 상담 60분 · 가족사주</label><input type="number" id="stCall60" min="0" step="100" /></div>
+          </div>
+        </div>
+        <div class="adm-card">
+          <div class="adm-card-head"><h4>사이트 상단 안내 문구</h4><span class="adm-hint">비우면 안내 줄이 사라집니다</span></div>
+          <div class="field"><textarea id="stNotice" rows="3" placeholder="예) 정회원 가입 시 6대 영역 심층 풀이와 A4 분석 자료(PDF 10쪽)를 바로 드립니다."></textarea></div>
+        </div>
+        <div class="adm-row-acts">
+          <button class="adm-btn primary" type="button" onclick="adminSaveSettingsUI()">저장하고 사이트에 적용</button>
+          <button class="adm-btn" type="button" onclick="adminResetSettings()">기본값 복원</button>
+          <span class="adm-hint" id="stSavedNote"></span>
+        </div>
+        <p class="adm-note">가격·문구는 <b>이 관리자 브라우저에 저장</b>되어 관리자 화면에서 바로 확인·테스트할 수 있습니다. 모든 방문자에게 똑같이 적용하려면 배포 파일에 반영해야 하므로, 확정된 가격을 알려 주시면 사이트에 고정해 드립니다.</p>
+      </section>
     </div>
   </div>
 </div>
@@ -2633,7 +2859,8 @@ function buildWonguk(r, ctx){
    ========================================================= */
 const MYS_KEY_USERS = 'mys_users_v1';
 const MYS_KEY_SESS  = 'mys_session_v1';
-const MYS_ADMIN = { id: 'llano7295', pw: 'llano7295', name: '임동호', email: 'llano7295' };
+/* 대표(관리자) 계정 — 비밀번호는 해시로만 보관한다 */
+const MYS_ADMIN = { id: 'llano7295', pwHash: '1t2yr4s118sohe', name: '임동호', email: 'llano7295' };
 const MYS_PRICE = { ai: 9900, pdf: 19000 };
 
 const MEMBER = { user: null, guest: false, ready: false };
@@ -2663,6 +2890,7 @@ function mysSaveUsers(list){ return mysWrite(MYS_KEY_USERS, list); }
 /* ---------- 상태 ---------- */
 function memberIsMember(){ return !!(MEMBER.guest || (MEMBER.user && MEMBER.user.plan === 'member')); }
 function memberIsLogged(){ return !!MEMBER.user; }
+function memberIsAdmin(){ return !!(MEMBER.user && MEMBER.user.admin === true); }
 function memberDisplayName(){
   if (MEMBER.user && MEMBER.user.name) return MEMBER.user.name;
   if (MEMBER.guest) return '정회원 체험';
@@ -2678,7 +2906,12 @@ function memberPlanText(){
 function memberRender(){
   const area = document.getElementById('authArea');
   if (area){
-    if (memberIsMember()){
+    if (memberIsAdmin()){
+      area.innerHTML =
+        `<span class="mem-badge admin" title="대표 관리자(ADMIN) 계정"><span class="mb-ico" aria-hidden="true">👑</span>관리자(ADMIN)</span>` +
+        `<button class="admin-btn" type="button" onclick="adminOpen()" title="관리자 메뉴 — 회원·접수·PDF·가격"><span class="ab-ico" aria-hidden="true">⚙️</span><span class="ab-tx">관리자 메뉴</span></button>` +
+        `<button class="logout-btn" type="button" onclick="memberLogout()">로그아웃</button>`;
+    } else if (memberIsMember()){
       area.innerHTML =
         `<span class="mem-badge" title="${memberPlanText()}"><span class="mb-ico" aria-hidden="true">👑</span>정회원</span>` +
         `<button class="logout-btn" type="button" onclick="memberLogout()">로그아웃</button>`;
@@ -2696,8 +2929,12 @@ function memberRender(){
   }
   const mlogin = document.getElementById('mLoginLabel');
   if (mlogin){
-    mlogin.textContent = memberIsMember() ? '👑 정회원 (로그아웃)' : (memberIsLogged() ? '정회원 안내 · 로그아웃' : '로그인 / 정회원 안내');
+    mlogin.textContent = memberIsAdmin() ? '👑 관리자(ADMIN) · 로그아웃'
+      : memberIsMember() ? '👑 정회원 (로그아웃)'
+      : (memberIsLogged() ? '정회원 안내 · 로그아웃' : '로그인 / 정회원 안내');
   }
+  const madm = document.getElementById('mAdminLink');
+  if (madm) madm.style.display = memberIsAdmin() ? '' : 'none';
 
   document.body.classList.toggle('is-member', memberIsMember());
   document.body.classList.toggle('is-logged', memberIsLogged() || memberIsMember());
@@ -2794,13 +3031,13 @@ function memberLogin(){
   if (!pw){ authErr('lgErr', '비밀번호를 입력해 주세요.'); return; }
 
   if (id.toLowerCase() === MYS_ADMIN.id || id.toLowerCase() === MYS_ADMIN.email){
-    if (pw !== MYS_ADMIN.pw){ authErr('lgErr', '대표 계정 비밀번호가 맞지 않습니다.'); return; }
+    if (mysHash(pw) !== MYS_ADMIN.pwHash){ authErr('lgErr', '대표 계정 비밀번호가 맞지 않습니다.'); return; }
     MEMBER.guest = false;
     MEMBER.user = { name: MYS_ADMIN.name, email: MYS_ADMIN.email, plan: 'member', admin: true, since: Date.now() };
     mysWrite(MYS_KEY_SESS, MEMBER.user);
     closeModal('authModal');
     memberApply();
-    mysToast('정회원(대표 계정)으로 로그인했습니다. 6대 영역 심층 풀이와 A4 분석 자료를 모두 보실 수 있습니다.');
+    mysToast('관리자(ADMIN)로 로그인했습니다. 상단 ⚙️ 관리자 메뉴에서 회원·접수·PDF 발행·가격을 관리할 수 있습니다.');
     return;
   }
 
@@ -2841,6 +3078,7 @@ function memberSignup(){
   mysToast(`${name}님, 가입되었습니다. 아래에서 정회원(심층 풀이·A4 분석 자료)을 신청해 주세요.`);
 }
 function memberLogout(){
+  if (typeof adminOnLogout === 'function') adminOnLogout();
   MEMBER.user = null;
   MEMBER.guest = false;
   try { localStorage.removeItem(MYS_KEY_SESS); } catch (e){}
@@ -2889,7 +3127,7 @@ function memberLockHTML(opts){
       '<span class="mgate-ico" aria-hidden="true">🔒</span>' +
       '<h4>' + (o.title || '정회원 전용 심층 풀이') + '</h4>' +
       '<p>' + (o.desc || '무료로는 만세력 원국 8자·십신·오행 분포·진태양시 보정·일주 핵심 요약까지 공개됩니다.<br />6대 영역(성격·재물/사업·직업·애정/가정·건강·2026 세운) 심층 본문과 대운·세운 정밀 처방, A4 분석 자료 PDF는 정회원 전용입니다.') + '</p>' +
-      '<div class="mgate-price"><b>AI 월 9,900원</b><span>·</span><b>단건 PDF 19,000원</b></div>' +
+      '<div class="mgate-price"><b>AI 월 ' + Number(MYS_PRICE.ai || 0).toLocaleString('ko-KR') + '원</b><span>·</span><b>단건 PDF ' + Number(MYS_PRICE.pdf || 0).toLocaleString('ko-KR') + '원</b></div>' +
       '<div class="mgate-acts">' +
         '<button class="mgate-btn primary" type="button" onclick="openAuth(\'intro\')">정회원 안내 · 신청</button>' +
         '<button class="mgate-btn" type="button" onclick="openAuth(\'login\')">로그인</button>' +
@@ -4430,6 +4668,7 @@ function legacyCopy(text){
 }
 function copyBooking(){
   if (!bookingValid()) return;
+  if (typeof adminRecordBooking === 'function') adminRecordBooking();
   const text = bookingText();
   const done = () => toast('예약 신청서를 복사했습니다. 문자·메신저에 붙여넣어 보내 주세요.');
   const fail = () => toast('복사가 막혀 있습니다. 신청서를 길게 눌러 직접 복사해 주세요.');
@@ -4449,6 +4688,7 @@ function bookingMailto(){
 }
 function mailBooking(){
   if (!bookingValid()) return false;
+  if (typeof adminRecordBooking === 'function') adminRecordBooking();
   const a = $id('mailBookingBtn');
   a.setAttribute('href', bookingMailto());
   toast('메일 앱이 열립니다. 내용을 확인한 뒤 전송해 주세요.');
@@ -6216,6 +6456,562 @@ function vxFallback(msg){
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
   else run();
+})();
+
+</script>
+<script>
+/* =========================================================
+   명운사주 — ⚙️ 관리자(ADMIN) 메뉴
+   ---------------------------------------------------------
+   · 관리자 전용 (대표 계정 llano7295 로그인 시에만 열림)
+   · ① 회원·정회원 승인  ② 상담·PDF·정회원 접수 내역(CSV)
+   · ③ 의뢰인 A4 분석자료 즉시 발행(10쪽 인쇄/PDF)
+   · ④ 상품 가격·상단 안내 문구 설정
+   · 저장: 이 브라우저(localStorage) — 서버 전송 없음
+   ========================================================= */
+const MYS_KEY_ORDERS = 'mys_orders_v1';
+const MYS_KEY_SET    = 'mys_settings_v1';
+const MYS_SET_DEF = {
+  ai: 9900, pdf: 19000, call15: 15000, call40: 35000, call60: 50000,
+  notice: '정회원 가입 시 6대 영역 심층 풀이와 A4 사주풀이 분석 자료(PDF 10쪽)를 바로 이용하실 수 있습니다.'
+};
+const ADM_KIND = { chat: 'AI 상담', report: 'PDF 리포트', call: '전화 상담', issue: 'A4 발행', member: '정회원 신청' };
+let adminFilter = 'all';
+
+/* ---------- 공통 ---------- */
+function adm$(id){ return document.getElementById(id); }
+function admEsc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function admNum(n){ return Number(n || 0).toLocaleString('ko-KR'); }
+function admWon(n){ return admNum(n) + '원'; }
+function admDate(iso){
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return '-';
+  const p = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}.${p(d.getMonth() + 1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+function admIsAdmin(){ return typeof memberIsAdmin === 'function' && memberIsAdmin(); }
+
+/* ---------- 저장 ---------- */
+function adminOrdersRaw(){ const v = mysRead(MYS_KEY_ORDERS, []); return Array.isArray(v) ? v : []; }
+function adminOrdersSave(list){ return mysWrite(MYS_KEY_ORDERS, list); }
+function adminSettingsGet(){
+  const v = mysRead(MYS_KEY_SET, null);
+  return Object.assign({}, MYS_SET_DEF, (v && typeof v === 'object') ? v : {});
+}
+function adminSettingsSave(s){ return mysWrite(MYS_KEY_SET, s); }
+
+/* ---------- 열기 · 닫기 · 탭 ---------- */
+function adminOpen(){
+  if (!admIsAdmin()){
+    mysToast('관리자만 열 수 있습니다. 대표 계정으로 로그인해 주세요.');
+    if (typeof openAuth === 'function') openAuth('login');
+    return;
+  }
+  adminApplySettings();
+  adminTab('members');
+  const m = adm$('adminModal');
+  if (m){
+    m.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+}
+function adminOnLogout(){
+  const m = adm$('adminModal');
+  if (m){ m.classList.remove('open'); document.body.style.overflow = ''; }
+}
+function adminTab(name){
+  document.querySelectorAll('#adminModal .adm-tab').forEach(b => {
+    const on = b.dataset.atab === name;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  document.querySelectorAll('#adminModal .adm-pane').forEach(p => p.classList.toggle('on', p.id === 'admPane-' + name));
+  if (name === 'members') adminRenderMembers();
+  if (name === 'orders') adminRenderOrders();
+  if (name === 'issue') adminRenderIssueHistory();
+  if (name === 'settings') adminFillSettingsUI();
+}
+
+/* =========================================================
+   ① 회원 · 정회원 승인
+   ========================================================= */
+function adminMemberRows(){
+  const rows = mysUsers().map(u => ({
+    name: u.name || '(이름 없음)',
+    email: u.email || '',
+    plan: u.plan === 'member' ? 'member' : (u.plan === 'pending' ? 'pending' : 'free'),
+    since: u.since || null,
+    admin: false,
+    by: u.by || ''
+  }));
+  rows.unshift({
+    name: MYS_ADMIN.name + ' (대표)',
+    email: MYS_ADMIN.id,
+    plan: 'admin',
+    since: null,
+    admin: true,
+    by: ''
+  });
+  return rows;
+}
+function adminGradeHTML(plan){
+  const map = {
+    admin:   ['admin', '👑 관리자'],
+    member:  ['member', '정회원'],
+    pending: ['pending', '승인 대기'],
+    free:    ['free', '무료회원']
+  };
+  const m = map[plan] || map.free;
+  return `<span class="adm-grade ${m[0]}">${m[1]}</span>`;
+}
+function adminRenderMembers(){
+  if (!adm$('admMemberTbl')) return;
+  const rows = adminMemberRows();
+  const nAll = rows.length;
+  const nMember = rows.filter(r => r.plan === 'member' || r.plan === 'admin').length;
+  const nFree = rows.filter(r => r.plan === 'free').length;
+  const nPend = rows.filter(r => r.plan === 'pending').length;
+  adm$('admMemberStats').innerHTML =
+    `<div class="adm-stat"><span>전체 회원</span><b>${nAll}<i>명</i></b></div>` +
+    `<div class="adm-stat"><span>정회원</span><b>${nMember}<i>명</i></b></div>` +
+    `<div class="adm-stat"><span>무료회원</span><b>${nFree}<i>명</i></b></div>` +
+    `<div class="adm-stat"><span>승인 대기</span><b>${nPend}<i>건</i></b></div>`;
+
+  const head = `<thead><tr><th>이름</th><th>아이디(이메일)</th><th>등급</th><th>가입일</th><th style="text-align:right;">관리</th></tr></thead>`;
+  const body = rows.map(r => {
+    const acts = r.admin
+      ? `<span class="adm-sub">최고 관리자</span>`
+      : `<div class="adm-acts">` +
+          (r.plan === 'member'
+            ? `<button class="adm-btn sm" type="button" onclick="adminSetPlan('${admEsc(r.email)}','free')">정회원 해제</button>`
+            : `<button class="adm-btn sm primary" type="button" onclick="adminSetPlan('${admEsc(r.email)}','member')">정회원 승인</button>`) +
+          `<button class="adm-btn sm danger" type="button" onclick="adminDelMember('${admEsc(r.email)}')" title="회원 삭제">×</button>` +
+        `</div>`;
+    return `<tr>
+      <td><b>${admEsc(r.name)}</b></td>
+      <td>${admEsc(r.email)}${r.by === 'admin' ? ' <span class="adm-sub">(관리자 발급)</span>' : ''}</td>
+      <td>${adminGradeHTML(r.plan)}</td>
+      <td class="adm-sub">${r.since ? admDate(r.since).slice(0, 10) : '-'}</td>
+      <td>${acts}</td>
+    </tr>`;
+  }).join('');
+  adm$('admMemberTbl').innerHTML = head + `<tbody>${body}</tbody>`;
+}
+function adminSetPlan(email, plan){
+  if (!admIsAdmin()) return;
+  const list = mysUsers();
+  const u = list.find(x => (x.email || '').toLowerCase() === String(email).toLowerCase());
+  if (!u){ mysToast('해당 회원을 찾을 수 없습니다.'); return; }
+  u.plan = plan;
+  mysSaveUsers(list);
+  if (MEMBER.user && (MEMBER.user.email || '').toLowerCase() === u.email.toLowerCase()){
+    MEMBER.user.plan = plan;
+    mysWrite(MYS_KEY_SESS, MEMBER.user);
+    if (typeof memberApply === 'function') memberApply();
+  }
+  adminRenderMembers();
+  adminRenderOrders();
+  mysToast(`${u.name}님을 ${plan === 'member' ? '정회원으로 승인' : '무료회원으로'} 변경했습니다.`);
+}
+function adminDelMember(email){
+  if (!admIsAdmin()) return;
+  const list = mysUsers();
+  const u = list.find(x => (x.email || '').toLowerCase() === String(email).toLowerCase());
+  if (!u) return;
+  if (!window.confirm(`${u.name}(${u.email}) 회원을 삭제할까요? 되돌릴 수 없습니다.`)) return;
+  mysSaveUsers(list.filter(x => x !== u));
+  adminRenderMembers();
+  mysToast('회원을 삭제했습니다.');
+}
+function adminGenPw(){
+  const chars = 'abcdefghjkmnpqrstuvwxyz23456789';
+  let s = '';
+  for (let i = 0; i < 3; i++) s += chars[Math.floor(Math.random() * chars.length)];
+  adm$('admNewPw').value = 'ms' + s + Math.floor(100 + Math.random() * 900);
+}
+function adminAddMember(){
+  if (!admIsAdmin()) return;
+  const name = (adm$('admNewName').value || '').trim();
+  const email = (adm$('admNewEmail').value || '').trim();
+  let pw = (adm$('admNewPw').value || '').trim();
+  const plan = adm$('admNewPlan').value === 'member' ? 'member' : 'free';
+  if (!name){ mysToast('이름을 입력해 주세요.'); adm$('admNewName').focus(); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ mysToast('이메일(아이디) 형식을 확인해 주세요.'); adm$('admNewEmail').focus(); return; }
+  if (pw.length < 6){ adminGenPw(); pw = adm$('admNewPw').value; }
+  const list = mysUsers();
+  if (list.some(x => (x.email || '').toLowerCase() === email.toLowerCase())){
+    mysToast('이미 등록된 이메일입니다. 등급은 회원 목록에서 바꿀 수 있습니다.');
+    return;
+  }
+  list.push({ name, email, hash: mysHash(pw), plan, since: Date.now(), by: 'admin' });
+  mysSaveUsers(list);
+  const box = adm$('admIssueBox');
+  if (box){
+    box.hidden = false;
+    box.innerHTML =
+      `<b>${admEsc(name)}</b>님 회원을 추가했습니다. 아래 내용을 의뢰인에게 전달해 주세요.<br />` +
+      `· 아이디(이메일) <span class="k">${admEsc(email)}</span><br />` +
+      `· 비밀번호 <span class="k">${admEsc(pw)}</span><br />` +
+      `· 등급 ${plan === 'member' ? '정회원' : '무료회원'}<br />` +
+      `<button class="adm-btn sm" type="button" onclick="adminCopyIssue('${admEsc(email)}','${admEsc(pw)}','${admEsc(name)}')">전달 문구 복사</button>`;
+  }
+  adm$('admNewName').value = '';
+  adm$('admNewEmail').value = '';
+  adm$('admNewPw').value = '';
+  adminRenderMembers();
+  mysToast(name + '님을 회원으로 추가했습니다.');
+}
+function adminCopyIssue(email, pw, name){
+  const text = `[명운사주] ${name}님 정회원 안내\n· 접속 주소 https://myeongunsaju.com\n· 아이디(이메일) ${email}\n· 비밀번호 ${pw}\n로그인하시면 6대 영역 심층 풀이와 A4 사주풀이 분석 자료(PDF)를 바로 이용하실 수 있습니다.`;
+  const done = () => mysToast('전달 문구를 복사했습니다. 문자·메신저에 붙여넣어 보내 주세요.');
+  if (navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text).then(done).catch(() => { legacyCopy(text) ? done() : mysToast('복사가 막혀 있습니다. 내용을 직접 선택해 복사해 주세요.'); });
+  } else {
+    legacyCopy(text) ? done() : mysToast('복사가 막혀 있습니다. 내용을 직접 선택해 복사해 주세요.');
+  }
+}
+
+/* =========================================================
+   ② 상담 · PDF · 정회원 접수 내역
+   ========================================================= */
+function adminOrderAdd(o){
+  const rec = Object.assign({
+    id: 'MS' + Date.now().toString(36).toUpperCase() + Math.floor(Math.random() * 90 + 10),
+    at: new Date().toISOString(),
+    kind: 'call', product: '', price: 0,
+    name: '', phone: '', birth: '', time: '', when: '', memo: '',
+    status: '대기', source: '사이트 신청서'
+  }, o || {});
+  const list = adminOrdersRaw();
+  list.unshift(rec);
+  adminOrdersSave(list.slice(0, 800));
+  const tbl = adm$('admOrderTbl');
+  if (tbl && adm$('adminModal') && adm$('adminModal').classList.contains('open')) adminRenderOrders();
+  return rec;
+}
+function adminRecordBooking(){
+  /* 신청서 제출(복사·이메일 접수) 시 이 브라우저의 접수 내역에 자동 기록한다 */
+  const o = (typeof currentPayOption === 'function') ? currentPayOption() : { label: '', price: 0 };
+  const v = (typeof bookingFields === 'function') ? bookingFields() : {};
+  if (!v || !v.name) return null;
+  const now = Date.now();
+  const dup = adminOrdersRaw().some(r =>
+    r.name === v.name && r.phone === v.phone && r.product === o.label &&
+    (now - new Date(r.at).getTime()) < 120000);
+  if (dup) return null;
+  return adminOrderAdd({
+    kind: (typeof payKey !== 'undefined') ? payKey : 'call',
+    product: o.label, price: o.price,
+    name: v.name, phone: v.phone, birth: v.birth, time: v.time, when: v.when, memo: v.memo,
+    status: '대기', source: '사이트 신청서'
+  });
+}
+function adminFilteredOrders(){
+  const all = adminOrdersRaw();
+  return adminFilter === 'all' ? all : all.filter(r => r.status === adminFilter);
+}
+function adminRenderOrders(){
+  if (!adm$('admOrderTbl')) return;
+  const all = adminOrdersRaw();
+  const today = new Date().toISOString().slice(0, 10);
+  const nWait = all.filter(r => r.status === '대기').length;
+  const nDone = all.filter(r => r.status === '완료').length;
+  const nToday = all.filter(r => String(r.at || '').slice(0, 10) === today).length;
+  adm$('admOrderStats').innerHTML =
+    `<div class="adm-stat"><span>전체 접수</span><b>${all.length}<i>건</i></b></div>` +
+    `<div class="adm-stat"><span>대기</span><b>${nWait}<i>건</i></b></div>` +
+    `<div class="adm-stat"><span>완료</span><b>${nDone}<i>건</i></b></div>` +
+    `<div class="adm-stat"><span>오늘 접수</span><b>${nToday}<i>건</i></b></div>`;
+
+  document.querySelectorAll('#admFilters .adm-chip').forEach(b => b.classList.toggle('on', b.dataset.of === adminFilter));
+
+  const rows = adminFilteredOrders();
+  const head = `<thead><tr><th>접수일시</th><th>의뢰인 · 연락처</th><th>상품</th><th>생년월일시</th><th>메모</th><th>상태</th><th style="text-align:right;">관리</th></tr></thead>`;
+  if (!rows.length){
+    adm$('admOrderTbl').innerHTML = head + `<tbody><tr><td colspan="7"><div class="adm-empty">${adminFilter === 'all' ? '아직 접수된 내역이 없습니다.' : adminFilter + ' 상태의 접수가 없습니다.'}</div></td></tr></tbody>`;
+    return;
+  }
+  const body = rows.map(r => {
+    const kindTag = ADM_KIND[r.kind] || '접수';
+    const priceLine = r.price ? `<span class="adm-sub">${admWon(r.price)}${r.kind === 'chat' ? ' / 월' : ''}</span>` : `<span class="adm-sub">${admEsc(r.source || '')}</span>`;
+    const birth = [r.birth, r.time].filter(Boolean).join(' ') || '-';
+    const memo = [r.memo, r.when ? '희망 ' + r.when : ''].filter(Boolean).join(' · ') || '-';
+    return `<tr>
+      <td class="adm-sub" style="white-space:nowrap;">${admDate(r.at)}</td>
+      <td><b>${admEsc(r.name || '-')}</b><br /><span class="adm-sub">${admEsc(r.phone || '-')}</span></td>
+      <td><b style="font-size:11.6px;">${admEsc(kindTag)}</b><br />${priceLine}<br /><span class="adm-sub">${admEsc(r.product || '')}</span></td>
+      <td class="adm-sub">${admEsc(birth)}</td>
+      <td class="adm-sub">${admEsc(memo)}</td>
+      <td><span class="adm-st ${r.status === '완료' ? 'done' : 'wait'}">${admEsc(r.status || '대기')}</span></td>
+      <td><div class="adm-acts">
+        <button class="adm-btn sm ${r.status === '완료' ? '' : 'ok'}" type="button" onclick="adminOrderStatus('${admEsc(r.id)}')">${r.status === '완료' ? '대기로' : '완료'}</button>
+        <button class="adm-btn sm danger" type="button" onclick="adminOrderDel('${admEsc(r.id)}')" title="삭제">×</button>
+      </div></td>
+    </tr>`;
+  }).join('');
+  adm$('admOrderTbl').innerHTML = head + `<tbody>${body}</tbody>`;
+}
+function adminOrderFilter(f){
+  adminFilter = f;
+  adminRenderOrders();
+}
+function adminOrderStatus(id){
+  if (!admIsAdmin()) return;
+  const list = adminOrdersRaw();
+  const r = list.find(x => x.id === id);
+  if (!r) return;
+  r.status = r.status === '완료' ? '대기' : '완료';
+  adminOrdersSave(list);
+  adminRenderOrders();
+  mysToast(`접수 상태를 ‘${r.status}’로 바꿨습니다.`);
+}
+function adminOrderDel(id){
+  if (!admIsAdmin()) return;
+  const list = adminOrdersRaw();
+  const r = list.find(x => x.id === id);
+  if (!r) return;
+  if (!window.confirm(`${r.name || '접수'} 건을 삭제할까요?`)) return;
+  adminOrdersSave(list.filter(x => x.id !== id));
+  adminRenderOrders();
+  mysToast('접수 내역을 삭제했습니다.');
+}
+function adminClearOrders(){
+  if (!admIsAdmin()) return;
+  if (!adminOrdersRaw().length){ mysToast('삭제할 내역이 없습니다.'); return; }
+  if (!window.confirm('접수 내역을 모두 삭제할까요? 되돌릴 수 없습니다.')) return;
+  adminOrdersSave([]);
+  adminRenderOrders();
+  mysToast('접수 내역을 모두 삭제했습니다.');
+}
+function adminAddTestOrder(){
+  if (!admIsAdmin()) return;
+  adminOrderAdd({
+    kind: 'call',
+    product: '40분 무제한 사주 상담',
+    price: 35000,
+    name: '테스트 의뢰인',
+    phone: '010-0000-0000',
+    birth: '1980-03-15 오전 9:20',
+    time: '',
+    when: '테스트 접수 (확인용)',
+    memo: '관리자 화면 확인용 예시입니다.',
+    status: '대기',
+    source: '관리자 테스트'
+  });
+  mysToast('테스트 접수 1건을 추가했습니다.');
+}
+function adminExportCSV(){
+  if (!admIsAdmin()) return;
+  const rows = adminFilteredOrders();
+  if (!rows.length){ mysToast('내보낼 접수 내역이 없습니다.'); return; }
+  const head = ['접수일시', '접수번호', '구분', '상품', '금액', '의뢰인', '연락처', '생년월일', '태어난시간', '희망시간', '메모', '상태', '경로'];
+  const q = s => '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"';
+  const lines = [head.join(',')].concat(rows.map(r => [
+    admDate(r.at), r.id, ADM_KIND[r.kind] || '', r.product, r.price, r.name, r.phone,
+    r.birth, r.time, r.when, r.memo, r.status, r.source
+  ].map(q).join(',')));
+  const csv = '\ufeff' + lines.join('\r\n');
+  const d = new Date();
+  const p = n => String(n).padStart(2, '0');
+  const name = `명운사주_접수내역_${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}.csv`;
+  try {
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1200);
+    mysToast('CSV 파일을 내려받았습니다. (엑셀에서 바로 열립니다)');
+  } catch (e){
+    mysToast('이 브라우저에서 CSV 저장이 막혀 있습니다. 접수 내역을 직접 복사해 주세요.');
+  }
+}
+
+/* =========================================================
+   ③ 의뢰인 A4 분석자료 즉시 발행
+   ========================================================= */
+function adminIssueA4(printAfter){
+  if (!admIsAdmin()) return;
+  const name = (adm$('aiName').value || '').trim() || '고객';
+  const birth = adm$('aiBirth').value || '';
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(birth);
+  if (!m){ mysToast('생년월일을 선택해 주세요.'); adm$('aiBirth').focus(); return; }
+  const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+  if (y < 1900 || y > 2049){ mysToast('1900~2049년 출생만 발행할 수 있습니다.'); return; }
+  const hourUnknown = adm$('aiHourUnknown').checked;
+  const t = adm$('aiTime').value || '10:30';
+  const tp = /^(\d{1,2}):(\d{2})$/.exec(t);
+  const h = hourUnknown ? 12 : Number(tp ? tp[1] : 10);
+  const mi = hourUnknown ? 0 : Number(tp ? tp[2] : 30);
+  const regionMin = hourUnknown ? 0 : Number(adm$('aiRegion').value || 0);
+  const gender = adm$('aiGender').value === '여' ? '여' : '남';
+  const job = adm$('aiJob').value || '';
+  const marital = adm$('aiMarital').value || '';
+  const note = (adm$('aiNote').value || '').trim();
+  const regionText = adm$('aiRegion').selectedOptions && adm$('aiRegion').selectedOptions[0]
+    ? adm$('aiRegion').selectedOptions[0].textContent : '';
+
+  const input = { y, m: mo, d, h, mi, hourUnknown, lateZi: true, dst: true, regionMin };
+  let result;
+  try { result = computeSaju(input); }
+  catch (err){ console.error(err); mysToast('계산 중 문제가 발생했습니다. 생년월일시를 확인해 주세요.'); return; }
+
+  let lunarInfo = null;
+  try { if (typeof solarToLunar === 'function') lunarInfo = solarToLunar(y, mo, d); } catch (e){ lunarInfo = null; }
+
+  const meta = {
+    name, gender, hourUnknown, ziRule: 'late', region: regionMin, regionLabel: regionText,
+    situation: { job, marital }
+  };
+
+  /* 의뢰인 사주로 갈아끼우고 A4 미리보기를 연다 (닫으면 원래 화면 상태로 복구) */
+  window.__admPrevLast = (typeof state !== 'undefined') ? state.last : null;
+  window.__admPrevAnalysis = (typeof state !== 'undefined') ? state.analysis : null;
+  state.last = { input, result, name, meta, lunarInfo };
+  state.analysis = analyse(result, meta);
+
+  adminOrderAdd({
+    kind: 'issue',
+    product: 'A4 사주풀이 분석 자료 (10쪽) 발행',
+    price: 0,
+    name,
+    phone: '',
+    birth: `${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`,
+    time: hourUnknown ? '시간 모름' : `${String(h).padStart(2, '0')}:${String(mi).padStart(2, '0')}`,
+    when: '',
+    memo: [regionText, job, marital, note].filter(Boolean).join(' · '),
+    status: '완료',
+    source: '관리자 발행'
+  });
+
+  closeModal('adminModal');
+  if (typeof openA4Report === 'function') openA4Report();
+  if (printAfter){
+    setTimeout(() => { try { printA4Report(); } catch (e){} }, 420);
+  }
+  adminRenderIssueHistory();
+  mysToast(`${name}님 A4 분석자료를 열었습니다. 위의 ‘PDF로 저장 / 인쇄’ 버튼을 눌러 주세요.`);
+}
+function adminRenderIssueHistory(){
+  const box = adm$('admIssueHistory');
+  if (!box) return;
+  const rows = adminOrdersRaw().filter(r => r.kind === 'issue').slice(0, 5);
+  if (!rows.length){ box.innerHTML = '<div class="adm-empty" style="padding:10px 4px;">아직 발행한 자료가 없습니다.</div>'; return; }
+  box.innerHTML = '<table class="adm-tbl" style="min-width:420px;"><thead><tr><th>발행일시</th><th>의뢰인</th><th>생년월일시</th><th>비고</th></tr></thead><tbody>' +
+    rows.map(r => `<tr><td class="adm-sub">${admDate(r.at)}</td><td><b>${admEsc(r.name)}</b></td><td class="adm-sub">${admEsc([r.birth, r.time].filter(Boolean).join(' '))}</td><td class="adm-sub">${admEsc(r.memo || '-')}</td></tr>`).join('') +
+    '</tbody></table>';
+}
+
+/* =========================================================
+   ④ 가격 · 상단 안내 문구
+   ========================================================= */
+function adminFillSettingsUI(){
+  const s = adminSettingsGet();
+  const set = (id, v) => { const el = adm$(id); if (el) el.value = v; };
+  set('stAi', s.ai); set('stPdf', s.pdf);
+  set('stCall15', s.call15); set('stCall40', s.call40); set('stCall60', s.call60);
+  set('stNotice', s.notice || '');
+  const note = adm$('stSavedNote');
+  if (note) note.textContent = '';
+}
+function adminSaveSettingsUI(){
+  if (!admIsAdmin()) return;
+  const num = (id, fallback) => {
+    const v = Number(String(adm$(id).value || '').replace(/[^\d]/g, ''));
+    return (isFinite(v) && v >= 0) ? v : fallback;
+  };
+  const cur = adminSettingsGet();
+  const s = {
+    ai: num('stAi', cur.ai), pdf: num('stPdf', cur.pdf),
+    call15: num('stCall15', cur.call15), call40: num('stCall40', cur.call40), call60: num('stCall60', cur.call60),
+    notice: (adm$('stNotice').value || '').trim()
+  };
+  adminSettingsSave(s);
+  adminApplySettings();
+  adminFillSettingsUI();
+  const note = adm$('stSavedNote');
+  if (note) note.textContent = '저장 완료 · 사이트 표시 금액에 반영했습니다.';
+  mysToast('가격·안내 문구를 저장했습니다.');
+}
+function adminResetSettings(){
+  if (!admIsAdmin()) return;
+  if (!window.confirm('가격·안내 문구를 기본값(9,900 / 19,000 / 15,000·35,000·50,000)으로 되돌릴까요?')) return;
+  adminSettingsSave({});
+  adminApplySettings();
+  adminFillSettingsUI();
+  const note = adm$('stSavedNote');
+  if (note) note.textContent = '기본값으로 되돌렸습니다.';
+  mysToast('기본값으로 복원했습니다.');
+}
+function adminApplySettings(){
+  const s = adminSettingsGet();
+  if (typeof MYS_PRICE === 'object'){
+    MYS_PRICE.ai = Number(s.ai) || 0;
+    MYS_PRICE.pdf = Number(s.pdf) || 0;
+  }
+  if (typeof PAY_OPTIONS === 'object'){
+    PAY_OPTIONS.chat = [{ label: '24시간 AI 채팅 상담 (월정액)', price: Number(s.ai) || 0 }];
+    PAY_OPTIONS.report = [{ label: '심층 사주 분석 리포트 (PDF)', price: Number(s.pdf) || 0 }];
+    PAY_OPTIONS.call = [
+      { label: '15분 집중사주 상담', price: Number(s.call15) || 0 },
+      { label: '40분 무제한 사주 상담', price: Number(s.call40) || 0 },
+      { label: '60분 무제한 · 가족사주 상담', price: Number(s.call60) || 0 }
+    ];
+  }
+  const setHTML = (id, html) => { const el = adm$(id); if (el) el.innerHTML = html; };
+  setHTML('prChat', '<em>월</em>' + admNum(s.ai) + '<small>원</small>');
+  setHTML('prReport', admNum(s.pdf) + '<small>원</small>');
+  setHTML('prCall', admNum(s.call15) + '<small class="tilde">원~</small>');
+  setHTML('prCall15', admNum(s.call15));
+  setHTML('prCall40', admNum(s.call40));
+  setHTML('prCall60', admNum(s.call60));
+  setHTML('prGate', 'AI 월 ' + admWon(s.ai) + ' · 단건 PDF ' + admWon(s.pdf));
+  setHTML('prGuideAi', '월 ' + admWon(s.ai));
+  setHTML('prGuidePdf', admWon(s.pdf));
+  setHTML('prGuideCall', admWon(s.call15) + ' / ' + admWon(s.call40) + ' / ' + admWon(s.call60));
+  setHTML('ipAi', '월 ' + admWon(s.ai));
+  setHTML('ipPdf', admWon(s.pdf));
+  const bAi = adm$('btnAi'); if (bAi) bAi.textContent = 'AI 상담 신청 (월 ' + admWon(s.ai) + ')';
+  const bPdf = adm$('btnPdf'); if (bPdf) bPdf.textContent = 'PDF 자료 신청 (' + admWon(s.pdf) + ')';
+
+  const nb = adm$('noticeBar'), tx = adm$('noticeTx');
+  if (nb && tx){
+    if (s.notice){ tx.textContent = s.notice; nb.hidden = false; }
+    else { nb.hidden = true; }
+  }
+}
+
+/* ---------- 로그인 모달의 🔑 관리자 진입 ---------- */
+function adminPrefillLogin(){
+  const id = adm$('lgId');
+  if (id) id.value = MYS_ADMIN.id;
+  const pw = adm$('lgPw');
+  if (pw){ pw.value = ''; try { pw.focus({ preventScroll: true }); } catch (e){} }
+  mysToast('대표 계정 아이디를 채웠습니다. 비밀번호를 입력하고 로그인해 주세요.');
+}
+
+/* ---------- 부팅 ---------- */
+(function(){
+  /* A4 미리보기를 닫으면 관리자 발행 전 화면 상태로 되돌린다 */
+  if (typeof window.closeA4Report === 'function' && !window.__admWrappedA4){
+    const orig = window.closeA4Report;
+    window.__admWrappedA4 = true;
+    window.closeA4Report = function(){
+      orig.apply(this, arguments);
+      if (typeof state !== 'undefined' && window.__admPrevLast !== undefined){
+        state.last = window.__admPrevLast;
+        state.analysis = window.__admPrevAnalysis;
+        window.__admPrevLast = undefined;
+        window.__admPrevAnalysis = undefined;
+      }
+    };
+  }
+  adminApplySettings();
+  if (admIsAdmin()) adminRenderMembers();
 })();
 
 </script>
