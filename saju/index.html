@@ -4005,6 +4005,10 @@ function renderAnalysis(r, meta){
   });
   state.analysis = a;
 
+  /* 잠금 안내 중복 방지 — 원국 아래 게이트가 있으면 하단 lockbox는 숨긴다 */
+  const lb = document.getElementById('lockBox');
+  if (lb) lb.style.display = (typeof memberIsMember === 'function' && memberIsMember()) || document.querySelector('#coreSummary .mgate') ? 'none' : '';
+
   /* 보이는 탭의 카드 모션 재시작 */
   const act = document.querySelector('.rep-pane.on');
   if (act){ act.classList.remove('on'); void act.offsetWidth; act.classList.add('on'); }
