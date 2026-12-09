@@ -4562,6 +4562,15 @@ async function memberSubmitOrder(){
     if (btn && btn.disabled){ btn.disabled = false; btn.textContent = '다시 접수'; }
   }
 }
+/* 예약 접수 결과에 보여 줄 '12월 11일(금) 16:00~16:30' 문구 */
+function bookConsultLabel(c){
+  try {
+    if (!c || !c.date || !c.time) return '';
+    const d = (typeof bookLong === 'function') ? bookLong(c.date) : c.date;
+    return d + ' ' + c.time + (c.end ? '~' + c.end : '');
+  } catch (e){ return (c && c.date ? c.date + ' ' + c.time : ''); }
+}
+
 function memberPayResult(r, depositor){
   const box = document.getElementById('payResult');
   if (!box) return;
@@ -4583,6 +4592,7 @@ function memberPayResult(r, depositor){
     '</div>' +
     '<ul class="pay-result-rows">' +
       '<li><span class="pb-k">상품</span> <b>' + mysEsc(r.productLabel || '') + '</b></li>' +
+      (r.consult ? '<li><span class="pb-k">상담 예약</span> <b>' + mysEsc(bookConsultLabel(r.consult)) + '</b> <span class="pb-sub">이 시간은 예약 마감으로 잠겼습니다</span></li>' : '') +
       (focus ? '<li><span class="pb-k">집중 분석</span> <b>' + mysEsc(focus) + '</b></li>' : '') +
     '</ul>' +
     '<p class="pb-tip">입금하시면 <b>1분 안에 자동으로 정회원이 열립니다.</b> 창을 닫아도 <b>' + mysEsc(r.receipt) + '</b> 접수번호와 이 계정으로 어느 기기에서나 로그인해 확인하실 수 있습니다.</p>' +
