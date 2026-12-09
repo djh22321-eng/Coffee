@@ -1372,7 +1372,7 @@ img{display:block;max-width:100%}
     renderAdmOrders();
   }
   async function renderAdmSummary() {
-    const pane = $('#admPane');
+    let pane = $('#admPane');
     if (!state.admOrders.length) {
       try { const r = await api('/shop/admin/orders', { headers: { 'X-Shop-Pin': state.pin } }); if (r && r.ok) state.admOrders = r.orders || []; } catch (e) { }
       if (state.tab !== 'summary') return;
