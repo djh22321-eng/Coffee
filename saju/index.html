@@ -982,7 +982,7 @@ function renderSaju(r, name, input, lunarInfo){
 
   const z = r.zodiacBranch;
   $('resultZodiac').innerHTML =
-    `<span class="chip">${ZODIAC_EMOJI[z]} ${STEM_KO[r.yS]}${STEM_KO[r.yB]}년 · ${ZODIAC[z]}띠</span>`;
+    `<span class="chip">${ZODIAC_EMOJI[z]} ${STEM_KO[r.yS]}${BRANCH_KO[r.yB]}년 · ${ZODIAC[z]}띠</span>`;
 
   /* --- 기준 칩 --- */
   const termParts = jdToKST(r.curTerm.jd);
@@ -991,7 +991,7 @@ function renderSaju(r, name, input, lunarInfo){
     `<span><i>입춘</i>${fmtKST(lichunParts)} 기준 년주 ${r.sajuYear}년</span>`,
     `<span><i>절기</i>${r.curTerm.name}(${r.curTerm.han}) ${fmtKST(termParts)} 이후</span>`,
     `<span><i>일주</i>기준일 오프셋(JDN) 계산</span>`,
-    `<span><i>시주</i>${r.hourUnknown ? '시각 미상 제외' : (r.useLateZi ? '야자시 적용' : '정자시 적용')}</span>`
+    `<span><i>시주</i>${r.hourUnknown ? '시각 미상 제외' : (input.ziRule === 'late' ? '야자시 기준' : '정자시 기준') + (r.useLateZi ? ' · 23시 이후 다음날' : '')}</span>`
   ];
   if (r.dstApplied) chips.push(`<span><i>보정</i>서머타임 1시간 차감</span>`);
   $('basisChips').innerHTML = chips.join('');
@@ -1066,7 +1066,8 @@ function renderSaju(r, name, input, lunarInfo){
   if (missing.length) summary += `반대로 ${missing.map(x => x).join('·')} 기운이 없어 그 부분을 채워 주는 선택이 운을 키웁니다. `;
   else summary += `다섯 기운이 모두 있어 균형을 잡는 힘이 좋습니다. `;
   if (strongestGod) summary += `십성으로는 <b>${strongestGod}</b>의 작용이 많아, 인생의 중요한 장면에서 이 역할이 반복해서 나타납니다. `;
-  summary += `지금은 <b>${r.curTerm.name}</b> 절입 이후 <b>${['인','묘','진','사','오','미','신','유','술','해','자','축'][r.monthOrder-1]}월(月)</b>의 기운 속에 있습니다.`;
+  const mBranch = ['인','묘','진','사','오','미','신','유','술','해','자','축'][r.monthOrder-1];
+  summary += `지금은 <b>${r.curTerm.name}</b> 절입 이후 <b>${mBranch}월(${BRANCH_H[(r.monthOrder+1)%12]}月)</b>의 기운 속에 있습니다.`;
   $('freeSummary').innerHTML = summary;
 
   $('freeTag').textContent = r.hourUnknown ? 'FREE · 6글자' : 'FREE 30%';
@@ -1127,7 +1128,7 @@ $('calcBtn').addEventListener('click', () => {
     const l = solarToLunar(solar.y, solar.m, solar.d);
     if (l) lunarInfo = l;
   }
-  renderSaju(result, name, { hourUnknown }, lunarInfo);
+  renderSaju(result, name, { hourUnknown, ziRule: $('inZi').value }, lunarInfo);
   window.__sajuLast = { input, result, name };
 });
 
