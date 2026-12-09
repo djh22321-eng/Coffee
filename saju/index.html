@@ -1600,6 +1600,100 @@
     .head-right .join-btn{display:none;}
     .head-right #authArea{gap:6px;}
   }
+
+  /* ===== 상단 명운사주 아이콘 링크 (다크 골드 아이콘) ===== */
+  .fam-item.fam-home{border-color:#C9A45C;background:linear-gradient(170deg,#FFF9E9,#F7E6C2);}
+  .fam-item.fam-home:hover{border-color:#B8862D;background:linear-gradient(170deg,#FFFDF4,#F2DCAE);}
+  .fam-item.fam-home .fam-ico-img{width:29px;height:29px;flex:0 0 29px;border-color:#D9B96F;
+    box-shadow:0 0 0 2px rgba(201,164,92,.28),0 1px 4px rgba(0,0,0,.35);filter:brightness(1.16) contrast(1.04);}
+  .fam-item.fam-home:hover .fam-ico-img{filter:brightness(1.3) contrast(1.06);}
+  .fam-item.fam-home .fam-go{font-size:9.4px;font-weight:800;letter-spacing:.02em;color:#8C5E1A;
+    background:#F4E2BC;border:1px solid #E0C48A;border-radius:999px;padding:1px 6px;margin-left:1px;}
+
+  /* ===== 음악 · 라디오 재생/정지 컨트롤 ===== */
+  .bt-music{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;}
+  .bt-state{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 9px;border-radius:999px;cursor:pointer;
+    font-family:inherit;font-size:11.4px;font-weight:800;letter-spacing:-.01em;line-height:1;
+    border:1px solid #E2CC9C;background:rgba(255,253,246,.92);color:#6B4E22;
+    transition:background .16s,border-color .16s,color .16s;}
+  .bt-state:hover{background:#FFF6E0;border-color:#C9A45C;}
+  .bt-state .dot{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#B7A98E;box-shadow:0 0 0 2px rgba(183,169,142,.18);}
+  .bt-state .bt-mstx{max-width:104px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .bt-state .caret{font-size:9px;opacity:.72;margin-left:1px;}
+  .bt-state.playing{background:linear-gradient(180deg,#7A5227,#5B3B1D);border-color:#5B3B1D;color:#FFF3D8;}
+  .bt-state.playing .dot{background:#FFD37A;box-shadow:0 0 0 2px rgba(255,211,122,.3);animation:btPulse 1.4s ease-in-out infinite;}
+  @keyframes btPulse{0%,100%{opacity:1}50%{opacity:.4}}
+  .bt-play,.bt-stop{font-weight:800;}
+  .bt-play{color:#1E6B3C;border-color:#BBD9C4;background:linear-gradient(180deg,#FFFDF6,#F0F8F2);}
+  .bt-play:hover{background:#E7F6EC;border-color:#7FBF95;color:#14572F;}
+  .bt-play.is-on{background:linear-gradient(180deg,#1E6B3C,#14572F);border-color:#14572F;color:#F2FFF6;}
+  .bt-stop{color:#8E2B21;border-color:#E3C3BB;background:linear-gradient(180deg,#FFFDF6,#FDF1EE);}
+  .bt-stop:hover{background:#FCEBE7;border-color:#D79A8D;color:#7A1E15;}
+  .bt-stop.is-on{background:linear-gradient(180deg,#8E2B21,#7A1E15);border-color:#7A1E15;color:#FFF3F0;}
+
+  /* 라디오 팝업 컨트롤 */
+  .rp-ctl{display:inline-flex;align-items:center;gap:6px;margin-left:auto;flex-wrap:wrap;}
+  .rp-ctl .rp-status{margin-left:0;}
+  .rp-state{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 10px;border-radius:999px;
+    font-size:11.4px;font-weight:800;border:1px solid #E2CC9C;background:#FFFDF6;color:#8C7B62;line-height:1;}
+  .rp-state .dot{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#B7A98E;}
+  .rp-state.on{background:linear-gradient(180deg,#7A5227,#5B3B1D);border-color:#5B3B1D;color:#FFF3D8;}
+  .rp-state.on .dot{background:#FFD37A;}
+  .rp-play{color:#1E6B3C;border-color:#BBD9C4;font-weight:800;}
+  .rp-play:hover{background:#E7F6EC;border-color:#7FBF95;color:#14572F;}
+
+  @media (max-width:900px){
+    .bt-state .bt-mstx{max-width:82px;}
+  }
+  @media (max-width:900px){
+    .llano-bar-in{flex-wrap:wrap;row-gap:5px;padding-left:14px;padding-right:14px;}
+    .fam-nav{order:1;}
+    .bar-tools{order:3;width:100%;justify-content:space-between;gap:5px;margin-left:0;padding-bottom:1px;}
+  }
+  @media (max-width:560px){
+    .bt-music{gap:4px;}
+    .bt-state{height:30px;padding:0 8px;font-size:10.8px;}
+    .bt-play,.bt-stop{height:30px;padding:0 9px;font-size:10.8px;}
+    .bt-state .bt-mstx{max-width:86px;}
+    .rp-ctl{order:2;width:100%;margin-left:0;justify-content:flex-start;gap:5px;}
+    .rp-ctl .rp-status{order:-1;flex:1 1 100%;text-align:left;font-size:10.8px;margin:0;}
+    .radio-pop .rp-list{order:3;}
+  }
+  @media (max-width:480px){
+    .bar-tools #btClock{display:none;}
+    .bt-state .bt-mstx{max-width:78px;}
+  }
+
+  /* ===== 홍길동 예시 리포트 (16쪽 샘플) 버튼 ===== */
+  .svc-sample{display:flex;align-items:center;gap:9px;width:100%;margin:10px 0 0;padding:9px 11px;text-align:left;cursor:pointer;
+    border:1.5px solid #C9A45C;border-radius:11px;background:linear-gradient(180deg,#FFF9E6,#FBEBC8);
+    box-shadow:0 3px 10px rgba(160,115,45,.14);transition:background .16s,border-color .16s,transform .12s,box-shadow .16s;}
+  .svc-sample:hover{background:linear-gradient(180deg,#FFFCF0,#F6DFAE);border-color:#B8862D;transform:translateY(-1px);box-shadow:0 6px 16px rgba(160,115,45,.2);}
+  .svc-sample .ss-ico{font-size:17px;line-height:1;flex:0 0 auto;}
+  .svc-sample .ss-tx{display:flex;flex-direction:column;line-height:1.3;min-width:0;}
+  .svc-sample .ss-tx b{font-size:12.6px;font-weight:800;color:#5B3B1D;letter-spacing:-.02em;}
+  .svc-sample .ss-tx i{font-style:normal;font-size:10.8px;font-weight:600;color:#9A8360;}
+  .a4-sample-btn{display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 15px;border-radius:10px;cursor:pointer;
+    border:1.5px solid #C9A45C;background:linear-gradient(180deg,#FFF9E6,#FBEBC8);color:#5B3B1D;
+    font-size:13.8px;font-weight:800;letter-spacing:-.02em;box-shadow:0 3px 10px rgba(160,115,45,.14);transition:.16s;white-space:nowrap;}
+  .a4-sample-btn:hover{background:linear-gradient(180deg,#FFFCF0,#F6DFAE);border-color:#B8862D;}
+  .a4-sample-btn:active{transform:translateY(1px);}
+  @media (max-width:760px){
+    .a4-sample-btn{width:100%;justify-content:center;height:42px;font-size:13.2px;}
+    .a4-sample-note{position:static;top:auto;margin:8px 12px 0;width:auto;font-size:11.6px;}
+  }
+
+  /* ===== 예시 샘플 뷰어 표기 ===== */
+  .a4-sample-note{position:sticky;top:62px;z-index:4;margin:10px auto 0;width:min(210mm,calc(100% - 24px));
+    padding:8px 12px;border-radius:9px;background:#FFF4D6;border:1px solid #E0BE72;color:#7A4C12;
+    font-size:12.2px;font-weight:800;text-align:center;line-height:1.5;box-shadow:0 4px 14px rgba(0,0,0,.24);}
+  .a4-sample-note b{color:#5B3B1D;}
+  .a4-toolbar .tb-sample{font-size:11.2px;font-weight:800;color:#2C1E0B;background:#F0D9A8;border:1px solid #C9A45C;
+    border-radius:999px;padding:3px 10px;letter-spacing:-.01em;}
+  .a4-toolbar button.sample{background:linear-gradient(180deg,#C9A45C,#A97922);border-color:#A97922;color:#2C1E0B;}
+  .rp-sample-bar{border:1px dashed #C9A45C;background:#FFF6DE;color:#7A4C12;border-radius:8px;
+    padding:6px 9px;font-size:8.6pt;font-weight:800;margin:0 0 8px;text-align:center;letter-spacing:-.01em;}
+  @media print{ .a4-sample-note{display:none !important;} }
 </style>
 </head>
 <body>
@@ -1609,6 +1703,12 @@
   <div class="wrap llano-bar-in">
     <span class="fam-label"><span class="dot" aria-hidden="true"></span>패밀리 사이트</span>
     <nav class="fam-nav" aria-label="패밀리 사이트 바로가기">
+      <a class="fam-item fam-home" href="https://myeongunsaju.com"
+         title="명운사주 홈 — 정통 만세력 · 24시간 AI 사주" aria-label="명운사주 홈(myeongunsaju.com)으로 이동">
+        <img class="fam-ico-img" src="assets/myeongun_saju_icon_dark_mark.png" width="29" height="29" alt="명운사주 아이콘" />
+        <span class="fam-tx"><b>명운사주</b><i>정통 만세력 · 24시간 AI 사주</i></span>
+        <span class="fam-go" aria-hidden="true">홈</span>
+      </a>
       <a class="fam-item" href="https://llano.co.kr" target="_blank" rel="noopener"
          title="라노 LLANO — 경매·NPL 분석 포털 (새 창)" aria-label="라노 LLANO 경매·NPL 포털 바로가기 (새 창 열림)">
         <svg class="fam-ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 9.8 12 3.8l8.4 6"/><path d="M5.8 11v7.6h12.4V11"/><path d="M10 18.6v-4.4h4v4.4"/></svg>
@@ -1619,9 +1719,20 @@
     <div class="bar-tools" aria-label="실시간 정보">
       <span class="bt-pill" id="btClock" title="현재 시각"><span class="bt-ic" aria-hidden="true">🕐</span><span class="bt-tx">--.--(--) --:--:--</span></span>
       <span class="bt-pill" id="btWx" title="서울 현재 날씨"><span class="bt-tx">🌤️ 서울 날씨</span></span>
-      <button class="bt-pill bt-btn" id="btMusic" type="button" aria-pressed="false" aria-expanded="false" title="라디오·음악 듣기 (KBS 라디오 · 잔잔한 피아노)">
-        <span class="bt-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="bt-mtx">라디오</span>
-      </button>
+      <div class="bt-music" id="btMusicBox">
+        <button class="bt-state" id="btMusicState" type="button" aria-expanded="false" aria-controls="mysRadioPop"
+                title="지금 재생 상태 · 눌러서 채널 고르기">
+          <i class="dot" aria-hidden="true"></i>
+          <span class="bt-mstx" id="btMusicStateTx" role="status" aria-live="polite">정지됨</span>
+          <span class="caret" aria-hidden="true">▾</span>
+        </button>
+        <button class="bt-pill bt-btn bt-play" id="btMusicPlay" type="button" aria-pressed="false" title="음악·라디오 재생">
+          <span aria-hidden="true">▶</span><span class="bt-mbtn-tx">재생</span>
+        </button>
+        <button class="bt-pill bt-btn bt-stop" id="btMusicStop" type="button" title="음악·라디오 정지">
+          <span aria-hidden="true">⏹️</span><span class="bt-mbtn-tx">정지</span>
+        </button>
+      </div>
     </div>
   </div>
 </div>
@@ -1637,8 +1748,12 @@
       <button class="rp-btn" type="button" data-mysst="kbs23">📻 KBS 3라디오</button>
       <button class="rp-btn" type="button" data-mysst="piano">🎹 잔잔한 피아노</button>
     </div>
-    <span class="rp-status" id="mysRadioStatus">채널을 고르면 바로 재생됩니다</span>
-    <button class="rp-btn rp-stop" type="button" id="mysRadioStop">⏹ 정지</button>
+    <div class="rp-ctl">
+      <span class="rp-status" id="mysRadioStatus">채널을 고르면 바로 재생됩니다</span>
+      <span class="rp-state" id="mysRadioState"><i class="dot" aria-hidden="true"></i><b id="mysRadioStateTx">정지됨</b></span>
+      <button class="rp-btn rp-play" type="button" id="mysRadioPlay">▶ 재생</button>
+      <button class="rp-btn rp-stop" type="button" id="mysRadioStop">⏹️ 정지</button>
+    </div>
   </div>
 </div>
 
@@ -1888,6 +2003,11 @@
           <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.6 12.2 2.3 2.4 4.6-4.8"/></svg>연도별 운세 및 직업/재물</li>
           <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.6 12.2 2.3 2.4 4.6-4.8"/></svg>PDF 리포트로 평생 소장</li>
         </ul>
+        <button class="svc-sample" type="button" onclick="openA4SampleReport()"
+                title="가상 인물 홍길동으로 만든 실제 16쪽 리포트를 결제 없이 그대로 확인합니다">
+          <span class="ss-ico" aria-hidden="true">📄</span>
+          <span class="ss-tx"><b>홍길동 예시 리포트 보기 (16쪽 샘플)</b><i>결제 전에 실제 리포트 전체를 그대로 확인</i></span>
+        </button>
         <div class="price" id="prReport">19,000<small>원</small></div>
         <button class="svc-btn" type="button" onclick="openPay('심층 사주 분석 리포트', 19000, 'report')">리포트 받기</button>
       </article>
@@ -1934,6 +2054,8 @@
 
           <div class="rep-actions">
             <button class="a4-btn" id="a4Btn" type="button" onclick="openA4Report()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7.5L19 8v12.5H7z"/><path d="M14.2 3.5V8H19"/><path d="M10 12h6M10 15.5h4"/></svg>A4 사주풀이 분석 자료 (PDF)</button>
+            <button class="a4-sample-btn" type="button" onclick="openA4SampleReport()"
+                    title="가상 인물 홍길동으로 만든 실제 16쪽 리포트를 결제 없이 그대로 확인합니다">📄 홍길동 예시 16쪽 리포트</button>
             <span class="a4-note" id="a4Note">🔒 정회원 전용 — 무료 맛보기에서는 잠겨 있습니다</span>
           </div>
 
@@ -2394,10 +2516,13 @@
 <!-- ================= A4 사주풀이 분석 자료 (인쇄·PDF 전용 뷰) ================= -->
 <div id="a4PrintRoot" role="dialog" aria-modal="true" aria-label="A4 사주풀이 분석 자료">
   <div class="a4-toolbar">
-    <span class="tb-title">명운사주 A4 사주풀이 분석 자료 (16쪽)</span>
+    <span class="tb-title" id="a4Title">명운사주 A4 사주풀이 분석 자료 (16쪽)</span>
+    <span class="tb-sample" id="a4SampleTag" hidden>예시 샘플 · 홍길동</span>
     <button class="primary" type="button" onclick="printA4Report()">PDF로 저장 / 인쇄</button>
+    <button type="button" class="sample" id="a4SampleCta" onclick="a4SampleToPay()" hidden>내 사주로 신청 (19,000원)</button>
     <button type="button" onclick="closeA4Report()">닫기</button>
   </div>
+  <div class="a4-sample-note" id="a4SampleNote" hidden>※ <b>예시 샘플(가상 인물 홍길동)</b> — 본인 사주는 신청 시 전체 열람</div>
   <div class="a4-doc" id="a4Doc"></div>
 </div>
 
@@ -7411,9 +7536,82 @@ function openA4Report(){
 function closeA4Report(){
   const root = document.getElementById('a4PrintRoot');
   if (!root) return;
-  root.classList.remove('open');
+  root.classList.remove('open', 'sample');
   document.body.style.overflow = '';
   state.a4open = false;
+  state.a4sample = false;
+  const t = document.getElementById('a4Title');
+  if (t) t.textContent = '명운사주 A4 사주풀이 분석 자료 (16쪽)';
+  ['a4SampleNote', 'a4SampleCta', 'a4SampleTag'].forEach(function(id){
+    const el = document.getElementById(id);
+    if (el) el.hidden = true;
+  });
+  const doc = document.getElementById('a4Doc');
+  if (doc) doc.innerHTML = '';
+}
+
+/* =========================================================
+   예시 샘플 리포트 — 가상 인물 홍길동 (1988.05.15 10:30 남 · 양력)
+   · 실제 사주 엔진(computeSaju → analyse → buildA4Report)으로 그대로 계산
+   · 잠금 없이 16쪽 전체를 보여 주고, 결제 전에 완성도를 확인하게 한다
+   ========================================================= */
+const A4_SAMPLE = { name: '홍길동', gender: '남', y: 1988, m: 5, d: 15, h: 10, mi: 30 };
+const A4_SAMPLE_NOTE = '※ 예시 샘플(가상 인물 홍길동 · 1988.05.15 10:30 남 · 양력) — 본인 사주는 신청 시 전체 열람';
+
+function a4SampleHTML(){
+  const keep = { last: state.last, analysis: state.analysis };
+  let html = '';
+  try {
+    const input = {
+      y: A4_SAMPLE.y, m: A4_SAMPLE.m, d: A4_SAMPLE.d, h: A4_SAMPLE.h, mi: A4_SAMPLE.mi,
+      hourUnknown: false, lateZi: false, dst: false, regionMin: 0
+    };
+    const result = computeSaju(input);
+    const meta = {
+      name: A4_SAMPLE.name, gender: A4_SAMPLE.gender, hourUnknown: false, ziRule: 'normal',
+      region: 0, regionLabel: '', situation: { job: '', marital: '' }, sample: true
+    };
+    let lunarInfo = null;
+    try {
+      if (typeof solarToLunar === 'function') lunarInfo = solarToLunar(A4_SAMPLE.y, A4_SAMPLE.m, A4_SAMPLE.d);
+    } catch (e){ lunarInfo = null; }
+    state.last = { input: input, result: result, name: A4_SAMPLE.name, meta: meta, lunarInfo: lunarInfo };
+    state.analysis = analyse(result, meta);
+    html = buildA4Report();
+  } finally {
+    state.last = keep.last;
+    state.analysis = keep.analysis;
+  }
+  /* 1쪽 본문 머리에 샘플 표기를 넣어 인쇄·PDF에도 남게 한다 */
+  html = html.replace(/· 상담·문의/g, '· <b style="color:#A63428">예시 샘플 · 가상 인물 홍길동</b> · 상담·문의');
+  return html;
+}
+
+function openA4SampleReport(){
+  const doc = document.getElementById('a4Doc');
+  const root = document.getElementById('a4PrintRoot');
+  if (!doc || !root) return;
+  doc.innerHTML = a4SampleHTML();
+  root.classList.add('open', 'sample');
+  ['a4SampleNote', 'a4SampleCta', 'a4SampleTag'].forEach(function(id){
+    const el = document.getElementById(id);
+    if (el) el.hidden = false;
+  });
+  const t = document.getElementById('a4Title');
+  if (t) t.textContent = '심층 사주 분석 리포트 — 예시 샘플 (16쪽) · 홍길동';
+  root.scrollTop = 0;
+  document.body.style.overflow = 'hidden';
+  state.a4open = true;
+  state.a4sample = true;
+  if (typeof mysToast === 'function'){
+    mysToast('가상 인물 홍길동으로 실제 16쪽 리포트를 그대로 만들었습니다. 본인 사주는 신청하면 이대로 나옵니다.');
+  }
+}
+
+function a4SampleToPay(){
+  closeA4Report();
+  if (typeof openPay === 'function') openPay('심층 사주 분석 리포트', 19000, 'report');
+  else if (typeof openAuth === 'function') openAuth('intro');
 }
 function printA4Report(){
   const root = document.getElementById('a4PrintRoot');
@@ -7526,15 +7724,30 @@ document.addEventListener('keydown', e => {
     kbs22: { name: 'KBS 2라디오(해피FM)', code: 22 },
     kbs23: { name: 'KBS 3라디오', code: 23 }
   };
+  const MUSIC_CH_KEY = 'mys_music_ch_v1';
+  const MUSIC_CH_LABEL = {
+    piano: '피아노 연주',
+    kbs24: 'KBS 1FM', kbs25: 'KBS 2FM',
+    kbs21: 'KBS 1라디오', kbs22: 'KBS 2라디오', kbs23: 'KBS 3라디오'
+  };
 
   function initRadio(){
-    const btn = document.getElementById('btMusic');
+    const box = document.getElementById('btMusicBox');
     const pop = document.getElementById('mysRadioPop');
-    if (!btn || !pop) return;
-    const label = btn.querySelector('.bt-mtx');
+    if (!box || !pop) return;
+    const stateBtn = document.getElementById('btMusicState');
+    const stateTx = document.getElementById('btMusicStateTx');
+    const playBtn = document.getElementById('btMusicPlay');
+    const stopBtnTop = document.getElementById('btMusicStop');
+    const popState = document.getElementById('mysRadioState');
+    const popStateTx = document.getElementById('mysRadioStateTx');
+    const popPlay = document.getElementById('mysRadioPlay');
     const status = document.getElementById('mysRadioStatus');
     const stopBtn = document.getElementById('mysRadioStop');
     const chips = Array.prototype.slice.call(pop.querySelectorAll('[data-mysst]'));
+    let lastCh = 'piano';
+    try { lastCh = localStorage.getItem(MUSIC_CH_KEY) || 'piano'; } catch (e){}
+    if (!MUSIC_CH_LABEL[lastCh]) lastCh = 'piano';
 
     /* --- 피아노(앰비언트) --- */
     let ctx = null, master = null, drone = [], timer = null, playing = false, step = 0;
@@ -7658,7 +7871,7 @@ document.addEventListener('keydown', e => {
       mode = 'radio';
       setChip(key);
       setStatus(ch.name + ' 연결 중…');
-      markOn(true, true);
+      paintState(true, key);
       let url = '';
       try { url = await kbsStreamUrl(ch.code); } catch (e){ url = ''; }
       if (!url){
@@ -7698,49 +7911,75 @@ document.addEventListener('keydown', e => {
       setChip('piano');
       startPiano();
       setStatus('🎹 잔잔한 피아노 연주 재생 중');
-      markOn(true, false);
+      paintState(true, 'piano');
     }
     function stopAll(){
       stopPiano();
       try { if (hls){ hls.destroy(); hls = null; } } catch (e){ hls = null; }
       try { audio.pause(); audio.removeAttribute('src'); audio.load(); } catch (e){}
       mode = '';
-      markOn(false, false);
+      paintState(false, lastCh);
       setChip('');
     }
     function stop(){
       stopAll();
-      setStatus('정지됨 · 채널을 고르면 바로 재생됩니다');
+      setStatus('정지됨 · ▶ 재생을 누르면 바로 다시 켜집니다');
     }
     function setStatus(t){ if (status) status.textContent = t; }
     function setChip(key){
       chips.forEach(c => c.classList.toggle('on', !!key && c.getAttribute('data-mysst') === key));
     }
-    function markOn(on, live){
-      btn.classList.toggle('on', on);
-      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      if (label) label.textContent = on ? (live ? '방송중' : '연주중') : '라디오';
-      btn.title = on ? '라디오·음악 정지' : '라디오·음악 듣기 (KBS 라디오 · 잔잔한 피아노)';
+    /* 상태 배지 · 버튼 색을 한 번에 맞춘다 (정지됨 / 채널명 재생 중) */
+    function paintState(on, key){
+      const nm = MUSIC_CH_LABEL[key] || '';
+      if (stateBtn){
+        stateBtn.classList.toggle('playing', on);
+        stateBtn.title = on ? (nm + ' 재생 중 · 눌러서 채널 바꾸기') : '지금 정지됨 · 눌러서 채널 고르기';
+      }
+      if (stateTx) stateTx.textContent = on ? (nm || '재생 중') : '정지됨';
+      if (popState) popState.classList.toggle('on', on);
+      if (popStateTx) popStateTx.textContent = on ? (nm || '재생 중') : '정지됨';
+      if (playBtn){
+        playBtn.classList.toggle('is-on', on);
+        playBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+      if (stopBtnTop) stopBtnTop.classList.toggle('is-on', false);
     }
     function togglePop(force){
       const open = force != null ? force : pop.hidden;
       pop.hidden = !open;
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (open) btn.classList.add('on'); else if (!mode) btn.classList.remove('on');
+      if (stateBtn) stateBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    /* 한 번 고른 채널을 기억해 두고 ▶ 재생으로 바로 켜고 ⏹️ 정지로 바로 끈다 */
+    function playSelected(){
+      if (mode) return;
+      if (lastCh === 'piano') playPiano(); else playRadio(lastCh);
+    }
+    function selectChannel(k){
+      if (!MUSIC_CH_LABEL[k]) return;
+      lastCh = k;
+      try { localStorage.setItem(MUSIC_CH_KEY, k); } catch (e){}
+      if (k === 'piano') playPiano(); else playRadio(k);
     }
 
-    btn.addEventListener('click', e => { e.preventDefault(); togglePop(); });
-    chips.forEach(c => c.addEventListener('click', () => {
-      const k = c.getAttribute('data-mysst');
-      if (k === 'piano') playPiano(); else playRadio(k);
-    }));
+    if (stateBtn) stateBtn.addEventListener('click', e => { e.preventDefault(); togglePop(); });
+    if (playBtn) playBtn.addEventListener('click', e => {
+      e.preventDefault();
+      if (mode){ togglePop(true); setStatus('이미 재생 중입니다 · 다른 채널을 고르거나 ⏹️ 정지를 누르세요'); return; }
+      playSelected();
+    });
+    if (stopBtnTop) stopBtnTop.addEventListener('click', e => { e.preventDefault(); stop(); });
+    if (popPlay) popPlay.addEventListener('click', e => { e.preventDefault(); playSelected(); });
+    chips.forEach(c => c.addEventListener('click', () => selectChannel(c.getAttribute('data-mysst'))));
     if (stopBtn) stopBtn.addEventListener('click', stop);
     document.addEventListener('click', e => {
       if (pop.hidden) return;
-      if (pop.contains(e.target) || btn.contains(e.target)) return;
+      if (pop.contains(e.target) || box.contains(e.target)) return;
       togglePop(false);
     });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) togglePop(false); });
+    paintState(false, lastCh);
+    setStatus('정지됨 · ▶ 재생을 누르면 ' + (MUSIC_CH_LABEL[lastCh] || '라디오') + '가 켜집니다');
   }
 
   function boot(){
