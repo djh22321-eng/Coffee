@@ -1616,18 +1616,28 @@ function ohengSummary(r){
   const el = r.elements;
   const total = el.reduce((a,b) => a + b, 0);
   if (!total) return '';
+
   const order = [0,1,2,3,4].sort((a,b) => el[b] - el[a]);
   const strong = order[0];
-  const weak = order[4];
-  const missing = [];
-  el.forEach((n,i) => { if (n === 0) missing.push(`${EL_NAME[i]}(${EL_HAN[i]})`); });
+  const maxV = el[strong];
+  const minV = el[order[4]];
+  const names = i => `${EL_NAME[i]}(${EL_HAN[i]})`;
+  const idxs = [0,1,2,3,4];
+  const mins = idxs.filter(i => el[i] === minV);
+  const missing = idxs.filter(i => el[i] === 0);
 
-  let s = `<b>${EL_NAME[strong]}(${EL_HAN[strong]})</b>의 기운이 ${el[strong]}개로 가장 강하고, `;
-  s += `<b>${EL_NAME[weak]}(${EL_HAN[weak]})</b>의 기운이 ${el[weak]}개로 가장 약한 사주입니다. `;
-  if (missing.length){
-    s += `${missing.join(' · ')} 기운이 아예 없어, 그 기운을 보완해 주는 선택이 균형을 잡아 줍니다. `;
+  let s = '';
+  if (idxs.every(i => el[i] === maxV)){
+    s = `다섯 기운이 모두 ${maxV}개씩 고르게 자리한 사주입니다. `;
   } else {
-    s += `다섯 기운이 모두 있어 한쪽으로 치우치지 않는 편입니다. `;
+    s = `<b>${names(strong)}</b>의 기운이 ${maxV}개로 가장 강한 사주입니다. `;
+    if (missing.length){
+      s += `${missing.map(names).join(' · ')} 기운이 아예 없어, 그 기운을 보완해 주는 선택이 균형을 잡아 줍니다. `;
+    } else if (mins.length > 1){
+      s += `${mins.map(names).join(' · ')} 기운이 ${minV}개로 상대적으로 적은 편이라, ${EL_NAME[strong]} 기운을 살리면서 그 자리를 함께 채우면 균형이 잡힙니다. `;
+    } else {
+      s += `${names(mins[0])} 기운이 ${minV}개로 가장 약해, 이 기운을 보완하면 흐름이 한결 부드러워집니다. `;
+    }
   }
   s += `일간 ${STEM_KO[r.dS]}${EL_NAME[STEM_EL[r.dS]]}(${STEM_H[r.dS]})의 ${ILGAN_TRAIT[r.dS]}이 중심을 잡습니다.`;
   return s;
