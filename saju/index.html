@@ -8030,6 +8030,9 @@ function vxInit(){
   }
   vxSetBtn(false);
   vxSetState(VX.supported ? '마이크를 누르면 사주 선생님과 말로 상담합니다' : '이 브라우저는 음성 인식을 지원하지 않아 텍스트 상담으로 안내합니다');
+  if (typeof vrtSupported === 'function' && vrtSupported()){
+    vxSetState('마이크를 누르면 사주 선생님과 실시간으로 말로 상담합니다');
+  }
   if (!VX.supported) vxEl('voiceBtn').title = '음성 인식 미지원 — 텍스트로 상담해 주세요';
 }
 
@@ -8115,6 +8118,7 @@ function vxTakeTurn(text){
   }, 380);
 }
 
+/* 실시간(OpenAI Realtime) 우선, 안 되면 기존 음성 인식으로 */
 function vxStart(){
   if (!state.last){
     vxNotice('먼저 위쪽 <b>무료 사주풀이</b>에서 생년월일과 태어난 시간을 넣어 주세요. 원국이 세워지면 그 팔자를 직접 읽어 드립니다.');
@@ -8122,6 +8126,23 @@ function vxStart(){
     if (inp) inp.focus();
     return;
   }
+  if (VX.on) return;
+  if (typeof vrtSupported === 'function' && vrtSupported()){
+    vxSetState('실시간 음성 상담을 연결하고 있어요…', 'thinking');
+    vxSetBtn(true);
+    vrtStart().then(function (ok){
+      if (ok) return;
+      vxSetBtn(false);
+      if (!VX.supported){ vxFallback(); return; }
+      vxSetState('실시간 연결이 지연돼 기존 음성 인식으로 이어 갑니다.', 'notice');
+      vxLegacyStart();
+    });
+    return;
+  }
+  vxLegacyStart();
+}
+
+function vxLegacyStart(){
   if (!VX.supported){ vxFallback(); return; }
   if (VX.on) return;
   /* 이전 발화가 남아 있으면 끊고 새로 시작 */
@@ -8143,6 +8164,7 @@ function vxStart(){
 }
 
 function vxStop(sayBye){
+  if (typeof VRT !== 'undefined' && (VRT.on || VRT.connecting)) vrtStop();
   VX.on = false;
   VX.seq++;
   VX.listenSeq++;
@@ -8171,6 +8193,7 @@ function vxToggle(){
 
 /* 말 끊고 다시 듣기 */
 function vxBarge(){
+  if (typeof VRT !== 'undefined' && VRT.on){ vrtBarge(); return; }
   if (!VX.on) return;
   VX.seq++;
   VX.listenSeq++;
@@ -8210,6 +8233,482 @@ function vxFallback(msg){
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
   else run();
 })();
+
+/* 실시간 음성 상태·자가진단 (검증용) */
+if (typeof window !== 'undefined'){
+  window.MYSAJU_RT = {
+    get state(){ return (typeof VRT !== 'undefined') ? VRT : null; },
+    start: function (){ return (typeof vrtStart === 'function') ? vrtStart() : false; },
+    stop: function (){ if (typeof vrtStop === 'function') vrtStop(); },
+    selftest: function (q){ return (typeof vrtSelftest === 'function') ? vrtSelftest(q) : 'no'; },
+    context: function (){ return (typeof vrtContext === 'function') ? vrtContext() : ''; }
+  };
+}
+
+</script>
+<script>
+/* ══════════════════════════════════════════════════════════════════
+   명운사주 — OpenAI Realtime 실시간 음성 상담 (2026-12-09)
+   · Worker(llano-api)가 ek_ 임시 토큰만 발급합니다. OpenAI 키는 브라우저로 나가지 않습니다.
+   · 마이크 → OpenAI WebRTC → 자연스러운 한국어 목소리로 바로 대답.
+   · 원국(일간·오행·용신/기신·조후·대운·2026 총론·17대 요약)을 세션 지시문에 넣어
+     옆에서 사주 선생님이 직접 설명하듯 답합니다.
+   · 연결 실패 시 기존 SpeechRecognition/SpeechSynthesis 방식으로 자동 폴백.
+   ══════════════════════════════════════════════════════════════════ */
+const VRT = {
+  on: false, connecting: false, ready: false, pc: null, dc: null, mic: null, audio: null,
+  token: '', model: 'gpt-realtime-mini', voice: '', sessionId: '',
+  asstEl: null, asstText: '', turns: 0, timer: null, startedAt: 0,
+  limits: { maxSeconds: 150, maxTurns: 3, trial: true }, trialEnded: false, lastError: '', micOk: true,
+  test: null
+};
+
+/* ICE 후보 수집이 끝난 뒤 SDP 를 넘겨야 연결이 됩니다(비-trickle). */
+function vrtWaitIce(pc, ms){
+  return new Promise(function (resolve){
+    let done = false;
+    const fin = function (){ if (done) return; done = true; try { pc.removeEventListener('icegatheringstatechange', chk); } catch (e){} resolve(); };
+    const chk = function (){ if (pc.iceGatheringState === 'complete') fin(); };
+    try { pc.addEventListener('icegatheringstatechange', chk); } catch (e){}
+    setTimeout(fin, ms || 2500);
+  });
+}
+
+function vrtSupported(){
+  return !!(window.RTCPeerConnection && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+}
+function vrtPlan(){
+  try {
+    if (typeof memberIsAdmin === 'function' && memberIsAdmin()) return 'admin';
+    if (typeof MEMBER !== 'undefined' && MEMBER.user && MEMBER.user.plan === 'member') return 'member';
+  } catch (e){}
+  return 'guest';
+}
+function vrtName(){
+  const nm = (state && state.last && state.last.name) || '';
+  return (nm && nm !== '고객') ? nm : '';
+}
+function vrtStrip(html){
+  return String(html == null ? '' : html)
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/\s+/g, ' ').trim();
+}
+function vrtCut(s, n){ const x = String(s == null ? '' : s); return x.length > n ? x.slice(0, n) + '…' : x; }
+
+/* 현재 계산된 원국·17대 요약을 한 덩어리 글로 만듭니다. */
+function vrtContext(){
+  const last = state && state.last;
+  if (!last) return '';
+  let a = state.analysis;
+  try { if (!a && typeof analyse === 'function') a = analyse(last.result, last.meta); } catch (e){ a = null; }
+  if (!a) return '';
+  const r = a.r, wg = a.wg || {};
+  const out = [];
+  const nm = last.name && last.name !== '고객' ? last.name : '고객';
+  out.push('의뢰인: ' + nm + ' / ' + (a.gender || (last.meta && last.meta.gender) || '') +
+    (last.input && last.input.birth ? ' / ' + last.input.birth + (last.input.time ? ' ' + last.input.time : '') : ''));
+  try {
+    const pil = [0, 1, 2, 3].map(function (i){
+      const s = r.stems[i], b = r.branches[i];
+      if (s == null && b == null) return '';
+      return (s != null ? STEM_KO[s] : '') + (b != null ? BRANCH_KO[b] : '');
+    }).filter(Boolean);
+    out.push('원국(년·월·일·시): ' + pil.join(' '));
+    out.push('일간: ' + STEM_KO[r.dS] + '(' + EL_NAME[a.de] + ') · ' + a.level +
+      ' (받치는 힘 ' + Math.round(a.strength * 100) + '퍼센트)');
+    out.push('오행 분포: ' + r.elements.map(function (n, i){ return EL_NAME[i] + ' ' + n; }).join(', ') +
+      ' / 가장 강한 기운 ' + EL_NAME[a.strongEl] + ', 약한 기운 ' + EL_NAME[a.weakEl]);
+    out.push('용신: ' + EL_NAME[a.yong] + (a.yong2 != null ? ' · 희신 ' + EL_NAME[a.yong2] : '') +
+      ' / 기신: ' + EL_NAME[a.avoid]);
+  } catch (e){}
+  try {
+    if (wg.gyeok && wg.gyeok.name) out.push('격국: ' + wg.gyeok.name + (wg.gyeok.desc ? ' — ' + vrtStrip(wg.gyeok.desc) : ''));
+    if (wg.joohu) out.push('조후: ' + (wg.joohu.label || '') + ' / ' + (wg.joohu.season || '') +
+      ' / 필요한 기운 ' + EL_NAME[wg.joohu.primary]);
+    if (wg.daeun && wg.daeun.current) out.push('현재 대운: ' + wg.daeun.current.name + ' (' + wg.daeun.current.godStem + ')');
+  } catch (e){}
+  try {
+    if (typeof c17PlainYear === 'function'){
+      const py = c17PlainYear(a, 2026);
+      out.push('2026년 총론: ' + py.oneLine + ' ' + py.money + ' ' + py.work + ' ' + py.people + ' 피할 것: ' + py.avoid);
+    }
+  } catch (e){}
+  try {
+    if (typeof c17Build === 'function'){
+      const b = c17Build(a);
+      const items = b && (b.items || (Array.isArray(b) ? b : null));
+      if (items && items.length){
+        out.push('17대 핵심 요약:');
+        items.forEach(function (it){
+          out.push(it.n + '. ' + it.title + ' — ' + vrtStrip(it.one));
+        });
+      }
+    }
+  } catch (e){}
+  return out.join('\n').slice(0, 6000);
+}
+
+function vrtSend(obj){
+  try {
+    if (VRT.dc && VRT.dc.readyState === 'open') { VRT.dc.send(JSON.stringify(obj)); return true; }
+  } catch (e){}
+  return false;
+}
+
+function vrtNewAiBubble(){
+  if (typeof addMsg !== 'function') return null;
+  addMsg('ai', '<span class="vx-caret">▍</span>');
+  const rows = document.querySelectorAll('#chatBody .row.ai');
+  const last = rows[rows.length - 1];
+  return last ? last.querySelector('.bubble.ai') : null;
+}
+
+function vrtPaint(done){
+  if (!VRT.asstEl) return;
+  VRT.asstEl.innerHTML = String(VRT.asstText || '').replace(/[&<>]/g, function (c){
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c];
+  }) + (done ? '' : '<span class="vx-caret">▍</span>');
+  const body = document.getElementById('chatBody');
+  if (body) body.scrollTop = body.scrollHeight;
+}
+
+async function vrtStart(){
+  if (VRT.on) return true;
+  if (VRT.connecting) return false;
+  if (!vrtSupported()) { VRT.lastError = 'no-webrtc'; return false; }
+  if (typeof state !== 'undefined' && !state.last) {
+    vxNotice('먼저 위쪽 <b>무료 사주풀이</b>에서 생년월일과 태어난 시간을 넣어 주세요. 원국이 세워지면 그 팔자를 직접 읽어 드립니다.');
+    return false;
+  }
+  VRT.connecting = true;
+  VRT.trialEnded = false;
+  VRT.lastError = '';
+  vxSetBtn(true);
+  vxSetState('실시간 음성 상담을 연결하고 있어요…', 'thinking');
+  vxCut(false);
+  let micOk = true;
+  try {
+    const res = await fetch(vxApiBase() + '/ai/realtime-session', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      cache: 'no-store',
+      body: JSON.stringify({ site: 'saju', plan: vrtPlan(), name: vrtName(), contextText: vrtContext() })
+    });
+    const j = await res.json().catch(function (){ return {}; });
+    if (!j.ok || !j.clientSecret || !j.clientSecret.value) throw new Error(j.error || 'session');
+    VRT.token = j.clientSecret.value;
+    VRT.model = j.model || VRT.model;
+    VRT.voice = j.voice || '';
+    VRT.sessionId = j.sessionId || '';
+    if (j.limits) VRT.limits = j.limits;
+
+    VRT.audio = document.createElement('audio');
+    VRT.audio.id = 'vrtAudio';
+    VRT.audio.autoplay = true;
+    VRT.audio.setAttribute('playsinline', '');
+    VRT.audio.style.display = 'none';
+    document.body.appendChild(VRT.audio);
+
+    VRT.pc = new window.RTCPeerConnection({
+      iceServers: [
+        { urls: 'stun:stun.l.google.com:19302' },
+        { urls: 'stun:stun1.l.google.com:19302' },
+        { urls: 'stun:stun.cloudflare.com:3478' }
+      ]
+    });
+    VRT.pc.ontrack = function (ev){
+      try {
+        VRT.audio.srcObject = ev.streams[0];
+        const p = VRT.audio.play();
+        if (p && p.catch) p.catch(function (){});
+      } catch (e){}
+    };
+    VRT.pc.onconnectionstatechange = function (){
+      const s = VRT.pc && VRT.pc.connectionState;
+      if ((s === 'failed' || s === 'disconnected') && VRT.on) vrtFail('음성 연결이 끊어졌어요. 마이크를 다시 눌러 주세요.');
+    };
+
+    try {
+      VRT.mic = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+      });
+      VRT.mic.getAudioTracks().forEach(function (t){
+        try { t.contentHint = 'speech'; } catch (e){}
+        VRT.pc.addTrack(t, VRT.mic);
+      });
+    } catch (e) {
+      micOk = false;
+      VRT.lastError = 'mic:' + String((e && e.name) || e);
+    }
+    VRT.micOk = micOk;
+    try {
+      if (!VRT.pc.getTransceivers().length) VRT.pc.addTransceiver('audio', { direction: 'sendrecv' });
+    } catch (e){}
+
+    VRT.dc = VRT.pc.createDataChannel('oai-events');
+    VRT.dc.addEventListener('message', function (e){
+      let ev = null;
+      try { ev = JSON.parse(e.data); } catch (err){ return; }
+      vrtEvent(ev);
+    });
+    VRT.dc.addEventListener('open', function (){ vrtOpened(micOk); });
+    VRT.dc.addEventListener('close', function (){ if (VRT.on) vrtFail('음성 세션이 닫혔어요. 마이크를 다시 눌러 주세요.'); });
+
+    const offer = await VRT.pc.createOffer();
+    await VRT.pc.setLocalDescription(offer);
+    await vrtWaitIce(VRT.pc, 2500);
+    const offerSdp = (VRT.pc.localDescription && VRT.pc.localDescription.sdp) || offer.sdp;
+    let sdpRes = null;
+    try {
+      sdpRes = await fetch('https://api.openai.com/v1/realtime/calls', {
+        method: 'POST', body: offerSdp,
+        headers: { Authorization: 'Bearer ' + VRT.token, 'Content-Type': 'application/sdp' }
+      });
+    } catch (e){ sdpRes = null; }
+    if (!sdpRes || !sdpRes.ok) {
+      sdpRes = await fetch(vxApiBase() + '/ai/realtime-sdp', {
+        method: 'POST', body: offerSdp,
+        headers: { 'Content-Type': 'application/sdp', 'X-RT-Token': VRT.token }
+      });
+    }
+    if (!sdpRes || !sdpRes.ok) throw new Error('sdp-' + (sdpRes ? sdpRes.status : 'net'));
+    await VRT.pc.setRemoteDescription({ type: 'answer', sdp: await sdpRes.text() });
+    VRT.on = true;
+    return true;
+  } catch (e) {
+    VRT.lastError = VRT.lastError || String((e && e.message) || e);
+    vrtTeardown();
+    vxSetBtn(false);
+    return false;
+  } finally {
+    VRT.connecting = false;
+  }
+}
+
+function vxApiBase(){
+  try {
+    const v = (window.LLANO_API_BASE || (window.localStorage && localStorage.getItem('llanoApiBase')) || '').toString().trim();
+    return (v || 'https://llano-api.djh22321.workers.dev').replace(/\/+$/, '');
+  } catch (e){ return 'https://llano-api.djh22321.workers.dev'; }
+}
+
+function vrtOpened(micOk){
+  VRT.ready = true;
+  vxSetBtn(true);
+  vxCut(!!micOk);
+  if (!micOk) {
+    if (typeof addMsg === 'function') addMsg('ai', '<p class="vx-lead">마이크가 막혀 있어요. 아래 대화창에 글로 물어보시면 같은 목소리로 답해 드립니다.</p>');
+  }
+  vxSetState('실시간 연결됐어요. 편하게 말씀하세요.', 'listening');
+  vrtGreet();
+  if (VRT.limits && VRT.limits.maxSeconds) {
+    clearTimeout(VRT.timer);
+    VRT.startedAt = Date.now();
+    VRT.timer = setTimeout(vrtTrialEnd, VRT.limits.maxSeconds * 1000);
+  }
+}
+
+function vrtGreet(){
+  vrtSend({
+    type: 'response.create',
+    response: {
+      output_modalities: ['audio'],
+      instructions: '통화가 연결되었습니다. 사주 선생님으로서 인사말을 따뜻하게 한두 문장 건네고, 가장 궁금한 것이 무엇인지 부드럽게 물어보세요. 같은 말을 반복하지 마세요.'
+    }
+  });
+}
+
+function vrtEvent(ev){
+  const t = ev && ev.type;
+  if (!t) return;
+  if (VRT.test) vrtTestLog(ev);
+  if (t === 'error') {
+    const err = ev.error || {};
+    const m = String(err.message || err.code || '');
+    VRT.lastError = m;
+    return;
+  }
+  if (t === 'input_audio_buffer.speech_started') {
+    if (VRT.audio) { try { VRT.audio.muted = true; } catch (e){} }
+    vxSetState('듣고 있어요. 편하게 말씀하세요.', 'listening');
+    return;
+  }
+  if (t === 'input_audio_buffer.speech_stopped') {
+    vxSetState('생각하고 있어요…', 'thinking');
+    return;
+  }
+  if (t === 'conversation.item.input_audio_transcription.completed') {
+    const txt = String(ev.transcript || '').trim();
+    if (txt && typeof addMsg === 'function') addMsg('user', txt.replace(/</g, '&lt;'), (typeof nowStamp === 'function' ? nowStamp() : ''));
+    return;
+  }
+  if (t === 'response.created') {
+    if (VRT.audio) { try { VRT.audio.muted = false; const p = VRT.audio.play(); if (p && p.catch) p.catch(function (){}); } catch (e){} }
+    VRT.asstText = '';
+    VRT.asstEl = vrtNewAiBubble();
+    vxSetState('제가 말씀드리고 있어요. 말 끊고 질문을 누르면 바로 멈춥니다.', 'thinking');
+    vxCut(true);
+    return;
+  }
+  if (t === 'response.output_audio_transcript.delta' || t === 'response.audio_transcript.delta') {
+    VRT.asstText += String(ev.delta || '');
+    vrtPaint(false);
+    return;
+  }
+  if (t === 'response.output_audio_transcript.done' || t === 'response.audio_transcript.done') {
+    if (ev.transcript) VRT.asstText = String(ev.transcript);
+    vrtPaint(true);
+    return;
+  }
+  if (t === 'response.done') {
+    vrtDone(ev);
+  }
+}
+
+function vrtDone(ev){
+  const r = (ev && ev.response) || {};
+  const status = r.status || '';
+  if (VRT.asstEl && !VRT.asstText) {
+    try {
+      const row = VRT.asstEl.closest ? VRT.asstEl.closest('.row') : null;
+      if (row && row.parentNode) row.parentNode.removeChild(row);
+    } catch (e){}
+  }
+  VRT.asstEl = null;
+  if (status === 'completed') VRT.turns += 1;
+  vxCut(false);
+  if (VRT.limits && VRT.limits.trial && VRT.limits.maxTurns && VRT.turns >= VRT.limits.maxTurns) { vrtTrialEnd(); return; }
+  if (VRT.on) vxSetState('듣고 있어요. 편하게 말씀하세요.', 'listening');
+}
+
+function vrtTrialEnd(){
+  if (VRT.trialEnded) return;
+  VRT.trialEnded = true;
+  vrtStop();
+  vxSetBtn(false);
+  vxSetState('무료 맛보기가 끝났어요. 정회원으로 이어서 상담하실 수 있습니다.', 'notice');
+  if (typeof addMsg === 'function') {
+    addMsg('ai',
+      '<p class="vx-lead">무료 맛보기는 여기까지예요. 이어서 사주 선생님과 계속 이야기하시려면 정회원으로 열어 드릴게요.</p>' +
+      '<p>정회원은 <b>월 9,900원</b>이고, 24시간 AI 상담과 함께 심층 사주 리포트(A4 PDF 19,000원)도 이어서 볼 수 있습니다. 화면의 <b>정회원</b> 버튼에서 바로 신청하시면 입금 확인 후 열립니다.</p>');
+  }
+}
+
+function vrtAskText(q){
+  const t = String(q || '').trim();
+  if (!t) return false;
+  const okItem = vrtSend({
+    type: 'conversation.item.create',
+    item: { type: 'message', role: 'user', content: [{ type: 'input_text', text: t }] }
+  });
+  return okItem && vrtSend({ type: 'response.create', response: { output_modalities: ['audio'] } });
+}
+
+function vrtBarge(){
+  vrtSend({ type: 'response.cancel' });
+  if (VRT.audio) { try { VRT.audio.muted = true; } catch (e){} }
+  vxCut(false);
+  vxSetState('말씀하세요.', 'listening');
+}
+
+function vrtStop(){
+  clearTimeout(VRT.timer);
+  VRT.timer = null;
+  try { if (VRT.on) vrtSend({ type: 'response.cancel' }); } catch (e){}
+  vrtTeardown();
+  VRT.on = false;
+}
+
+function vrtTeardown(){
+  try { if (VRT.dc) VRT.dc.close(); } catch (e){}
+  try { if (VRT.pc) VRT.pc.close(); } catch (e){}
+  try { if (VRT.mic) VRT.mic.getTracks().forEach(function (t){ t.stop(); }); } catch (e){}
+  try {
+    if (VRT.audio) {
+      VRT.audio.pause();
+      VRT.audio.srcObject = null;
+      if (VRT.audio.parentNode) VRT.audio.parentNode.removeChild(VRT.audio);
+    }
+  } catch (e){}
+  VRT.dc = null; VRT.pc = null; VRT.mic = null; VRT.audio = null;
+  VRT.ready = false;
+}
+
+function vrtFail(msg){
+  const why = VRT.lastError || '';
+  vrtStop();
+  vxSetBtn(false);
+  vxCut(false);
+  vxSetState(msg || '음성 연결에 실패했어요. 글로 질문해 주세요.', 'notice');
+  if (why && typeof addMsg === 'function') addMsg('ai', '<p class="vx-lead">실시간 음성 연결 오류: ' + vrtCut(why, 80).replace(/</g, '&lt;') + '</p>');
+}
+
+/* 실시간 연결 자체를 확인하는 자가진단 — 마이크 없이 토큰→SDP→응답까지 봅니다. */
+function vrtSelftest(question){
+  const t = { started: Date.now(), events: {}, audioBytes: 0, transcript: '', errors: [], done: false };
+  window.__SAJU_RT_TEST = t;
+  (async function (){
+    try {
+      const res = await fetch(vxApiBase() + '/ai/realtime-session', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, cache: 'no-store',
+        body: JSON.stringify({ site: 'saju', plan: 'guest', name: vrtName(), contextText: vrtContext() })
+      });
+      const j = await res.json();
+      t.session = { ok: !!j.ok, model: j.model, voice: j.voice, err: j.error, valueLen: j.clientSecret ? j.clientSecret.value.length : 0, ctxLen: (vrtContext() || '').length };
+      if (!j.ok) { t.done = true; return; }
+      const pc = new window.RTCPeerConnection({
+        iceServers: [
+          { urls: 'stun:stun.l.google.com:19302' },
+          { urls: 'stun:stun1.l.google.com:19302' },
+          { urls: 'stun:stun.cloudflare.com:3478' }
+        ]
+      });
+      const dc = pc.createDataChannel('oai-events');
+      dc.onopen = function (){
+        t.dcOpen = true;
+        try {
+          dc.send(JSON.stringify({
+            type: 'conversation.item.create',
+            item: { type: 'message', role: 'user', content: [{ type: 'input_text', text: question || '한 문장으로 자기소개 해 주세요.' }] }
+          }));
+          dc.send(JSON.stringify({ type: 'response.create', response: { output_modalities: ['audio'] } }));
+        } catch (e){ t.errors.push('send:' + e.message); }
+      };
+      dc.onmessage = function (e){
+        let ev; try { ev = JSON.parse(e.data); } catch (err){ return; }
+        t.events[ev.type] = (t.events[ev.type] || 0) + 1;
+        if (ev.type === 'response.output_audio.delta' || ev.type === 'response.audio.delta') t.audioBytes += (ev.delta || '').length;
+        if (ev.type === 'response.output_audio_transcript.delta' || ev.type === 'response.audio_transcript.delta') t.transcript += (ev.delta || '');
+        if (ev.type === 'response.done') { t.done = true; t.status = (ev.response || {}).status; }
+        if (ev.type === 'error') t.errors.push(JSON.stringify(ev.error || {}).slice(0, 200));
+      };
+      pc.ontrack = function (ev){ t.track = !!ev.streams[0]; };
+      try { pc.addTransceiver('audio', { direction: 'recvonly' }); } catch (e){}
+      const offer = await pc.createOffer();
+      await pc.setLocalDescription(offer);
+      await vrtWaitIce(pc, 3000);
+      const osdp = (pc.localDescription && pc.localDescription.sdp) || offer.sdp;
+      t.offerCands = (osdp.match(/a=candidate:[^\r\n]+/g) || []).length;
+      const sr = await fetch('https://api.openai.com/v1/realtime/calls', {
+        method: 'POST', body: osdp, headers: { Authorization: 'Bearer ' + j.clientSecret.value, 'Content-Type': 'application/sdp' }
+      });
+      t.sdpStatus = sr.status;
+      if (!sr.ok) { t.sdpErr = (await sr.text()).slice(0, 300); t.done = true; return; }
+      await pc.setRemoteDescription({ type: 'answer', sdp: await sr.text() });
+      t.connected = true;
+      setTimeout(function (){ t.done = true; try { pc.close(); } catch (e){} }, 20000);
+    } catch (e) {
+      t.errors.push(String((e && e.message) || e));
+      t.done = true;
+    }
+  })();
+  return 'started';
+}
+function vrtTestLog(ev){
+  const t = VRT.test; if (!t) return;
+  t.events[ev.type] = (t.events[ev.type] || 0) + 1;
+}
 
 </script>
 <script>
