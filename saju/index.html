@@ -2067,6 +2067,10 @@
   .op-row.now{background:linear-gradient(90deg,#FFF4E2,#FFFBF2);}
   .op-row.now span{color:#8C5E1A;}
   .op-row.now b{font-size:calc(23px*var(--fs));color:#A63428;}
+  .op-note{margin:2px 0 6px;font-size:calc(12.5px*var(--fs));font-weight:700;color:#8C7B62;text-align:center;}
+  .op-lead b{font-weight:800;}
+  .op-lead .op-from{color:#9C8B72;}
+  .op-lead .op-to{color:#A63428;}
   .op-rate{display:inline-flex;align-items:center;height:23px;padding:0 8px;margin-left:2px;border-radius:999px;
     background:#FDE7E1;border:1px solid #F0C0B3;color:#A63428;font-size:calc(12.5px*var(--fs));font-weight:800;letter-spacing:0;vertical-align:1px;}
   .op-cta{width:100%;height:52px;font-size:calc(16.5px*var(--fs));font-weight:800;}
@@ -2471,8 +2475,8 @@
           <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.6 12.2 2.3 2.4 4.6-4.8"/></svg>사주, 운세, 궁합 등 다양한 질문</li>
           <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.6 12.2 2.3 2.4 4.6-4.8"/></svg>빠르고 정확한 AI 분석</li>
         </ul>
-        <div class="price" id="prChat"><em>월</em>9,900<small>원</small></div>
-        <button class="svc-btn" type="button" onclick="openPay('24시간 AI 채팅 상담 (월 9,900원)', 9900, 'chat')">구독하기</button>
+        <div class="price" id="prChat">9,900<small>원</small></div>
+        <button class="svc-btn" type="button" onclick="openPay('24시간 AI 채팅 상담 (9,900원)', 9900, 'chat')">신청하기</button>
       </article>
 
       <article class="svc-card">
@@ -2653,7 +2657,7 @@
             <div class="inner">
               <span class="lock-ico"><svg viewBox="0 0 24 24"><rect x="4.8" y="10" width="14.4" height="9.6" rx="2"/><path d="M8.2 10V7.7a3.8 3.8 0 0 1 7.6 0V10"/><path d="M12 13.8v2"/></svg></span>
               <h4>정회원 전용 심층 풀이</h4>
-              <p>6대 영역(성격·재물/사업·직업·애정/가정·건강·2026 세운) 심층 본문, 대운 10년·세운 교차 정밀 처방,<br />A4 사주풀이 분석 자료 PDF는 정회원 전용입니다.<br /><b id="prGate">AI 월 9,900원 · 단건 PDF 19,000원</b></p>
+              <p>6대 영역(성격·재물/사업·직업·애정/가정·건강·2026 세운) 심층 본문, 대운 10년·세운 교차 정밀 처방,<br />A4 사주풀이 분석 자료 PDF는 정회원 전용입니다.<br /><b id="prGate">AI 상담 9,900원 · 단건 PDF 19,000원</b></p>
               <button class="lock-btn" type="button" onclick="openAuth('intro')">
                 <svg viewBox="0 0 24 24"><rect x="4.8" y="10" width="14.4" height="9.6" rx="2"/><path d="M8.2 10V7.7a3.8 3.8 0 0 1 7.6 0V10"/></svg>
                 정회원 안내 · 신청
@@ -2751,7 +2755,7 @@
           <h3>상품 및 이용료 <span>VAT 포함</span></h3>
           <table class="fees">
             <tr><td>기본 사주풀이 (원국·오행·6가지 해석)</td><td>기본 제공</td></tr>
-            <tr><td>24시간 AI 채팅 상담 (월정액)</td><td id="prGuideAi">월 9,900원</td></tr>
+            <tr><td>24시간 AI 채팅 상담 (1회 신청)</td><td id="prGuideAi">9,900원</td></tr>
             <tr><td>심층 사주 분석 리포트 (PDF)</td><td id="prGuidePdf">19,000원</td></tr>
             <tr><td>1:1 전문가 전화 상담 (15분 / 40분 / 60분)</td><td id="prGuideCall">15,000원 / 35,000원 / 50,000원</td></tr>
           </table>
@@ -2969,11 +2973,11 @@
           <li class="lock"><b>A4 사주풀이 분석 자료</b> — 인쇄·PDF 저장 (전용 서식 17쪽)</li>
         </ul>
         <div class="intro-price">
-          <div class="ip-card"><span>24시간 AI 상담 · 정회원</span><b id="ipAi">월 9,900원</b><small>웹 심층 풀이 전체 + AI 상담</small></div>
+          <div class="ip-card"><span>24시간 AI 상담 · 정회원</span><b id="ipAi">9,900원</b><small>웹 심층 풀이 전체 + AI 상담</small></div>
           <div class="ip-card"><span>단건 분석 자료</span><b id="ipPdf">19,000원</b><small>A4 사주풀이 PDF 1부</small></div>
         </div>
         <div class="modal-actions">
-          <button class="m-btn" type="button" id="btnAi" onclick="memberRequest('ai')">AI 상담 신청 (월 9,900원)</button>
+          <button class="m-btn" type="button" id="btnAi" onclick="memberRequest('ai')">AI 상담 신청 (9,900원)</button>
           <button class="m-btn primary" type="button" id="btnPdf" onclick="memberRequest('pdf')">PDF 자료 신청 (19,000원)</button>
         </div>
         <div class="m-note" style="margin-top:12px;">
@@ -2988,18 +2992,19 @@
 <div class="modal-bg" id="openPop" role="presentation">
   <div class="modal openpop" role="dialog" aria-modal="true" aria-labelledby="openPopTitle">
     <div class="op-top">
-      <span class="op-badge">🎉 오픈 기념 특별할인</span>
+      <span class="op-badge">🎉 첫 회원가입 특별할인</span>
       <button class="modal-close" type="button" onclick="closePop()" aria-label="닫기">×</button>
     </div>
     <div class="modal-body">
-      <h3 class="op-title" id="openPopTitle">특별할인가 <b>월 9,900원</b></h3>
-      <p class="op-lead">24시간 AI 음성·채팅 상담 + 웹 심층 풀이 전체</p>
+      <h3 class="op-title" id="openPopTitle">첫 회원가입 특별할인</h3>
+      <p class="op-lead"><b class="op-from">정가 19,000원</b> → <b class="op-to">특별할인가 9,900원</b><br />24시간 AI 음성·채팅 상담 + 웹 심층 풀이 전체</p>
       <div class="op-prices">
-        <div class="op-row"><span>정가 (24시간 AI 상담 · 정회원)</span><s>월 19,000원</s></div>
-        <div class="op-row now"><span>특별할인 <b class="op-rate">48%</b></span><b>월 9,900원</b></div>
-        <div class="op-row"><span>단건 A4 17쪽 PDF</span><b>19,000원</b></div>
+        <div class="op-row"><span>정가 (24시간 AI 상담 · 정회원)</span><s>19,000원</s></div>
+        <div class="op-row now"><span>특별할인 <b class="op-rate">48%</b></span><b>9,900원</b></div>
+        <div class="op-row"><span>A4 17쪽 심층 사주 분석 리포트</span><b>19,000원</b></div>
       </div>
-      <button class="m-btn primary op-cta" type="button" onclick="popGo()">지금 특별할인가로 신청하기</button>
+      <button class="m-btn primary op-cta" type="button" onclick="popGo()">첫 회원가입 특별할인 신청하기</button>
+      <p class="op-note">1회 신청 상품입니다 · 자동결제(정기결제) 없음</p>
       <div class="op-foot"><button class="op-skip" type="button" onclick="popSkipToday()">오늘 하루 보지 않기</button></div>
     </div>
   </div>
@@ -3132,7 +3137,7 @@
         <div class="adm-card">
           <div class="adm-card-head"><h4>상품 가격 (원)</h4><span class="adm-hint">저장하면 사이트 금액 표시·신청서에 바로 반영</span></div>
           <div class="adm-form">
-            <div class="field"><label for="stAi">AI 채팅 상담 (월)</label><input type="number" id="stAi" min="0" step="100" /></div>
+            <div class="field"><label for="stAi">AI 채팅 상담 (1회)</label><input type="number" id="stAi" min="0" step="100" /></div>
             <div class="field"><label for="stPdf">심층 리포트 PDF (단건)</label><input type="number" id="stPdf" min="0" step="100" /></div>
             <div class="field"><label for="stCall15">전화 상담 15분</label><input type="number" id="stCall15" min="0" step="100" /></div>
             <div class="field"><label for="stCall40">전화 상담 40분</label><input type="number" id="stCall40" min="0" step="100" /></div>
@@ -4339,7 +4344,7 @@ function memberRequest(kind){
   const nm = document.getElementById('payName');
   if (nm && !nm.value && MEMBER.user && MEMBER.user.name) nm.value = MEMBER.user.name;
   closeModal('authModal');
-  openPay(pdf ? '심층 사주 분석 리포트 (A4 PDF)' : '24시간 AI 채팅 상담 (월정액)',
+  openPay(pdf ? '심층 사주 분석 리포트 (A4 PDF)' : '24시간 AI 채팅 상담 (1회 신청)',
           pdf ? MYS_PRICE.pdf : MYS_PRICE.ai,
           pdf ? 'report' : 'chat');
 }
@@ -4357,7 +4362,7 @@ function memberLockHTML(opts){
       '<span class="mgate-ico" aria-hidden="true">🔒</span>' +
       '<h4>' + (o.title || '정회원 전용 심층 풀이') + '</h4>' +
       '<p>' + (o.desc || '기본 풀이에서는 만세력 원국 8자·십신·오행 분포·진태양시 보정·일주 핵심 요약까지 공개됩니다.<br />6대 영역(성격·재물/사업·직업·애정/가정·건강·2026 세운) 심층 본문과 대운·세운 정밀 처방, A4 분석 자료 PDF는 정회원 전용입니다.') + '</p>' +
-      '<div class="mgate-price"><b>AI 월 ' + Number(MYS_PRICE.ai || 0).toLocaleString('ko-KR') + '원</b><span>·</span><b>단건 PDF ' + Number(MYS_PRICE.pdf || 0).toLocaleString('ko-KR') + '원</b></div>' +
+      '<div class="mgate-price"><b>AI 상담 ' + Number(MYS_PRICE.ai || 0).toLocaleString('ko-KR') + '원</b><span>·</span><b>단건 PDF ' + Number(MYS_PRICE.pdf || 0).toLocaleString('ko-KR') + '원</b></div>' +
       '<div class="mgate-acts">' +
         '<button class="mgate-btn primary" type="button" onclick="openAuth(\'intro\')">정회원 안내 · 신청</button>' +
         '<button class="mgate-btn" type="button" onclick="openAuth(\'login\')">로그인</button>' +
@@ -6291,7 +6296,7 @@ function freeAnswerHTML(r, meta, topic){
    실제 링크(스마트스토어·카카오톡 채널 등)가 오면 아래 세 칸만 채우면 됩니다.
    값이 있으면 모달 대신 해당 링크가 새 창으로 열립니다. */
 const PAY_LINKS = {
-  chat:   '',   // 24시간 AI 채팅 상담 (월정액)
+  chat:   '',   // 24시간 AI 채팅 상담 (1회 신청)
   report: '',   // 심층 사주 분석 리포트 (PDF)
   call:   ''    // 1:1 전문가 전화 상담 예약
 };
@@ -6301,7 +6306,7 @@ const BOOK_MAIL = 'llanodiscovery@naver.com';
 
 /* 상품별 옵션 — 문의·표·카드와 같은 금액으로 맞춰 둔다. */
 const PAY_OPTIONS = {
-  chat:   [ { label:'24시간 AI 채팅 상담 (월정액)', price:9900 } ],
+  chat:   [ { label:'24시간 AI 채팅 상담 (1회 신청)', price:9900 } ],
   report: [ { label:'심층 사주 분석 리포트 (PDF)', price:19000 } ],
   call:   [
     { label:'15분 집중사주 상담', price:15000 },
@@ -6326,10 +6331,10 @@ function openPay(title, price, key){
   const opts = PAY_OPTIONS[key];
   const sel = $id('payOption');
   sel.innerHTML = opts.map((o, i) =>
-    `<option value="${i}">${o.label} — ${won(o.price)}${key === 'chat' ? ' / 월' : ''}</option>`).join('');
+    `<option value="${i}">${o.label} — ${won(o.price)}</option>`).join('');
   sel.selectedIndex = 0;
   $id('modalTitle').textContent = key === 'call' ? '1:1 전화 상담 예약'
-    : key === 'report' ? '심층 리포트 신청' : 'AI 상담 구독 신청';
+    : key === 'report' ? '심층 리포트 신청' : 'AI 상담 신청';
   syncPayOption();
   if (typeof memberShowPayAccount === 'function') memberShowPayAccount();
   if (typeof mysWhenInit === 'function') mysWhenInit();
@@ -6345,7 +6350,7 @@ function currentPayOption(){
 function syncPayOption(){
   const o = currentPayOption();
   $id('modalPrice').textContent = o.price
-    ? '선택 금액 : ' + won(o.price) + (payKey === 'chat' ? ' / 월' : '')
+    ? '선택 금액 : ' + won(o.price) + ''
     : '';
 }
 function openLogin(){
@@ -6393,7 +6398,7 @@ function bookingValid(){
 function bookingText(){
   const o = currentPayOption();
   const v = bookingFields();
-  const priceLine = won(o.price) + (payKey === 'chat' ? ' / 월' : '');
+  const priceLine = won(o.price) + '';
   const birthLine = (v.birth || '-') + (v.time ? ' ' + v.time : '');
   const focusLine = (typeof memberFocusValues === 'function') ? memberFocusValues() : '';
   const nowLine = (typeof memberTargetValues === 'function') ? (memberTargetValues().label || '') : '';
@@ -9820,7 +9825,7 @@ function a4Page10(d, docno, issued){
       <thead><tr><th>상품</th><th>내용</th><th style="width:27%">이용료</th></tr></thead>
       <tbody>
         <tr><td>기본 사주풀이</td><td>여덟 글자 · 기운의 이름 · 다섯 기운 분포 · 일주 요약</td><td>기본 제공</td></tr>
-        <tr><td>24시간 AI 상담 (정회원)</td><td>웹 심층 풀이 전체 + AI 상담</td><td>월 9,900원</td></tr>
+        <tr><td>24시간 AI 상담 (정회원)</td><td>웹 심층 풀이 전체 + AI 상담</td><td>9,900원</td></tr>
         <tr><td>A4 사주풀이 분석 자료</td><td>이 자료 1부 (인쇄·PDF)</td><td>19,000원</td></tr>
         <tr><td>1:1 전화 상담</td><td>15분 / 40분 / 60분(가족)</td><td>15,000 / 35,000 / 50,000원</td></tr>
       </tbody>
@@ -10373,7 +10378,7 @@ document.addEventListener('keydown', e => {
   window.popGo = function () {
     window.closePop();
     if (typeof openAuth === 'function') openAuth('intro');
-    else if (typeof openPay === 'function') openPay('24시간 AI 채팅 상담 (월 9,900원)', 9900, 'chat');
+    else if (typeof openPay === 'function') openPay('24시간 AI 채팅 상담 (9,900원)', 9900, 'chat');
   };
   window.popSkipToday = function () {
     try { localStorage.setItem(KEY, today()); } catch (e) {}
@@ -11389,7 +11394,7 @@ async function vrtStart(){
   if (vrtPlan() === 'guest' && vrtTrialLeft() <= 0){
     vxSetBtn(false);
     vxStatus('ended', '오늘 맛보기를 모두 쓰셨어요. 정회원으로 이어서 상담하실 수 있습니다.');
-    if (typeof addMsg === 'function') addMsg('ai', '<p class="vx-lead">오늘 음성 맛보기는 여기까지예요.</p><p>정회원(월 9,900원)이 되시면 24시간 음성 상담을 제한 없이 이어서 하실 수 있습니다. 화면의 <b>정회원 안내 · 신청</b>에서 신청하시면 입금 확인 후 바로 열립니다.</p>');
+    if (typeof addMsg === 'function') addMsg('ai', '<p class="vx-lead">오늘 음성 맛보기는 여기까지예요.</p><p>정회원(9,900원)이 되시면 24시간 음성 상담을 제한 없이 이어서 하실 수 있습니다. 화면의 <b>정회원 안내 · 신청</b>에서 신청하시면 입금 확인 후 바로 열립니다.</p>');
     return false;
   }
   VRT.connecting = true;
@@ -11542,7 +11547,7 @@ function vrtTrialEnd(){
   if (typeof addMsg === 'function') {
     addMsg('ai',
       '<p class="vx-lead">맛보기는 여기까지예요. 이어서 사주 선생님과 계속 이야기하시려면 정회원으로 열어 드릴게요.</p>' +
-      '<p>정회원은 <b>월 9,900원</b>이고, 24시간 AI 상담과 함께 심층 사주 리포트(A4 PDF 19,000원)도 이어서 볼 수 있습니다. 화면의 <b>정회원 안내 · 신청</b>에서 바로 신청하시면 입금 확인 후 열립니다.</p>');
+      '<p>정회원은 <b>9,900원</b>이고, 24시간 AI 상담과 함께 심층 사주 리포트(A4 PDF 19,000원)도 이어서 볼 수 있습니다. 화면의 <b>정회원 안내 · 신청</b>에서 바로 신청하시면 입금 확인 후 열립니다.</p>');
   }
 }
 
@@ -12082,7 +12087,7 @@ function adminRenderOrders(){
     return;
   }
   const body = rows.map(r => {
-    const priceLine = r.price ? `<span class="adm-sub">${admWon(r.price)}${r.kind === 'chat' ? ' / 월' : ''}</span>` : '';
+    const priceLine = r.price ? `<span class="adm-sub">${admWon(r.price)}</span>` : '';
     const birth = [r.birth, r.time].filter(Boolean).join(' ') || '-';
     const acts = r.src === 'server'
       ? `<div class="adm-acts">` +
@@ -12385,7 +12390,7 @@ function adminApplySettings(){
     MYS_PRICE.pdf = Number(s.pdf) || 0;
   }
   if (typeof PAY_OPTIONS === 'object'){
-    PAY_OPTIONS.chat = [{ label: '24시간 AI 채팅 상담 (월정액)', price: Number(s.ai) || 0 }];
+    PAY_OPTIONS.chat = [{ label: '24시간 AI 채팅 상담 (1회 신청)', price: Number(s.ai) || 0 }];
     PAY_OPTIONS.report = [{ label: '심층 사주 분석 리포트 (PDF)', price: Number(s.pdf) || 0 }];
     PAY_OPTIONS.call = [
       { label: '15분 집중사주 상담', price: Number(s.call15) || 0 },
@@ -12394,7 +12399,7 @@ function adminApplySettings(){
     ];
   }
   const setHTML = (id, html) => { const el = adm$(id); if (el) el.innerHTML = html; };
-  setHTML('prChat', '<em>월</em>' + admNum(s.ai) + '<small>원</small>');
+  setHTML('prChat', admNum(s.ai) + '<small>원</small>');
   setHTML('prReport', admNum(s.pdf) + '<small>원</small>');
   setHTML('prCall', admNum(s.call15) + '<small class="tilde">원~</small>');
   setHTML('prCall15', admNum(s.call15));
@@ -12404,9 +12409,9 @@ function adminApplySettings(){
   setHTML('prGuideAi', '월 ' + admWon(s.ai));
   setHTML('prGuidePdf', admWon(s.pdf));
   setHTML('prGuideCall', admWon(s.call15) + ' / ' + admWon(s.call40) + ' / ' + admWon(s.call60));
-  setHTML('ipAi', '월 ' + admWon(s.ai));
+  setHTML('ipAi', admWon(s.ai));
   setHTML('ipPdf', admWon(s.pdf));
-  const bAi = adm$('btnAi'); if (bAi) bAi.textContent = 'AI 상담 신청 (월 ' + admWon(s.ai) + ')';
+  const bAi = adm$('btnAi'); if (bAi) bAi.textContent = 'AI 상담 신청 (' + admWon(s.ai) + ')';
   const bPdf = adm$('btnPdf'); if (bPdf) bPdf.textContent = 'PDF 자료 신청 (' + admWon(s.pdf) + ')';
 
   const nb = adm$('noticeBar'), tx = adm$('noticeTx');
