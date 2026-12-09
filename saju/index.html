@@ -908,7 +908,7 @@
           <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.6 12.2 2.3 2.4 4.6-4.8"/></svg>빠르고 정확한 AI 분석</li>
         </ul>
         <div class="price"><em>월</em>9,900<small>원</small></div>
-        <button class="svc-btn" type="button" onclick="openPay('24시간 AI 채팅 상담 (월 9,900원)', 9900)">구독하기</button>
+        <button class="svc-btn" type="button" onclick="openPay('24시간 AI 채팅 상담 (월 9,900원)', 9900, 'chat')">구독하기</button>
       </article>
 
       <article class="svc-card">
@@ -922,7 +922,7 @@
           <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.6 12.2 2.3 2.4 4.6-4.8"/></svg>PDF 리포트로 평생 소장</li>
         </ul>
         <div class="price">19,900<small>원</small></div>
-        <button class="svc-btn" type="button" onclick="openPay('심층 사주 분석 리포트', 19900)">리포트 받기</button>
+        <button class="svc-btn" type="button" onclick="openPay('심층 사주 분석 리포트', 19900, 'report')">리포트 받기</button>
       </article>
 
       <article class="svc-card">
@@ -939,7 +939,7 @@
           <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.6 12.2 2.3 2.4 4.6-4.8"/></svg>예약제로 편리하게 상담</li>
         </ul>
         <div class="price">30,000<small class="tilde">원~</small></div>
-        <button class="svc-btn gold" type="button" onclick="openPay('1:1 전화 상담 예약 (30,000원~)', 30000)">상담 예약하기</button>
+        <button class="svc-btn gold" type="button" onclick="openPay('1:1 전화 상담 예약 (30,000원~)', 30000, 'call')">상담 예약하기</button>
       </article>
     </div>
   </div>
@@ -998,7 +998,7 @@
               <span class="lock-ico"><svg viewBox="0 0 24 24"><rect x="4.8" y="10" width="14.4" height="9.6" rx="2"/><path d="M8.2 10V7.7a3.8 3.8 0 0 1 7.6 0V10"/><path d="M12 13.8v2"/></svg></span>
               <h4>대운 10년 흐름까지 보려면 심층 리포트</h4>
               <p>위 6가지 해석은 무료입니다. 대운·세운 시기별 흐름, 십신 심층 분석, 배우자 궁합 리포트(PDF)는 프리미엄으로 제공합니다.</p>
-              <button class="lock-btn" type="button" onclick="openPay('심층 사주 분석 리포트', 19900)">
+              <button class="lock-btn" type="button" onclick="openPay('심층 사주 분석 리포트', 19900, 'report')">
                 <svg viewBox="0 0 24 24"><rect x="4.8" y="10" width="14.4" height="9.6" rx="2"/><path d="M8.2 10V7.7a3.8 3.8 0 0 1 7.6 0V10"/></svg>
                 프리미엄 리포트 전체 보기
               </button>
@@ -2583,7 +2583,18 @@ function tipHTML(text){
 /* =========================================================
    F. 모달 · 메뉴
    ========================================================= */
-function openPay(title, price){
+/* ===== 결제·예약 연결 지점 =====
+   실제 링크(스마트스토어·카카오톡 채널 등)가 오면 아래 세 칸만 채우면 됩니다.
+   값이 있으면 모달 대신 해당 링크가 새 창으로 열립니다. */
+const PAY_LINKS = {
+  chat:   '',   // 24시간 AI 채팅 상담 (월정액)
+  report: '',   // 심층 사주 분석 리포트 (PDF)
+  call:   ''    // 1:1 전화 상담 예약
+};
+
+function openPay(title, price, key){
+  const url = key ? PAY_LINKS[key] : '';
+  if (url){ window.open(url, '_blank', 'noopener'); return; }
   $id('modalTitle').textContent = title || '상품 신청';
   $id('modalPrice').textContent = price ? `결제 예정 금액 : ${Number(price).toLocaleString('ko-KR')}원` : '';
   $id('payModal').classList.add('open');
