@@ -754,9 +754,10 @@ img{display:block;max-width:100%}
   }
   function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
   function read(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  const PH_IMG = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600"><rect width="600" height="600" fill="#F2F6F9"/><g fill="none" stroke="#C3D0DC" stroke-width="10"><rect x="196" y="206" width="208" height="168" rx="16"/><circle cx="250" cy="256" r="18"/><path d="M206 350l66-70 52 54 38-34 32 50"/></g><text x="300" y="430" text-anchor="middle" font-family="sans-serif" font-size="24" fill="#93A5B6">이미지 준비중</text></svg>');
   function imgUrl(p) {
     const s = String((p && p.image) || '');
-    if (!s) return 'img/p1.jpg';
+    if (!s) return PH_IMG;
     if (/^https?:/i.test(s)) return s;
     if (s.charAt(0) === '/') return API + s;
     return s;
