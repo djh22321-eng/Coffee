@@ -209,6 +209,15 @@
   .birth-selects{display:grid;grid-template-columns:1.15fr .78fr .78fr;gap:10px;}
   .time-selects{display:grid;grid-template-columns:1.05fr .82fr .82fr;gap:10px;}
 
+  /* 출생 지역 · 현재 상황 */
+  .fr-extra{grid-column:1 / -1;display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:12px;}
+  .fr-extra .cell{min-width:0;}
+  .fr-extra label{display:block;font-size:12px;font-weight:600;color:var(--ink-3);margin-bottom:7px;}
+  .fr-extra select{height:42px;font-size:13.5px;}
+  .fr-extra .hintline{font-size:11px;color:#A3927A;margin-top:5px;line-height:1.5;}
+  .tz-note{display:inline-block;margin-left:6px;background:#F6E7C6;border:1px solid #EAD6AC;color:#8C5E1A;
+    border-radius:999px;padding:1px 8px;font-size:10.8px;font-weight:700;vertical-align:1px;}
+
   .cal-seg{display:inline-flex;border:1px solid #E4D7BF;border-radius:8px;overflow:hidden;height:22px;}
   .cal-seg button{background:#FFFAF0;border:none;padding:0 9px;font-size:11.5px;font-weight:700;color:#9C8B72;}
   .cal-seg button.on{background:var(--brown);color:#FFF3DC;}
@@ -231,8 +240,7 @@
   .adv-toggle{background:none;border:none;padding:0;font-size:12px;font-weight:600;color:#A3927A;display:inline-flex;align-items:center;gap:5px;}
   .adv-toggle:hover{color:var(--brown);}
   .adv-body{display:none;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px;}
-  .adv.open .adv-body{display:grid;}
-  .adv-body label{display:block;font-size:11.5px;font-weight:600;color:#9C8B72;margin-bottom:5px;}
+  .adv.open .adv-body{display:grid;}  .adv-body label{display:block;font-size:11.5px;font-weight:600;color:#9C8B72;margin-bottom:5px;}
   .adv-body select{height:40px;font-size:13px;}
 
   /* ---------- trust badges ---------- */
@@ -496,8 +504,96 @@
   .sinsal-badge.sb-good{background:#FBF2DC;border:1px solid #EBD6A8;color:#8C5E1A;}
   .sinsal-badge.sb-move{background:#EEF1F7;border:1px solid #D7DFEC;color:#4A5E7C;}
   .sinsal-badge.sb-love{background:#FBEEE9;border:1px solid #EFD6CC;color:#9E4B34;}
-  .sinsal-badge.sb-deep{background:#F2F0E9;border:1px solid #E1DDCF;color:#5E5744;}
-  .sinsal-badge.sb-empty{background:#F5F2EC;border:1px solid #E7E1D5;color:#8A8272;}
+  .sinsal-badge.sb-deep{background:#F2F0E9;border:1px solid #E1DDCF;color:#5E5744;}  .sinsal-badge.sb-empty{background:#F5F2EC;border:1px solid #E7E1D5;color:#8A8272;}
+  .sinsal-badge.sb-strong{background:#F7EFE2;border:1px solid #E4CFA8;color:#7A5227;}
+  .sinsal-badge.sb-sharp{background:#F3EEF5;border:1px solid #DDD1E4;color:#5E4A6B;}
+
+  /* ---------- 원국 8자 정밀 통변 ---------- */
+  .rep-h3 .wg-cnt{font-size:11px;font-weight:600;color:#A3927A;margin-left:6px;letter-spacing:0;}
+  .wg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:9px;}
+  .wg-cell{border:1px solid #EFE3CB;border-radius:11px;background:#FFFDF8;padding:10px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;}
+  .wg-cell.empty{opacity:.55;justify-content:center;}
+  .wg-pal{font-size:10.6px;font-weight:800;color:#8C5E1A;letter-spacing:-.01em;text-align:center;line-height:1.3;}
+  .wg-pal i{display:block;font-style:normal;font-size:9.6px;font-weight:600;color:#A99A85;margin-top:2px;}
+  .wg-glyph{font-size:21px;font-weight:700;line-height:1.15;color:#3A2E1C;}
+  .wg-glyph.br{color:#5E4A32;font-size:20px;margin-top:2px;}
+  .wg-god{font-size:11px;font-weight:700;color:#7A6448;}
+  .wg-god i{font-style:normal;font-size:9.6px;color:#A99A85;font-weight:600;}
+  .wg-stage{margin-top:3px;font-size:10.4px;font-weight:800;color:#8C5E1A;background:#F6E7C6;border:1px solid #EAD6AC;border-radius:999px;padding:1px 8px;}
+  .wg-none{font-size:11px;color:#A99A85;}
+  .wg-legend{font-size:10.8px;color:#A99A85;line-height:1.6;margin:0 0 12px;}
+
+  .stage-row{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:12px;}
+  .stage-cell{border:1px solid #EFE3CB;border-radius:10px;background:#FDF9F0;padding:9px 10px;}
+  .stage-cell .st-pal{display:block;font-size:10px;font-weight:700;color:#A3927A;}
+  .stage-cell b{font-size:13.5px;color:#3A2E1C;}
+  .stage-cell .st-han{font-size:10.5px;color:#A99A85;margin-left:4px;}
+  .stage-cell p{font-size:11px;color:#8C7B62;margin-top:3px;line-height:1.5;}
+
+  .pat-card{border:1px solid #EFE3CB;border-left:3px solid #C9A45C;border-radius:11px;background:#FFFDF8;padding:11px 13px;margin-bottom:9px;}
+  .pat-card.good{border-left-color:#2E6B4F;}
+  .pat-card.warn{border-left-color:#B3452F;}
+  .pat-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px;}
+  .pat-head b{font-size:13px;color:#3A2E1C;letter-spacing:-.02em;}
+  .pat-han{font-size:10.5px;color:#A3927A;font-weight:700;}
+  .pat-grade{font-size:9.8px;font-weight:800;color:#8C5E1A;background:#F6E7C6;border:1px solid #EAD6AC;border-radius:999px;padding:1px 7px;}
+  .pat-card.warn .pat-grade{color:#A63428;background:#FCEDE8;border-color:#F0CFC6;}
+  .pat-card.good .pat-grade{color:#2E6B4F;background:#EAF3E9;border-color:#CDE3CC;}
+  .pat-ev{font-size:10.2px;color:#A99A85;margin-left:auto;font-weight:600;}
+  .pat-card p{font-size:12.2px;line-height:1.72;color:#63553F;}
+  .pat-card p + p{margin-top:4px;}
+  .pat-card .pat-good b{color:#2E6B4F;}
+  .pat-card .pat-bad b{color:#A63428;}
+  .pat-card .pat-advice{font-size:11.8px;font-weight:700;color:#7A4C12;}
+
+  .rel-row{display:flex;gap:8px;border:1px solid #EFE3CB;border-radius:10px;background:#FFFDF8;padding:9px 11px;margin-bottom:7px;}
+  .rel-badge{flex:0 0 auto;align-self:flex-start;font-size:10px;font-weight:800;border-radius:999px;padding:2px 8px;border:1px solid #E7D9BC;background:#F8F0DF;color:#8C5E1A;}
+  .rel-row.harm .rel-badge{background:#EAF3E9;border-color:#CDE3CC;color:#2E6B4F;}
+  .rel-row.clash .rel-badge{background:#FCEDE8;border-color:#F0CFC6;color:#A63428;}
+  .rel-body{min-width:0;}
+  .rel-where{display:block;font-size:11.4px;font-weight:800;color:#5E4A32;margin-bottom:2px;}
+  .rel-where i{font-style:normal;font-weight:600;color:#A99A85;font-size:10.4px;margin-left:3px;}
+  .rel-body p{font-size:11.9px;line-height:1.7;color:#63553F;}
+
+  .sit-box{border:1px dashed #DCC79F;background:#FBF6EA;border-radius:11px;padding:11px 13px;margin:10px 0 4px;}
+  .sit-tag{display:inline-block;font-size:10.2px;font-weight:800;color:#8C5E1A;background:#F6E7C6;border:1px solid #EAD6AC;border-radius:999px;padding:1px 8px;margin-bottom:6px;}
+  .sit-box p{font-size:12.2px;line-height:1.75;color:#5E4A32;}
+  .sit-box p + p{margin-top:4px;}
+
+  .joohu-card{border-color:#E4CFA8;background:linear-gradient(180deg,#FFFCF4,#FDF7E8);}
+  .joohu-verdict{font-weight:700;color:#7A4C12;background:#F8F0DF;border-radius:8px;padding:8px 10px;border:1px solid #EDDFC2;}
+
+  .daeun-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #EFE3CB;border-radius:11px;background:#FFFDF8;}  .daeun-table{width:100%;border-collapse:collapse;font-size:11.4px;min-width:520px;}
+  .daeun-table th{background:#F8F0DF;color:#8C5E1A;font-size:10.6px;font-weight:800;padding:7px 4px;border-bottom:1px solid #EFE3CB;white-space:nowrap;}
+  .daeun-table td{padding:7px 4px;border-bottom:1px solid #F3EAD8;text-align:center;color:#5E4A32;}
+  .daeun-table tr.cur td{background:#FBF1DC;font-weight:800;color:#7A4C12;}
+  .daeun-table td i{font-style:normal;font-size:10px;color:#A3927A;}
+  .daeun-table .d-sub{font-size:10px;color:#A3927A;}
+  .role-chip{font-size:9.8px;font-weight:800;border-radius:999px;padding:1px 7px;border:1px solid #E7D9BC;background:#F8F0DF;color:#8C5E1A;}
+  .role-용신{background:#EAF3E9;border-color:#CDE3CC;color:#2E6B4F;}
+  .role-희신{background:#EEF1F7;border-color:#D7DFEC;color:#4A5E7C;}
+  .role-기신{background:#FCEDE8;border-color:#F0CFC6;color:#A63428;}
+  .role-구신{background:#F3EEF5;border-color:#DDD1E4;color:#5E4A6B;}
+
+  .daeun-list{border:1px solid #EFE3CB;border-radius:11px;background:#FFFDF8;overflow:hidden;}
+  .daeun-row{display:grid;grid-template-columns:52px 74px 1fr 1fr;align-items:center;gap:6px;
+    padding:8px 10px;border-bottom:1px solid #F3EAD8;font-size:11.4px;color:#5E4A32;}
+  .daeun-row:last-child{border-bottom:none;}
+  .daeun-row.cur{background:#FBF1DC;}
+  .daeun-row.cur .dr-no b{color:#7A4C12;}
+  .dr-no{display:flex;flex-direction:column;gap:3px;align-items:flex-start;}
+  .dr-no b{font-size:11px;color:#8C5E1A;}
+  .dr-ganji b{display:block;font-size:13px;color:#3A2E1C;letter-spacing:.02em;}
+  .dr-ganji span{font-size:10.2px;color:#A3927A;}
+  .dr-age b,.dr-god b{display:block;font-size:11.2px;font-weight:700;color:#5E4A32;}
+  .dr-age span,.dr-god span{font-size:10.2px;color:#A3927A;}
+  @media (max-width:480px){
+    .daeun-row{grid-template-columns:48px 1fr 1fr;grid-template-areas:"no ganji god" "no age age";row-gap:3px;}
+    .dr-no{grid-area:no;}
+    .dr-ganji{grid-area:ganji;}
+    .dr-age{grid-area:age;}
+    .dr-god{grid-area:god;text-align:right;}
+  }
   .sinsal-row .sb-where{font-size:11.4px;font-weight:700;color:#8C7B62;}
   .sinsal-row .sb-kind{font-size:10.8px;font-weight:600;color:#A99A85;margin-left:auto;}
   .sinsal-row p{font-size:12.2px;line-height:1.74;color:#63553F;}
@@ -750,7 +846,9 @@
     .badges li + li::before{left:6px;right:6px;top:0;bottom:auto;width:auto;height:1px;}
     .free-card{padding:20px 18px;}
     .free-form{grid-template-columns:1fr;gap:14px;}
-    .fr-name,.fr-gender,.fr-birth,.fr-time,.fr-btn{grid-column:1;}
+    .fr-name,.fr-gender,.fr-birth,.fr-time,.fr-extra,.fr-btn{grid-column:1;}
+    .fr-extra{grid-template-columns:1fr;gap:10px;}
+    .wg-grid,.stage-row{grid-template-columns:repeat(2,1fr);}
     .free-intro{flex-direction:row;align-items:center;justify-content:center;gap:10px;}
     .free-intro .ico{margin-bottom:0;}
     section{scroll-margin-top:72px;}
@@ -922,6 +1020,41 @@
           </div>
         </div>
 
+        <div class="fr fr-extra">
+          <div class="cell">
+            <label for="inRegion">출생 지역 (진태양시 보정)</label>
+            <select id="inRegion">
+              <option value="-32" selected>서울·경기 (-32분)</option>
+              <option value="-33">인천 (-33분)</option>
+              <option value="-29">대전·충청 (-29분)</option>
+              <option value="-26">대구·경북 (-26분)</option>
+              <option value="-24">부산·울산·경남 (-24분)</option>
+              <option value="-32">광주·전라 (-32분)</option>
+              <option value="-29">강원 (-29분)</option>
+              <option value="-34">제주 (-34분)</option>
+              <option value="0">보정 안 함 (표준시)</option>
+            </select>
+            <div class="hintline">한국 표준시(동경 135°)와 실제 태양시의 차이를 보정합니다. 시간 미상이면 적용하지 않습니다.</div>
+          </div>
+          <div class="cell">
+            <label for="inSituation">현재 상황 · 일</label>
+            <select id="inSituation">
+              <option value="" selected>전체 (일반)</option>
+              <option value="직장인">직장인</option>
+              <option value="사업·자영업">사업·자영업</option>
+              <option value="준비·전환기">준비·전환기</option>
+            </select>
+          </div>
+          <div class="cell">
+            <label for="inMarital">현재 상황 · 관계</label>
+            <select id="inMarital">
+              <option value="" selected>전체 (일반)</option>
+              <option value="미혼·연애중">미혼·연애중</option>
+              <option value="기혼">기혼</option>
+            </select>
+          </div>
+        </div>
+
         <div class="fr fr-btn">
           <div class="err" id="formErr" role="alert"></div>
           <button class="start-btn" type="submit" id="calcBtn">
@@ -1045,11 +1178,11 @@
 
           <div class="rep-tabs" role="tablist" aria-label="사주 해석 항목">
             <button class="rep-tab on" type="button" role="tab" aria-selected="true" data-pane="core"><span class="t-full">總運 · 원국</span><span class="t-short">총운</span></button>
-            <button class="rep-tab" type="button" role="tab" aria-selected="false" data-pane="money"><span class="t-full">💰 재물 · 사업</span><span class="t-short">💰 재물</span></button>
-            <button class="rep-tab" type="button" role="tab" aria-selected="false" data-pane="job"><span class="t-full">💼 직업 · 적성</span><span class="t-short">💼 직업</span></button>
-            <button class="rep-tab" type="button" role="tab" aria-selected="false" data-pane="love"><span class="t-full">💗 연애 · 궁합</span><span class="t-short">💗 연애</span></button>
-            <button class="rep-tab" type="button" role="tab" aria-selected="false" data-pane="year"><span class="t-full">📅 올해 · 이달</span><span class="t-short">📅 올해</span></button>
-            <button class="rep-tab" type="button" role="tab" aria-selected="false" data-pane="care"><span class="t-full">🌿 오행 보완</span><span class="t-short">🌿 보완</span></button>
+            <button class="rep-tab" type="button" role="tab" aria-selected="false" data-pane="money"><span class="t-full">💰 재물 · 투자</span><span class="t-short">💰 재물</span></button>
+            <button class="rep-tab" type="button" role="tab" aria-selected="false" data-pane="love"><span class="t-full">💗 연애 · 결혼</span><span class="t-short">💗 연애</span></button>
+            <button class="rep-tab" type="button" role="tab" aria-selected="false" data-pane="job"><span class="t-full">💼 직업 · 사업</span><span class="t-short">💼 직업</span></button>
+            <button class="rep-tab" type="button" role="tab" aria-selected="false" data-pane="care"><span class="t-full">🌿 건강 · 주의</span><span class="t-short">🌿 건강</span></button>
+            <button class="rep-tab" type="button" role="tab" aria-selected="false" data-pane="flow"><span class="t-full">🧭 대운 · 흐름</span><span class="t-short">🧭 대운</span></button>
           </div>
 
           <div class="rep-pane on" id="pane-core" role="tabpanel" aria-label="총운·원국">
@@ -1069,18 +1202,18 @@
             <div id="coreSummary"></div>
           </div>
 
-          <div class="rep-pane" id="pane-money" role="tabpanel" aria-label="재물·사업운"></div>
-          <div class="rep-pane" id="pane-job" role="tabpanel" aria-label="직업·적성운"></div>
+          <div class="rep-pane" id="pane-money" role="tabpanel" aria-label="재물·투자운"></div>
           <div class="rep-pane" id="pane-love" role="tabpanel" aria-label="연애·결혼·궁합"></div>
-          <div class="rep-pane" id="pane-year" role="tabpanel" aria-label="올해·이달 운세"></div>
-          <div class="rep-pane" id="pane-care" role="tabpanel" aria-label="오행 보완·개운법"></div>
+          <div class="rep-pane" id="pane-job" role="tabpanel" aria-label="직업·사업운"></div>
+          <div class="rep-pane" id="pane-care" role="tabpanel" aria-label="건강·주의·개운법"></div>
+          <div class="rep-pane" id="pane-flow" role="tabpanel" aria-label="대운·흐름"></div>
 
           <div class="lockbox">
             <div class="veil" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
             <div class="inner">
               <span class="lock-ico"><svg viewBox="0 0 24 24"><rect x="4.8" y="10" width="14.4" height="9.6" rx="2"/><path d="M8.2 10V7.7a3.8 3.8 0 0 1 7.6 0V10"/><path d="M12 13.8v2"/></svg></span>
-              <h4>대운 10년 흐름까지 보려면 심층 리포트</h4>
-              <p>위 6가지 해석은 무료입니다. 대운·세운 시기별 흐름, 십신 심층 분석, 배우자 궁합 리포트(PDF)는 프리미엄으로 제공합니다.</p>
+              <h4>대운 10년 상세 시나리오 · 배우자 궁합 리포트</h4>
+              <p>위 6가지 해석은 무료입니다. 대운·세운을 10년 단위로 해석한 상세 시나리오, 배우자 궁합 리포트(PDF)는 프리미엄으로 제공합니다.</p>
               <button class="lock-btn" type="button" onclick="openPay('심층 사주 분석 리포트', 19000, 'report')">
                 <svg viewBox="0 0 24 24"><rect x="4.8" y="10" width="14.4" height="9.6" rx="2"/><path d="M8.2 10V7.7a3.8 3.8 0 0 1 7.6 0V10"/></svg>
                 프리미엄 리포트 전체 보기
@@ -1249,6 +1382,7 @@
 </div>
 
 <script src="assets/precision_data.js?v=20261209"></script>
+<script src="assets/wonguk_data.js?v=20261209"></script>
 <script>
 /* =========================================================
    1. 기본 상수
@@ -1500,6 +1634,26 @@ function computeSaju(input){
     }
   }
 
+  /* ---- 진태양시(지방시) 보정 ----
+     표준시는 동경 135° 기준. 출생지 경도가 다르면 4분/1°만큼 실제 태양시가 어긋난다.
+     input.regionMin 은 분 단위 보정값(서울 -32 등). 시간 미상이면 적용하지 않는다. */
+  let regionApplied = 0;
+  const clockH = h, clockMi = mi;
+  if (!input.hourUnknown && input.regionMin){
+    let totalMin = h * 60 + mi + input.regionMin;
+    if (totalMin < 0){
+      totalMin += 1440;
+      const pv = new Date(Date.UTC(y, m - 1, d) - 86400000);
+      y = pv.getUTCFullYear(); m = pv.getUTCMonth() + 1; d = pv.getUTCDate();
+    } else if (totalMin >= 1440){
+      totalMin -= 1440;
+      const nx = new Date(Date.UTC(y, m - 1, d) + 86400000);
+      y = nx.getUTCFullYear(); m = nx.getUTCMonth() + 1; d = nx.getUTCDate();
+    }
+    h = Math.floor(totalMin / 60); mi = totalMin % 60;
+    regionApplied = input.regionMin;
+  }
+
   const jdBirth = jdFromUTC(y, m, d, h, mi) - 9/24;   // 입력은 KST
 
   /* ---- 절기: 년주는 입춘, 월주는 절입 시각 ---- */
@@ -1559,6 +1713,7 @@ function computeSaju(input){
 
   return {
     jdBirth, sajuYear, monthOrder, curTerm, lichun, dstApplied, useLateZi,
+    regionApplied, regionClock: { h: clockH, mi: clockMi }, regionTrue: { h: h, mi: mi },
     stems, branches, yS, yB, mS, mB, dS, dB, hS, hB,
     gods, elements, godCount,
     hourUnknown: !!input.hourUnknown,
@@ -1567,6 +1722,401 @@ function computeSaju(input){
   };
 }
 
+
+</script>
+<script>
+/* =========================================================
+   명운사주 원국 8자 정밀 통변 엔진
+   - 12운성 · 합충형파해원진 · 십신 구도 판정 · 신살 확장
+   - 대운(순역행·대운수) · 조후+억부 결합 용신
+   base 엔진(_engine.js) 뒤, 앱(_app.js) 앞에서 로드된다.
+   ========================================================= */
+const WGD = (typeof window !== 'undefined' && window.SAJU_WONGUK_DATA) || null;
+const PILLAR_KO = ['년', '월', '일', '시'];
+const PILLAR_NAME = { 년: '년주', 월: '월주', 일: '일주', 시: '시주' };
+const PILLAR_MEAN = { 년: '조상·부모·초년(0~15세)', 월: '부모·형제·사회 진출(16~30세)', 일: '나·배우자(31~45세)', 시: '자식·후배·말년(46세~)' };
+const TWELVE_NAMES = ['장생', '목욕', '관대', '임관', '제왕', '쇠', '병', '사', '묘', '절', '태', '양'];
+const TWELVE_START = [11, 6, 2, 9, 2, 9, 5, 0, 8, 3];   // 갑을병정무기경신임계의 장생지
+const YANGIN_BRANCH = { 0: 3, 2: 6, 4: 6, 6: 9, 8: 0 }; // 갑→묘, 병→오, 무→오, 경→유, 임→자
+const YANGIN_EXT = { 0: 3, 1: 4, 2: 6, 3: 7, 4: 6, 5: 7, 6: 9, 7: 10, 8: 0, 9: 1 };
+
+/* ---------- 12운성 ---------- */
+function twelveIndexOf(dayStem, branch){
+  const start = TWELVE_START[dayStem];
+  return (dayStem % 2 === 0)
+    ? ((branch - start + 12) % 12)
+    : ((start - branch + 12) % 12);
+}
+function twelveStage(dayStem, branch){
+  if (branch === null || branch === undefined) return null;
+  return TWELVE_NAMES[twelveIndexOf(dayStem, branch)];
+}
+
+/* ---------- 관계(합·충·형·파·해·원진) ---------- */
+let REL_MAPS = null;
+function relNorm(chars, isStem){
+  const order = isStem ? STEM_KO : BRANCH_KO;
+  return chars.slice().sort((a, b) => order.indexOf(a) - order.indexOf(b)).join('');
+}
+function relMaps(){
+  if (REL_MAPS) return REL_MAPS;
+  const maps = {};
+  ['cheonganHap', 'cheonganChung', 'yukhap', 'samhap', 'banghap', 'chung', 'hyeong', 'pa', 'hae', 'wonjin', 'gwimun'].forEach(k => {
+    const m = {};
+    const isStem = (k === 'cheonganHap' || k === 'cheonganChung');
+    Object.keys(WGD[k] || {}).forEach(key => {
+      const chars = key.split('');
+      m[relNorm(chars, isStem)] = Object.assign({ key: key, group: k }, WGD[k][key]);
+    });
+    maps[k] = m;
+  });
+  REL_MAPS = maps;
+  return maps;
+}
+
+/* items: [{label:'년'|'월'|'일'|'시'|'대운'|'세운', stem:idx|null, branch:idx|null}] */
+function wongukRelations(items){
+  const maps = relMaps();
+  const out = [];
+  const pairName = (a, b) => `${a}지↔${b}지`;
+  const stemName = (a, b) => `${a}간↔${b}간`;
+
+  for (let i = 0; i < items.length; i++){
+    for (let j = i + 1; j < items.length; j++){
+      const A = items[i], B = items[j];
+      const involves = (A.label === '대운' || B.label === '대운' || A.label === '세운' || B.label === '세운');
+      /* 천간 */
+      if (A.stem !== null && A.stem !== undefined && B.stem !== null && B.stem !== undefined){
+        const k = relNorm([STEM_KO[A.stem], STEM_KO[B.stem]], true);
+        if (maps.cheonganHap[k]) out.push({ type: '천간합', kind: 'cheonganHap', a: A.label, b: B.label, where: stemName(A.label, B.label), han: maps.cheonganHap[k].han, name: maps.cheonganHap[k].name, text: maps.cheonganHap[k].text, dynamic: involves });
+        if (maps.cheonganChung[k]) out.push({ type: '천간충', kind: 'cheonganChung', a: A.label, b: B.label, where: stemName(A.label, B.label), han: maps.cheonganChung[k].han, name: maps.cheonganChung[k].name, text: maps.cheonganChung[k].text, dynamic: involves });
+      }
+      /* 지지 (2글자) */
+      if (A.branch !== null && A.branch !== undefined && B.branch !== null && B.branch !== undefined){
+        const k = relNorm([BRANCH_KO[A.branch], BRANCH_KO[B.branch]], false);
+        [['yukhap', '육합'], ['chung', '충'], ['pa', '파'], ['hae', '해'], ['wonjin', '원진'], ['gwimun', '귀문'], ['hyeong', '형']].forEach(([g, label]) => {
+          const d = maps[g][k];
+          if (!d) return;
+          out.push({ type: label, kind: g, a: A.label, b: B.label, where: pairName(A.label, B.label), han: d.han, name: d.name, text: d.text, dynamic: involves, branchPair: [A.branch, B.branch] });
+        });
+      }
+    }
+  }
+  /* 삼합·방합·삼형 (3글자) */
+  const branchItems = items.filter(x => x.branch !== null && x.branch !== undefined);
+  const groups = [['samhap', '삼합'], ['banghap', '방합'], ['hyeong', '형']];
+  groups.forEach(([g, label]) => {
+    Object.keys(maps[g]).forEach(norm => {
+      const chars = norm.split('');
+      if (chars.length !== 3) return;
+      const hits = [];
+      chars.forEach(ch => {
+        branchItems.forEach(it => {
+          if (BRANCH_KO[it.branch] === ch) hits.push(it.label + '지');
+        });
+      });
+      const uniq = Array.from(new Set(hits));
+      if (uniq.length === 3){
+        const d = maps[g][norm];
+        out.push({ type: label, kind: g, a: uniq[0], b: uniq[1], c: uniq[2], where: uniq.join('·'), han: d.han, name: d.name, text: d.text, dynamic: uniq.some(x => x === '대운지' || x === '세운지'), full: true });
+      } else if (uniq.length === 2 && g === 'samhap'){
+        const d = maps[g][norm];
+        out.push({ type: '반합', kind: 'samhap', a: uniq[0], b: uniq[1], where: uniq.join('·') + ' (2/3)', han: d.han, name: d.name.replace('삼합', '반합'), text: d.text + ' 세 글자 중 둘만 있어 완전한 국은 아니지만, 그 기운의 방향은 이미 원국에 흐르고 있습니다.', dynamic: false });
+      }
+    });
+  });
+
+  /* 중복 제거 (같은 종류·같은 자리) */
+  const seen = new Set();
+  const uniq = out.filter(r => {
+    const key = [r.kind, r.where, r.name].join('|');
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+  /* 같은 지지 쌍이 원진·귀문으로 이미 잡혔으면 해(害)는 중복이므로 빼기 */
+  const heavy = new Set();
+  uniq.forEach(r => {
+    if ((r.kind === 'wonjin' || r.kind === 'gwimun') && r.branchPair){
+      heavy.add(r.branchPair.slice().sort((a, b) => a - b).join('-'));
+    }
+  });
+  return uniq.filter(r => {
+    if (r.kind !== 'hae' || !r.branchPair) return true;
+    return !heavy.has(r.branchPair.slice().sort((a, b) => a - b).join('-'));
+  });
+}
+
+/* ---------- 십신 가중치 · 구도 판정 ---------- */
+function wongukGodWeights(r){
+  const g = { 비견: 0, 겁재: 0, 식신: 0, 상관: 0, 편재: 0, 정재: 0, 편관: 0, 정관: 0, 편인: 0, 정인: 0 };
+  const dS = r.dS;
+  const add = (stem, w) => { if (stem === null || stem === undefined) return; const t = tenGod(dS, stem); if (g[t] !== undefined) g[t] += w; };
+  add(r.stems[0], 0.85); add(r.stems[1], 1.0); add(r.stems[3], 0.85);
+  [r.branches[0], r.branches[1], r.branches[2], r.branches[3]].forEach(b => {
+    if (b === null || b === undefined) return;
+    const main = BRANCH_MAIN[b];
+    add(main, 1.2);                                  // 본기 (BRANCH_HIDDEN은 여기→본기 순)
+    BRANCH_HIDDEN[b].forEach(h => { if (h !== main) add(h, 0.4); });
+  });
+  return g;
+}
+
+function wongukGroups(g){
+  return {
+    비겁: g.비견 + g.겁재,
+    식상: g.식신 + g.상관,
+    재성: g.편재 + g.정재,
+    관성: g.편관 + g.정관,
+    인성: g.편인 + g.정인
+  };
+}
+
+function detectPatterns(r, level){
+  if (!WGD) return [];
+  const g = wongukGodWeights(r);
+  const grp = wongukGroups(g);
+  const hit = [];
+  const put = (key, evidence) => { if (WGD.patterns[key]) hit.push({ key: key, d: WGD.patterns[key], evidence: evidence }); };
+  const hasYangin = (() => {
+    const target = YANGIN_BRANCH[r.dS];
+    return r.branches.some(b => b === target) || (YANGIN_EXT[r.dS] !== undefined && r.branches.some(b => b === YANGIN_EXT[r.dS]));
+  })();
+  const mBranchGod = tenGod(r.dS, BRANCH_MAIN[r.branches[1]]);
+  const e = (s) => s;
+
+  if (g.식신 > 0.4 && grp.재성 > 1.5 && level !== '신약') put('식신생재', e('식신 ' + g.식신.toFixed(1) + ' · 재성 ' + grp.재성.toFixed(1)));
+  if (g.상관 > 0.6 && grp.재성 > 1.5) put('상관생재', e('상관 ' + g.상관.toFixed(1) + ' · 재성 ' + grp.재성.toFixed(1)));
+  if (g.식신 > 0.4 && g.편관 > 0.6) put('식신제살', e('식신 ' + g.식신.toFixed(1) + ' · 편관 ' + g.편관.toFixed(1)));
+  if (g.상관 > 0.6 && grp.인성 > 0.6) put('상관패인', e('상관 ' + g.상관.toFixed(1) + ' · 인성 ' + grp.인성.toFixed(1)));
+  if (g.상관 > 0.6 && g.정관 > 0.6) put('상관견관', e('상관 ' + g.상관.toFixed(1) + ' · 정관 ' + g.정관.toFixed(1)));
+  if (g.정관 > 0.6 && grp.인성 > 0.6) put('관인상생', e('정관 ' + g.정관.toFixed(1) + ' · 인성 ' + grp.인성.toFixed(1)));
+  if (g.편관 > 0.6 && grp.인성 > 0.6) put('살인상생', e('편관 ' + g.편관.toFixed(1) + ' · 인성 ' + grp.인성.toFixed(1)));
+  if (grp.재성 >= 2.4 && level === '신약') put('재다신약', e('재성 ' + grp.재성.toFixed(1) + ' · ' + level));
+  if (grp.비겁 >= 1.8 && grp.비겁 < 3.0 && grp.재성 > 0.4 && grp.비겁 >= grp.재성) put('비겁쟁재', e('비겁 ' + grp.비겁.toFixed(1) + ' ≥ 재성 ' + grp.재성.toFixed(1)));
+  if (g.편관 > 0.6 && g.정관 > 0.6) put('관살혼잡', e('편관 ' + g.편관.toFixed(1) + ' · 정관 ' + g.정관.toFixed(1)));
+  if (g.편인 > 0.7 && g.식신 > 0.3 && g.편인 >= g.식신 * 0.8) put('편인도식', e('편인 ' + g.편인.toFixed(1) + ' · 식신 ' + g.식신.toFixed(1)));
+  if (hasYangin && g.편관 > 0.6) put('양인합살', e('양인 지지 · 편관 ' + g.편관.toFixed(1)));
+  if (grp.재성 >= 1.8 && grp.관성 >= 1.8 && level !== '신약') put('재관쌍미', e('재성 ' + grp.재성.toFixed(1) + ' · 관성 ' + grp.관성.toFixed(1)));
+  if (grp.인성 >= 2.6) put('인성과다', e('인성 ' + grp.인성.toFixed(1)));
+  if (grp.식상 >= 2.6) put('식상과다', e('식상 ' + grp.식상.toFixed(1)));
+  if (grp.관성 >= 2.6) put('관성과다', e('관성 ' + grp.관성.toFixed(1)));
+  if (grp.비겁 >= 2.6) put('비겁과다', e('비겁 ' + grp.비겁.toFixed(1)));
+  if (grp.비겁 >= 3.0 && grp.재성 > 0.4 && grp.비겁 > grp.재성 * 1.5) put('군겁쟁재', e('비겁 ' + grp.비겁.toFixed(1) + ' ≫ 재성 ' + grp.재성.toFixed(1)));
+  const jh = WGD.joohu[r.branches[1]];
+  if (jh && r.elements[jh.need] === 0) put('조후급박', e(jh.label + ' · ' + EL_NAME[jh.need] + ' 없음'));
+  /* 천간투출: 월지 본기 십신이 천간에 드러남 */
+  const mGod = tenGod(r.dS, BRANCH_MAIN[r.branches[1]]);
+  const exposed = [r.stems[0], r.stems[1], r.stems[3]].some(s => s !== null && s !== undefined && tenGod(r.dS, s) === mGod);
+  if (exposed) put('천간투출', e(mGod + ' 투출'));
+
+  /* 모순·중복 정리: 더 강한 구도 하나만 남긴다 */
+  const drops = {};
+  if (hit.some(h => h.key === '군겁쟁재')){ drops['비겁쟁재'] = 1; drops['비겁과다'] = 1; }
+  if (hit.some(h => h.key === '재다신약')){ drops['재관쌍미'] = 1; drops['비겁쟁재'] = 1; drops['비겁과다'] = 1; }
+  if (hit.some(h => h.key === '관살혼잡')) drops['정관격'] = 1;
+  const PRIORITY = ['식신생재', '상관생재', '재다신약', '관인상생', '살인상생', '식신제살', '상관패인', '상관견관',
+    '양인합살', '재관쌍미', '관살혼잡', '편인도식', '군겁쟁재', '비겁쟁재', '조후급박', '지지삼합', '천간투출',
+    '인성과다', '식상과다', '관성과다', '비겁과다'];
+  return hit.filter(h => !drops[h.key]).sort((a, b) => {
+    const ia = PRIORITY.indexOf(a.key), ib = PRIORITY.indexOf(b.key);
+    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+  }).slice(0, 6);
+}
+
+/* ---------- 격국 (월지 본기) ---------- */
+function wongukGyeok(r){
+  if (!WGD) return null;
+  const god = tenGod(r.dS, BRANCH_MAIN[r.branches[1]]);
+  const map = { 정관: '정관격', 편관: '편관격', 정재: '정재격', 편재: '편재격', 식신: '식신격', 상관: '상관격', 정인: '정인격', 편인: '편인격', 비견: '건록격', 겁재: '양인격' };
+  const key = map[god];
+  return key && WGD.gyeok[key] ? Object.assign({ key: key, god: god }, WGD.gyeok[key]) : null;
+}
+
+/* ---------- 신살 확장 ---------- */
+const GOEGANG_ILJU = ['경진', '경술', '임진', '임술'];
+const BAEKHO_ILJU = ['갑진', '을미', '병술', '정축', '무진', '기미', '경술', '신축', '임진', '계미'];
+const HYEONCHIM_STEM = [0, 7];
+const HYEONCHIM_BRANCH = [3, 6, 7, 8];
+const HONGYEOM = { 0: 6, 1: 8, 2: 2, 3: 7, 4: 4, 5: 5, 6: 10, 7: 9, 8: 0, 9: 8 };
+const MUNCHANG = { 0: 5, 1: 6, 2: 8, 3: 9, 4: 8, 5: 9, 6: 11, 7: 0, 8: 2, 9: 3 };
+const CHEONDEOK = { 2: 3, 3: 7, 4: 8, 5: 7, 6: 11, 7: 0, 8: 9, 9: 2, 10: 2, 11: 1, 0: 5, 1: 6 }; // 월지→천간(자월은 지지 사)
+const WOLDEOK = { 2: 2, 6: 2, 10: 2, 8: 8, 0: 8, 4: 8, 5: 6, 9: 6, 1: 6, 11: 0, 3: 0, 7: 0 };
+
+function extSinsal(r){
+  if (!WGD) return {};
+  const out = {};
+  const put = (k, hits) => { if (hits.length) out[k] = hits; };
+  const stems = r.stems, branches = r.branches;
+  const dayName = STEM_KO[r.dS] + BRANCH_KO[r.branches[2]];
+
+  put('goegang', GOEGANG_ILJU.indexOf(dayName) >= 0 ? [{ pillar: '일', branch: BRANCH_KO[r.branches[2]], from: '일주' }] : []);
+  put('baekho', BAEKHO_ILJU.indexOf(dayName) >= 0 ? [{ pillar: '일', branch: BRANCH_KO[r.branches[2]], from: '일주' }] : []);
+  const yanginHits = [];
+  branches.forEach((b, i) => {
+    if (b === null || b === undefined) return;
+    if (b === YANGIN_EXT[r.dS]) yanginHits.push({ pillar: PILLAR_KO[i], branch: BRANCH_KO[b], from: '일간' });
+  });
+  put('yangin', yanginHits);
+  const ho = [];
+  branches.forEach((b, i) => { if (b === HONGYEOM[r.dS]) ho.push({ pillar: PILLAR_KO[i], branch: BRANCH_KO[b], from: '일간' }); });
+  put('hongyeom', ho);
+  const hc = [];
+  stems.forEach((s, i) => { if (s !== null && s !== undefined && HYEONCHIM_STEM.indexOf(s) >= 0) hc.push({ pillar: PILLAR_KO[i], branch: STEM_H[s], from: '천간' }); });
+  branches.forEach((b, i) => { if (b !== null && b !== undefined && HYEONCHIM_BRANCH.indexOf(b) >= 0) hc.push({ pillar: PILLAR_KO[i], branch: BRANCH_KO[b], from: '지지' }); });
+  put('hyeonchim', hc);
+  const mc = [];
+  branches.forEach((b, i) => { if (b === MUNCHANG[r.dS]) mc.push({ pillar: PILLAR_KO[i], branch: BRANCH_KO[b], from: '일간' }); });
+  put('munchang', mc);
+  const cd = [], wd = [];
+  const mB = r.branches[1];
+  if (CHEONDEOK[mB] !== undefined){
+    stems.forEach((s, i) => { if (s === CHEONDEOK[mB]) cd.push({ pillar: PILLAR_KO[i], branch: STEM_H[s], from: '월지' }); });
+    branches.forEach((b, i) => { if (b === CHEONDEOK[mB]) cd.push({ pillar: PILLAR_KO[i], branch: BRANCH_KO[b], from: '월지' }); });
+  }
+  if (WOLDEOK[mB] !== undefined){
+    stems.forEach((s, i) => { if (s === WOLDEOK[mB]) wd.push({ pillar: PILLAR_KO[i], branch: STEM_H[s], from: '월지' }); });
+    branches.forEach((b, i) => { if (b === WOLDEOK[mB]) wd.push({ pillar: PILLAR_KO[i], branch: BRANCH_KO[b], from: '월지' }); });
+  }
+  put('cheondeok', cd);
+  put('woldeok', wd);
+  return out;
+}
+
+/* ---------- 조후 + 억부 ---------- */
+function joohuOf(r, level, yong, yong2, avoid){
+  if (!WGD) return null;
+  const j = WGD.joohu[r.branches[1]];
+  if (!j) return null;
+  const needName = EL_NAME[j.need];
+  const same = (j.need === yong);
+  const extreme = (j.season === '한랭' || j.season === '한습' || j.season === '조열');
+  let verdict, primary, secondary;
+  if (same){
+    primary = yong; secondary = j.need2 !== yong ? j.need2 : yong2;
+    verdict = `계절 조후가 요구하는 ${EL_HAN[j.need]}(${needName})와 억부(강약)가 요구하는 용신 ${EL_HAN[yong]}(${EL_NAME[yong]})이 같은 방향입니다. 조후와 억부가 겹치면 그 기운이 가장 확실한 약이 되므로, ${needName}을 1순위로 크게 보완하세요.`;
+  } else if (extreme){
+    primary = j.need; secondary = yong;
+    verdict = `${j.label}의 ${j.season}이 급하므로 조후를 먼저 봅니다. 1순위는 ${EL_HAN[j.need]}(${needName})이고, 억부상 필요한 ${EL_HAN[yong]}(${EL_NAME[yong]})은 2순위로 함께 채우세요. 계절의 급함은 건강과 감정에 직결되어, 이를 먼저 다스려야 다른 보완이 듣습니다.`;
+  } else {
+    primary = yong; secondary = j.need;
+    verdict = `계절은 ${j.season}으로 급하지 않고, 억부(강약)상 ${EL_HAN[yong]}(${EL_NAME[yong]})이 더 절실합니다. 1순위는 억부의 용신 ${EL_NAME[yong]}, 2순위로 계절을 다스리는 ${EL_NAME[j.need]}을 곁들이세요.`;
+  }
+  return {
+    season: j.season, label: j.label, need: j.need, need2: j.need2, text: j.text,
+    same: same, extreme: extreme, verdict: verdict, primary: primary, secondary: secondary,
+    needText: `${EL_HAN[j.need]}(${needName})`, need2Text: `${EL_HAN[j.need2]}(${EL_NAME[j.need2]})`
+  };
+}
+
+/* ---------- 대운 ---------- */
+function monthsBetween(jd1, jd2){ return Math.abs(jd2 - jd1) * 24 * 60; }
+
+function daeunCalc(r, opts){
+  const gender = (opts && opts.gender) || '남';
+  const now = (opts && opts.now) || new Date();
+  const yS = r.yS;
+  const yangYear = (yS % 2 === 0);
+  const forward = (yangYear && gender === '남') || (!yangYear && gender === '여');
+
+  /* 절입 시각: 순행이면 다음 절, 역행이면 이번 달을 시작한 절 */
+  const around = [];
+  [r.solar.y - 1, r.solar.y, r.solar.y + 1].forEach(yy => termsOfYear(yy).forEach(t => around.push(t)));
+  around.sort((a, b) => a.jd - b.jd);
+  let term = null;
+  if (forward){
+    for (const t of around){ if (t.jd > r.jdBirth){ term = t; break; } }
+  } else {
+    for (const t of around){ if (t.jd <= r.jdBirth) term = t; }
+  }
+  if (!term) return null;
+
+  /* 3일 = 1년, 1일 = 4개월, 1시간 = 5일 */
+  const days = Math.abs(term.jd - r.jdBirth);
+  const monthsTotal = days / 3 * 12;
+  const startMonths = Math.round(monthsTotal);
+  const startYears = Math.floor(startMonths / 12);
+  const startRem = startMonths % 12;
+
+  /* 월주 인덱스 */
+  const mIdx = ((r.sajuYear - 4) % 60 + 60) % 60;
+  const monthGanji = (() => {
+    /* 월주 간지 인덱스 = 년간*? 안전하게 stems/branches에서 역산 */
+    const s = r.mS, b = r.mB;
+    for (let i = 0; i < 60; i++) if (i % 10 === s && i % 12 === b) return i;
+    return 0;
+  })();
+
+  const list = [];
+  const birthYear = r.solar.y;
+  for (let k = 1; k <= 10; k++){
+    const idx = ((monthGanji + (forward ? k : -k)) % 60 + 60) % 60;
+    const s = idx % 10, b = idx % 12;
+    const fromM = startMonths + (k - 1) * 120;
+    const toM = startMonths + k * 120;
+    const roleEl = STEM_EL[s];
+    let role = '한신';
+    if (roleEl === opts.yong) role = '용신';
+    else if (roleEl === opts.yong2) role = '희신';
+    else if (roleEl === opts.avoid) role = '기신';
+    else if (roleEl === ((opts.avoid + 4) % 5)) role = '구신';
+    /* 지지 오행이 더 강하게 작용하므로 지지 기준도 함께 */
+    const bEl = BRANCH_EL[b];
+    let roleB = '한신';
+    if (bEl === opts.yong) roleB = '용신';
+    else if (bEl === opts.yong2) roleB = '희신';
+    else if (bEl === opts.avoid) roleB = '기신';
+    else if (bEl === ((opts.avoid + 4) % 5)) roleB = '구신';
+    list.push({
+      k: k, idx: idx, stem: s, branch: b, name: STEM_KO[s] + BRANCH_KO[b], hanja: STEM_H[s] + BRANCH_H[b],
+      godStem: tenGod(r.dS, s), godBranch: tenGod(r.dS, BRANCH_MAIN[b]),
+      stage: twelveStage(r.dS, b),
+      fromMonths: fromM, toMonths: toM,
+      fromAge: Math.floor(fromM / 12), toAge: Math.floor(toM / 12),
+      fromYear: birthYear + Math.floor(fromM / 12), toYear: birthYear + Math.floor(toM / 12),
+      role: role, roleB: roleB, el: roleEl, elB: bEl
+    });
+  }
+
+  /* 현재 나이(만) · 현재 대운 */
+  const by = r.solar.y, bm = r.solar.m, bd = r.solar.d;
+  let ageMonths = (now.getFullYear() - by) * 12 + (now.getMonth() + 1 - bm);
+  if (now.getDate() < bd) ageMonths -= 1;
+  const cur = list.find(d => ageMonths >= d.fromMonths && ageMonths < d.toMonths) || null;
+
+  return {
+    forward: forward, yangYear: yangYear, gender: gender,
+    startMonths: startMonths, startYears: startYears, startRem: startRem,
+    termName: term.name, termJd: term.jd, days: days, list: list,
+    ageMonths: ageMonths, age: Math.max(0, Math.floor(ageMonths / 12)), current: cur,
+    dirText: `${yangYear ? '양(陽)' : '음(陰)'}년생 ${gender}자 → ${forward ? '순행(順行)' : '역행(逆行)'}`
+  };
+}
+
+/* ---------- 원국 전체 묶음 ---------- */
+function buildWonguk(r, ctx){
+  const stage = { 년: twelveStage(r.dS, r.branches[0]), 월: twelveStage(r.dS, r.branches[1]), 일: twelveStage(r.dS, r.branches[2]), 시: twelveStage(r.dS, r.branches[3]) };
+  const items = PILLAR_KO.map((p, i) => ({ label: p, stem: r.stems[i], branch: r.branches[i] })).filter(x => x.stem !== null || x.branch !== null);
+  const rels = wongukRelations(items);
+  const patterns = detectPatterns(r, ctx.level);
+  const gyeok = wongukGyeok(r);
+  const sinsalExt = extSinsal(r);
+  const joohu = joohuOf(r, ctx.level, ctx.yong, ctx.yong2, ctx.avoid);
+  const daeun = daeunCalc(r, { gender: ctx.gender, now: ctx.now, yong: ctx.yong, yong2: ctx.yong2, avoid: ctx.avoid });
+  const gods = { 년: r.gods.year, 월: r.gods.month, 일: r.gods.day, 시: r.gods.hour };
+  const gWeights = wongukGodWeights(r);
+  const groups = wongukGroups(gWeights);
+
+  /* 세운(올해) · 현재 대운과 원국의 합충 */
+  const nowDate = (ctx.now || new Date());
+  const ys = computeSaju({ y: nowDate.getFullYear(), m: nowDate.getMonth() + 1, d: nowDate.getDate(), h: 12, mi: 0, hourUnknown: true, lateZi: false });
+  const yearItem = { label: '세운', stem: ys.yS, branch: ys.yB };
+  const relsYear = wongukRelations(items.concat([yearItem])).filter(x => x.dynamic);
+  const relsDaeun = (daeun && daeun.current)
+    ? wongukRelations(items.concat([{ label: '대운', stem: daeun.current.stem, branch: daeun.current.branch }])).filter(x => x.dynamic)
+    : [];
+  return { stage, rels, patterns, gyeok, sinsalExt, joohu, daeun, gods, gWeights, groups, items, ys, relsYear, relsDaeun };
+}
 
 </script>
 <script>
@@ -1745,7 +2295,8 @@ $id('sajuForm').addEventListener('submit', e => {
   const input = {
     y: solar.y, m: solar.m, d: solar.d,
     h: hourUnknown ? 12 : h, mi: hourUnknown ? 0 : mi,
-    hourUnknown, lateZi: $id('inZi').value === 'late', dst: $id('inDst').value === 'on'
+    hourUnknown, lateZi: $id('inZi').value === 'late', dst: $id('inDst').value === 'on',
+    regionMin: hourUnknown ? 0 : Number(($id('inRegion') && $id('inRegion').value) || 0)
   };
 
   let result;
@@ -1762,7 +2313,13 @@ $id('sajuForm').addEventListener('submit', e => {
     if (l) lunarInfo = l;
   }
 
-  const meta = { name, gender: state.gender, hourUnknown, ziRule: $id('inZi').value };
+  const meta = { name, gender: state.gender, hourUnknown, ziRule: $id('inZi').value,
+    region: input.regionMin,
+    regionLabel: input.regionMin ? ($id('inRegion').selectedOptions[0] ? $id('inRegion').selectedOptions[0].textContent : '') : '',
+    situation: {
+      job: ($id('inSituation') && $id('inSituation').value) || '',
+      marital: ($id('inMarital') && $id('inMarital').value) || ''
+    } };
   state.last = { input, result, name, meta, lunarInfo };
   renderAll(result, meta, lunarInfo);
 
@@ -1820,8 +2377,9 @@ function renderAll(r, meta, lunarInfo){
   if (lunarInfo) lunarTxt = ` · 음력 ${lunarInfo.y}-${pad(lunarInfo.m)}-${pad(lunarInfo.d)}${lunarInfo.isLeap ? '(윤달)' : ''}`;
 
   $id('repWho').innerHTML =
-    `<b>${meta.name}</b>님 · 양력 ${solarTxt} ${meta.hourUnknown ? '(태어난 시간 미상)' : pad(r.solar.h) + ':' + pad(r.solar.mi)}${lunarTxt}` +
-    ` · ${ZODIAC[r.zodiacBranch]}띠`;
+    `<b>${meta.name}</b>님 · ${meta.gender} · 양력 ${solarTxt} ${meta.hourUnknown ? '(태어난 시간 미상)' : pad(r.regionClock.h) + ':' + pad(r.regionClock.mi)}${lunarTxt}` +
+    ` · ${ZODIAC[r.zodiacBranch]}띠` +
+    (r.regionApplied ? `<span class="tz-note">진태양시 보정 ${r.regionApplied}분 → ${pad(r.regionTrue.h)}:${pad(r.regionTrue.mi)}</span>` : '');
 
   $id('pillarWrap').innerHTML = pillarTableHTML(r, true);
   $id('tenChips').innerHTML = tenChipsHTML(r);
@@ -1835,6 +2393,7 @@ function renderAll(r, meta, lunarInfo){
   $id('basisNote').textContent =
     `입춘 ${fmtKST(lichun)} 기준 년주 ${r.sajuYear}년 · ${r.curTerm.name}(${r.curTerm.han}) ${fmtKST(term)} 이후 월주` +
     ` · 기준일(JDN) 일주 · ${meta.hourUnknown ? '시각 미상(시주 제외)' : zi + (r.useLateZi ? ' · 23시 이후 다음날' : '')}` +
+    (r.regionApplied ? ` · 진태양시 ${r.regionApplied}분 보정` : '') +
     (r.dstApplied ? ' · 서머타임 1시간 보정' : '');
 
   document.querySelector('.fortune-grid').classList.add('stretch');
@@ -2088,13 +2647,18 @@ function analyse(r, meta){
   const inSung = (r.godCount['편인'] || 0) + (r.godCount['정인'] || 0);
   const biGyeop = (r.godCount['비견'] || 0) + (r.godCount['겁재'] || 0);
 
+  /* 원국 8자 정밀 통변 (12운성·구도·합충·신살·대운) */
+  const wg = (typeof buildWonguk === 'function')
+    ? buildWonguk(r, { level, yong, yong2, avoid, gender, now })
+    : null;
+
   return {
     r, meta, de, gender, items, grp, strength, level, deukryeong, deukji,
     mEl, dEl, yong, yong2, avoid, strongEl, weakEl, missing,
     relCount, relTotal, domRel, jae, sik, gwan, inSung, biGyeop,
     cur, yGodS, yGodB, yElS, yElB, yRole, mGodS, mGodB, mStemEl, mRole,
     spouseEl:dEl, spouseGod:r.gods.day.branch,
-    pd:PD, ilju, wolji, sinsal
+    pd:PD, ilju, wolji, sinsal, wg
   };
 }
 
@@ -2277,7 +2841,7 @@ function coreHTML(a){
     pcardHTML(4, '오행 균형 진단',
       `<p>가장 강한 기운은 <b>${hEl(a.strongEl)} ${r.elements[a.strongEl]}개</b>, 가장 약한 기운은 <b>${hEl(a.weakEl)} ${r.elements[a.weakEl]}개</b>입니다.` +
       (a.missing.length ? ` <span class="hl">${a.missing.map(hEl).join(' · ')} 기운이 아예 없습니다.</span>` : ' 다섯 기운이 모두 있습니다.') + `</p>` +
-      `<p>그래서 지금 필요한 기운은 <b>${hEl(a.yong)}</b>(1순위), 이어서 <b>${hEl(a.yong2)}</b>입니다. 반대로 <b>${hEl(a.avoid)}</b>이 과해지면 균형이 무너집니다.</p>`) +
+      `<p>그래서 지금 필요한 기운은 <b>${hEl(a.yong)}</b>(1순위), 이어서 <b>${hEl(a.yong2)}</b>입니다. 반대로 <b>${hEl(a.avoid)}</b>${josa(EL_NAME[a.avoid], '이', '가')} 과해지면 균형이 무너집니다.</p>`) +
     `<p class="basis-note" style="margin-top:12px;">※ 위 판정은 원국의 오행 개수·월지 계절·십성 구성을 규칙으로 계산한 결과입니다.${a.meta && a.meta.hourUnknown ? ' 태어난 시간 미상이라 시주를 제외하고 계산했습니다.' : ''}</p>` +
     sinsalBlockHTML(a)
   );
@@ -2456,7 +3020,9 @@ function yearLoveLine(a){
 }
 
 /* ---------- ⑤ 올해 · 이달 운세 ---------- */
-function yearHTML(a){
+function yearHTML(a, opt){
+  opt = opt || {};
+  const N = opt.start || 1;
   const r = a.r, de = a.de, cur = a.cur;
   const yStr = `${STEM_KO[cur.yS]}${BRANCH_KO[cur.yB]}`;
   const yHan = `${STEM_H[cur.yS]}${BRANCH_H[cur.yB]}`;
@@ -2467,28 +3033,28 @@ function yearHTML(a){
   const yearElsTxt = `${hEl(a.yElS)}${a.yElS === a.yElB ? ' 기운이 천간·지지에 겹쳐' : ''} 강하게 들어오는 해`;
 
   return (
-    verdictHTML('올해 결론', verdictTxt) +
-    chipsHTML([
+    (opt.noVerdict ? '' : verdictHTML('올해 결론', verdictTxt)) +
+    (opt.noChips ? '' : chipsHTML([
       { label:'세운', text:`${cur.sajuYear} ${yHan}(${yStr})`, hot:true },
       { label:'천간', text:`${STEM_H[cur.yS]} ${a.yGodS}` },
       { label:'지지', text:`${BRANCH_H[cur.yB]} ${a.yGodB}` },
       { label:'일간 강약', text:`${a.level} · 지지 ${Math.round(a.strength * 100)}%` }
-    ]) +
-    pcardHTML(1, '세운 구성 — 무엇이 들어오는가',
+    ])) +
+    pcardHTML(N + 0, '세운 구성 — 무엇이 들어오는가',
       `<p>${yearElsTxt}입니다. ${elRoleText(de, a.yElS)}.</p>` +
       `<p>천간 <b>${STEM_H[cur.yS]}(${EL_NAME[a.yElS]})</b>${josa(EL_NAME[a.yElS], '은', '는')} <b>${a.yGodS}</b>, 지지 <b>${BRANCH_H[cur.yB]}(${EL_NAME[a.yElB]})</b>의 본기는 <b>${a.yGodB}</b>${josa(a.yGodB, '으로', '로')} 들어옵니다. 겉으로 드러나는 일과 실제로 체감하는 일이 ${a.yGodS === a.yGodB ? '같은 방향이라 흐름이 또렷합니다' : '조금 달라, 말보다 결과로 확인해야 합니다'}.</p>`) +
-    pcardHTML(2, '재물 — 올해 돈의 결론',
+    pcardHTML(N + 1, '재물 — 올해 돈의 결론',
       `<p>${yearMoneyLine(a)}</p>` +
       `<p>${fireRole === '재성' ? `화(火)가 내게 재성이라 <b>돈의 이슈가 전면에 나오는 해</b>입니다. 수입·지출·계약을 숫자로 관리하세요.` : `올해 재물은 화(火) 기운의 <b>${fireRole}</b> 작용을 통해 들어옵니다. ${REL_DESC[fireRole]} 쪽에서 돈이 움직입니다.`}</p>`) +
-    pcardHTML(3, '직업·일 — 올해의 결론',
+    pcardHTML(N + 2, '직업·일 — 올해의 결론',
       `<p>${yearJobLine(a)}</p>`) +
-    pcardHTML(4, '시기 — 언제 움직이나',
+    pcardHTML(N + 3, '시기 — 언제 움직이나',
       `<p>화(火) 기운이 몰리는 <b>5~7월(사·오·미월)</b>에 ${roleMonth(a, 'strong')}</p>` +
       `<p>수(水) 기운의 <b>11~1월(해·자·축월)</b>에는 ${roleMonth(a, 'weak')}</p>`) +
-    pcardHTML(5, '이달 — ' + `${cur.solar.m}월 ${mStr}월`,
-      `<p>이번 달은 <b>${STEM_H[cur.mS]}${BRANCH_H[cur.mB]}(${mStr})월</b>로, 천간이 <b>${a.mGodS}</b>, 지지 본기가 <b>${a.mGodB}</b>으로 작용합니다.</p>` +
+    pcardHTML(N + 4, '이달 — ' + `${cur.solar.m}월 ${mStr}월`,
+      `<p>이번 달은 <b>${STEM_H[cur.mS]}${BRANCH_H[cur.mB]}(${mStr})월</b>로, 천간이 <b>${a.mGodS}</b>, 지지 본기가 <b>${a.mGodB}</b>${josa(a.mGodB, '으로', '로')} 작용합니다.</p>` +
       `<p>${monthLine(a)}</p>`) +
-    pcardHTML(6, '주의 — 넘지 말아야 할 선',
+    pcardHTML(N + 5, '주의 — 넘지 말아야 할 선',
       `<p>${hEl(a.avoid)} 기운이 과해지는 순간에 실수가 나옵니다. ${a.avoid === de ? '내 방식만 고집하지 말고 한 번 더 확인하세요.' : `${EL_NAME[a.avoid]} 기운이 강한 사람·장소·소비를 줄이면 흐름이 부드러워집니다.`}</p>` +
       `<p>${a.level === '신약' ? '특히 <b>무리한 확장과 보증·대출</b>은 올해 피하는 것이 좋습니다.' : '특히 <b>감정적인 계약 파기와 즉흥 지출</b>을 조심하세요.'}</p>`) +
     paneMore('year', '올해 운세')
@@ -2546,7 +3112,7 @@ function careHTML(a){
         <li><b>일</b> — ${y.job} 분야가 이 기운을 채웁니다.</li>
       </ul>`) +
     pcardHTML(2, `2순위 보완 — ${hEl(a.yong2)}`,
-      `<p>${y2.color} 색과 ${y2.dir} 방위, ${y2.food}을 곁들이면 1순위 기운을 받쳐 줍니다. 습관은 <b>${y2.habit}</b>.</p>`) +
+      `<p>${y2.color} 색과 ${y2.dir} 방위, ${y2.food}${josa(y2.food, '을', '를')} 곁들이면 1순위 기운을 받쳐 줍니다. 습관은 <b>${y2.habit}</b>.</p>`) +
     pcardHTML(3, `피할 기운 — ${hEl(a.avoid)}`,
       `<p>${hEl(a.avoid)}${josa(EL_NAME[a.avoid], '은', '는')} 지금 내 사주에서 <b>과해지기 쉬운 기운</b>입니다. ${av.color} 색·소품을 줄이고, ${av.food}${josa(av.food, '은', '는')} 과하지 않게 드세요. ${av.dir} 방향으로 무리하게 확장하지 않는 것이 좋습니다.</p>`) +
     pcardHTML(4, '부족한 오행 — 비어 있는 자리',
@@ -2579,12 +3145,16 @@ function routineEvening(el){
 /* ---------- 렌더 ---------- */
 function renderAnalysis(r, meta){
   const a = analyse(r, meta);
-  $id('coreSummary').innerHTML = coreHTML(a);
+  const wgx = (typeof wongukExtras === 'function') ? wongukExtras(a) : { core:'', flow:'' };
+  $id('coreSummary').innerHTML = coreHTML(a) + (wgx.core || '');
   $id('pane-money').innerHTML = moneyHTML(a);
   $id('pane-job').innerHTML = jobHTML(a);
   $id('pane-love').innerHTML = loveHTML(a);
-  $id('pane-year').innerHTML = yearHTML(a);
+  const yearPane = $id('pane-year');
+  if (yearPane) yearPane.innerHTML = yearHTML(a);
   $id('pane-care').innerHTML = careHTML(a);
+  const flow = $id('pane-flow');
+  if (flow) flow.innerHTML = (wgx.flow || yearHTML(a));
   state.analysis = a;
 
   /* 보이는 탭의 카드 모션 재시작 */
@@ -2629,8 +3199,9 @@ function initTabs(){
   document.querySelectorAll('.rep-tab').forEach(btn => {
     btn.addEventListener('click', () => selectPane(btn.dataset.pane));
   });
-  ['money', 'job', 'love', 'year', 'care'].forEach(k => {
-    $id('pane-' + k).innerHTML = emptyPaneHTML();
+  ['money', 'job', 'love', 'flow', 'care'].forEach(k => {
+    const el = $id('pane-' + k);
+    if (el) el.innerHTML = emptyPaneHTML();
   });
 }
 
@@ -2840,6 +3411,7 @@ function answerHTML(r, meta, topic){
     if (parts.length) body += '<div class="divider"></div>';
     body += precSec;
   }
+  body += (typeof wongukChatSection === 'function') ? wongukChatSection(A, topic) : '';
   body += tipHTML('더 자세한 운의 흐름과 시기별 분석은 전문가 심층 상담을 통해 확인해보세요!');
   return body;
 }
@@ -3040,6 +3612,496 @@ renderOheng(null, false);
 initTabs();
 addMsg('ai', '안녕하세요, 명운사주 AI 상담사입니다.<br />위쪽에서 <b>무료 사주풀이</b>를 시작하면 사주 원국을 기준으로 재물운·직업운·인연운을 차례로 풀어드려요.' +
   tipHTML('사주를 먼저 풀면 훨씬 구체적으로 답변드릴 수 있어요!'));
+
+</script>
+<script>
+/* =========================================================
+   원국 정밀 통변 — 화면 렌더
+   base 앱(_app.js) 뒤에 로드되어 함수를 덧붙인다.
+   ========================================================= */
+const WG = (typeof window !== 'undefined' && window.SAJU_WONGUK_DATA) || null;
+const WG_PILLARS = [{ key: '시', i: 3 }, { key: '일', i: 2 }, { key: '월', i: 1 }, { key: '년', i: 0 }];
+
+function wgHas(a){ return !!(a && a.wg && WG); }
+function wgGod(a, i, isStem){
+  const g = a.wg.gods[['년', '월', '일', '시'][i]];
+  if (!g) return '—';
+  return isStem ? g.stem : g.branch;
+}
+function wgStageRead(a, stage){ return (WG && WG.twelve[stage]) ? WG.twelve[stage] : null; }
+function wgPos(god, pillar){
+  if (!WG || !god || god === '—' || god === '일간') return '';
+  return (WG.pos[god] && WG.pos[god][pillar]) || '';
+}
+
+/* ---------- 궁위 판독 ---------- */
+function wongukPillarGrid(a){
+  const r = a.r;
+  const cells = WG_PILLARS.map(p => {
+    const i = p.i, s = r.stems[i], b = r.branches[i];
+    const st = a.wg.stage[p.key];
+    if (b === null && s === null) return `<div class="wg-cell empty"><span class="wg-pal">${p.key}주</span><span class="wg-none">시간 미상</span></div>`;
+    const gs = s === null ? null : wgGod(a, i, true);
+    const gb = wgGod(a, i, false);
+    return `<div class="wg-cell">
+      <span class="wg-pal">${p.key}주 <i>${PILLAR_MEAN[p.key].split('(')[0]}</i></span>
+      <span class="wg-glyph">${s === null ? '—' : STEM_H[s]}</span>
+      <span class="wg-god">${s === null ? '시주 없음' : gs}</span>
+      <span class="wg-glyph br">${BRANCH_H[b]}</span>
+      <span class="wg-god">${gb} <i>본기</i></span>
+      <span class="wg-stage">${st || '—'}</span>
+    </div>`;
+  }).join('');
+  return `<div class="wg-grid">${cells}</div>`;
+}
+
+function wongukPillarCards(a){
+  const r = a.r;
+  return WG_PILLARS.map((p, n) => {
+    const i = p.i, s = r.stems[i], b = r.branches[i];
+    if (b === null && s === null) return '';
+    const gs = s === null ? null : wgGod(a, i, true);
+    const gb = wgGod(a, i, false);
+    const st = a.wg.stage[p.key];
+    const stRead = wgStageRead(a, st);
+    const mainGod = gs || gb;
+    const mainTxt = wgPos(mainGod, p.key);
+    const otherTxt = (gs && gb && gs !== gb) ? wgPos(gb, p.key) : '';
+    return pcardHTML(n + 1, `${p.key}주 — ${PILLAR_MEAN[p.key]}`,
+      `<p>천간 <b>${STEM_H[s] || '—'}(${gs || '—'})</b> · 지지 <b>${BRANCH_H[b]}(${gb})</b> · 12운성 <b>${st || '—'}</b></p>` +
+      (mainTxt ? `<p>${mainTxt}</p>` : '') +
+      (otherTxt ? `<p>${otherTxt}</p>` : '') +
+      (stRead ? `<p><b>${st}</b> — ${stRead.mood}. ${stRead.read}</p>` : ''));
+  }).join('');
+}
+
+/* ---------- 구도 카드 ---------- */
+const PATTERN_TONE = {
+  식신생재: 'money', 상관생재: 'money', 재다신약: 'money', 비겁쟁재: 'money', 군겁쟁재: 'money', 재관쌍미: 'money',
+  식신제살: 'job', 상관패인: 'job', 상관견관: 'job', 관인상생: 'job', 살인상생: 'job', 양인합살: 'job', 관살혼잡: 'job',
+  편인도식: 'job', 인성과다: 'job', 식상과다: 'job', 관성과다: 'job', 비겁과다: 'job', 천간투출: 'job', 지지삼합: 'job',
+  조후급박: 'care'
+};
+function patternCardsHTML(a, only){
+  if (!wgHas(a) || !a.wg.patterns.length) return '';
+  const list = a.wg.patterns.filter(p => !only || only.indexOf(p.key) >= 0);
+  if (!list.length) return '';
+  return list.map(p => {
+    const d = p.d;
+    const gradeCls = d.grade === '주의' ? 'warn' : (d.grade === '길' ? 'good' : 'mid');
+    return `<div class="pat-card ${gradeCls}">
+      <div class="pat-head"><b>${d.name}</b><span class="pat-han">${d.hanja}</span><span class="pat-grade">${d.grade}</span><span class="pat-ev">${p.evidence}</span></div>
+      <p>${d.desc}</p>
+      <p class="pat-good"><b>잘 쓰면</b> ${d.good}</p>
+      <p class="pat-bad"><b>조심하면</b> ${d.bad}</p>
+      <p class="pat-advice">→ ${d.advice}</p>
+    </div>`;
+  }).join('');
+}
+
+/* ---------- 합충 관계 ---------- */
+function relClass(type){
+  if (['합', '육합', '삼합', '반합', '방합', '천간합'].indexOf(type) >= 0) return 'harm';
+  if (['충', '천간충', '형', '파', '해', '원진', '귀문'].indexOf(type) >= 0) return 'clash';
+  return 'mid';
+}
+function groupRels(rels){
+  const map = new Map();
+  (rels || []).forEach(x => {
+    const k = x.type + '|' + x.name;
+    if (!map.has(k)) map.set(k, Object.assign({}, x, { wheres: [x.where] }));
+    else map.get(k).wheres.push(x.where);
+  });
+  return Array.from(map.values()).map(x => Object.assign(x, { where: Array.from(new Set(x.wheres)).join(' · ') }));
+}
+function relRowsHTML(rels, opts){
+  if (!rels || !rels.length) return '';
+  const o = opts || {};
+  const short = o.short;
+  return groupRels(rels).map(x => {
+    const who = x.where;
+    return `<div class="rel-row ${relClass(x.type)}">
+      <span class="rel-badge">${x.type}</span>
+      <div class="rel-body">
+        <span class="rel-where">${who} · ${x.name} <i>${x.han || ''}</i></span>
+        <p>${short ? x.text.split('. ')[0] + '.' : x.text}</p>
+      </div>
+    </div>`;
+  }).join('');
+}
+function relSectionTitle(a, n){
+  return `<h3 class="rep-h3">${n}. 합·충·형·파·해·원진 <span class="wg-cnt">${a.wg.rels.length}건</span></h3>`;
+}
+
+/* ---------- 신살 확장 ---------- */
+const EXT_VIEW = [
+  { k: 'goegang', cls: 'strong' }, { k: 'baekho', cls: 'sharp' }, { k: 'yangin', cls: 'sharp' },
+  { k: 'hongyeom', cls: 'love' }, { k: 'hyeonchim', cls: 'sharp' }, { k: 'munchang', cls: 'deep' },
+  { k: 'cheondeok', cls: 'good' }, { k: 'woldeok', cls: 'good' }
+];
+function wongukSinsalHTML(a){
+  if (!wgHas(a)) return '';
+  const hits = a.wg.sinsalExt;
+  const rows = EXT_VIEW.filter(v => hits[v.k]).map(v => {
+    const d = WG.sinsalExt[v.k];
+    const where = hits[v.k].map(h => `${h.pillar}${h.from === '천간' ? '간' : '지'} ${h.branch}`).join(' · ');
+    const posText = Array.from(new Set(hits[v.k].map(h => d.byPillar[h.pillar]))).filter(Boolean).slice(0, 2).join('<br>');
+    return `<div class="sinsal-row">
+      <div class="sb-head">
+        <span class="sinsal-badge sb-${v.cls}">${d.name}<small>${d.hanja}</small></span>
+        <span class="sb-where">${where}</span>
+        <span class="sb-kind">${d.kind}</span>
+      </div>
+      <p>${d.modern}</p>
+      ${posText ? `<p class="sb-pos">${posText}</p>` : ''}
+      <p class="sb-care">${d.care}</p>
+    </div>`;
+  });
+  const n = rows.length;
+  return `<h3 class="rep-h3">7. 확장 신살 · 귀인 <span class="wg-cnt">${n}종</span></h3>` +
+    (n ? `<div class="sinsal-grid">${rows.join('')}</div>` : `<p class="sinsal-none">괴강·백호·양인·홍염·현침·문창·천덕·월덕 가운데 뚜렷이 걸린 별은 없습니다. 원국의 십신 구도와 합충이 이 사주의 중심입니다.</p>`);
+}
+
+/* ---------- 총운(원국) 확장 ---------- */
+function wongukCoreHTML(a){
+  if (!wgHas(a)) return '';
+  const r = a.r, g = a.wg;
+  const gy = g.gyeok;
+  const dn = g.daeun;
+  const patTop = g.patterns.slice(0, 3).map(p => p.d.name).join(' · ') || '뚜렷한 구도 없음(원국 자체로 중화)';
+  const verdict = `일간 <b>${STEM_KO[r.dS]}${EL_NAME[a.de]}(${STEM_H[r.dS]})</b>${josa(EL_NAME[a.de], '이', '가')} 월지 <b>${BRANCH_KO[r.branches[1]]}${EL_NAME[a.mEl]}</b>에서 <b>${gy ? gy.name : '격을 이루지 못한 중화'}${gy ? '(' + gy.hanja + ')' : ''}</b>을 이루고, <b>${a.level}</b>입니다. ` +
+    `계절은 <b>${g.joohu ? g.joohu.label + '·' + g.joohu.season : '—'}</b>이고, 원국의 중심 구도는 <b>${patTop}</b>입니다. ` +
+    (dn && dn.current ? `지금은 <b>${dn.current.name}(${dn.current.godStem}) 대운</b> 안에 있습니다.` : '');
+
+  const chips = [
+    { label: '격국', text: gy ? gy.name : '중화', hot: true },
+    { label: '일간', text: `${STEM_KO[r.dS]}${EL_NAME[a.de]}` },
+    { label: '강약', text: `${a.level} ${Math.round(a.strength * 100)}%`, hot: true },
+    { label: '조후', text: g.joohu ? `${g.joohu.season} → ${g.joohu.needText}` : '—' },
+    { label: '구도', text: `${g.patterns.length}개` },
+    { label: '합충', text: `${groupRels(g.rels).length}건` }
+  ];
+  if (dn && dn.current) chips.push({ label: '현재 대운', text: dn.current.name, hot: true });
+
+  return verdictHTML('원국 정밀 판독', verdict) + chipsHTML(chips) +
+    (gy ? pcardHTML(1, `격국 — ${gy.name}(${gy.hanja})`, `<p>${gy.read}</p><p><b>재물</b> — ${gy.wealth}</p><p><b>조언</b> — ${gy.advice}</p>`) : '') +
+    `<h3 class="rep-h3">3. 원국 8자 궁위 판독 <span class="wg-cnt">년 · 월 · 일 · 시</span></h3>` +
+    wongukPillarGrid(a) +
+    `<div class="wg-legend">천간 = 겉으로 드러나는 자리, 지지 = 삶의 바탕. 12운성은 일간 기준입니다.</div>` +
+    wongukPillarCards(a) +
+    `<h3 class="rep-h3">4. 핵심 명리 구도 <span class="wg-cnt">${g.patterns.length}개 검출</span></h3>` +
+    (g.patterns.length ? patternCardsHTML(a) : `<p class="sinsal-none">식신생재·관인상생처럼 이름 붙는 구도가 뚜렷하지 않습니다. 이 경우 원국의 오행 균형과 월지 조후가 길흉을 가르므로, 아래 조후와 대운을 중심으로 보세요.</p>`) +
+    `<h3 class="rep-h3">5. 합·충·형·파·해·원진 <span class="wg-cnt">${groupRels(g.rels).length}건</span></h3>` +
+    (g.rels.length ? relRowsHTML(g.rels) : `<p class="sinsal-none">천간·지지 사이에 뚜렷한 합이나 충이 없습니다. 흔들림이 적은 대신, 스스로 판을 만들어야 변화가 옵니다.</p>`) +
+    `<h3 class="rep-h3">6. 12운성 — 일간이 각 자리에서 누리는 기운</h3>` +
+    `<div class="stage-row">${WG_PILLARS.filter(p => a.wg.stage[p.key]).map(p => {
+      const s = a.wg.stage[p.key], d = WG.twelve[s];
+      return `<div class="stage-cell"><span class="st-pal">${p.key}지</span><b>${s}</b><span class="st-han">${d.hanja}</span><p>${d.mood}</p></div>`;
+    }).join('')}</div>` +
+    wongukSinsalHTML(a);
+}
+
+/* ---------- 재물 ---------- */
+function situationHTML(a, kind){
+  const s = a.meta && a.meta.situation;
+  if (!WG || !s) return '';
+  const jt = s.job, mt = s.marital;
+  const rows = [];
+  if (kind === 'money'){
+    if (jt && WG.situation.job[jt]) rows.push(`<p><b>${jt}</b> — ${WG.situation.job[jt].money}</p>`);
+    if (mt && WG.situation.marital[mt]) rows.push(`<p><b>${mt}</b> — ${WG.situation.marital[mt].money}</p>`);
+  } else if (kind === 'job'){
+    if (jt && WG.situation.job[jt]) rows.push(`<p><b>${jt}</b> — ${WG.situation.job[jt].job}</p>`);
+    if (jt && WG.situation.job[jt]) rows.push(`<p>${WG.situation.job[jt].tip}</p>`);
+  } else if (kind === 'love'){
+    if (mt && WG.situation.marital[mt]) rows.push(`<p><b>${mt}</b> — ${WG.situation.marital[mt].love}</p>`);
+  }
+  if (!rows.length) return '';
+  return `<div class="sit-box"><span class="sit-tag">지금 처지에 맞춘 조언</span>${rows.join('')}</div>`;
+}
+
+function moneyPatternKeys(){ return ['식신생재', '상관생재', '재다신약', '비겁쟁재', '군겁쟁재', '재관쌍미', '식상과다', '비겁과다']; }
+
+function moneyWongukHTML(a){
+  if (!wgHas(a)) return '';
+  const r = a.r;
+  const jaePos = ['년', '월', '일', '시'].map((p, i) => {
+    const gs = r.stems[i] === null ? null : wgGod(a, i, true);
+    const gb = wgGod(a, i, false);
+    const which = ['편재', '정재'].indexOf(gs) >= 0 ? gs : (['편재', '정재'].indexOf(gb) >= 0 ? gb : null);
+    if (!which) return '';
+    return { p: p, god: which, txt: wgPos(which, p), isStem: ['편재', '정재'].indexOf(gs) >= 0 };
+  }).filter(Boolean);
+  const jaeRels = a.wg.rels.filter(x => {
+    const gods = [x.a, x.b].map(l => {
+      const i = ['년', '월', '일', '시'].indexOf(l.replace('지', '').replace('간', ''));
+      if (i < 0) return null;
+      return wgGod(a, i, false);
+    });
+    return gods.some(g => g === '편재' || g === '정재');
+  }).slice(0, 4);
+  const jae = (a.wg.gWeights['편재'] || 0) + (a.wg.gWeights['정재'] || 0);
+  const dn = a.wg.daeun;
+  const nextJae = dn ? dn.list.find(d => d.fromAge > dn.age && (['편재', '정재'].indexOf(d.godStem) >= 0 || ['편재', '정재'].indexOf(d.godBranch) >= 0)) : null;
+
+  return `<h3 class="rep-h3">재물의 그릇 — 구도와 자리 <span class="wg-cnt">${a.wg.patterns.filter(p => moneyPatternKeys().indexOf(p.key) >= 0).length}개 구도</span></h3>` +
+    (patternCardsHTML(a, moneyPatternKeys()) || `<p class="sinsal-none">재물 구도가 특별히 이름 붙지는 않습니다. 재성의 위치와 대운의 재성 운을 기준으로 보세요.</p>`) +
+    (jaePos.length ? `<div class="pcard"><h5>재성(財星)이 앉은 자리</h5>` + jaePos.map(x => `<p><b>${x.p}${x.isStem ? '간' : '지'} ${x.god}</b> — ${x.txt}</p>`).join('') + `</div>`
+      : `<div class="pcard"><h5>재성이 겉으로 드러나지 않은 사주</h5><p>재성 가중치가 <b>${jae.toFixed(1)}</b>으로 낮습니다. 돈이 없는 사주가 아니라, 돈이 <b>몸에 밴 기술(식상)</b>이나 <b>신용·문서(인성)</b>을 거쳐 들어오는 구조입니다. 월급·자격·기술료처럼 ‘내가 만든 것’을 파는 쪽이 맞습니다.</p><p>재성 대운이 오는 해에 수입의 문이 열리므로, 그 전에 실력을 쌓아 두는 것이 중요합니다.</p></div>`) +
+    (jaeRels.length ? `<div class="pcard"><h5>재물을 흔드는 합·충</h5>${relRowsHTML(jaeRels, { short: true })}</div>` : '') +
+    (nextJae ? `<div class="pcard"><h5>돈이 열리는 다음 구간</h5><p><b>${nextJae.name}(${nextJae.godStem}·${nextJae.godBranch}) 대운</b> — ${nextJae.fromAge}세~${nextJae.toAge}세 (${nextJae.fromYear}~${nextJae.toYear}년). ${WG.daeunGod[nextJae.godStem]}</p></div>` : '') +
+    (dn && dn.current ? `<div class="pcard"><h5>지금 대운의 재물 신호</h5><p>현재 <b>${dn.current.name}</b> 대운은 천간 <b>${dn.current.godStem}</b>·지지 <b>${dn.current.godBranch}</b>입니다. ${dn.current.roleB === '기신' ? '기신 대운이라 투자보다 현금 확보와 부채 정리가 맞습니다.' : (dn.current.roleB === '용신' || dn.current.roleB === '희신') ? '용신·희신 대운이라 들어온 돈을 구조화하면 남습니다.' : '중간 운이라 벌이보다 씀씀이를 관리하는 쪽이 이깁니다.'}</p></div>` : '') +
+    situationHTML(a, 'money');
+}
+
+/* ---------- 직업 ---------- */
+function jobPatternKeys(){ return ['관인상생', '살인상생', '상관패인', '상관견관', '식신제살', '양인합살', '관살혼잡', '편인도식', '인성과다', '관성과다', '천간투출', '지지삼합']; }
+function jobWongukHTML(a){
+  if (!wgHas(a)) return '';
+  const g = a.wg, dn = g.daeun;
+  const grpOrder = Object.keys(g.groups).sort((x, y) => g.groups[y] - g.groups[x]);
+  const dom = grpOrder[0], sub = grpOrder[1];
+  const REL_LABEL = { 비겁: '자립·현장형', 식상: '표현·창작형', 재성: '거래·영업형', 관성: '조직·관리형', 인성: '전문·연구형' };
+  const REL_MEAN = { 비겁: '내 힘으로 서는 일', 식상: '만들고 표현하는 일', 재성: '사고파는 일', 관성: '책임지고 관리하는 일', 인성: '배우고 가르치는 일' };
+  const mStage = g.stage['월'];
+  return `<h3 class="rep-h3">일의 그릇 — 관성·인성·식상 <span class="wg-cnt">${g.gyeok ? g.gyeok.name : '중화'}</span></h3>` +
+    (g.gyeok ? `<div class="pcard"><h5>격국이 말하는 직업의 방향</h5><p>${g.gyeok.read}</p><p><b>조언</b> — ${g.gyeok.advice}</p></div>` : '') +
+    `<div class="pcard"><h5>십신 분포가 정한 일의 중심축</h5>` +
+    `<p>가장 두꺼운 기운은 <b>${dom}(${g.groups[dom].toFixed(1)})</b> — ${REL_LABEL[dom]}, 즉 <b>${REL_MEAN[dom]}</b>입니다. 다음은 <b>${sub}(${g.groups[sub].toFixed(1)})</b>입니다.</p>` +
+    `<p>직업은 ${dom}의 힘을 쓰는 자리에서 성과가 나고, ${sub}${josa(sub, '으로', '로')} 그것을 받쳐 줄 때 오래갑니다. ${dom === '비겁' ? '조직의 틀보다 자기 이름을 거는 자리(전문직·사업·영업)가 맞습니다.' : dom === '식상' ? '만들고 보여 주는 일(기술·콘텐츠·강의·요식)이 맞습니다.' : dom === '재성' ? '거래와 유통, 숫자가 보이는 일(영업·중개·금융)이 맞습니다.' : dom === '관성' ? '책임과 직책이 있는 자리(조직·공직·관리)가 맞습니다.' : '배움과 자격이 무기인 자리(교육·연구·의료·행정)가 맞습니다.'}</p>` +
+    `<p>월지 12운성 <b>${mStage}</b> — ${WG.twelve[mStage].read}</p></div>` +
+    (patternCardsHTML(a, jobPatternKeys()) || '') +
+    (dn && dn.current ? `<div class="pcard"><h5>지금 대운이 미는 일</h5><p>현재 <b>${dn.current.name}(${dn.current.godStem}·${dn.current.godBranch}) 대운</b>은 ${WG.daeunGod[dn.current.godStem]}</p><p>이 10년의 직업 선택은 <b>${dn.current.godStem}</b>이 가리키는 방향과 어긋나지 않게 하면 풀립니다.</p></div>` : '') +
+    situationHTML(a, 'job');
+}
+
+/* ---------- 연애 ---------- */
+function loveWongukHTML(a){
+  if (!wgHas(a)) return '';
+  const r = a.r;
+  const spouseGod = r.gods.day.branch;
+  const spouseText = wgPos(spouseGod, '일');
+  const stage = a.wg.stage['일'];
+  const stRead = WG.twelve[stage];
+  const dayRels = a.wg.rels.filter(x => x.a.indexOf('일') === 0 || x.b.indexOf('일') === 0 || (x.c && x.c.indexOf('일') === 0));
+  const hits = a.wg.sinsalExt;
+  const charm = [];
+  if (hits.hongyeom) charm.push(`홍염살(${hits.hongyeom.map(h => h.pillar + '지').join('·')}) — ${WG.sinsalExt.hongyeom.modern.split('.')[0]}.`);
+  if (a.sinsal && a.sinsal.dohwa && a.sinsal.dohwa.length) charm.push(`도화살(${a.sinsal.dohwa.map(h => h.pillar + '지').join('·')}) — 사람을 끄는 힘이 있으나 선을 지켜야 합니다.`);
+
+  /* 배우자성: 남자는 재성, 여자는 관성 */
+  const isMale = (a.gender === '남');
+  const starName = isMale ? '재성' : '관성';
+  const starGods = isMale ? ['편재', '정재'] : ['편관', '정관'];
+  const starPos = [];
+  ['년', '월', '일', '시'].forEach((p, i) => {
+    const gs = r.stems[i] === null ? null : wgGod(a, i, true);
+    const gb = wgGod(a, i, false);
+    if (starGods.indexOf(gs) >= 0) starPos.push(`${p}간 ${gs}`);
+    if (starGods.indexOf(gb) >= 0) starPos.push(`${p}지 ${gb}`);
+  });
+  const starW = isMale ? (a.wg.gWeights['편재'] + a.wg.gWeights['정재']) : (a.wg.gWeights['편관'] + a.wg.gWeights['정관']);
+  const dn = a.wg.daeun;
+  const nextLove = dn ? dn.list.find(d => d.fromAge > dn.age && (starGods.indexOf(d.godStem) >= 0 || starGods.indexOf(d.godBranch) >= 0)) : null;
+
+  return `<h3 class="rep-h3">배우자궁(일지) 정밀 판독 <span class="wg-cnt">${BRANCH_KO[r.branches[2]]} · ${spouseGod}</span></h3>` +
+    `<div class="pcard"><h5>일지 ${BRANCH_H[r.branches[2]]}(${BRANCH_KO[r.branches[2]]}) — 배우자궁</h5>` +
+    (spouseText ? `<p>${spouseText}</p>` : '') +
+    `<p>12운성 <b>${stage}</b> — ${stRead.read}</p>` +
+    `<p><b>연애·결혼</b> ${stRead.love}</p></div>` +
+    `<div class="pcard"><h5>배우자성 — ${starName}(${isMale ? '남자는 재성' : '여자는 관성'})</h5>` +
+    (starPos.length
+      ? `<p>원국에 <b>${starPos.join(' · ')}</b>${josa(starPos[starPos.length - 1], '으로', '로')} 앉아 있습니다. ${starW >= 2 ? '배우자성이 두터워 인연이 일찍 오고, 결혼이 삶의 중심축이 됩니다.' : '배우자성이 한두 자리에만 있어 인연이 늦거나 스스로 만드는 편입니다.'}</p><p>배우자는 <b>${isMale ? '재물과 활동' : '책임과 명예'}</b>${josa(isMale ? '활동' : '명예', '을', '를')} 함께 가져오는 사람이 맞습니다.</p>`
+      : `<p>${starName}이 겉으로 드러나지 않았습니다(가중치 ${starW.toFixed(1)}). 인연이 늦게 오거나, 스스로 만나기보다 <b>일이나 소개</b>로 만나는 쪽이 맞습니다. 급하게 정하기보다 ${dn && dn.current ? '지금 대운의 흐름을 보며' : '대운의 흐름을 보며'} 결정하세요.</p>`) +
+    `<p>${nextLove ? `다음 인연 구간은 <b>${nextLove.name} 대운 ${nextLove.fromAge}세~${nextLove.toAge}세 (${nextLove.fromYear}~${nextLove.toYear}년)</b>입니다.` : '가장 가까운 배우자성 대운은 지났거나 아직 멀리 있어, 세운(해)의 움직임으로 시기를 봅니다.'}</p></div>` +
+    (dayRels.length ? `<div class="pcard"><h5>배우자궁이 부딪히고 합하는 자리</h5>${relRowsHTML(dayRels)}</div>`
+      : `<p class="sinsal-none">배우자궁(일지)에 직접 부딪히는 충·형이 없습니다. 관계의 큰 흔들림이 적은 편입니다.</p>`) +
+    (charm.length ? `<div class="pcard"><h5>매력의 별</h5>${charm.map(c => `<p>${c}</p>`).join('')}</div>` : '') +
+    situationHTML(a, 'love');
+}
+
+/* ---------- 건강·조후 ---------- */
+const ORGAN = { 0: '간·담·눈·힘줄', 1: '심장·소장·혈압·수면', 2: '위장·비장·소화·근육', 3: '폐·대장·피부·호흡기', 4: '신장·방광·생식기·뼈' };
+const SEASON_CARE = {
+  한랭: '몸을 데우는 것이 먼저입니다. 아랫배·발을 따뜻하게, 반신욕, 생강차, 붉은 조명, 남향 자리. 겨울철 새벽 운동은 피하세요.',
+  한습: '습과 냉을 함께 빼야 합니다. 온수 반신욕, 마른 수건, 자주 환기, 집의 결로·곰팡이 관리가 그대로 건강 관리입니다.',
+  서늘: '아침 햇볕을 15분 쬐고, 따뜻한 차와 붉은 색 소품으로 기운을 올리세요. 봄에는 무리하게 벗지 마세요.',
+  온화: '지금의 리듬이 가장 좋은 계절입니다. 다만 목(木)이 넘치면 간의 열이 오르니 짜증·음주를 줄이세요.',
+  습윤: '물기를 빼는 것이 핵심입니다. 따뜻한 음식, 환기, 걷기, 습기 제거. 붓기와 소화기를 보세요.',
+  조열: '열을 식히는 것이 먼저입니다. 물 자주 마시기, 서늘한 색·소재, 밤 작업 줄이기, 심장·혈압 관리.',
+  조습: '열을 내리고 습을 말립니다. 미지근한 물, 곡물 위주 식사, 습기 제거와 위장 관리.',
+  건조: '윤기를 채우세요. 가습, 폐·피부 보습, 기름진 음식은 적당히. 가을엔 목을 아끼세요.',
+  조고: '마른 땅을 적셔야 합니다. 물·국물, 보습, 목욕, 변비 관리가 곧 개운입니다.'
+};
+function careWongukHTML(a){
+  if (!wgHas(a)) return '';
+  const g = a.wg;
+  const j = g.joohu;
+  const dn = g.daeun;
+  const jEl = j ? j.need : a.yong;
+  const jEl2 = j ? j.need2 : a.yong2;
+  const weak = a.missing.length ? a.missing : [a.weakEl];
+  const stage = g.stage['일'];
+  const stRead = WG.twelve[stage];
+  const extCare = EXT_VIEW.filter(v => g.sinsalExt[v.k]).map(v => `<li><b>${WG.sinsalExt[v.k].name}</b> — ${WG.sinsalExt[v.k].care}</li>`);
+
+  return `<h3 class="rep-h3">계절 조후 + 억부 — 용신을 다시 계산</h3>` +
+    (j ? `<div class="pcard joohu-card"><h5>${j.label} · ${j.season}</h5>` +
+      `<p>${j.text}</p>` +
+      `<p><b>조후가 요구하는 기운</b> ${j.needText} (보조 ${j.need2Text}) · <b>억부가 요구하는 기운</b> ${hEl(a.yong)}</p>` +
+      `<p class="joohu-verdict">${j.verdict}</p>` +
+      `<p><b>최종 처방</b> 1순위 <span class="hl">${hEl(j.primary)}</span> · 2순위 ${hEl(j.secondary)} · 피할 기운 ${hEl(a.avoid)}</p>` +
+      `<p>${EL_INFO[j.primary].color} 색, ${EL_INFO[j.primary].dir} 방위, ${EL_INFO[j.primary].food}, ${EL_INFO[j.primary].habit}</p>` +
+      (SEASON_CARE[j.season] ? `<p class="joohu-practice"><b>계절 실천</b> — ${SEASON_CARE[j.season]}</p>` : '') + `</div>` : '') +
+    `<div class="pcard"><h5>오행이 약한 장부</h5><p>${weak.map(i => `<b>${hEl(i)}</b> → ${ORGAN[i]}`).join(' · ')} — 이 장부가 먼저 신호를 보냅니다. 계절의 부족( ${hEl(jEl)} )을 채우는 것이 곧 예방입니다. ${hEl(jEl2)}도 곁들이세요.</p>` +
+    `<p>12운성 <b>${stage}</b> — ${stRead.health}</p></div>` +
+    (dn && dn.current ? `<div class="pcard"><h5>지금 대운의 건강 신호</h5><p>현재 <b>${dn.current.name}</b> 대운은 ${EL_NAME[dn.current.elB]}(${EL_HAN[dn.current.elB]})이 중심입니다. 이 기운이 과해지면 <b>${ORGAN[dn.current.elB]}</b>이 먼저 지칩니다. ${dn.current.roleB === '기신' ? '기신 대운이므로 무리한 확장·과로를 줄이고 정기 검진을 앞당기세요.' : '평소의 리듬을 지키면 크게 흔들리지 않습니다.'}</p></div>` : '') +
+    (extCare.length ? `<div class="pcard"><h5>신살이 말하는 주의점</h5><ul>${extCare.join('')}</ul></div>` : '');
+}
+
+/* ---------- 대운 · 흐름 ---------- */
+function daeunTableHTML(a){
+  const dn = a.wg.daeun;
+  if (!dn) return '';
+  return `<div class="daeun-list">` + dn.list.map(d => `<div class="daeun-row${dn.current && dn.current.k === d.k ? ' cur' : ''}">
+      <div class="dr-no"><b>${d.k}운</b><span class="role-chip role-${d.roleB}">${d.roleB}</span></div>
+      <div class="dr-ganji"><b>${d.hanja}</b><span>${d.name}</span></div>
+      <div class="dr-age"><b>${d.fromAge}~${d.toAge}세</b><span>${d.fromYear}~${d.toYear}</span></div>
+      <div class="dr-god"><b>${d.godStem}·${d.godBranch}</b><span>${d.stage}</span></div>
+    </div>`).join('') + `</div>`;
+}
+
+/* 대운과 세운의 교차 */
+function godGroupOf(g){
+  if (['비견', '겁재'].indexOf(g) >= 0) return '비겁';
+  if (['식신', '상관'].indexOf(g) >= 0) return '식상';
+  if (['편재', '정재'].indexOf(g) >= 0) return '재성';
+  if (['편관', '정관'].indexOf(g) >= 0) return '관성';
+  return '인성';
+}
+const CROSS_READ = {
+  '관성>인성': '관인상생 — 대운의 압박·책임이 세운의 배움·문서를 만나 명예로 바뀝니다.',
+  '인성>관성': '관인상생의 반대 결합 — 배움과 신용이 직책으로 이어지는 해입니다.',
+  '식상>재성': '식신생재 — 대운의 재능이 세운의 재물로 결실을 맺습니다.',
+  '재성>식상': '재능과 재물이 함께 도는 해 — 만들고 바로 파는 흐름입니다.',
+  '관성>재성': '재생관 — 돈이 직책과 신용을 사는 해, 투자보다 실적이 남습니다.',
+  '재성>관성': '재관쌍미 — 돈과 명예가 같이 움직입니다.',
+  '비겁>재성': '쟁재 — 돈이 들어와도 나눠 갖는 해, 지출과 보증을 조심하세요.',
+  '재성>비겁': '재물을 지키는 해 — 내 몫을 문서로 확정하세요.',
+  '관성>식상': '관성과 식상이 부딪히는 해 — 윗사람과의 마찰, 이직·소송을 조심하세요.',
+  '식상>관성': '상관견관 — 말과 재능이 규칙과 부딪힙니다. 처신을 낮추세요.',
+  '인성>재성': '재성이 인성을 치는 해 — 배움보다 실리가 앞서니 문서·공부를 놓지 마세요.',
+  '재성>인성': '공부가 돈이 되는 해 — 자격·저서·계약이 수입이 됩니다.',
+  '비겁>관성': '경쟁이 책임으로 바뀌는 해 — 직책을 맡되 사람을 아껴야 합니다.',
+  '관성>비겁': '책임이 커지고 의리가 시험받는 해입니다.',
+  '식상>인성': '재능이 인성(권위)과 부딪히는 해 — 윗사람과 말조심.',
+  '인성>식상': '배움이 표현으로 나오는 해 — 발표·출판·강의에 좋습니다.',
+  '비겁>식상': '내 힘이 재능으로 나오는 해 — 시작하기 좋지만 마무리를 정하세요.',
+  '식상>비겁': '재능을 나눠 갖는 해 — 동업·공동작업은 몫을 정하고 시작하세요.',
+  '비겁>인성': '경쟁과 배움이 함께 오는 해 — 공부·자격으로 실력을 방어하세요.',
+  '인성>비겁': '배움과 보호가 나를 세우는 해 — 어른·스승의 도움을 받으세요.',
+  '식상>식상': '재능이 두 번 오는 해 — 표현·시작에 좋으나 체력 배분이 관건입니다.',
+  '재성>재성': '돈이 두 번 오는 해 — 벌이와 지출이 모두 커집니다. 비율을 정하세요.',
+  '관성>관성': '책임이 두 번 오는 해 — 직책·계약·시험을 동시에 떠안지 마세요.',
+  '인성>인성': '배움이 거듭되는 해 — 공부·자격·문서에 집중하면 크게 남습니다.',
+  '비겁>비겁': '경쟁이 거듭되는 해 — 동업·보증에서 내 몫을 먼저 문서로 정하세요.'
+};
+function daeunYearCrossHTML(a){
+  const g = a.wg, cur = g.daeun.current, ys = g.ys;
+  const yGodS = tenGod(a.r.dS, ys.yS), yGodB = tenGod(a.r.dS, BRANCH_MAIN[ys.yB]);
+  const rels = wongukRelations([
+    { label: '대운', stem: cur.stem, branch: cur.branch },
+    { label: '세운', stem: ys.yS, branch: ys.yB }
+  ]);
+  const gD = godGroupOf(cur.godBranch), gS = godGroupOf(yGodB);
+  const cross = CROSS_READ[`${gD}>${gS}`] || CROSS_READ[`${gD}>${godGroupOf(yGodS)}`] || '대운과 세운의 기운이 크게 부딪히지 않아, 계획대로 밀고 가기 좋은 해입니다.';
+  const yearIn = Math.max(1, Math.floor((g.daeun.ageMonths - cur.fromMonths) / 12) + 1);
+  return pcardHTML(4, '대운 × 세운 교차 — 올해가 10년 안에서 갖는 의미',
+    `<p>${cur.fromAge}세부터 시작한 <b>${cur.name} 대운</b>은 올해로 <b>${yearIn}년째</b>입니다(대운의 ${Math.round(yearIn / 10 * 100)}% 지점). 남은 대운은 <b>${Math.max(0, cur.toAge - g.daeun.age)}년</b>입니다.</p>` +
+    `<p>이 대운의 지지 <b>${cur.godBranch}</b>${josa(cur.godBranch, '은', '는')} ${gD}, 올해 세운의 지지 <b>${yGodB}</b>${josa(yGodB, '은', '는')} ${gS}입니다. <b>${cross}</b></p>` +
+    (rels.length ? relRowsHTML(rels) : `<p>대운과 세운의 간지가 직접 합·충을 만들지 않아, 두 흐름이 충돌 없이 이어집니다.</p>`) +
+    `<p><b>올해 할 일</b> — 대운이 깔아 둔 ${gD}의 판 위에서, 세운의 ${gS}${josa(gS, '을', '를')} 단기 재료로 쓰세요. 10년의 방향을 바꾸는 결단은 대운이 바뀌는 해에, 올해는 그 방향 안에서 한 칸씩 쌓는 해입니다.</p>`);
+}
+
+function flowHTML(a){
+  if (!wgHas(a)) return '';
+  const g = a.wg, dn = g.daeun, r = a.r;
+  const cur = dn && dn.current;
+  const curRead = cur ? WG.twelve[cur.stage] : null;
+  const yearS = g.ys;
+  const yGod = tenGod(r.dS, yearS.yS), yGodB = tenGod(r.dS, BRANCH_MAIN[yearS.yB]);
+  const yearRels = g.relsYear;
+  const daeunRels = g.relsDaeun;
+
+  const head = cur
+    ? `만 <b>${dn.age}세</b>, 지금은 <b>${cur.name}(${cur.godStem}·${cur.godBranch}) 대운</b>의 ${Math.max(0, Math.floor((dn.ageMonths - cur.fromMonths) / 12)) + 1}년째입니다. ${cur.fromAge}세부터 ${cur.toAge}세까지 이어지는 10년이고, 천간은 <b>${cur.godStem}</b>, 지지는 <b>${cur.godBranch}</b>${josa(cur.godBranch, '으로', '로')} 작용합니다.`
+    : `아직 첫 대운에 들어가기 전입니다. 대운수 <b>${dn.startYears}년 ${dn.startRem}개월</b>이 지나면 첫 대운이 시작됩니다.`;
+
+  return verdictHTML('대운 결론', `${dn.dirText} · 대운수 <b>${dn.startYears}년 ${dn.startRem}개월</b> (${dn.termName} 기준) · ${head}`) +
+    chipsHTML([
+      { label: '순역', text: dn.forward ? '순행' : '역행', hot: true },
+      { label: '대운수', text: `${dn.startYears}년 ${dn.startRem}개월` },
+      { label: '현재 대운', text: cur ? `${cur.name} ${cur.godStem}` : '—', hot: true },
+      { label: '올해', text: `${STEM_KO[yearS.yS]}${BRANCH_KO[yearS.yB]}년 ${yGod}` }
+    ]) +
+    (cur ? pcardHTML(1, `현재 대운 — ${cur.hanja}(${cur.name})`,
+      `<p>${cur.fromAge}세~${cur.toAge}세 (${cur.fromYear}~${cur.toYear}년) · 12운성 <b>${cur.stage}</b> — ${curRead ? curRead.read : ''}</p>` +
+      `<p><b>천간 ${cur.godStem}</b> — ${WG.daeunGod[cur.godStem]}</p>` +
+      `<p><b>지지 ${cur.godBranch}</b> — ${WG.daeunGod[cur.godBranch]}</p>` +
+      `<p><b>용신과의 관계</b> ${WG.yongRole[cur.roleB] || WG.yongRole[cur.role]} ${cur.roleB !== cur.role ? `(천간은 ${cur.role}, 지지는 ${cur.roleB}${josa(cur.roleB, '으로', '로')} 봅니다. 지지의 기운이 더 오래 깔립니다.)` : ''}</p>` +
+      `<p><b>이 대운의 건강</b> ${curRead ? curRead.health : ''}</p>`) : '') +
+    (daeunRels.length ? pcardHTML(2, '현재 대운이 원국과 부딪히고 합하는 자리',
+      relRowsHTML(daeunRels)) : pcardHTML(2, '현재 대운과 원국의 관계', `<p>현재 대운의 간지가 원국과 직접 합·충을 만들지 않습니다. 큰 변동보다 완만한 흐름입니다.</p>`)) +
+    pcardHTML(3, `2026 ${STEM_H[yearS.yS]}${BRANCH_H[yearS.yB]}년 세운`,
+      `<p>천간 <b>${STEM_H[yearS.yS]}(${EL_NAME[STEM_EL[yearS.yS]]})</b>이 <b>${yGod}</b>, 지지 <b>${BRANCH_H[yearS.yB]}(${EL_NAME[BRANCH_EL[yearS.yB]]})</b> 본기가 <b>${yGodB}</b>으로 들어옵니다.</p>` +
+      `<p>${cur ? `현재 대운 <b>${cur.name}(${cur.godStem}·${cur.godBranch})</b> 위에 올해 <b>${yGod}·${yGodB}</b>이 겹칩니다. 대운이 판을 깔고 세운이 방아쇠를 당기는 해이므로, 올해의 결정은 이 대운의 방향(${cur.roleB})을 거스르지 않게 하세요.` : '첫 대운 전이라 세운의 영향이 상대적으로 큽니다.'}</p>` +
+      (yearRels.length ? relRowsHTML(yearRels) : `<p>올해 세운이 원국과 직접 충을 만들지 않아, 큰 소동 없이 계획대로 가는 해입니다.</p>`)) +
+    (cur ? daeunYearCrossHTML(a) : '') +
+    `<h3 class="rep-h3">대운 10년 흐름표</h3>` + daeunTableHTML(a) +
+    `<p class="basis-note">※ 대운수는 태어난 시각과 절입 시각의 차이를 3일=1년으로 환산했습니다. 순역행은 년주 음양과 성별로 정해지며, 절기 계산은 VSOP87 태양황경 엔진을 씁니다.</p>` +
+    `<h3 class="rep-h3">2026 세운·이달 상세 — 재물 · 직업 · 시기</h3>` +
+    yearHTML(a, { start: 5, noVerdict: true, noChips: true });
+}
+
+/* ---------- 탭 확장 묶음 ---------- */
+function wongukExtras(a){
+  const ex = { core: '', money: '', job: '', love: '', care: '', flow: '' };
+  if (!wgHas(a)) { window.__WGX = ex; return ex; }
+  ex.core = wongukCoreHTML(a);
+  ex.money = moneyWongukHTML(a);
+  ex.job = jobWongukHTML(a);
+  ex.love = loveWongukHTML(a);
+  ex.care = careWongukHTML(a);
+  ex.flow = flowHTML(a);
+  window.__WGX = ex;
+  return ex;
+}
+
+/* paneMore 앞에 확장 내용을 끼워 넣는다 (각 탭 CTA 위치 유지) */
+(function wrapPaneMore(){
+  if (typeof paneMore !== 'function') return;
+  const orig = paneMore;
+  paneMore = function(key, label){
+    const ex = (window.__WGX && window.__WGX[key]) || '';
+    return ex + orig(key, label);
+  };
+})();
+
+/* AI 상담 답변에 원국 근거 덧붙임 */
+function wongukChatSection(a, topic){
+  if (!wgHas(a)) return '';
+  const g = a.wg;
+  const parts = [];
+  const gy = g.gyeok;
+  const pats = g.patterns.slice(0, 2);
+  const rels = g.rels.slice(0, 3);
+  if (gy) parts.push(`<p><b>격국</b> — ${gy.name}(${gy.hanja}). ${gy.read.split('. ')[0]}.</p>`);
+  if (pats.length) parts.push(`<p><b>구도</b> — ${pats.map(p => `${p.d.name}(${p.d.hanja}): ${p.d.desc.split('. ')[0]}.`).join(' ')}</p>`);
+  if (rels.length) parts.push(`<p><b>합충</b> — ${groupRels(rels).map(x => `${x.where} ${x.name}(${x.han})`).join(' · ')}. ${rels[0].text.split('. ')[0]}.</p>`);
+  if (g.daeun && g.daeun.current) parts.push(`<p><b>대운</b> — ${g.daeun.current.name}(${g.daeun.current.godStem}·${g.daeun.current.godBranch}) ${g.daeun.current.fromAge}~${g.daeun.current.toAge}세, ${g.daeun.current.roleB}.</p>`);
+  if (!parts.length) return '';
+  return `<h5>🔎 원국 8자 근거</h5>` + parts.slice(0, topic === 'year' ? 2 : 3).join('');
+}
 
 </script>
 </body>
