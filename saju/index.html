@@ -440,6 +440,79 @@
   .lock-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
   .basis-note{margin-top:16px;font-size:11px;line-height:1.8;color:#A99A85;}
 
+  /* ---- 정밀 명리 · 60갑자 일주 명패 ---- */
+  .ilju-plate{
+    position:relative;overflow:hidden;margin-bottom:13px;padding:15px 16px 14px;
+    border:1px solid #E6D3A9;border-radius:14px;
+    background:
+      radial-gradient(120% 155% at 100% 0%, #FBF0D7 0%, rgba(251,240,215,0) 62%),
+      linear-gradient(180deg,#FFFDF7,#FBF4E6);
+    box-shadow:0 6px 18px rgba(91,59,29,.06);
+  }
+  .ilju-plate::after{
+    content:"";position:absolute;right:-30px;top:-30px;width:118px;height:118px;border-radius:50%;
+    border:1px solid rgba(184,134,45,.16);pointer-events:none;
+  }
+  .ilju-plate::before{
+    content:"";position:absolute;right:-8px;bottom:-46px;width:96px;height:96px;border-radius:50%;
+    border:1px solid rgba(184,134,45,.12);pointer-events:none;
+  }
+  .ilju-plate .ip-top{display:flex;align-items:center;gap:12px;margin-bottom:10px;position:relative;z-index:1;}
+  .ilju-plate .ip-seal{
+    flex:0 0 auto;width:58px;height:58px;border-radius:13px;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(160deg,#7A5227,#4A2C12);color:#F8E6C0;
+    font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-size:20px;font-weight:700;letter-spacing:.05em;
+    box-shadow:inset 0 0 0 1px rgba(255,235,190,.34),0 5px 12px rgba(74,44,18,.2);
+  }
+  .ilju-plate .ip-title{min-width:0;}
+  .ilju-plate .ip-kicker{font-size:10px;font-weight:800;letter-spacing:.14em;color:#A08553;text-transform:uppercase;}
+  .ilju-plate .ip-name{font-size:17px;font-weight:800;color:#33260F;letter-spacing:-.03em;line-height:1.35;}
+  .ilju-plate .ip-name small{font-size:12.5px;font-weight:700;color:#8C6B33;margin-left:3px;letter-spacing:0;}
+  .ilju-plate .ip-animal{font-size:12.1px;font-weight:600;color:#7B6242;margin-top:2px;line-height:1.5;}
+  .ilju-plate .ip-core{position:relative;z-index:1;font-size:12.6px;line-height:1.8;color:#4E402C;}
+  .ilju-plate .ip-advice{
+    position:relative;z-index:1;display:flex;align-items:flex-start;gap:7px;margin-top:10px;padding-top:9px;
+    border-top:1px dashed #EADCB9;font-size:12.2px;line-height:1.65;color:#8C5E1A;font-weight:700;
+  }
+  .ilju-plate .ip-advice svg{width:14px;height:14px;flex:0 0 14px;margin-top:3px;stroke:#B8862D;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+
+  /* ---- 신살 · 귀인 ---- */
+  .sinsal-wrap{margin-top:2px;margin-bottom:4px;}
+  .sinsal-head{display:flex;align-items:center;gap:8px;margin:14px 0 8px;}
+  .sinsal-head h5{font-size:13px;font-weight:800;color:#3A2E1C;letter-spacing:-.02em;}
+  .sinsal-head .sh-cnt{
+    font-size:10.5px;font-weight:800;color:#8C5E1A;background:#F6E7C6;border:1px solid #EAD6AC;
+    border-radius:999px;padding:2px 8px;
+  }
+  .sinsal-head::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#EADFC7,transparent);}
+  .sinsal-grid{display:grid;gap:8px;}
+  .sinsal-row{border:1px solid #EFE3CB;background:#FFFDF8;border-radius:11px;padding:10px 12px 11px;}
+  .sinsal-row .sb-head{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:5px;}
+  .sinsal-badge{
+    display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 10px;
+    font-size:11.8px;font-weight:800;letter-spacing:-.01em;
+  }
+  .sinsal-badge small{font-size:10px;font-weight:700;opacity:.72;letter-spacing:.02em;}
+  .sinsal-badge.sb-good{background:#FBF2DC;border:1px solid #EBD6A8;color:#8C5E1A;}
+  .sinsal-badge.sb-move{background:#EEF1F7;border:1px solid #D7DFEC;color:#4A5E7C;}
+  .sinsal-badge.sb-love{background:#FBEEE9;border:1px solid #EFD6CC;color:#9E4B34;}
+  .sinsal-badge.sb-deep{background:#F2F0E9;border:1px solid #E1DDCF;color:#5E5744;}
+  .sinsal-badge.sb-empty{background:#F5F2EC;border:1px solid #E7E1D5;color:#8A8272;}
+  .sinsal-row .sb-where{font-size:11.4px;font-weight:700;color:#8C7B62;}
+  .sinsal-row .sb-kind{font-size:10.8px;font-weight:600;color:#A99A85;margin-left:auto;}
+  .sinsal-row p{font-size:12.2px;line-height:1.74;color:#63553F;}
+  .sinsal-row .sb-pos{margin-top:4px;font-size:11.2px;line-height:1.6;color:#9C8B72;font-weight:600;}
+  .sinsal-none{font-size:12.2px;line-height:1.75;color:#7B6C57;border:1px dashed #E8DBC4;border-radius:11px;padding:10px 12px;background:#FDFAF3;}
+
+  /* ---- 일주 한 줄 카드(재물·인연) ---- */
+  .pcard-ilju{border-color:#EBDCB8;background:linear-gradient(180deg,#FFFDF7,#FDF8EC);}
+  .pcard-ilju .hp-ilju{
+    display:inline-flex;align-items:center;gap:5px;margin-left:auto;flex:0 0 auto;
+    font-size:10.5px;font-weight:800;color:#8C5E1A;background:#F6E7C6;border:1px solid #EAD6AC;
+    border-radius:999px;padding:2px 8px;letter-spacing:.02em;
+  }
+  .wol-tip{margin-top:7px;padding-top:7px;border-top:1px dashed #EADCB9;font-size:12px;line-height:1.62;color:#8C5E1A;font-weight:700;}
+
   /* chat */
   .chat-head .ico{background:#FBF1DC;border-color:#EEDCB8;}
   .chat-head .ico svg{stroke:#8C5E1A;}
@@ -589,6 +662,8 @@
   .rep-pane.on .pcard,
   .rep-pane.on .verdict,
   .rep-pane.on .sum-chips,
+  .rep-pane.on .ilju-plate,
+  .rep-pane.on .sinsal-row,
   .rep-pane.on .gauge{animation:cardRise .52s both cubic-bezier(.22,.7,.3,1);}
   @keyframes cardRise{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
   .rep-pane.on > *:nth-child(1){animation-delay:.02s;}
@@ -1158,6 +1233,7 @@
   </div>
 </div>
 
+<script src="assets/precision_data.js?v=20261209"></script>
 <script>
 /* =========================================================
    1. 기본 상수
@@ -1910,10 +1986,21 @@ function elRoleText(myEl, el){
   return `${EL_NAME[el]}(${EL_HAN[el]})${josa(EL_NAME[el], '은', '는')} 내 일간 기준 <b>${g}</b> — ${REL_DESC[g]}`;
 }
 function hEl(i){ return `${EL_NAME[i]}(${EL_HAN[i]})`; }
+/* 숫자 읽기 받침에 맞는 조사 (1·3·6·7·8·10 → 을, 2·4·5·9 → 를) */
+function numJosa(numStr){
+  const last = String(numStr).split('·').pop().trim();
+  const n = Number(last);
+  return [1,3,6,7,8,10].indexOf(n) >= 0 ? '을' : '를';
+}
 
 /* 원국 → 해석 데이터 */
 function analyse(r, meta){
   const de = STEM_EL[r.dS];
+  /* ---- 정밀 명리 데이터 (60갑자 일주 · 일간×월지 120격국 · 신살) ---- */
+  const PD = (typeof window !== 'undefined' && window.SAJU_PRECISION_DATA) || null;
+  const ilju = PD ? PD.getIlju(r.stems[2], r.branches[2]) : null;
+  const wolji = PD ? PD.getWolji(r.dS, r.mB) : null;
+  const sinsal = PD ? PD.sinsalOf(r.stems, r.branches) : null;
   const gender = (meta && meta.gender) || '남';
   const W = [1.0, 1.2, 1.3, 3.0, 1.6, 1.0, 1.2];
   const items = [
@@ -1991,7 +2078,8 @@ function analyse(r, meta){
     mEl, dEl, yong, yong2, avoid, strongEl, weakEl, missing,
     relCount, relTotal, domRel, jae, sik, gwan, inSung, biGyeop,
     cur, yGodS, yGodB, yElS, yElB, yRole, mGodS, mGodB, mStemEl, mRole,
-    spouseEl:dEl, spouseGod:r.gods.day.branch
+    spouseEl:dEl, spouseGod:r.gods.day.branch,
+    pd:PD, ilju, wolji, sinsal
   };
 }
 
@@ -2033,6 +2121,119 @@ function levelText(a){
   return `나를 받쳐주는 힘(비겁·인성)이 <b>지지 ${p}%</b>로 균형을 이룬 <b>중화</b> 사주입니다. 어느 한쪽으로 치우치지 않아 어떤 환경에도 적응이 빠르고, 필요한 기운을 스스로 채우는 힘이 있습니다.`;
 }
 
+/* ---------- ⓪ 정밀 명리 렌더 — 60갑자 일주 · 조후·격국 · 신살 ---------- */
+const ICON_QUILL = '<svg viewBox="0 0 24 24"><path d="M4.4 19.6c2.8-.2 4.6-.9 6-2.3 1.9-1.9 3-4.5 4.3-7 1-2 2.1-3.6 3.5-4.8"/><path d="M4.4 19.6c3.2.2 5.8-.7 7.7-2.6"/><path d="M15.4 3.5c1.9-.4 3.6.3 3.6.3s.7 1.7.3 3.6"/></svg>';
+
+function iljuPlateHTML(a){
+  const il = a.ilju;
+  if (!il) return '';
+  return `<div class="ilju-plate">
+    <div class="ip-top">
+      <div class="ip-seal">${il.hanja}</div>
+      <div class="ip-title">
+        <div class="ip-kicker">60갑자 일주</div>
+        <div class="ip-name">${il.name}<small>(${il.hanja})</small> 일주</div>
+        <div class="ip-animal">${il.animal}</div>
+      </div>
+    </div>
+    <p class="ip-core">${il.core}</p>
+    <div class="ip-advice">${ICON_QUILL}<span>${il.advice}</span></div>
+  </div>`;
+}
+
+function woljiCardHTML(a, num){
+  const w = a.wolji, r = a.r;
+  if (!w) return '';
+  const bi = r.branches[1];
+  return pcardHTML(num, `일간 × 월지 — ${w.key} 조후·격국`,
+    `<p>월지 <b>${BRANCH_KO[bi]}(${BRANCH_H[bi]})</b>는 <b>${w.season}</b>의 자리로 조후는 <b>${w.joohu}</b>, 월령은 <b>${w.deungnyeong}</b>입니다. 일간 기준 월지의 작용은 <b>${w.relation}</b>, 이 조합의 힘은 <b>${w.strength}</b> 쪽으로 읽습니다.</p>` +
+    `<p>${w.summary}</p>` +
+    `<p><b>용신 힌트</b> — ${w.yongsin}</p>` +
+    `<p class="wol-tip">${w.tip}</p>`);
+}
+
+const SINSAL_VIEW = [
+  { k:'cheoneul', cls:'good' },
+  { k:'yeokma',   cls:'move' },
+  { k:'dohwa',    cls:'love' },
+  { k:'hwagae',   cls:'deep' }
+];
+
+function sinsalBlockHTML(a){
+  const s = a.sinsal, PD = a.pd;
+  if (!s || !PD) return '';
+  const rows = [];
+  SINSAL_VIEW.forEach(v => {
+    const hits = s[v.k] || [];
+    if (!hits.length) return;
+    const d = PD.sinsal[v.k];
+    const where = hits.map(h => `${h.pillar}지 ${h.branch}`).join(' · ');
+    const pos = hits.length <= 2
+      ? hits.map(h => `${h.pillar}지 — ${d.byPillar[h.pillar]}`).join('<br>')
+      : '';
+    rows.push(`<div class="sinsal-row">
+      <div class="sb-head">
+        <span class="sinsal-badge sb-${v.cls}">${d.name}<small>${d.hanja}</small></span>
+        <span class="sb-where">${where}</span>
+        <span class="sb-kind">${d.kind}</span>
+      </div>
+      <p>${d.modern}</p>
+      ${pos ? `<p class="sb-pos">${pos}</p>` : ''}
+    </div>`);
+  });
+  const gm = s.gongmang;
+  if (gm && gm.hits && gm.hits.length){
+    const d = PD.sinsal.gongmang;
+    rows.push(`<div class="sinsal-row">
+      <div class="sb-head">
+        <span class="sinsal-badge sb-empty">${d.name}<small>${d.hanja}</small></span>
+        <span class="sb-where">${gm.ilju} 일주 순의 ${gm.branches.join('·')} 중 ${gm.hits.map(h => `${h.pillar}지 ${h.branch}`).join(' · ')}</span>
+        <span class="sb-kind">${d.kind}</span>
+      </div>
+      <p>${d.modern}</p>
+    </div>`);
+  }
+  const cnt = rows.length;
+  const body = cnt
+    ? `<div class="sinsal-grid">${rows.join('')}</div>`
+    : `<p class="sinsal-none">천을귀인·역마·도화·화개·공망 중 원국에 또렷이 걸린 자리는 없습니다. 신살이 없다는 것은 삶이 밋밋하다는 뜻이 아니라, 별의 이름표 없이 원국 자체의 힘으로 흐르는 사주라는 뜻입니다. 위 일주와 조후의 기질이 이 사주의 중심축입니다.</p>`;
+  return `<div class="sinsal-wrap">
+    <div class="sinsal-head"><h5>보유 신살 · 귀인</h5><span class="sh-cnt">${cnt}종</span></div>
+    ${body}
+    <p class="basis-note" style="margin-top:9px;">※ 신살은 길흥을 단정하는 도구가 아니라 사주의 구조를 보조하는 이름표로 읽었습니다. 붙은 자리(년·월·일·시)와 다른 글자와의 합·충에 따라 작용이 달라집니다.</p>
+  </div>`;
+}
+
+/* 다른 탭에 결합하는 일주 한 줄 카드 */
+function iljuNoteHTML(a, title, text, bridge){
+  const il = a.ilju;
+  if (!il || !text) return '';
+  return `<div class="pcard pcard-ilju">
+    <h5>${title}<span class="hp-ilju">${il.name} ${il.hanja} 일주</span></h5>
+    <p>${text}</p>
+    ${bridge ? `<p>${bridge}</p>` : ''}
+  </div>`;
+}
+
+/* 오행 보완 탭 — 월지 조후 용신과 규칙 계산의 조화 */
+function woljiCareHTML(a){
+  const w = a.wolji;
+  if (!w) return '';
+  const yName = EL_NAME[a.yong];
+  const yText = `${w.yongsin || ''} ${w.summary || ''}`;
+  const hit = yText.indexOf(yName) >= 0;
+  const bridge = hit
+    ? `월지 조후가 권하는 기운과 아래 규칙 계산의 1순위 <b>${hEl(a.yong)}</b>가 같은 방향을 가리킵니다. 조후와 균형 보완이 겹치는 만큼 <b>${hEl(a.yong)}</b>${josa(EL_NAME[a.yong], '을', '를')} 먼저 채우면 됩니다.`
+    : `월지 조후가 권하는 기운과 오행 개수 기준 1순위 <b>${hEl(a.yong)}</b>${josa(EL_NAME[a.yong], '은', '는')} 조금 다릅니다. 계절의 기후를 다스리는 <b>조후</b>를 먼저 두고, 1순위 ${hEl(a.yong)}${josa(EL_NAME[a.yong], '을', '를')} 생활 습관으로 함께 채우면 균형이 잡힙니다.`;
+  return `<div class="pcard pcard-ilju">
+    <h5>월지 조후가 말하는 보완<span class="hp-ilju">${w.key}</span></h5>
+    <p>${w.summary}</p>
+    <p><b>조후 용신</b> — ${w.yongsin}</p>
+    <p class="wol-tip">${w.tip}</p>
+    <p style="margin-top:7px;">${bridge}</p>
+  </div>`;
+}
+
 /* ---------- ① 총운 · 원국 ---------- */
 function coreHTML(a){
   const r = a.r, de = a.de;
@@ -2040,23 +2241,30 @@ function coreHTML(a){
   const deuk = a.deukryeong
     ? `월지 <b>${mBranch}</b> 기운이 일간 ${STEM_KO[r.dS]}${EL_NAME[de]}${josa(EL_NAME[de], '을', '를')} 생조해 <b>득령</b>입니다. 계절의 힘을 받는 사주입니다.`
     : `월지 <b>${mBranch}</b> 기운은 일간을 생조하지 않아 <b>득령은 아닙니다</b>. 월지의 기운이 일간을 누르는 쪽이라 환경의 압력을 이겨내는 힘이 필요합니다.`;
+  const il = a.ilju;
+  const chips = [];
+  if (il) chips.push({ label:'일주', text:`${il.name}(${il.hanja})`, hot:true });
+  chips.push(
+    { label:'일간', text:`${STEM_KO[r.dS]}${EL_NAME[de]}(${STEM_H[r.dS]})` },
+    { label:'일간 강약', text:`${a.level} · 지지 ${Math.round(a.strength * 100)}%`, hot:true },
+    { label:'득령', text:a.deukryeong ? 'O' : 'X' },
+    { label:'보완 1순위', text:hEl(a.yong), hot:true },
+    { label:'기신', text:hEl(a.avoid) }
+  );
   return (
     verdictHTML('총운 결론',
       `일간 <b>${STEM_KO[r.dS]}${EL_NAME[de]}(${STEM_H[r.dS]})</b> · <b>${a.level}</b>(지지 ${Math.round(a.strength * 100)}%) · 필요한 기운 <b>${hEl(a.yong)}</b> · 피할 기운 <b>${hEl(a.avoid)}</b> — ${ILGAN_TRAIT[r.dS]}으로 승부하는 사주입니다.`) +
-    chipsHTML([
-      { label:'일간', text:`${STEM_KO[r.dS]}${EL_NAME[de]}(${STEM_H[r.dS]})` },
-      { label:'일간 강약', text:`${a.level} · 지지 ${Math.round(a.strength * 100)}%`, hot:true },
-      { label:'득령', text:a.deukryeong ? 'O' : 'X' },
-      { label:'보완 1순위', text:hEl(a.yong), hot:true },
-      { label:'기신', text:hEl(a.avoid) }
-    ]) +
-    pcardHTML(1, '일간의 중심축', `<p>${STEM_KO[r.dS]}${EL_NAME[de]} 일간은 <b>${ILGAN_TRAIT[r.dS]}</b>${josa(ILGAN_TRAIT[r.dS], '을', '를')} 타고났습니다. ${EL_TRAIT[de]}${josa(EL_TRAIT[de], '이', '가')} 필요한 자리에서 강점이 드러납니다.</p><p>${levelText(a)}</p>`) +
-    pcardHTML(2, '계절과 자리의 힘', `<p>${deuk}</p><p>일지 <b>${BRANCH_KO[r.branches[2]]}${hEl(a.dEl)}</b>는 ${a.deukji ? '일간을 받쳐주는 자리(득지)로, 내 자리가 든든합니다.' : '일간을 받쳐주지 않는 자리라, 내 자리에서 에너지를 쓰는 편이 좋습니다.'}</p>`) +
-    pcardHTML(3, '오행 균형 진단',
+    chipsHTML(chips) +
+    iljuPlateHTML(a) +
+    woljiCardHTML(a, 1) +
+    pcardHTML(2, '일간의 중심축', `<p>${STEM_KO[r.dS]}${EL_NAME[de]} 일간은 <b>${ILGAN_TRAIT[r.dS]}</b>${josa(ILGAN_TRAIT[r.dS], '을', '를')} 타고났습니다. ${EL_TRAIT[de]}${josa(EL_TRAIT[de], '이', '가')} 필요한 자리에서 강점이 드러납니다.</p><p>${levelText(a)}</p>`) +
+    pcardHTML(3, '계절과 자리의 힘', `<p>${deuk}</p><p>일지 <b>${BRANCH_KO[r.branches[2]]}${hEl(a.dEl)}</b>는 ${a.deukji ? '일간을 받쳐주는 자리(득지)로, 내 자리가 든든합니다.' : '일간을 받쳐주지 않는 자리라, 내 자리에서 에너지를 쓰는 편이 좋습니다.'}</p>`) +
+    pcardHTML(4, '오행 균형 진단',
       `<p>가장 강한 기운은 <b>${hEl(a.strongEl)} ${r.elements[a.strongEl]}개</b>, 가장 약한 기운은 <b>${hEl(a.weakEl)} ${r.elements[a.weakEl]}개</b>입니다.` +
       (a.missing.length ? ` <span class="hl">${a.missing.map(hEl).join(' · ')} 기운이 아예 없습니다.</span>` : ' 다섯 기운이 모두 있습니다.') + `</p>` +
       `<p>그래서 지금 필요한 기운은 <b>${hEl(a.yong)}</b>(1순위), 이어서 <b>${hEl(a.yong2)}</b>입니다. 반대로 <b>${hEl(a.avoid)}</b>이 과해지면 균형이 무너집니다.</p>`) +
-    `<p class="basis-note" style="margin-top:12px;">※ 위 판정은 원국의 오행 개수·월지 계절·십성 구성을 규칙으로 계산한 결과입니다.${a.meta && a.meta.hourUnknown ? ' 태어난 시간 미상이라 시주를 제외하고 계산했습니다.' : ''}</p>`
+    `<p class="basis-note" style="margin-top:12px;">※ 위 판정은 원국의 오행 개수·월지 계절·십성 구성을 규칙으로 계산한 결과입니다.${a.meta && a.meta.hourUnknown ? ' 태어난 시간 미상이라 시주를 제외하고 계산했습니다.' : ''}</p>` +
+    sinsalBlockHTML(a)
   );
 }
 
@@ -2082,6 +2290,12 @@ function moneyHTML(a){
     ? `신강한 기운을 재물로 바꾸려면 <b>행동(식상)</b>과 <b>거래(재성)</b>가 필요합니다. 생각만 하고 미루면 재물이 흐르지 않습니다.`
     : `신약하므로 <b>인성(전문성·자격)</b>을 먼저 세우고, 그 위에 <b>재성(수입)</b>을 얹는 순서가 안전합니다.`;
 
+  const moneyBridge = a.level === '신강'
+    ? '지금 계산된 <b>신강</b>한 힘으로 이 통로를 밀면 성과가 빨리 납니다. 다만 벌이는 힘이 센 만큼 지키는 구조(고정수입·적립)를 함께 두세요.'
+    : a.level === '신약'
+      ? '일간이 <b>신약</b>하므로 일주가 말한 통로를 무리하게 넓히기보다, 하나를 골라 실력으로 굳힌 뒤 확장하는 편이 안전합니다.'
+      : '일간이 <b>중화</b>라 일주가 말한 통로와 위의 재성 결론이 서로 어긋나지 않습니다. 한 우물을 정해 꾸준히 쌓는 방식이 맞습니다.';
+
   return (
     verdictHTML('재물 결론', verdictTxt) +
     chipsHTML([
@@ -2093,8 +2307,11 @@ function moneyHTML(a){
     pcardHTML(1, '재물의 통로 — 어디서 돈이 나오는가',
       `<p>가장 강한 <b>${hEl(a.strongEl)}</b> 기운이 재물의 통로입니다. ${EL_TRAIT[a.strongEl]}${josa(EL_TRAIT[a.strongEl], '이', '가')} 필요한 일 — <b>${EL_INFO[a.strongEl].job}</b> 분야에서 성과가 빨리 납니다.</p>` +
       `<p>${flow}</p>`) +
+    iljuNoteHTML(a, '일주 물상으로 본 재물', a.ilju && a.ilju.wealth, moneyBridge) +
     pcardHTML(2, '재성이 놓인 자리',
-      `<p>재성이 드러난 자리: <b>${posText(pos)}</b>.</p>` +
+      (pos.length
+        ? `<p>재성이 드러난 자리: <b>${posText(pos)}</b>.</p>`
+        : `<p>재성이 천간·지지에 드러난 자리가 없습니다.</p>`) +
       `<p>${pos.includes('월지') ? '월지에 재성이 있으면 <b>직장·사업 초반부터 돈이 도는 구조</b>라 사회생활이 재물의 중심입니다. ' : ''}${pos.includes('일지') ? '일지에 재성이 있으면 <b>배우자·내 사업장이 재물과 직결</b>됩니다. ' : ''}${pos.includes('시지') || pos.includes('시간') ? '시주에 재성이 있으면 <b>후반으로 갈수록 재물이 커지는</b> 흐름입니다.' : ''}${!pos.length ? '재성이 겉으로 드러나지 않아 <b>실력과 평판 뒤에 재물이 따라오는</b> 유형입니다.' : ''}</p>`) +
     pcardHTML(3, '사업 vs 직장 — 어느 쪽이 맞나',
       `<p>${a.sik >= a.gwan
@@ -2183,6 +2400,11 @@ function loveHTML(a){
 
   const verdictTxt = `배우자궁(일지)은 <b>${BRANCH_KO[r.branches[2]]}${hEl(se)}</b>, ${starLabel}은 <b>${starCount}개</b>입니다. ${EL_TRAIT[se]}${josa(EL_TRAIT[se], '을', '를')} 함께 나누는 사람과 인연이 깊고, ${starCount >= 2 ? '인연의 실마리가 사주 안에 또렷하게 자리합니다' : starCount === 1 ? '인연이 한 번 깊어지면 오래 가는 편입니다' : '인연이 늦게 무르익는 편이라 신뢰를 쌓는 쪽이 오래갑니다'}.`;
 
+  const dohwaHits = (a.sinsal && a.sinsal.dohwa) || [];
+  const loveBridge = dohwaHits.length
+    ? `여기에 <b>도화살</b>이 ${dohwaHits.map(h => h.pillar + '지').join('·')}에 함께 있어 첫인상과 분위기로 인연을 끄는 힘이 더해집니다. 다만 인기가 많아 오해와 소문이 따르기 쉬우니 관계의 선을 분명히 해 두면 오래갑니다.`
+    : `도화살은 원국에 뚜렷이 걸리지 않아, 눈에 띄는 매력보다 <b>신뢰가 쌓이며 깊어지는</b> 쪽으로 인연이 전개됩니다.`;
+
   return (
     verdictHTML('인연 결론', verdictTxt) +
     chipsHTML([
@@ -2192,8 +2414,9 @@ function loveHTML(a){
       { label:'주의', text:`${BRANCH_H[chung]}(${BRANCH_KO[chung]}) 충` }
     ]) +
     pcardHTML(1, '배우자상 — 어떤 사람인가',
-      `<p>일지 <b>${BRANCH_KO[r.branches[2]]}${hEl(se)}</b>는 배우자궁입니다. ${a.spouseGod !== '일간' ? `<b>${a.spouseGod}</b>의 성향이 배우자에게 배어` : '일간과 같은 기운이 배우자 자리에 있어'} <b>${EL_TRAIT[se]}</b> 쪽 사람과 인연이 깊습니다.</p>` +
+      `<p>일지 <b>${BRANCH_KO[r.branches[2]]}${hEl(se)}</b>${josa(EL_NAME[se], '은', '는')} 배우자궁입니다. ${a.spouseGod !== '일간' ? `<b>${a.spouseGod}</b>의 성향이 배우자에게 배어` : '일간과 같은 기운이 배우자 자리에 있어'} <b>${EL_TRAIT[se]}</b> 쪽 사람과 인연이 깊습니다.</p>` +
       `<p>${starCount >= 1 ? `${starLabel}이 ${starPos.length ? `<b>${posText(starPos)}</b>에` : '사주에'} 자리해 인연의 통로가 열려 있습니다.` : `${starLabel}이 드러나지 않아 <b>스스로 선택하고 결정할 때</b> 인연이 성립합니다.`}</p>`) +
+    iljuNoteHTML(a, '일주 물상으로 본 인연', a.ilju && a.ilju.love, loveBridge) +
     pcardHTML(2, '나의 연애 방식',
       `<p>${a.level === '신강' ? '주도권을 쥐려는 힘이 강합니다. 상대를 고르는 눈은 정확하지만, <b>맞추는 연습</b>이 관계를 오래 가게 합니다.' : a.level === '신약' ? '상대에게 맞추는 힘이 큽니다. 배려가 장점이지만 <b>내 의견을 먼저 말하는 연습</b>이 필요합니다.' : '주도와 배려가 균형을 이뤄 관계의 속도를 조절하는 힘이 좋습니다.'}</p>` +
       `<p>감정 기복이 올 때는 상대의 말보다 <b>태도</b>를 보세요. 그 자리가 인연의 방향을 가릅니다.</p>`) +
@@ -2297,13 +2520,14 @@ function careHTML(a){
       { label:'피할 기운', text:hEl(a.avoid) },
       { label:'부족', text:missing.map(hEl).join('·') }
     ]) +
+    woljiCareHTML(a) +
     pcardHTML(1, `1순위 보완 — ${hEl(a.yong)}`,
       `<ul>
         <li><b>색</b> — ${y.color} 계열을 옷·소품·인테리어에 쓰세요.</li>
         <li><b>방위</b> — ${y.dir} 방향의 자리·창가·산책로가 좋습니다.</li>
         <li><b>음식</b> — ${y.food}.</li>
         <li><b>습관</b> — ${y.habit}.</li>
-        <li><b>환경</b> — ${y.env}. 숫자는 ${y.num}을 기억하세요.</li>
+        <li><b>환경</b> — ${y.env}. 숫자는 ${y.num}${numJosa(y.num)} 기억하세요.</li>
         <li><b>일</b> — ${y.job} 분야가 이 기운을 채웁니다.</li>
       </ul>`) +
     pcardHTML(2, `2순위 보완 — ${hEl(a.yong2)}`,
@@ -2496,7 +2720,28 @@ function answerHTML(r, meta, topic){
   const intro = `${name}님의 사주는 일간 <b>${STEM_KO[r.dS]}${EL_NAME[dayEl]}(${STEM_H[r.dS]})</b>에 ` +
     `${EL_NAME[strong]}(${EL_HAN[strong]}) 기운이 ${el[strong]}개로 가장 강하고, ` +
     `<b>${A.level}</b>(지지 ${Math.round(A.strength * 100)}%)입니다. 필요한 기운은 <b>${EL_NAME[A.yong]}(${EL_HAN[A.yong]})</b>, ` +
-    `피할 기운은 <b>${EL_NAME[A.avoid]}(${EL_HAN[A.avoid]})</b>${josa(EL_NAME[A.avoid], '으로', '로')} 계산됩니다.`;
+    `피할 기운은 <b>${EL_NAME[A.avoid]}(${EL_HAN[A.avoid]})</b>${josa(EL_NAME[A.avoid], '으로', '로')} 계산됩니다.` +
+    (A.ilju ? ` 일주는 <b>${A.ilju.name}(${A.ilju.hanja})</b> — ${A.ilju.animal}.` : '');
+
+  /* 정밀 데이터(일주·조후·신살) 문장 */
+  const ss = A.sinsal;
+  const ssNames = [];
+  if (ss){
+    [['cheoneul', '천을귀인'], ['yeokma', '역마살'], ['dohwa', '도화살'], ['hwagae', '화개살']].forEach(pair => {
+      const hits = ss[pair[0]] || [];
+      if (hits.length) ssNames.push(`${pair[1]}(${hits.map(h => h.pillar + '지').join('·')})`);
+    });
+    if (ss.gongmang && ss.gongmang.hits.length) ssNames.push(`공망(${ss.gongmang.hits.map(h => h.pillar + '지').join('·')})`);
+  }
+  const precSec = (A.ilju && A.wolji) ? `
+    <h5>🔮 일주 · 조후 · 신살</h5>
+    <ul>
+      <li>일주 <b>${A.ilju.name}(${A.ilju.hanja})</b> — ${A.ilju.core}</li>
+      <li>월지 조후 — ${A.wolji.summary} <b>용신 힌트</b>: ${A.wolji.yongsin}</li>
+      <li>신살 — ${ssNames.length
+        ? `${ssNames.join(' · ')}. 살의 이름보다 붙은 자리가 중요하며, 길흥을 단정하지 않고 구조를 보는 이름표로 읽습니다.`
+        : '천을귀인·역마·도화·화개·공망 중 뚜렷이 걸린 자리는 없습니다. 원국 자체의 힘으로 흐르는 사주입니다.'}</li>
+    </ul>` : '';
 
   const yearSec = `
     <h5>📅 ${A.cur.sajuYear}년 · 이달 운세</h5>
@@ -2514,6 +2759,7 @@ function answerHTML(r, meta, topic){
       <li>2순위 <b>${EL_NAME[A.yong2]}(${EL_HAN[A.yong2]})</b> — ${EL_INFO[A.yong2].color} 색과 ${EL_INFO[A.yong2].dir} 방위를 곁들이세요.</li>
       <li>피할 기운 <b>${EL_NAME[A.avoid]}</b> — ${EL_INFO[A.avoid].color} 소비와 ${EL_INFO[A.avoid].dir} 방향의 무리한 확장을 줄이세요.</li>
       <li>${A.missing.length ? `${A.missing.map(x => EL_NAME[x]).join('·')} 기운이 아예 없어 그 자리를 채우는 선택이 균형을 잡습니다.` : `가장 약한 ${EL_NAME[A.weakEl]} 기운을 살짝 보태면 흐름이 부드러워집니다.`}</li>
+      ${A.wolji ? `<li><b>조후 보완</b> — ${A.wolji.yongsin} ${A.wolji.tip}</li>` : ''}
     </ul>`;
 
   const money = `
@@ -2528,6 +2774,7 @@ function answerHTML(r, meta, topic){
       <li>${missing.length
         ? `${missing.map(x => `${x}(${EL_HAN[EL_NAME.indexOf(x)]})`).join('·')} 기운이 없어, 그 기운을 채워 주는 선택(색·방위·환경)이 재물의 그릇을 키웁니다.`
         : '오행이 두루 갖춰져 있어 벌어들인 것을 지키는 힘도 함께 있는 편입니다.'}</li>
+      ${A.ilju ? `<li><b>일주 재물</b> — ${A.ilju.wealth}</li>` : ''}
     </ul>`;
 
   const job = `
@@ -2538,6 +2785,7 @@ function answerHTML(r, meta, topic){
         : '조직 안에서 책임과 신뢰를 쌓는 자리에서 인정받기 쉬운 구성입니다.'}</li>
       <li>일간 ${STEM_KO[r.dS]}${EL_NAME[dayEl]}의 ${ILGAN_TRAIT[r.dS]}${josa(ILGAN_TRAIT[r.dS], '이', '가')} 강점이라, ${EL_TRAIT[dayEl]}${josa(EL_TRAIT[dayEl], '이', '가')} 필요한 일에서 존재감이 커집니다.</li>
       <li>${strong === 0 ? '성장·기획 쪽' : strong === 1 ? '표현·영업·교육 쪽' : strong === 2 ? '중재·관리·부동산 쪽' : strong === 3 ? '판단·기술·금융 쪽' : '분석·상담·연구 쪽'}으로 방향을 잡으면 흐름이 빨라집니다.</li>
+      ${A.ilju ? `<li><b>일주 조언</b> — ${A.ilju.advice} 이 태도를 일에서 그대로 쓰면 강점이 살아납니다.</li>` : ''}
     </ul>`;
 
   const love = `
@@ -2548,6 +2796,7 @@ function answerHTML(r, meta, topic){
         ? '인연의 실마리가 사주 안에 또렷하게 자리하고 있습니다.'
         : '인연이 늦게 무르익는 편이라 서두르기보다 신뢰를 쌓는 쪽이 오래갑니다.'}</li>
       <li>감정 기복이 오는 시기에는 상대의 말보다 태도를 보세요. 그 자리가 인연의 방향을 가릅니다.</li>
+      ${A.ilju ? `<li><b>일주 인연</b> — ${A.ilju.love}</li>` : ''}
     </ul>`;
 
   const health = `
@@ -2572,6 +2821,10 @@ function answerHTML(r, meta, topic){
     if (i > 0) body += '<div class="divider"></div>';
     body += p;
   });
+  if (precSec){
+    if (parts.length) body += '<div class="divider"></div>';
+    body += precSec;
+  }
   body += tipHTML('더 자세한 운의 흐름과 시기별 분석은 전문가 심층 상담을 통해 확인해보세요!');
   return body;
 }
