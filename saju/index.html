@@ -157,6 +157,25 @@
   .bt-btn.on .bt-eq i:nth-child(2){animation-delay:.15s;}
   .bt-btn.on .bt-eq i:nth-child(3){animation-delay:.3s;}
   @keyframes btEq{0%,100%{height:4px;}50%{height:11px;}}
+  /* --- 라디오 · 음악 패널 --- */
+  .radio-pop{background:linear-gradient(180deg,#FFFCF3,#FBF3E1);border-bottom:1px solid #E2CC9C;box-shadow:0 6px 18px rgba(122,82,39,.08);}
+  .radio-pop-in{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 0;min-height:48px;}
+  .radio-pop .rp-h{font-size:12.4px;font-weight:800;color:#5B3B1D;letter-spacing:-.01em;}
+  .radio-pop .rp-list{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+  .rp-btn{display:inline-flex;align-items:center;height:30px;padding:0 11px;border-radius:999px;cursor:pointer;
+    border:1px solid #E0C48A;background:#FFFDF6;color:#6B4E22;font-size:11.8px;font-weight:700;letter-spacing:-.01em;
+    font-family:inherit;transition:background .16s,border-color .16s,color .16s,box-shadow .16s;}
+  .rp-btn:hover{background:#FFF6E0;border-color:#C9A45C;}
+  .rp-btn.on{background:linear-gradient(180deg,#7A5227,#5B3B1D);border-color:#5B3B1D;color:#FFF3D8;box-shadow:0 2px 8px rgba(91,59,29,.22);}
+  .rp-status{font-size:11.6px;color:#8C7B62;margin-left:auto;}
+  .rp-stop{border-color:#D9C3A0;}
+  @media (max-width:720px){
+    .radio-pop-in{gap:7px;padding:8px 0;}
+    .radio-pop .rp-list{gap:5px;order:3;width:100%;}
+    .rp-btn{height:28px;padding:0 9px;font-size:11.2px;}
+    .rp-status{margin-left:0;order:2;flex:1 1 auto;font-size:11px;}
+  }
+
   .nav{display:flex;align-items:center;gap:30px;height:100%;}
   .nav a.nav-call{
     gap:6px;height:38px;padding:0 13px 0 4px;border-radius:999px;
@@ -185,6 +204,15 @@
   .pay-bank .pb-k{display:inline-block;min-width:52px;font-size:11.4px;font-weight:800;color:#8C5E1A;}
   .pay-bank .pb-sub{font-size:11.6px;color:#8C7B62;}
   .pay-bank .pb-tip{font-size:11.8px;line-height:1.55;color:#6A5B45;margin:0;}
+  .pay-acct2{margin:10px 0 2px;border:1.5px solid #C9A227;border-radius:11px;background:linear-gradient(180deg,#FFFDF6,#FDF6E4);padding:11px 12px;box-shadow:0 3px 12px rgba(160,120,20,.10);}
+  .pay-acct2 .pb-h{font-size:13px;font-weight:800;color:#5B3B1D;margin-bottom:6px;}
+  .pay-acct2 ul{list-style:none;display:grid;gap:4px;margin:0 0 7px;padding:0;}
+  .pay-acct2 li{font-size:12.9px;line-height:1.5;color:#4A3E2C;}
+  .pay-acct2 li b{color:#241D14;font-weight:800;}
+  .pay-acct2 .pb-k{display:inline-block;min-width:58px;font-size:11.4px;font-weight:800;color:#8C5E1A;}
+  .pay-acct2 .pb-sub{font-size:11.6px;color:#8C7B62;}
+  .pay-acct2 .pb-tip{font-size:11.9px;line-height:1.6;color:#6A5B45;margin:0;}
+  .pay-acct2 #payReceipt{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;color:#8C5E1A;}
   .foot-biz{margin:7px 0 0;font-size:11.8px;line-height:1.65;color:#8C7B62;}
   .foot-biz b{color:#5B3B1D;font-weight:800;}
   .nav a{
@@ -1070,6 +1098,28 @@
   table.pillars td{transition:background .2s;}
 
   /* ================= 17대 핵심 사주풀이 (오행 중심) ================= */
+  /* 2026 총론 — 말로 풀어 드리는 요약 (웹 리포트 상단) */
+  .plain-year{margin:0 0 16px;border:1.5px solid #E0C48A;border-radius:14px;background:linear-gradient(180deg,#FFFDF6,#FBF3E2);padding:16px 18px;box-shadow:0 6px 20px rgba(122,82,39,.07);}
+  .plain-year .py-head{display:flex;align-items:center;gap:9px;margin-bottom:9px;flex-wrap:wrap;}
+  .plain-year .py-badge{display:inline-flex;align-items:center;height:22px;padding:0 10px;border-radius:999px;background:linear-gradient(180deg,#7A5227,#5B3B1D);color:#FFF3D8;font-size:11px;font-weight:800;letter-spacing:.02em;}
+  .plain-year .py-head b{font-size:16px;color:#3A2A12;letter-spacing:-.02em;}
+  .plain-year .py-lead{font-size:15px;font-weight:800;color:#5B3B1D;line-height:1.55;margin:0 0 11px;letter-spacing:-.02em;}
+  .plain-year .py-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+  .plain-year .py-cell{background:#FFFCF3;border:1px solid #EEDFBE;border-radius:10px;padding:9px 11px;}
+  .plain-year .py-cell.warn{background:#FFF7F0;border-color:#EBCDB6;}
+  .plain-year .py-k{display:inline-block;font-size:11px;font-weight:800;color:#8C5E1A;margin-bottom:3px;}
+  .plain-year .py-cell p{font-size:12.8px;line-height:1.62;color:#4A3E2C;margin:0;}
+  .plain-year .py-timing{font-size:12.4px;line-height:1.6;color:#6A5B45;margin:10px 0 0;}
+  .plain-year .py-keep{margin-top:10px;border-top:1px dashed #E0C48A;padding-top:9px;}
+  .plain-year .py-keep b{font-size:12.4px;color:#7A4C12;}
+  .plain-year .py-keep ol{margin:5px 0 0;padding-left:18px;}
+  .plain-year .py-keep li{font-size:12.6px;line-height:1.6;color:#4A3E2C;}
+  @media (max-width:600px){
+    .plain-year{padding:13px 13px;border-radius:12px;}
+    .plain-year .py-grid{grid-template-columns:1fr;gap:7px;}
+    .plain-year .py-lead{font-size:14px;}
+    .plain-year .py-cell p{font-size:12.4px;}
+  }
   .c17-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 4px;}
   .c17-card{border:1px solid #EBDCB8;border-radius:10px;background:linear-gradient(180deg,#FFFDF6,#FFF9EC);padding:9px 11px;box-shadow:0 1px 0 rgba(180,150,90,.08);}
   .c17-h{display:flex;align-items:center;gap:5px;font-size:12.6px;color:#3A2A12;margin-bottom:4px;line-height:1.3;}
@@ -1155,10 +1205,10 @@
   .rp-oh-track{height:8px;border-radius:999px;background:#F0E6D2;overflow:hidden;}
   .rp-oh-fill{display:block;height:100%;border-radius:999px;}
   .rp-oh-val{text-align:right;color:#6A5B45;font-weight:700;font-size:8pt;}
-  .rp-card{border:1px solid #EBDCB8;border-left:2.5pt solid #C9A45C;border-radius:6px;background:#FFFCF3;padding:4px 7px;margin:0 0 3.5px;
+  .rp-card{border:1px solid #EBDCB8;border-left:2.5pt solid #C9A45C;border-radius:6px;background:#FFFCF3;padding:3.4px 7px;margin:0 0 2.2px;
     break-inside:avoid;page-break-inside:avoid;}
   .rp-card h4{font-size:9.3pt;font-weight:800;color:#3A2E1C;margin:0 0 3px;}
-  .rp-card p{font-size:8.9pt;line-height:1.58;color:#4A3E2C;margin:0 0 2.5px;}
+  .rp-card p{font-size:8.9pt;line-height:1.52;color:#4A3E2C;margin:0 0 2.2px;}
   .rp-card p:last-child{margin-bottom:0;}
   .rp-card.good{border-left-color:#2E6B4F;}
   .rp-card.warn{border-left-color:#B3452F;}
@@ -1196,7 +1246,16 @@
   .rp-contents ol{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:1px 14px;}
   .rp-contents li{display:flex;gap:5px;font-size:6.8pt;line-height:1.32;color:#4A3E2C;}
   .rp-contents li b{flex:0 0 11mm;color:#8C5E1A;font-weight:800;}
-  .rp-months td{padding:1.5px 3px;font-size:7.9pt;line-height:1.5;}
+  .rp-months td{padding:1.4px 3px;font-size:7.6pt;line-height:1.42;}
+  /* 2026년 총론 — 쉬운 말 요약 (A4) */
+  .rp-card.plain-a4{background:linear-gradient(180deg,#FFFDF6,#FBF3E2);border-left-color:#A97922;padding:4px 8px;}
+  .rp-card.plain-a4 h4{font-size:9.5pt;margin:0 0 2px;color:#7A4C12;}
+  .rp-card.plain-a4 .pa4-lead{font-size:9.4pt;font-weight:800;color:#3A2A12;line-height:1.45;margin:0 0 2.5px;}
+  .rp-card.plain-a4 .pa4-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px 11px;margin:0;}
+  .rp-card.plain-a4 .pa4-grid p{font-size:8.3pt;line-height:1.46;color:#4A3E2C;margin:0;}
+  .rp-card.plain-a4 .pa4-grid b{color:#8C5E1A;font-weight:800;}
+  .rp-card.plain-a4 .pa4-keep{font-size:8.1pt;line-height:1.5;color:#5B3B1D;margin:3px 0 0;border-top:1px dashed #E0C48A;padding-top:3px;}
+  .rp-card.plain-a4 .pa4-keep b{color:#8C5E1A;}
   .rp-months thead th{padding:3px 3px;}
   .rp-months tr:nth-child(even) td{background:#FCF7EC;}
   .rp-17tbl{font-size:8.3pt;}
@@ -1498,14 +1557,27 @@
   @media (max-width:1177px){ .head-call-m{display:inline-flex;} }
   @media (max-width:560px){
     .brand-ceo{display:none;}
-    .head-call-m{display:inline-flex;width:38px;height:38px;flex:0 0 38px;}
-    .head-right{gap:7px;}
-    .install-btn .ib-tx{display:none;}
-    .install-btn{width:38px;padding:0;justify-content:center;}
+    .head-call-m{display:inline-flex;width:36px;height:36px;flex:0 0 36px;}
+    .head-right{gap:6px;}
+    .install-btn{padding:0 9px;height:34px;gap:5px;width:auto;flex:0 0 auto;}
+    .install-btn .ib-tx{display:inline;font-size:11.2px;letter-spacing:-.02em;font-weight:800;}
+    .install-btn .ib-ico{width:14px;height:14px;flex:0 0 14px;}
   }
   @media (max-width:720px){
-    .install-btn .ib-tx{display:none;}
-    .install-btn{width:38px;padding:0;justify-content:center;}
+    .install-btn{padding:0 10px;height:34px;gap:5px;width:auto;flex:0 0 auto;}
+    .install-btn .ib-tx{display:inline;font-size:11.6px;font-weight:800;}
+    .install-btn .ib-ico{width:14px;height:14px;flex:0 0 14px;}
+  }
+  @media (max-width:400px){
+    .head-inner{gap:6px;}
+    .brand strong{font-size:17px;letter-spacing:-.06em;}
+    .brand{gap:6px;}
+    .brand-mark{width:34px;height:34px;flex:0 0 34px;}
+    .install-btn{padding:0 8px;height:32px;gap:4px;width:auto;flex:0 0 auto;}
+    .install-btn .ib-tx{font-size:10.6px;}
+    .install-btn .ib-ico{width:13px;height:13px;flex:0 0 13px;}
+    .login-btn{padding:0 9px;font-size:11.6px;}
+    .burger{width:30px;}
   }
   @media (max-width:430px){
     .head-right .join-btn{display:none;}
@@ -1530,10 +1602,26 @@
     <div class="bar-tools" aria-label="실시간 정보">
       <span class="bt-pill" id="btClock" title="현재 시각"><span class="bt-ic" aria-hidden="true">🕐</span><span class="bt-tx">--.--(--) --:--:--</span></span>
       <span class="bt-pill" id="btWx" title="서울 현재 날씨"><span class="bt-tx">🌤️ 서울 날씨</span></span>
-      <button class="bt-pill bt-btn" id="btMusic" type="button" aria-pressed="false" title="배경 음악 켜기 (잔잔한 동양풍)">
-        <span class="bt-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="bt-mtx">음악</span>
+      <button class="bt-pill bt-btn" id="btMusic" type="button" aria-pressed="false" aria-expanded="false" title="라디오·음악 듣기 (KBS 라디오 · 잔잔한 피아노)">
+        <span class="bt-eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="bt-mtx">라디오</span>
       </button>
     </div>
+  </div>
+</div>
+
+<div class="radio-pop" id="mysRadioPop" hidden>
+  <div class="wrap radio-pop-in">
+    <span class="rp-h">📻 바로 듣기</span>
+    <div class="rp-list">
+      <button class="rp-btn" type="button" data-mysst="kbs24">🎻 KBS 1FM 클래식</button>
+      <button class="rp-btn" type="button" data-mysst="kbs25">🎵 KBS 2FM 음악</button>
+      <button class="rp-btn" type="button" data-mysst="kbs21">📻 KBS 1라디오</button>
+      <button class="rp-btn" type="button" data-mysst="kbs22">📻 KBS 2라디오(해피FM)</button>
+      <button class="rp-btn" type="button" data-mysst="kbs23">📻 KBS 3라디오</button>
+      <button class="rp-btn" type="button" data-mysst="piano">🎹 잔잔한 피아노</button>
+    </div>
+    <span class="rp-status" id="mysRadioStatus">채널을 고르면 바로 재생됩니다</span>
+    <button class="rp-btn rp-stop" type="button" id="mysRadioStop">⏹ 정지</button>
   </div>
 </div>
 
@@ -2016,6 +2104,7 @@
     </div>
     <div class="modal-body">
       <div class="field"><label for="payOption">상품 · 상담 시간 선택</label><select id="payOption" onchange="syncPayOption()"></select></div>
+      <div class="pay-acct2" id="payResult" hidden></div>
       <div class="pay-bank">
         <div class="pb-h">🏦 입금 계좌 · 사업자 정보</div>
         <ul>
@@ -2023,7 +2112,7 @@
           <li><span class="pb-k">상호</span> <b>신성플라워센터</b> <span class="pb-sub">사업자등록번호 140-90-73568</span></li>
           <li><span class="pb-k">이메일</span> <b>llanodiscovery@naver.com</b></li>
         </ul>
-        <p class="pb-tip">신청서를 복사해 문자·메신저로 보내시거나 이메일로 바로 접수하시면, <b>입금 확인 즉시</b> 상담 일정과 자료 발송을 안내해 드립니다.</p>
+        <p class="pb-tip">아래 <b>서버로 접수</b>를 누르면 접수번호가 바로 발급되고, <b>입금 확인 즉시(보통 1분 안에) 자동으로 정회원이 열립니다.</b> 복사·이메일 접수도 그대로 쓸 수 있습니다.</p>
       </div>
       <div class="field"><label for="payName">신청자 성함</label><input type="text" id="payName" placeholder="홍길동" autocomplete="name" /></div>
       <div class="field"><label for="payPhone">연락처 (안내 수신)</label><input type="text" id="payPhone" placeholder="010-0000-0000" inputmode="tel" autocomplete="tel" /></div>
@@ -2032,11 +2121,23 @@
         <div class="field"><label for="payTime">태어난 시간</label><input type="text" id="payTime" placeholder="예) 오전 10:30 / 모름" /></div>
       </div>
       <div class="field"><label for="payWhen">상담 희망 시간</label><input type="text" id="payWhen" placeholder="예) 12월 11일(금) 저녁 8시 이후" /></div>
+      <div id="payAccBox">
+        <div class="field-row">
+          <div class="field"><label for="payEmail">로그인 아이디(이메일)</label><input type="email" id="payEmail" placeholder="name@example.com" autocomplete="email" /></div>
+          <div class="field"><label for="payPw">비밀번호 (6자 이상)</label><input type="password" id="payPw" placeholder="입금 확인 후 로그인할 비밀번호" autocomplete="new-password" /></div>
+        </div>
+        <p class="pb-tip" style="margin-top:-4px;">이 계정으로 어느 기기에서든 로그인해 정회원 자료를 열람합니다. 비밀번호는 해시로만 저장됩니다.</p>
+      </div>
+      <div class="field"><label for="payDepositor">입금자명 (은행에 표시될 이름)</label><input type="text" id="payDepositor" placeholder="예) 홍길동 — 가족 이름으로 입금하시면 그 이름을 적어 주세요" /></div>
+      <input type="text" id="payHp" name="hp" tabindex="-1" autocomplete="off" style="position:fixed;left:-9999px;width:1px;height:1px;opacity:0;" aria-hidden="true" />
       <div class="field"><label for="payMemo">질문 메모 (선택)</label><textarea id="payMemo" rows="3" placeholder="상담에서 중점적으로 보고 싶은 내용을 적어 주세요."></textarea></div>
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
       <div class="modal-actions">
-        <button class="m-btn" type="button" onclick="copyBooking()">예약 신청서 복사</button>
-        <a class="m-btn primary" id="mailBookingBtn" href="mailto:llanodiscovery@naver.com" onclick="return mailBooking()">이메일로 바로 접수</a>
+        <button class="m-btn primary" type="button" id="paySubmitBtn" onclick="memberSubmitOrder()">서버로 접수 · 입금하면 자동 개방</button>
+      </div>
+      <div class="modal-actions" style="margin-top:8px;">
+        <button class="m-btn" type="button" onclick="copyBooking()">신청서 복사</button>
+        <a class="m-btn" id="mailBookingBtn" href="mailto:llanodiscovery@naver.com" onclick="return mailBooking()">이메일로 접수</a>
       </div>
     </div>
   </div>
@@ -2085,7 +2186,7 @@
           <button class="m-btn primary" type="button" onclick="memberSignup()">가입하고 정회원 신청</button>
         </div>
         <div class="auth-hint">
-          가입 정보는 <b>이 브라우저에만</b> 저장되며 외부로 전송되지 않습니다(정식 결제·서버 인증 연결 전 단계).<br />
+          가입 정보는 <b>서버에 암호화(AES-256-GCM)되어</b> 저장되며, 어떤 기기에서도 같은 계정으로 로그인됩니다. 비밀번호는 되돌릴 수 없는 해시로만 보관합니다.<br />
           가입 후 <b>정회원 안내</b> 탭에서 심층 풀이와 A4 분석 자료를 신청하실 수 있습니다.
         </div>
       </div>
@@ -2111,7 +2212,7 @@
           <button class="m-btn primary" type="button" id="btnPdf" onclick="memberRequest('pdf')">PDF 자료 신청 (19,000원)</button>
         </div>
         <div class="m-note" style="margin-top:12px;">
-          신청서를 접수하시면 확인 연락(문자·메일)으로 결제 방법과 정회원 개방을 안내드립니다.<br />
+          신청서를 접수하시면 <b>접수번호</b>가 발급되고, <b>무통장 입금(카카오뱅크)</b> 확인 즉시 <b>24시간 자동으로 정회원</b>이 열립니다.<br />
           검수·테스트는 <b>로그인 탭의 대표 계정</b>으로 로그인하면 바로 확인하실 수 있습니다.
         </div>
       </div>
@@ -2164,7 +2265,7 @@
       <section class="adm-pane on" id="admPane-members" role="tabpanel" aria-label="회원 관리">
         <div class="adm-stats" id="admMemberStats"></div>
         <div class="adm-card">
-          <div class="adm-card-head"><h4>회원 목록 · 등급 관리</h4><span class="adm-hint">등급 뱃지를 눌러 정회원 승인/해제</span></div>
+          <div class="adm-card-head"><h4>회원 목록 · 등급 관리</h4><span class="adm-hint" id="admServerNote">서버 연결 확인 중…</span></div>
           <div class="adm-scroll"><table class="adm-tbl" id="admMemberTbl"></table></div>
         </div>
         <div class="adm-card">
@@ -2191,8 +2292,10 @@
             <h4>상담 · PDF · 정회원 접수 내역</h4>
             <div class="adm-chips" id="admFilters">
               <button class="adm-chip on" type="button" data-of="all" onclick="adminOrderFilter('all')">전체</button>
-              <button class="adm-chip" type="button" data-of="대기" onclick="adminOrderFilter('대기')">대기</button>
-              <button class="adm-chip" type="button" data-of="완료" onclick="adminOrderFilter('완료')">완료</button>
+              <button class="adm-chip" type="button" data-of="wait" onclick="adminOrderFilter('wait')">입금 대기</button>
+              <button class="adm-chip" type="button" data-of="approved" onclick="adminOrderFilter('approved')">승인</button>
+              <button class="adm-chip" type="button" data-of="rejected" onclick="adminOrderFilter('rejected')">반려</button>
+              <button class="adm-chip" type="button" data-of="done" onclick="adminOrderFilter('done')">완료</button>
             </div>
           </div>
           <div class="adm-scroll"><table class="adm-tbl" id="admOrderTbl"></table></div>
@@ -2202,7 +2305,7 @@
             <button class="adm-btn danger" type="button" onclick="adminClearOrders()">내역 전체 삭제</button>
           </div>
         </div>
-        <p class="adm-note">접수 내역은 사이트의 <b>예약·신청서</b>에서 “복사 / 이메일 접수”를 누를 때 이 브라우저에 자동 기록되고, 관리자 발행(PDF)도 함께 기록됩니다. 스마트폰·다른 PC에서 접수된 건은 이 목록에 보이지 않습니다.</p>
+        <p class="adm-note"><b>서버 접수(●)</b>는 사이트의 “서버로 접수”로 들어온 건으로 <b>스마트폰·다른 PC에서 접수돼도 모두 보입니다.</b> 입금 알림이 오면 자동으로 ‘정회원 승인’으로 바뀌고, 관리자가 <b>승인</b>을 눌러 바로 열어 줄 수도 있습니다. “신청서 복사·이메일 접수”로 들어온 건은 이 브라우저에만 기록됩니다.</p>
       </section>
 
       <!-- ③ A4 PDF 발행 -->
@@ -2230,6 +2333,17 @@
 
       <!-- ④ 가격 · 공지 -->
       <section class="adm-pane" id="admPane-settings" role="tabpanel" aria-label="가격·공지 설정">
+        <div class="adm-card">
+          <div class="adm-card-head"><h4>서버 연동 · 모든 기기 접수/회원</h4><span class="adm-hint">관리자 PIN 한 번만 입력</span></div>
+          <div class="adm-form">
+            <div class="field"><label for="stPin">관리자 PIN</label><input type="password" id="stPin" placeholder="라노 관리자와 같은 PIN" autocomplete="off" /></div>
+          </div>
+          <div class="adm-row-acts">
+            <button class="adm-btn primary" type="button" onclick="adminSavePin()">서버 연결</button>
+            <span class="adm-hint" id="stPinNote"></span>
+          </div>
+          <p class="adm-note">이 PIN으로 서버의 <b>모든 기기 접수·회원</b>을 읽고 승인합니다. PIN은 이 브라우저에만 저장되며 사이트 파일에는 들어가지 않습니다.</p>
+        </div>
         <div class="adm-card">
           <div class="adm-card-head"><h4>상품 가격 (원)</h4><span class="adm-hint">저장하면 사이트 금액 표시·신청서에 바로 반영</span></div>
           <div class="adm-form">
@@ -3020,6 +3134,80 @@ const MYS_KEY_SESS  = 'mys_session_v1';
 const MYS_ADMIN = { id: 'llano7295', pwHash: '1t2yr4s118sohe', name: '임동호', email: 'llano7295' };
 const MYS_PRICE = { ai: 9900, pdf: 19000 };
 
+
+/* =========================================================
+   서버(Cloudflare Worker · llano-api) 연동 — 2026-12-09
+   ---------------------------------------------------------
+   · 접수·회원·입금 자동 승인을 서버에 기록해 다른 기기·브라우저에서도
+     같은 계정으로 로그인해 정회원 자료를 열 수 있게 합니다.
+   · 서버에 닿지 않으면 지금처럼 이 브라우저(localStorage)만으로 동작합니다.
+   ========================================================= */
+const MYS_API_DEFAULT = 'https://llano-api.djh22321.workers.dev';
+const MYS_PW_ITER = 120000;
+let MYS_SERVER = { ok: null, at: 0, error: '' };
+let MYS_PENDING_TIMER = null;
+
+function mysApiBase(){
+  try { return String(localStorage.getItem('mys_api_base') || MYS_API_DEFAULT).replace(/\/+$/, ''); }
+  catch (e){ return MYS_API_DEFAULT; }
+}
+/* 서버 호출 — 실패해도 예외를 던지지 않고 {ok:false, offline:true} 로 돌려줍니다. */
+async function mysApi(path, opt){
+  opt = opt || {};
+  let ctl = null, timer = null;
+  try { if (typeof AbortController === 'function'){ ctl = new AbortController(); timer = setTimeout(() => { try { ctl.abort(); } catch (e){} }, opt.timeout || 9000); } } catch (e){ ctl = null; }
+  try {
+    const r = await fetch(mysApiBase() + path, {
+      method: opt.method || (opt.body ? 'POST' : 'GET'),
+      headers: Object.assign({ 'Content-Type': 'application/json' }, opt.headers || {}),
+      body: opt.body ? JSON.stringify(opt.body) : undefined,
+      signal: ctl ? ctl.signal : undefined,
+      cache: 'no-store'
+    });
+    const d = await r.json().catch(() => ({}));
+    MYS_SERVER = { ok: true, at: Date.now(), error: '' };
+    if (!d || typeof d !== 'object') return { ok: false, error: 'BAD_RESPONSE' };
+    return d;
+  } catch (e){
+    MYS_SERVER = { ok: false, at: Date.now(), error: String((e && e.message) || e) };
+    return { ok: false, offline: true, error: 'OFFLINE', message: '서버에 연결하지 못했습니다.' };
+  } finally { if (timer) clearTimeout(timer); }
+}
+function mysB64(bytes){
+  let s = '';
+  const u = new Uint8Array(bytes);
+  for (let i = 0; i < u.length; i++) s += String.fromCharCode(u[i]);
+  return btoa(s);
+}
+/* 비밀번호는 서버로 보내기 전에 브라우저에서 PBKDF2-SHA256(12만 회) 해시로 바꿉니다. */
+async function mysPwHashNew(email, pw){
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey('raw', enc.encode(String(pw)), { name: 'PBKDF2' }, false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits(
+    { name: 'PBKDF2', salt: enc.encode('mys2:' + String(email || '').trim().toLowerCase()), iterations: MYS_PW_ITER, hash: 'SHA-256' },
+    key, 256);
+  return mysB64(bits);
+}
+async function mysPwPayload(email, pw){
+  const out = { pwLegacy: mysHash(pw) };
+  try {
+    if (window.crypto && crypto.subtle) { out.pwHash = await mysPwHashNew(email, pw); out.pwIter = MYS_PW_ITER; }
+  } catch (e){ /* 구형 브라우저(file://)는 레거시 해시만 */ }
+  return out;
+}
+function mysSessionSet(user){
+  MEMBER.guest = false;
+  MEMBER.user = user;
+  mysWrite(MYS_KEY_SESS, user);
+  try {
+    const list = mysUsers();
+    const em = String(user.email || '').toLowerCase();
+    const i = list.findIndex(x => String(x.email || '').toLowerCase() === em);
+    const rec = { name: user.name, email: user.email, plan: user.plan === 'member' ? 'member' : (user.plan === 'pending' ? 'pending' : 'free'), since: user.since || Date.now(), server: true, expireAt: user.expireAt || null };
+    if (i >= 0) list[i] = Object.assign({}, list[i], rec); else list.push(rec);
+    mysSaveUsers(list);
+  } catch (e){}
+}
 const MEMBER = { user: null, guest: false, ready: false };
 
 /* ---------- 저장 유틸 ---------- */
@@ -3133,6 +3321,46 @@ function memberBoot(){
   if (sess && sess.email) MEMBER.user = sess;
   MEMBER.ready = true;
   memberRender();
+  if (MEMBER.user && !MEMBER.user.admin){
+    memberServerRefresh(true);
+    memberPendingWatch();
+  }
+}
+
+/* 서버에 저장된 등급·만료일을 다시 읽어 화면을 맞춥니다.
+   (입금이 확인되면 이 함수가 정회원으로 바꿔 줍니다 — 다른 기기에서도 동일) */
+async function memberServerRefresh(silent){
+  if (!MEMBER.user || MEMBER.user.admin || !MEMBER.user.email) return null;
+  if (typeof mysApi !== 'function') return null;
+  const r = await mysApi('/saju/member-status?email=' + encodeURIComponent(MEMBER.user.email));
+  if (!r || !r.ok || !r.found) return null;
+  const was = memberIsMember();
+  const plan = r.member ? 'member' : (r.pendingOrder ? 'pending' : 'free');
+  MEMBER.user.plan = plan;
+  MEMBER.user.expireAt = r.expireAt || null;
+  MEMBER.user.memberCode = r.memberCode || '';
+  mysWrite(MYS_KEY_SESS, MEMBER.user);
+  if (r.name) MEMBER.user.name = r.name === (MEMBER.user.name || '') ? MEMBER.user.name : MEMBER.user.name;
+  memberRender();
+  if (!was && plan === 'member'){
+    memberApply();
+    mysToast('입금이 확인되어 정회원으로 열렸습니다. 심층 풀이와 A4 분석 자료를 이용하실 수 있습니다.');
+  } else if (!silent){
+    memberApply();
+  }
+  return r;
+}
+/* 신청 후 입금 대기 중이면 1분마다 서버에 승인 여부를 확인합니다. */
+function memberPendingWatch(){
+  if (MYS_PENDING_TIMER) { clearInterval(MYS_PENDING_TIMER); MYS_PENDING_TIMER = null; }
+  if (!MEMBER.user || MEMBER.user.admin) return;
+  if (MEMBER.user.plan === 'member') return;
+  MYS_PENDING_TIMER = setInterval(() => {
+    if (!MEMBER.user || MEMBER.user.admin){ clearInterval(MYS_PENDING_TIMER); MYS_PENDING_TIMER = null; return; }
+    if (MEMBER.user.plan === 'member'){ clearInterval(MYS_PENDING_TIMER); MYS_PENDING_TIMER = null; return; }
+    if (document.hidden) return;
+    memberServerRefresh(true);
+  }, 60000);
 }
 
 /* ---------- 로그인 · 가입 · 로그아웃 ---------- */
@@ -3181,11 +3409,12 @@ function openAuth(tab){
     if (f){ try { f.focus({ preventScroll: true }); } catch (e){} }
   }, 80);
 }
-function memberLogin(){
+async function memberLogin(){
   const id = (document.getElementById('lgId').value || '').trim();
   const pw = document.getElementById('lgPw').value || '';
   if (!id){ authErr('lgErr', '아이디 또는 이메일을 입력해 주세요.'); return; }
   if (!pw){ authErr('lgErr', '비밀번호를 입력해 주세요.'); return; }
+  authErr('lgErr', '');
 
   if (id.toLowerCase() === MYS_ADMIN.id || id.toLowerCase() === MYS_ADMIN.email){
     if (mysHash(pw) !== MYS_ADMIN.pwHash){ authErr('lgErr', '대표 계정 비밀번호가 맞지 않습니다.'); return; }
@@ -3198,19 +3427,55 @@ function memberLogin(){
     return;
   }
 
-  const list = mysUsers();
-  const u = list.find(x => (x.email || '').toLowerCase() === id.toLowerCase());
-  if (!u){ authErr('lgErr', '등록되지 않은 이메일입니다. 회원가입 탭에서 먼저 가입해 주세요.'); return; }
-  if (u.hash !== mysHash(pw)){ authErr('lgErr', '비밀번호가 맞지 않습니다.'); return; }
-  MEMBER.guest = false;
-  MEMBER.user = { name: u.name, email: u.email, plan: u.plan || 'free', since: u.since || Date.now() };
-  mysWrite(MYS_KEY_SESS, MEMBER.user);
-  closeModal('authModal');
-  memberApply();
-  mysToast(memberIsMember() ? `${u.name}님, 정회원으로 로그인했습니다.`
-    : `${u.name}님, 로그인했습니다. 심층 풀이는 정회원 신청 후 열립니다.`);
+  const btn = document.querySelector('#authPane-login .m-btn.primary');
+  const label = btn ? btn.textContent : '';
+  if (btn){ btn.disabled = true; btn.textContent = '확인 중…'; }
+  try {
+    const email = id.toLowerCase();
+    const pay = await mysPwPayload(email, pw);
+    const r = await mysApi('/saju/login', { body: { email: email, pwHash: pay.pwHash, pwIter: pay.pwIter, pwLegacy: pay.pwLegacy } });
+
+    if (r && r.ok){
+      mysSessionSet({ name: r.name || email, email: r.email || email, plan: r.plan === 'member' ? 'member' : 'free', since: r.since || Date.now(), expireAt: r.expireAt || null, memberCode: r.memberCode || '' });
+      closeModal('authModal');
+      memberApply();
+      memberPendingWatch();
+      mysToast(memberIsMember() ? `${r.name || ''}님, 정회원으로 로그인했습니다.` : `${r.name || ''}님, 로그인했습니다. 심층 풀이는 정회원 신청 후 열립니다.`);
+      return;
+    }
+
+    /* 서버에 계정이 없거나 서버에 닿지 않으면 이 브라우저에 저장된 계정과 대조합니다. */
+    const list = mysUsers();
+    const u = list.find(x => (x.email || '').toLowerCase() === email);
+    const localOk = u && u.hash === mysHash(pw);
+    if (r && r.error === 'WRONG_PASSWORD'){
+      if (localOk && u){ authErr('lgErr', '서버 계정의 비밀번호가 다릅니다. 이 브라우저에 저장된 비밀번호로 확인되었습니다. 아래 “서버로 계정 옮기기”를 눌러 주세요.'); window.__mysMigrate = { name: u.name, email: u.email, pw: pw }; return; }
+      authErr('lgErr', '비밀번호가 맞지 않습니다.'); return;
+    }
+    if (r && (r.error === 'NO_ACCOUNT' || r.error === 'NO_PASSWORD')){
+      if (!localOk || !u){ authErr('lgErr', r.message || '등록된 계정이 없습니다. 회원가입 또는 정회원 신청으로 계정을 만들어 주세요.'); return; }
+      /* 이 브라우저에만 있던 계정 → 서버에 같은 계정을 만듭니다(비밀번호 해시만 전송). */
+      const up = await mysApi('/saju/signup', { body: { name: u.name, email: u.email, pwHash: pay.pwHash, pwIter: pay.pwIter, pwLegacy: pay.pwLegacy } });
+      mysSessionSet({ name: u.name, email: u.email, plan: u.plan || 'free', since: u.since || Date.now() });
+      closeModal('authModal');
+      memberApply();
+      mysToast((up && up.ok) ? `${u.name}님, 계정을 서버에 연결했습니다. 다른 기기에서도 로그인됩니다.` : `${u.name}님, 이 브라우저에서 로그인했습니다.`);
+      return;
+    }
+    if (r && r.offline){
+      if (!localOk || !u){ authErr('lgErr', '서버에 연결하지 못했고 이 브라우저에도 계정이 없습니다. 잠시 뒤 다시 시도해 주세요.'); return; }
+      mysSessionSet({ name: u.name, email: u.email, plan: u.plan || 'free', since: u.since || Date.now() });
+      closeModal('authModal');
+      memberApply();
+      mysToast(`${u.name}님, 오프라인(이 브라우저)으로 로그인했습니다.`);
+      return;
+    }
+    authErr('lgErr', (r && (r.message || r.error)) || '로그인하지 못했습니다.');
+  } finally {
+    if (btn){ btn.disabled = false; btn.textContent = label || '로그인'; }
+  }
 }
-function memberSignup(){
+async function memberSignup(){
   const name = (document.getElementById('jnName').value || '').trim();
   const email = (document.getElementById('jnEmail').value || '').trim();
   const pw = document.getElementById('jnPw').value || '';
@@ -3224,15 +3489,28 @@ function memberSignup(){
     authErr('jnErr', '이미 가입된 이메일입니다. 로그인 탭에서 로그인해 주세요.');
     return;
   }
-  const rec = { name: name, email: email, hash: mysHash(pw), plan: 'free', since: Date.now() };
-  list.push(rec);
-  mysSaveUsers(list);
-  MEMBER.guest = false;
-  MEMBER.user = { name: rec.name, email: rec.email, plan: rec.plan, since: rec.since };
-  mysWrite(MYS_KEY_SESS, MEMBER.user);
-  memberRender();
-  authTab('intro');
-  mysToast(`${name}님, 가입되었습니다. 아래에서 정회원(심층 풀이·A4 분석 자료)을 신청해 주세요.`);
+  const btn = document.querySelector('#authPane-join .m-btn.primary');
+  const label = btn ? btn.textContent : '';
+  if (btn){ btn.disabled = true; btn.textContent = '가입 중…'; }
+  try {
+    const pay = await mysPwPayload(email, pw);
+    const r = await mysApi('/saju/signup', { body: { name: name, email: email, pwHash: pay.pwHash, pwIter: pay.pwIter, pwLegacy: pay.pwLegacy } });
+    if (r && r.ok === false && r.error === 'EMAIL_TAKEN'){
+      authErr('jnErr', '이미 가입된 이메일입니다. 로그인 탭에서 로그인해 주세요.');
+      return;
+    }
+    const rec = { name: name, email: email, hash: mysHash(pw), plan: (r && r.member) ? 'member' : 'free', since: Date.now(), server: !!(r && r.ok) };
+    list.push(rec);
+    mysSaveUsers(list);
+    mysSessionSet({ name: rec.name, email: rec.email, plan: rec.plan, since: rec.since });
+    memberRender();
+    authTab('intro');
+    mysToast((r && r.ok)
+      ? `${name}님, 가입되었습니다. 아래에서 정회원(심층 풀이·A4 분석 자료)을 신청해 주세요. 어느 기기에서도 로그인됩니다.`
+      : `${name}님, 가입되었습니다(이 브라우저에만 저장 — 서버 연결 실패). 정회원 신청은 아래에서 하실 수 있습니다.`);
+  } finally {
+    if (btn){ btn.disabled = false; btn.textContent = label || '가입하고 정회원 신청'; }
+  }
 }
 function memberLogout(){
   if (typeof adminOnLogout === 'function') adminOnLogout();
@@ -3303,6 +3581,140 @@ function memberNeedLock(reason){
   openAuth('intro');
   mysToast(reason || '정회원 전용 기능입니다. 로그인 또는 정회원 신청 후 이용해 주세요.');
   setTimeout(() => { if (el) el.classList.remove('warn'); }, 2600);
+}
+
+/* =========================================================
+   정회원 신청 → 서버 접수(접수번호 발급 → 입금하면 자동 승인)
+   ========================================================= */
+function mysProductKey(){
+  const k = (typeof payKey === 'string') ? payKey : 'chat';
+  if (k === 'chat') return 'ai';
+  if (k === 'report') return 'pdf';
+  const sel = document.getElementById('payOption');
+  const i = sel && sel.selectedIndex >= 0 ? sel.selectedIndex : 0;
+  return ['call15', 'call40', 'call60'][i] || 'call15';
+}
+function mysPayKind(){
+  const k = (typeof payKey === 'string') ? payKey : 'chat';
+  return k === 'chat' ? 'chat' : (k === 'report' ? 'report' : 'call');
+}
+/* 로그인 상태면 계정 입력칸을 숨기고 아이디를 채워 둡니다. */
+function memberShowPayAccount(){
+  const box = document.getElementById('payAccBox');
+  const em = document.getElementById('payEmail');
+  const dp = document.getElementById('payDepositor');
+  const nm = document.getElementById('payName');
+  if (box) box.hidden = !!(MEMBER.user && MEMBER.user.email && !MEMBER.user.admin);
+  if (em && MEMBER.user && MEMBER.user.email) em.value = MEMBER.user.email;
+  if (nm && !nm.value && MEMBER.user && MEMBER.user.name) nm.value = MEMBER.user.name;
+  if (dp && !dp.value && nm && nm.value) dp.value = nm.value;
+  const rs = document.getElementById('payResult');
+  if (rs){ rs.hidden = true; rs.innerHTML = ''; }
+  const btn = document.getElementById('paySubmitBtn');
+  if (btn){ btn.disabled = false; btn.textContent = '서버로 접수 · 입금하면 자동 개방'; }
+}
+async function memberSubmitOrder(){
+  if (typeof bookingValid === 'function' && !bookingValid()) return;
+  const o = (typeof currentPayOption === 'function') ? currentPayOption() : { label: '', price: 0 };
+  const v = (typeof bookingFields === 'function') ? bookingFields() : {};
+  const emEl = document.getElementById('payEmail');
+  const pwEl = document.getElementById('payPw');
+  const dpEl = document.getElementById('payDepositor');
+  let email = String((emEl && emEl.value) || (MEMBER.user && MEMBER.user.email) || '').trim().toLowerCase();
+  const pw = pwEl ? (pwEl.value || '') : '';
+  const depositor = String((dpEl && dpEl.value) || v.name || '').trim() || v.name;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
+    mysToast('로그인에 사용할 이메일(아이디)을 정확히 입력해 주세요.');
+    if (emEl) emEl.focus();
+    return;
+  }
+  const needPw = !(MEMBER.user && MEMBER.user.email && String(MEMBER.user.email).toLowerCase() === email);
+  if (needPw && pw.length < 6){
+    mysToast('비밀번호를 6자 이상 정해 주세요. 입금 확인 후 이 계정으로 로그인합니다.');
+    if (pwEl) pwEl.focus();
+    return;
+  }
+  const btn = document.getElementById('paySubmitBtn');
+  if (btn){ btn.disabled = true; btn.textContent = '접수 중…'; }
+  try {
+    const pay = pw ? await mysPwPayload(email, pw) : {};
+    const r = await mysApi('/saju/order', {
+      body: {
+        product: mysProductKey(), name: v.name, email: email, contact: v.phone,
+        depositor: depositor, birth: v.birth, time: v.time, when: v.when, memo: v.memo,
+        pwHash: pay.pwHash || '', pwIter: pay.pwIter || 0, pwLegacy: pay.pwLegacy || '',
+        hp: (document.getElementById('payHp') || {}).value || '', source: 'saju-site'
+      }
+    });
+    if (!r || !r.ok){
+      /* 서버에 못 닿으면 예전처럼 신청서 복사·이메일 접수로 안내합니다. */
+      if (typeof adminRecordBooking === 'function') adminRecordBooking();
+      const msg = (r && (r.message || r.error)) || '접수하지 못했습니다.';
+      mysToast(r && r.offline ? '서버에 연결하지 못했습니다. 아래 “신청서 복사”로 접수해 주시면 확인 후 열어 드립니다.' : msg);
+      if (btn){ btn.disabled = false; btn.textContent = '서버로 다시 접수'; }
+      return;
+    }
+    if (!MEMBER.user || MEMBER.user.admin){
+      mysSessionSet({ name: v.name, email: email, plan: 'pending', since: Date.now() });
+    } else if (MEMBER.user && !memberIsMember()){
+      MEMBER.user.plan = 'pending';
+      mysWrite(MYS_KEY_SESS, MEMBER.user);
+    }
+    memberRender();
+    memberPendingWatch();
+    memberPayResult(r, depositor);
+    if (typeof adminOrderAdd === 'function'){
+      adminOrderAdd({
+        id: r.receipt, kind: mysPayKind(), product: o.label, price: r.price || o.price,
+        name: v.name, phone: v.phone, birth: v.birth, time: v.time, when: v.when, memo: v.memo,
+        status: '대기', source: '사이트 접수(서버) · ' + r.receipt
+      });
+    }
+    mysToast('접수번호 ' + r.receipt + ' · 입금 확인 즉시 자동으로 정회원이 열립니다.');
+  } finally {
+    if (btn && btn.disabled){ btn.disabled = false; btn.textContent = '서버로 다시 접수'; }
+  }
+}
+function memberPayResult(r, depositor){
+  const box = document.getElementById('payResult');
+  if (!box) return;
+  const acct = r.account || { bank: '카카오뱅크', number: '3333-01-4424380', holder: '임동호' };
+  box.hidden = false;
+  box.innerHTML =
+    '<div class="pb-h">✅ 접수 완료 · 접수번호 <b id="payReceipt">' + mysEsc(r.receipt) + '</b></div>' +
+    '<ul>' +
+      '<li><span class="pb-k">상품</span> <b>' + mysEsc(r.productLabel || '') + '</b> <span class="pb-sub">' + Number(r.price || 0).toLocaleString('ko-KR') + '원</span></li>' +
+      '<li><span class="pb-k">입금 계좌</span> <b>' + mysEsc(acct.bank) + ' ' + mysEsc(acct.number) + '</b> <span class="pb-sub">예금주 ' + mysEsc(acct.holder) + '</span></li>' +
+      '<li><span class="pb-k">입금자명</span> <b>' + mysEsc(depositor || '') + '</b> <span class="pb-sub">이 이름으로 입금해 주세요</span></li>' +
+    '</ul>' +
+    '<p class="pb-tip">입금하시면 <b>1분 안에 자동으로 정회원이 열립니다.</b> 창을 닫아도 <b>' + mysEsc(r.receipt) + '</b> 접수번호와 이 계정으로 어느 기기에서나 로그인해 확인하실 수 있습니다.</p>' +
+    '<div class="modal-actions" style="margin-top:8px;">' +
+      '<button class="m-btn" type="button" onclick="memberCheckStatus(\'' + mysEsc(r.receipt) + '\')">입금 확인 상태 새로고침</button>' +
+      '<button class="m-btn" type="button" onclick="memberCopyAccount()">계좌 복사</button>' +
+    '</div>';
+  box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+function mysEsc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+async function memberCheckStatus(receipt){
+  const r = await mysApi('/saju/member-status?ref=' + encodeURIComponent(receipt || ''));
+  if (r && r.ok && r.approved){
+    mysToast('입금이 확인되었습니다. 정회원으로 열었습니다.');
+    await memberServerRefresh(false);
+    return;
+  }
+  if (r && r.offline){ mysToast('서버에 연결하지 못했습니다. 잠시 뒤 다시 확인해 주세요.'); return; }
+  mysToast('아직 입금 확인 전입니다. 입금 후 보통 1분 안에 자동으로 열립니다.');
+}
+function memberCopyAccount(){
+  const text = '카카오뱅크 3333-01-4424380 (예금주 임동호)';
+  const done = () => mysToast('계좌번호를 복사했습니다.');
+  if (navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text).then(done).catch(() => { legacyCopy(text) ? done() : mysToast('복사가 막혀 있습니다. 계좌번호를 직접 선택해 주세요.'); });
+  } else {
+    legacyCopy(text) ? done() : mysToast('복사가 막혀 있습니다. 계좌번호를 직접 선택해 주세요.');
+  }
 }
 
 </script>
@@ -4740,6 +5152,7 @@ function openPay(title, price, key){
   $id('modalTitle').textContent = key === 'call' ? '1:1 전화 상담 예약'
     : key === 'report' ? '심층 리포트 신청' : 'AI 상담 구독 신청';
   syncPayOption();
+  if (typeof memberShowPayAccount === 'function') memberShowPayAccount();
   $id('payModal').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
@@ -5483,6 +5896,85 @@ function c17YearClash(yi){ return (yi.rels || []).filter(c17IsClash); }
 function c17YearHarm(yi){ return (yi.rels || []).filter(c17IsHarm); }
 function c17RelWhere(x){ return x.where || ''; }
 
+/* =========================================================
+   2026년 총론 — 한자·명리 용어 없이, 옆에서 말로 풀어 주는 요약
+   (웹 리포트 상단과 A4 세운 쪽이 함께 씁니다)
+   ========================================================= */
+function c17PlainYear(a, year){
+  year = year || 2026;
+  const y = c17Year(a, year);
+  const grp = a.grp || {};
+  const role = [y.roleS, y.roleB];
+  const good = role.indexOf('용신') >= 0 || role.indexOf('희신') >= 0;
+  const bad = role.indexOf('기신') >= 0 || role.indexOf('구신') >= 0;
+  const isWeak = a.level === '신약';
+  const has = k => ['편재', '정재', '정관', '편관', '식신', '상관', '정인', '편인'].indexOf(k) >= 0;
+  const money25 = has(y.gs) && /재/.test(y.gs) || has(y.gb) && /재/.test(y.gb);
+  const job25 = /관/.test(y.gs) || /관/.test(y.gb);
+  const expr25 = /식/.test(y.gs) || /식/.test(y.gb);
+  const study25 = /인/.test(y.gs) || /인/.test(y.gb);
+  const clash = c17YearClash(y);
+  const harm = c17YearHarm(y);
+  const mood = good ? '내 편이 들어와 밀어붙일수록 열리는 해'
+    : bad ? '속도를 조금 줄이고 지킬 것을 지키면 이기는 해'
+    : '크게 흔들리지 않고 하던 일이 차곡차곡 쌓이는 해';
+  const money = money25
+    ? '돈이 직접 도는 해예요. 받을 돈은 미루지 말고, 나갈 돈은 미리 정해 두세요.'
+    : isWeak
+      ? '큰돈을 새로 만들기보다 새는 곳을 막는 게 먼저예요. 보증과 대출은 특히 조심하세요.'
+      : '목돈이 크게 움직이진 않아도 꾸준히 모으면 남는 해예요. 한 번에 크게 걸지는 마세요.';
+  const work = job25
+    ? '직장이나 사업에서 이름이 오르는 해예요. 맡은 일을 끝까지 마쳐 평가를 받아 두세요.'
+    : expr25
+      ? '새 수입원이나 새 일이 열리는 해예요. 작게 시작해 반응을 보며 키우면 됩니다.'
+      : study25
+        ? '배우고 자격을 따는 데 좋은 해예요. 공부와 정리에 시간을 쓰면 다음 해가 편해집니다.'
+        : '지금 하는 일을 깊게 파는 해예요. 옮기기보다 실력을 쌓아 두면 다음 해에 값이 오릅니다.';
+  const people = clash.length
+    ? '가까운 사람과 부딪히기 쉬운 해예요. 말을 반 박자 늦추면 크게 다치지 않습니다.'
+    : (Number(grp.비겁) || 0) >= 2.6
+      ? '사람이 많이 붙는 해예요. 같이 벌이는 좋지만 돈 문제는 꼭 문서로 남기세요.'
+      : '사람 때문에 크게 새지는 않아요. 도와주는 사람의 말을 귀담아 들으면 길이 열립니다.';
+  const avoid = '술자리와 충동 지출, 급한 계약을 줄이세요. 큰 결정은 하루 자고 나서 하는 게 좋습니다.';
+  const keep = [
+    money25 ? '받을 돈·계약서를 이번 달 안에 정리해 두기' : '고정 지출을 한 번 점검해 새는 곳 막기',
+    job25 ? '맡은 일 하나를 확실히 끝내 이름 남기기'
+      : study25 ? '자격·공부 한 가지를 끝까지 마치기'
+      : '지금 하는 일의 실력을 한 단계 끌어올리기',
+    clash.length ? '가까운 사람과의 말다툼은 하루 미루고, 약속은 문서로 남기기'
+      : '도와주는 사람에게 먼저 연락하고, 약속은 문서로 남기기'
+  ];
+  return {
+    year: year, ko: y.ko, han: y.han, gs: y.gs, gb: y.gb,
+    good: good, bad: bad, mood: mood,
+    oneLine: `${year}년은 ${mood}입니다.`,
+    money: money, work: work, people: people, avoid: avoid,
+    keep: keep,
+    timing: `움직이는 일은 5~7월에 몰아서 하고, 11~1월은 정리와 점검에 쓰면 좋습니다.`,
+    harm: harm.length ? '주변에서 도와주는 사람이 생기는 자리도 함께 있습니다.' : ''
+  };
+}
+/* 웹 리포트 상단 — 큰 글씨로 읽는 쉬운 총론 */
+function c17PlainHTML(a, year){
+  let p;
+  try { p = c17PlainYear(a, year); } catch (e){ return ''; }
+  if (!p) return '';
+  return `<div class="plain-year">
+    <div class="py-head"><span class="py-badge">${p.year} 총론</span><b>말로 풀어 드리는 ${p.year}년 이야기</b></div>
+    <p class="py-lead">${p.oneLine}</p>
+    <div class="py-grid">
+      <div class="py-cell"><span class="py-k">돈</span><p>${p.money}</p></div>
+      <div class="py-cell"><span class="py-k">일</span><p>${p.work}</p></div>
+      <div class="py-cell"><span class="py-k">사람</span><p>${p.people}</p></div>
+      <div class="py-cell warn"><span class="py-k">조심</span><p>${p.avoid}</p></div>
+    </div>
+    <p class="py-timing">${p.timing} ${p.harm}</p>
+    <div class="py-keep"><b>올해 꼭 챙길 세 가지</b>
+      <ol>${p.keep.map(x => `<li>${x}</li>`).join('')}</ol>
+    </div>
+  </div>`;
+}
+
 /* 조후·입지 판정 */
 function c17Place(a, jo){
   const need = jo ? jo.primary : a.yong;
@@ -6012,7 +6504,8 @@ function c17DeepHTML(a){
       ${it.deep.map(p => `<p>${p}</p>`).join('')}
       <p class="c17-todo"><b>→ 지금 할 것</b> ${it.todo}</p>
     </div>`).join('');
-  return traceHtml + nowHtml + `<h3 class="rep-h3">17대 핵심 사주풀이 — 항목별 심층</h3>` + itemsHtml +
+  const plainHtml = (typeof c17PlainHTML === 'function') ? c17PlainHTML(a, 2026) : '';
+  return plainHtml + traceHtml + nowHtml + `<h3 class="rep-h3">17대 핵심 사주풀이 — 항목별 심층</h3>` + itemsHtml +
     `<p class="basis-note">※ 17대 풀이는 원국의 오행 개수·과다/부족·용신·기신·조후와 대운·세운을 규칙으로 계산해 서술했습니다. 같은 생년월일시라면 같은 결과가 나옵니다.</p>`;
 }
 
@@ -6733,6 +7226,25 @@ function a4Page8(d){
   );
 }
 
+/* 2026년 총론 — 쉬운 말 요약 (A4 세운 쪽 맨 위) */
+function a4PlainYearCard(a){
+  let p;
+  try { p = c17PlainYear(a, 2026); } catch (e){ return ''; }
+  if (!p) return '';
+  const keep = (p.keep || []).map((x, i) => `${'①②③'[i] || '·'} ${x}`).join(' &nbsp; ');
+  return `<div class="rp-card plain-a4">
+    <h4>${p.year}년 총론 — 말로 풀어 드리는 요약</h4>
+    <p class="pa4-lead">${p.oneLine}</p>
+    <div class="pa4-grid">
+      <p><b>돈</b> ${p.money}</p>
+      <p><b>일</b> ${p.work}</p>
+      <p><b>사람</b> ${p.people}</p>
+      <p><b>조심</b> ${p.avoid}</p>
+    </div>
+    ${keep ? `<p class="pa4-keep"><b>올해 꼭 챙길 세 가지</b> ${keep}</p>` : ''}
+  </div>`;
+}
+
 /* ---------- 15쪽 : 2026 세운 ---------- */
 function a4Page9(d){
   const a = d.a, r = a.r, g = a.wg;
@@ -6741,6 +7253,7 @@ function a4Page9(d){
   const yGod = tenGod(r.dS, ys.yS), yGodB = tenGod(r.dS, BRANCH_MAIN[ys.yB]);
   return a4Page(15,
     a4H2(23, `${ys.sajuYear} ${STEM_H[ys.yS]}${BRANCH_H[ys.yB]}년 세운 — 한 해의 처방`) +
+    a4PlainYearCard(a) +
     a4Verdict('세운 결론', yearVerdictText(a)) +
     a4Chips([
       { label: '세운', text: `${ys.sajuYear} ${STEM_H[ys.yS]}${BRANCH_H[ys.yB]}(${STEM_KO[ys.yS]}${BRANCH_KO[ys.yB]})`, hot: true },
@@ -6759,8 +7272,8 @@ function a4Page9(d){
       groupRels(g.relsYear).map(x => `<p><b>${x.where} · ${x.name}(${x.han})</b> — ${a4First(x.text)}</p>`).join('')) : '') +
     `<div class="rp-h3">${ys.sajuYear}년 월별 흐름 — 각 달 15일 기준 절기 월</div>` +
     `<table class="rp-tbl rp-months">
-      <thead><tr><th style="width:11%">양력 월</th><th style="width:15%">간지</th><th style="width:12%">천간</th><th style="width:12%">지지</th><th>흐름</th></tr></thead>
-      <tbody>${a4MonthRows(a).map(x => `<tr><td class="c"><b>${x.m}월</b></td><td class="c">${x.han} <span class="rp-sub">${x.ko}</span></td><td class="c">${x.gs}</td><td class="c">${x.gb}</td><td>${a4MonthLine(x.gs)}</td></tr>`).join('')}</tbody>
+      <thead><tr><th style="width:10%">양력 월</th><th style="width:17%">간지</th><th style="width:15%">천간·지지</th><th>흐름</th></tr></thead>
+      <tbody>${a4MonthRows(a).map(x => `<tr><td class="c"><b>${x.m}월</b></td><td class="c">${x.han} <span class="rp-sub" style="display:inline">${x.ko}</span></td><td class="c">${x.gs}·${x.gb}</td><td>${a4MonthLine(x.gs)}</td></tr>`).join('')}</tbody>
     </table>` +
     `<p class="rp-note">월별 흐름은 각 달 15일을 기준으로 잡은 절기 월의 천간·지지 십신입니다. 절입일(매달 4~8일경)을 기준으로 실제 기운이 바뀝니다.</p>`
   );
@@ -6893,7 +7406,7 @@ document.addEventListener('keydown', e => {
    · llano 상단 유틸과 같은 결을 한지·골드 톤으로 맞춘다
    · 시계: 1초마다 갱신
    · 날씨: Open-Meteo(무료·키 없음), 서울 기준, 30분 캐시, 실패 시 조용한 기본값
-   · 음악: Web Audio API 로 만드는 잔잔한 동양풍 앰비언트(가야금 느낌의 뜯는 소리 + 지음)
+   · 라디오·음악: KBS 실시간 라디오(1FM·2FM·1·2·3라디오) + 잔잔한 피아노(Web Audio)
    ========================================================= */
 (function(){
   const DAYS = ['일', '월', '화', '수', '목', '금', '토'];
@@ -6970,13 +7483,30 @@ document.addEventListener('keydown', e => {
     setInterval(loadWeather, 30 * 60 * 1000);
   }
 
-  /* ---------- 배경 음악 (동양풍 앰비언트) ---------- */
-  function initMusic(){
+  /* ---------- 라디오 · 음악 (라노와 같은 KBS 실시간 라디오 + 잔잔한 피아노) ----------
+     · 채널: KBS 1FM(클래식) · 2FM(음악) · 1·2·3라디오  (KBS 공식 API 에서 서명된 스트림 주소를 매번 새로 받음)
+     · 피아노: Web Audio 로 만드는 잔잔한 동양풍 앰비언트
+     · HLS(m3u8)는 iOS·안드로이드 크롬은 기본 재생, PC 크롬은 hls.js 를 그때만 불러와 재생합니다.
+     ---------------------------------------------------------------- */
+  const KBS_CH = {
+    kbs24: { name: 'KBS 1FM 클래식', code: 24 },
+    kbs25: { name: 'KBS 2FM 음악', code: 25 },
+    kbs21: { name: 'KBS 1라디오', code: 21 },
+    kbs22: { name: 'KBS 2라디오(해피FM)', code: 22 },
+    kbs23: { name: 'KBS 3라디오', code: 23 }
+  };
+
+  function initRadio(){
     const btn = document.getElementById('btMusic');
-    if (!btn) return;
+    const pop = document.getElementById('mysRadioPop');
+    if (!btn || !pop) return;
     const label = btn.querySelector('.bt-mtx');
-    let ctx = null, master = null, drone = null, timer = null, playing = false, step = 0;
-    /* D 펜타토닉 — 가야금·대금의 결 */
+    const status = document.getElementById('mysRadioStatus');
+    const stopBtn = document.getElementById('mysRadioStop');
+    const chips = Array.prototype.slice.call(pop.querySelectorAll('[data-mysst]'));
+
+    /* --- 피아노(앰비언트) --- */
+    let ctx = null, master = null, drone = [], timer = null, playing = false, step = 0;
     const SCALE = [293.66, 329.63, 392.00, 440.00, 493.88, 587.33, 659.25];
     const MELODY = [0, 2, 3, 2, 4, 3, 1, 2, 0, 3, 5, 4, 2, 1, 3, 2];
 
@@ -6987,7 +7517,6 @@ document.addEventListener('keydown', e => {
       ctx = new AC();
       master = ctx.createGain();
       master.gain.value = 0.0001;
-      /* 잔향 */
       const delay = ctx.createDelay(0.6);
       delay.delayTime.value = 0.32;
       const fb = ctx.createGain(); fb.gain.value = 0.26;
@@ -6998,7 +7527,6 @@ document.addEventListener('keydown', e => {
       dry.connect(master);
       master.connect(ctx.destination);
       ctx.__dry = dry; ctx.__wet = delay;
-      /* 저음 지음(持音) */
       drone = [];
       [110, 164.81].forEach((f, i) => {
         const o = ctx.createOscillator();
@@ -7017,7 +7545,6 @@ document.addEventListener('keydown', e => {
       });
       return ctx;
     }
-
     function pluck(freq, when, vel){
       if (!ctx) return;
       const o = ctx.createOscillator();
@@ -7036,7 +7563,6 @@ document.addEventListener('keydown', e => {
       g.connect(ctx.__wet);
       o.start(when); o.stop(when + 2.7);
     }
-
     function schedule(){
       if (!playing || !ctx) return;
       const t = ctx.currentTime + 0.05;
@@ -7045,50 +7571,151 @@ document.addEventListener('keydown', e => {
       pluck(SCALE[idx] * octave, t, 0.10);
       if (step % 4 === 2) pluck(SCALE[(idx + 2) % SCALE.length] * 0.5, t + 0.42, 0.055);
       step++;
-      const gap = 1500 + Math.random() * 1400;
-      timer = setTimeout(schedule, gap);
+      timer = setTimeout(schedule, 1500 + Math.random() * 1400);
     }
-
-    function start(){
-      if (!ensureCtx()){
-        btn.setAttribute('aria-pressed', 'false');
-        label.textContent = '음악 불가';
-        btn.title = '이 브라우저에서는 배경 음악을 재생할 수 없습니다.';
-        return;
-      }
+    function startPiano(){
+      if (!ensureCtx()){ setStatus('이 브라우저에서는 피아노 연주를 재생할 수 없습니다.'); return; }
       if (ctx.state === 'suspended') ctx.resume();
       playing = true;
       master.gain.cancelScheduledValues(ctx.currentTime);
       master.gain.setValueAtTime(Math.max(master.gain.value, 0.0001), ctx.currentTime);
       master.gain.exponentialRampToValueAtTime(0.5, ctx.currentTime + 1.4);
-      btn.classList.add('on');
-      btn.setAttribute('aria-pressed', 'true');
-      label.textContent = '음악 끄기';
-      btn.title = '배경 음악 정지';
       schedule();
     }
-    function stop(){
+    function stopPiano(){
       playing = false;
       if (timer){ clearTimeout(timer); timer = null; }
       if (ctx && master){
         master.gain.cancelScheduledValues(ctx.currentTime);
         master.gain.setValueAtTime(master.gain.value, ctx.currentTime);
-        master.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.8);
-        setTimeout(() => { if (ctx && !playing && ctx.state === 'running') ctx.suspend(); }, 900);
+        master.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.6);
+        setTimeout(() => { if (ctx && !playing && ctx.state === 'running') ctx.suspend(); }, 700);
       }
-      btn.classList.remove('on');
-      btn.setAttribute('aria-pressed', 'false');
-      label.textContent = '음악';
-      btn.title = '배경 음악 켜기 (잔잔한 동양풍)';
     }
-    btn.addEventListener('click', () => { playing ? stop() : start(); });
-    document.addEventListener('visibilitychange', () => { if (document.hidden && playing) stop(); });
+
+    /* --- 실시간 라디오(HLS) --- */
+    const audio = new Audio();
+    audio.preload = 'none';
+    let hls = null, mode = '';   /* '' | 'piano' | 'radio' */
+    let hlsLoading = null;
+    function loadHls(){
+      if (window.Hls) return Promise.resolve(window.Hls);
+      if (hlsLoading) return hlsLoading;
+      hlsLoading = new Promise((res, rej) => {
+        const sc = document.createElement('script');
+        sc.src = 'https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js';
+        sc.async = true;
+        sc.onload = () => (window.Hls ? res(window.Hls) : rej(new Error('hls missing')));
+        sc.onerror = () => rej(new Error('hls load failed'));
+        document.head.appendChild(sc);
+      }).catch(() => null);
+      return hlsLoading;
+    }
+    async function kbsStreamUrl(code){
+      const r = await fetch('https://cfpwwwapi.kbs.co.kr/api/v1/landing/live/channel_code/' + code, { cache: 'no-store' });
+      const j = await r.json();
+      const it = (j && j.channel_item && j.channel_item[0]) || null;
+      return (it && it.service_url) || '';
+    }
+    function nativeHls(){
+      try { return !!audio.canPlayType('application/vnd.apple.mpegurl'); } catch (e){ return false; }
+    }
+    async function playRadio(key){
+      const ch = KBS_CH[key];
+      if (!ch) return;
+      stopAll();
+      mode = 'radio';
+      setChip(key);
+      setStatus(ch.name + ' 연결 중…');
+      markOn(true, true);
+      let url = '';
+      try { url = await kbsStreamUrl(ch.code); } catch (e){ url = ''; }
+      if (!url){
+        setStatus('방송 주소를 받지 못했습니다. 잔잔한 피아노로 바꿉니다.');
+        return playPiano();
+      }
+      try {
+        if (!nativeHls()){
+          const H = await loadHls();
+          if (H && H.isSupported()){
+            if (hls){ try { hls.destroy(); } catch (e){} hls = null; }
+            hls = new H();
+            hls.loadSource(url);
+            hls.attachMedia(audio);
+            await new Promise((res, rej) => {
+              let done = false;
+              hls.on(H.Events.MANIFEST_PARSED, () => { if (!done){ done = true; res(); } });
+              hls.on(H.Events.ERROR, (ev, data) => { if (!done && data && data.fatal){ done = true; rej(new Error('hls error')); } });
+              setTimeout(() => { if (!done){ done = true; res(); } }, 6000);
+            });
+          } else {
+            audio.src = url;
+          }
+        } else {
+          audio.src = url;
+        }
+        await audio.play();
+        setStatus('📻 ' + ch.name + ' 생방송 재생 중');
+      } catch (e){
+        setStatus('방송을 열지 못했습니다. 잔잔한 피아노로 바꿉니다.');
+        playPiano();
+      }
+    }
+    function playPiano(){
+      stopAll();
+      mode = 'piano';
+      setChip('piano');
+      startPiano();
+      setStatus('🎹 잔잔한 피아노 연주 재생 중');
+      markOn(true, false);
+    }
+    function stopAll(){
+      stopPiano();
+      try { if (hls){ hls.destroy(); hls = null; } } catch (e){ hls = null; }
+      try { audio.pause(); audio.removeAttribute('src'); audio.load(); } catch (e){}
+      mode = '';
+      markOn(false, false);
+      setChip('');
+    }
+    function stop(){
+      stopAll();
+      setStatus('정지됨 · 채널을 고르면 바로 재생됩니다');
+    }
+    function setStatus(t){ if (status) status.textContent = t; }
+    function setChip(key){
+      chips.forEach(c => c.classList.toggle('on', !!key && c.getAttribute('data-mysst') === key));
+    }
+    function markOn(on, live){
+      btn.classList.toggle('on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (label) label.textContent = on ? (live ? '방송중' : '연주중') : '라디오';
+      btn.title = on ? '라디오·음악 정지' : '라디오·음악 듣기 (KBS 라디오 · 잔잔한 피아노)';
+    }
+    function togglePop(force){
+      const open = force != null ? force : pop.hidden;
+      pop.hidden = !open;
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) btn.classList.add('on'); else if (!mode) btn.classList.remove('on');
+    }
+
+    btn.addEventListener('click', e => { e.preventDefault(); togglePop(); });
+    chips.forEach(c => c.addEventListener('click', () => {
+      const k = c.getAttribute('data-mysst');
+      if (k === 'piano') playPiano(); else playRadio(k);
+    }));
+    if (stopBtn) stopBtn.addEventListener('click', stop);
+    document.addEventListener('click', e => {
+      if (pop.hidden) return;
+      if (pop.contains(e.target) || btn.contains(e.target)) return;
+      togglePop(false);
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) togglePop(false); });
   }
 
   function boot(){
     startClock();
     loadWeather();
-    initMusic();
+    initRadio();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
@@ -7591,7 +8218,8 @@ function vxFallback(msg){
    · ① 회원·정회원 승인  ② 상담·PDF·정회원 접수 내역(CSV)
    · ③ 의뢰인 A4 분석자료 즉시 발행(16쪽 인쇄/PDF)
    · ④ 상품 가격·상단 안내 문구 설정
-   · 저장: 이 브라우저(localStorage) — 서버 전송 없음
+   · 회원·접수·승인은 서버(llano-api)와 실시간 연동 — 다른 기기에서도 동일
+   · 서버에 닿지 않으면 이 브라우저(localStorage) 자료로 동작
    ========================================================= */
 const MYS_KEY_ORDERS = 'mys_orders_v1';
 const MYS_KEY_SET    = 'mys_settings_v1';
@@ -7627,6 +8255,59 @@ function adminSettingsGet(){
 }
 function adminSettingsSave(s){ return mysWrite(MYS_KEY_SET, s); }
 
+/* ---------- 서버 실시간 연동 (2026-12-09) ----------
+   · 라노 API(llano-api)의 /saju/admin/* 에서 모든 기기의 접수·회원을 읽고 승인합니다.
+   · 관리자 PIN(Worker Secret ADMIN_PIN · 라노 관리자와 같은 값)을 한 번 입력하면 이 브라우저에 보관합니다.
+   · 서버에 닿지 않으면 지금처럼 이 브라우저(localStorage) 자료만 보여 줍니다. */
+const MYS_KEY_PIN = 'mys_admin_pin_v1';
+const ADM_SRV = { ok: false, tried: false, at: 0, orders: [], members: [], stats: null, error: '', busy: false };
+let ADM_TIMER = null;
+
+function admPin(){ return String(mysRead(MYS_KEY_PIN, '') || '').trim(); }
+function admPinSave(v){ mysWrite(MYS_KEY_PIN, String(v || '').trim()); }
+function admSrvHead(){ return { 'X-Admin-Pin': admPin() }; }
+
+async function admServerLoad(force){
+  if (typeof mysApi !== 'function') return null;
+  if (ADM_SRV.busy) return null;
+  if (!force && ADM_SRV.tried && (Date.now() - ADM_SRV.at) < 4000) return ADM_SRV;
+  ADM_SRV.busy = true;
+  ADM_SRV.tried = true;
+  try {
+    if (!admPin()){
+      ADM_SRV.ok = false; ADM_SRV.error = 'PIN';
+      return ADM_SRV;
+    }
+    const [o, m] = await Promise.all([
+      mysApi('/saju/admin/orders', { headers: admSrvHead() }),
+      mysApi('/saju/admin/members', { headers: admSrvHead() })
+    ]);
+    if (o && o.ok){ ADM_SRV.orders = o.orders || []; ADM_SRV.stats = o; ADM_SRV.ok = true; ADM_SRV.error = ''; }
+    else { ADM_SRV.ok = false; ADM_SRV.error = (o && (o.message || o.error)) || 'ERR'; }
+    if (m && m.ok) ADM_SRV.members = m.members || [];
+    ADM_SRV.at = Date.now();
+  } finally { ADM_SRV.busy = false; }
+  return ADM_SRV;
+}
+function admSrvBadge(){
+  if (!admPin()) return '<span class="adm-sub">서버 미연결 · ④ 가격·공지에서 PIN 입력</span>';
+  if (ADM_SRV.ok) return '<span class="adm-sub" style="color:#1F7A4D;font-weight:800;">● 서버 실시간 연결</span>';
+  if (ADM_SRV.error === 'ADMIN_PIN') return '<span class="adm-sub" style="color:#B3261E;font-weight:800;">PIN이 맞지 않습니다</span>';
+  return '<span class="adm-sub" style="color:#B3261E;font-weight:800;">서버 연결 실패</span>';
+}
+async function admServerPost(path, body){
+  const r = await mysApi(path, { method: 'PATCH', headers: admSrvHead(), body: body });
+  if (r && r.ok) return r;
+  if (r && (r.error === 'ADMIN_PIN')) mysToast('관리자 PIN이 맞지 않습니다. ④ 가격·공지 탭에서 PIN을 다시 입력해 주세요.');
+  else if (r && r.offline) mysToast('서버에 연결하지 못했습니다. 잠시 뒤 다시 시도해 주세요.');
+  else mysToast((r && (r.message || r.error)) || '처리하지 못했습니다.');
+  return r;
+}
+function admRefreshAll(){
+  adminRenderMembers();
+  adminRenderOrders();
+}
+
 /* ---------- 열기 · 닫기 · 탭 ---------- */
 function adminOpen(){
   if (!admIsAdmin()){
@@ -7641,10 +8322,18 @@ function adminOpen(){
     m.classList.add('open');
     document.body.style.overflow = 'hidden';
   }
+  admServerLoad(true).then(() => { adminRenderMembers(); adminRenderOrders(); admServerNote(); });
+  if (!ADM_TIMER) ADM_TIMER = setInterval(() => {
+    const mod = adm$('adminModal');
+    if (!mod || !mod.classList.contains('open')) return;
+    if (typeof document !== 'undefined' && document.hidden) return;
+    admServerLoad(false).then(() => { adminRenderMembers(); adminRenderOrders(); });
+  }, 20000);
 }
 function adminOnLogout(){
   const m = adm$('adminModal');
   if (m){ m.classList.remove('open'); document.body.style.overflow = ''; }
+  if (ADM_TIMER){ clearInterval(ADM_TIMER); ADM_TIMER = null; }
 }
 function adminTab(name){
   document.querySelectorAll('#adminModal .adm-tab').forEach(b => {
@@ -7653,6 +8342,9 @@ function adminTab(name){
     b.setAttribute('aria-selected', on ? 'true' : 'false');
   });
   document.querySelectorAll('#adminModal .adm-pane').forEach(p => p.classList.toggle('on', p.id === 'admPane-' + name));
+  if (name === 'members' || name === 'orders'){
+    admServerLoad(false).then(() => { adminRenderMembers(); adminRenderOrders(); });
+  }
   if (name === 'members') adminRenderMembers();
   if (name === 'orders') adminRenderOrders();
   if (name === 'issue'){ adminInitIssueForm(); adminRenderIssueHistory(); }
@@ -7660,25 +8352,38 @@ function adminTab(name){
 }
 
 /* =========================================================
-   ① 회원 · 정회원 승인
+   ① 회원 · 정회원 승인  (서버 회원 + 이 브라우저 회원)
    ========================================================= */
-function adminMemberRows(){
-  const rows = mysUsers().map(u => ({
+function adminMemberRowsLocal(){
+  return mysUsers().map(u => ({
     name: u.name || '(이름 없음)',
     email: u.email || '',
     plan: u.plan === 'member' ? 'member' : (u.plan === 'pending' ? 'pending' : 'free'),
     since: u.since || null,
+    expireAt: u.expireAt || null,
     admin: false,
-    by: u.by || ''
+    by: u.by || '',
+    src: 'local'
   }));
-  rows.unshift({
-    name: MYS_ADMIN.name + ' (대표)',
-    email: MYS_ADMIN.id,
-    plan: 'admin',
-    since: null,
-    admin: true,
-    by: ''
-  });
+}
+function adminMemberRows(){
+  const rows = [];
+  rows.push({ name: MYS_ADMIN.name + ' (대표)', email: MYS_ADMIN.id, emailRaw: '', plan: 'admin', since: null, admin: true, by: '', src: 'admin' });
+  if (ADM_SRV.ok && ADM_SRV.members.length){
+    const seen = {};
+    ADM_SRV.members.forEach(m => {
+      seen[String(m.email || '').toLowerCase()] = 1;
+      rows.push({
+        name: m.name || '(이름 없음)', email: m.email || '', plan: m.active ? 'member' : (m.plan === 'admin' ? 'admin' : (m.pendingOrder ? 'pending' : 'free')),
+        since: m.since || null, expireAt: m.expireAt || null, memberCode: m.memberCode || '', admin: false, by: '', src: 'server'
+      });
+    });
+    adminMemberRowsLocal().forEach(r => {
+      if (r.plan !== 'free' && !seen[String(r.email || '').toLowerCase()]) rows.push(Object.assign({}, r, { src: 'local' }));
+    });
+  } else {
+    adminMemberRowsLocal().forEach(r => rows.push(r));
+  }
   return rows;
 }
 function adminGradeHTML(plan){
@@ -7691,6 +8396,15 @@ function adminGradeHTML(plan){
   const m = map[plan] || map.free;
   return `<span class="adm-grade ${m[0]}">${m[1]}</span>`;
 }
+function admExpireText(iso){
+  if (!iso) return '-';
+  const t = Date.parse(iso);
+  if (!isFinite(t)) return '-';
+  if (t < Date.now()) return '<span class="adm-sub">만료</span>';
+  const d = new Date(t);
+  const p = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}.${p(d.getMonth() + 1)}.${p(d.getDate())}까지`;
+}
 function adminRenderMembers(){
   if (!adm$('admMemberTbl')) return;
   const rows = adminMemberRows();
@@ -7698,13 +8412,14 @@ function adminRenderMembers(){
   const nMember = rows.filter(r => r.plan === 'member' || r.plan === 'admin').length;
   const nFree = rows.filter(r => r.plan === 'free').length;
   const nPend = rows.filter(r => r.plan === 'pending').length;
+  const srv = ADM_SRV.ok && ADM_SRV.stats ? '' : '';
   adm$('admMemberStats').innerHTML =
     `<div class="adm-stat"><span>전체 회원</span><b>${nAll}<i>명</i></b></div>` +
     `<div class="adm-stat"><span>정회원</span><b>${nMember}<i>명</i></b></div>` +
     `<div class="adm-stat"><span>무료회원</span><b>${nFree}<i>명</i></b></div>` +
     `<div class="adm-stat"><span>승인 대기</span><b>${nPend}<i>건</i></b></div>`;
 
-  const head = `<thead><tr><th>이름</th><th>아이디(이메일)</th><th>등급</th><th>가입일</th><th style="text-align:right;">관리</th></tr></thead>`;
+  const head = `<thead><tr><th>이름</th><th>아이디(이메일)</th><th>등급</th><th>정회원 기간</th><th>가입일</th><th style="text-align:right;">관리</th></tr></thead>`;
   const body = rows.map(r => {
     const acts = r.admin
       ? `<span class="adm-sub">최고 관리자</span>`
@@ -7714,39 +8429,54 @@ function adminRenderMembers(){
             : `<button class="adm-btn sm primary" type="button" onclick="adminSetPlan('${admEsc(r.email)}','member')">정회원 승인</button>`) +
           `<button class="adm-btn sm danger" type="button" onclick="adminDelMember('${admEsc(r.email)}')" title="회원 삭제">×</button>` +
         `</div>`;
+    const tag = r.src === 'server' ? ' <span class="adm-sub">●</span>' : (r.src === 'local' ? ' <span class="adm-sub">(이 브라우저)</span>' : '');
     return `<tr>
       <td><b>${admEsc(r.name)}</b></td>
-      <td>${admEsc(r.email)}${r.by === 'admin' ? ' <span class="adm-sub">(관리자 발급)</span>' : ''}</td>
+      <td>${admEsc(r.email)}${tag}${r.memberCode ? `<br /><span class="adm-sub">${admEsc(r.memberCode)}</span>` : ''}</td>
       <td>${adminGradeHTML(r.plan)}</td>
+      <td class="adm-sub">${admExpireText(r.expireAt)}</td>
       <td class="adm-sub">${r.since ? admDate(r.since).slice(0, 10) : '-'}</td>
       <td>${acts}</td>
     </tr>`;
   }).join('');
   adm$('admMemberTbl').innerHTML = head + `<tbody>${body}</tbody>`;
+  admServerNote();
 }
-function adminSetPlan(email, plan){
+function admServerNote(){
+  const el = adm$('admServerNote');
+  if (el) el.innerHTML = admSrvBadge() + (ADM_SRV.ok ? ` · 접수 ${(ADM_SRV.stats && ADM_SRV.stats.stats ? ADM_SRV.stats.stats.total : ADM_SRV.orders.length)}건 · 회원 ${ADM_SRV.members.length}명` : '');
+}
+async function adminSetPlan(email, plan){
   if (!admIsAdmin()) return;
   const list = mysUsers();
   const u = list.find(x => (x.email || '').toLowerCase() === String(email).toLowerCase());
-  if (!u){ mysToast('해당 회원을 찾을 수 없습니다.'); return; }
-  u.plan = plan;
-  mysSaveUsers(list);
-  if (MEMBER.user && (MEMBER.user.email || '').toLowerCase() === u.email.toLowerCase()){
-    MEMBER.user.plan = plan;
-    mysWrite(MYS_KEY_SESS, MEMBER.user);
-    if (typeof memberApply === 'function') memberApply();
+  if (u){
+    u.plan = plan;
+    mysSaveUsers(list);
+    if (MEMBER.user && (MEMBER.user.email || '').toLowerCase() === u.email.toLowerCase()){
+      MEMBER.user.plan = plan;
+      mysWrite(MYS_KEY_SESS, MEMBER.user);
+      if (typeof memberApply === 'function') memberApply();
+    }
+  }
+  if (admPin()){
+    const r = await admServerPost('/saju/admin/members', { email: email, plan: plan, days: plan === 'member' ? 365 : 0 });
+    if (r && r.ok){ await admServerLoad(true); }
   }
   adminRenderMembers();
   adminRenderOrders();
-  mysToast(`${u.name}님을 ${plan === 'member' ? '정회원으로 승인' : '무료회원으로'} 변경했습니다.`);
+  mysToast(`${email} 님을 ${plan === 'member' ? '정회원으로 승인' : '무료회원으로'} 변경했습니다.`);
 }
-function adminDelMember(email){
+async function adminDelMember(email){
   if (!admIsAdmin()) return;
   const list = mysUsers();
   const u = list.find(x => (x.email || '').toLowerCase() === String(email).toLowerCase());
-  if (!u) return;
-  if (!window.confirm(`${u.name}(${u.email}) 회원을 삭제할까요? 되돌릴 수 없습니다.`)) return;
-  mysSaveUsers(list.filter(x => x !== u));
+  if (!window.confirm(`${u ? u.name : email} 회원을 삭제할까요? 되돌릴 수 없습니다.`)) return;
+  if (u) mysSaveUsers(list.filter(x => x !== u));
+  if (admPin()){
+    const r = await admServerPost('/saju/admin/members', { email: email, action: 'delete' });
+    if (r && r.ok) await admServerLoad(true);
+  }
   adminRenderMembers();
   mysToast('회원을 삭제했습니다.');
 }
@@ -7756,7 +8486,7 @@ function adminGenPw(){
   for (let i = 0; i < 3; i++) s += chars[Math.floor(Math.random() * chars.length)];
   adm$('admNewPw').value = 'ms' + s + Math.floor(100 + Math.random() * 900);
 }
-function adminAddMember(){
+async function adminAddMember(){
   if (!admIsAdmin()) return;
   const name = (adm$('admNewName').value || '').trim();
   const email = (adm$('admNewEmail').value || '').trim();
@@ -7772,11 +8502,16 @@ function adminAddMember(){
   }
   list.push({ name, email, hash: mysHash(pw), plan, since: Date.now(), by: 'admin' });
   mysSaveUsers(list);
+  let srvOk = false;
+  if (admPin()){
+    const r = await admServerPost('/saju/admin/members', { action: 'create', name: name, email: email, pwLegacy: mysHash(pw), plan: plan });
+    if (r && r.ok){ srvOk = true; await admServerLoad(true); }
+  }
   const box = adm$('admIssueBox');
   if (box){
     box.hidden = false;
     box.innerHTML =
-      `<b>${admEsc(name)}</b>님 회원을 추가했습니다. 아래 내용을 의뢰인에게 전달해 주세요.<br />` +
+      `<b>${admEsc(name)}</b>님 회원을 추가했습니다${srvOk ? ' (서버 저장 · 어느 기기에서나 로그인)' : ' (이 브라우저에만)'}. 아래 내용을 의뢰인에게 전달해 주세요.<br />` +
       `· 아이디(이메일) <span class="k">${admEsc(email)}</span><br />` +
       `· 비밀번호 <span class="k">${admEsc(pw)}</span><br />` +
       `· 등급 ${plan === 'member' ? '정회원' : '무료회원'}<br />` +
@@ -7799,7 +8534,7 @@ function adminCopyIssue(email, pw, name){
 }
 
 /* =========================================================
-   ② 상담 · PDF · 정회원 접수 내역
+   ② 상담 · PDF · 정회원 접수  (서버 접수 = 모든 기기)
    ========================================================= */
 function adminOrderAdd(o){
   const rec = Object.assign({
@@ -7810,6 +8545,7 @@ function adminOrderAdd(o){
     status: '대기', source: '사이트 신청서'
   }, o || {});
   const list = adminOrdersRaw();
+  if (list.some(x => x.id === rec.id)) return rec;
   list.unshift(rec);
   adminOrdersSave(list.slice(0, 800));
   const tbl = adm$('admOrderTbl');
@@ -7833,54 +8569,107 @@ function adminRecordBooking(){
     status: '대기', source: '사이트 신청서'
   });
 }
+/* 서버 접수 → 화면 행 모양으로 */
+function admServerOrderRows(){
+  return ADM_SRV.orders.map(o => ({
+    id: o.id, receipt: o.receipt, at: o.at,
+    kind: o.product === 'ai' ? 'chat' : (o.product === 'pdf' ? 'report' : (String(o.product).indexOf('call') === 0 ? 'call' : 'member')),
+    product: o.productLabel || o.product, price: o.price,
+    name: o.name || '', phone: o.contact || '', birth: o.birth || '', time: o.time || '',
+    when: o.when || '', memo: o.memo || '', depositor: o.depositor || '',
+    status: o.status, statusLabel: o.statusLabel, expiresAt: o.expiresAt || null,
+    source: o.source || '서버', src: 'server', email: o.email || ''
+  }));
+}
 function adminFilteredOrders(){
+  if (ADM_SRV.ok){
+    const all = admServerOrderRows();
+    if (adminFilter === 'all') return all;
+    return all.filter(r => r.status === adminFilter);
+  }
   const all = adminOrdersRaw();
   return adminFilter === 'all' ? all : all.filter(r => r.status === adminFilter);
 }
+function adminStatusTag(r){
+  const s = r.status;
+  const map = { wait: ['wait', '입금 대기'], approved: ['done', '정회원 승인'], rejected: ['wait', '반려'], done: ['done', '완료'], '대기': ['wait', '대기'], '완료': ['done', '완료'] };
+  const m = map[s] || ['wait', r.statusLabel || s || '대기'];
+  return `<span class="adm-st ${m[0]}">${admEsc(m[1])}</span>`;
+}
 function adminRenderOrders(){
   if (!adm$('admOrderTbl')) return;
-  const all = adminOrdersRaw();
+  const all = adminFilteredOrders();
+  const isSrv = ADM_SRV.ok;
+  const wait = all.filter(r => r.status === 'wait' || r.status === '대기').length;
+  const done = all.filter(r => r.status === 'approved' || r.status === 'done' || r.status === '완료').length;
   const today = new Date().toISOString().slice(0, 10);
-  const nWait = all.filter(r => r.status === '대기').length;
-  const nDone = all.filter(r => r.status === '완료').length;
   const nToday = all.filter(r => String(r.at || '').slice(0, 10) === today).length;
+  const revenue = isSrv && ADM_SRV.stats ? (ADM_SRV.stats.revenue || 0) : 0;
   adm$('admOrderStats').innerHTML =
     `<div class="adm-stat"><span>전체 접수</span><b>${all.length}<i>건</i></b></div>` +
-    `<div class="adm-stat"><span>대기</span><b>${nWait}<i>건</i></b></div>` +
-    `<div class="adm-stat"><span>완료</span><b>${nDone}<i>건</i></b></div>` +
-    `<div class="adm-stat"><span>오늘 접수</span><b>${nToday}<i>건</i></b></div>`;
+    `<div class="adm-stat"><span>입금 대기</span><b>${wait}<i>건</i></b></div>` +
+    `<div class="adm-stat"><span>승인·완료</span><b>${done}<i>건</i></b></div>` +
+    `<div class="adm-stat"><span>오늘 접수</span><b>${nToday}<i>건</i></b></div>` +
+    (isSrv ? `<div class="adm-stat"><span>승인 매출</span><b>${admNum(revenue)}<i>원</i></b></div>` : '');
 
   document.querySelectorAll('#admFilters .adm-chip').forEach(b => b.classList.toggle('on', b.dataset.of === adminFilter));
 
-  const rows = adminFilteredOrders();
-  const head = `<thead><tr><th>접수일시</th><th>의뢰인 · 연락처</th><th>상품</th><th>생년월일시</th><th>메모</th><th>상태</th><th style="text-align:right;">관리</th></tr></thead>`;
+  const rows = all;
+  const head = `<thead><tr><th>접수일시</th><th>접수번호</th><th>의뢰인 · 연락처</th><th>상품 · 금액</th><th>입금자명</th><th>생년월일시</th><th>상태</th><th style="text-align:right;">관리</th></tr></thead>`;
   if (!rows.length){
-    adm$('admOrderTbl').innerHTML = head + `<tbody><tr><td colspan="7"><div class="adm-empty">${adminFilter === 'all' ? '아직 접수된 내역이 없습니다.' : adminFilter + ' 상태의 접수가 없습니다.'}</div></td></tr></tbody>`;
+    adm$('admOrderTbl').innerHTML = head + `<tbody><tr><td colspan="8"><div class="adm-empty">${adminFilter === 'all' ? '아직 접수된 내역이 없습니다.' : '이 상태의 접수가 없습니다.'}</div></td></tr></tbody>`;
     return;
   }
   const body = rows.map(r => {
-    const kindTag = ADM_KIND[r.kind] || '접수';
-    const priceLine = r.price ? `<span class="adm-sub">${admWon(r.price)}${r.kind === 'chat' ? ' / 월' : ''}</span>` : `<span class="adm-sub">${admEsc(r.source || '')}</span>`;
+    const priceLine = r.price ? `<span class="adm-sub">${admWon(r.price)}${r.kind === 'chat' ? ' / 월' : ''}</span>` : '';
     const birth = [r.birth, r.time].filter(Boolean).join(' ') || '-';
-    const memo = [r.memo, r.when ? '희망 ' + r.when : ''].filter(Boolean).join(' · ') || '-';
+    const acts = r.src === 'server'
+      ? `<div class="adm-acts">` +
+          (r.status === 'wait' ? `<button class="adm-btn sm ok" type="button" onclick="adminSrvApprove('${admEsc(r.id)}')">승인</button>` +
+            `<button class="adm-btn sm" type="button" onclick="adminSrvStatus('${admEsc(r.id)}','rejected')">반려</button>` : '') +
+          (r.status === 'approved' ? `<button class="adm-btn sm" type="button" onclick="adminSrvStatus('${admEsc(r.id)}','done')">완료</button>` : '') +
+          `<button class="adm-btn sm danger" type="button" onclick="adminSrvDelete('${admEsc(r.id)}')" title="삭제">×</button>` +
+        `</div>`
+      : `<div class="adm-acts">
+          <button class="adm-btn sm ${r.status === '완료' ? '' : 'ok'}" type="button" onclick="adminOrderStatus('${admEsc(r.id)}')">${r.status === '완료' ? '대기로' : '완료'}</button>
+          <button class="adm-btn sm danger" type="button" onclick="adminOrderDel('${admEsc(r.id)}')" title="삭제">×</button>
+        </div>`;
     return `<tr>
       <td class="adm-sub" style="white-space:nowrap;">${admDate(r.at)}</td>
-      <td><b>${admEsc(r.name || '-')}</b><br /><span class="adm-sub">${admEsc(r.phone || '-')}</span></td>
-      <td><b style="font-size:11.6px;">${admEsc(kindTag)}</b><br />${priceLine}<br /><span class="adm-sub">${admEsc(r.product || '')}</span></td>
+      <td style="white-space:nowrap;"><b style="font-size:11.4px;">${admEsc(r.receipt || r.id)}</b></td>
+      <td><b>${admEsc(r.name || '-')}</b><br /><span class="adm-sub">${admEsc(r.phone || '-')}${r.email ? ' · ' + admEsc(r.email) : ''}</span></td>
+      <td><b style="font-size:11.6px;">${admEsc(shortProd(r))}</b><br />${priceLine}</td>
+      <td class="adm-sub">${admEsc(r.depositor || r.name || '-')}</td>
       <td class="adm-sub">${admEsc(birth)}</td>
-      <td class="adm-sub">${admEsc(memo)}</td>
-      <td><span class="adm-st ${r.status === '완료' ? 'done' : 'wait'}">${admEsc(r.status || '대기')}</span></td>
-      <td><div class="adm-acts">
-        <button class="adm-btn sm ${r.status === '완료' ? '' : 'ok'}" type="button" onclick="adminOrderStatus('${admEsc(r.id)}')">${r.status === '완료' ? '대기로' : '완료'}</button>
-        <button class="adm-btn sm danger" type="button" onclick="adminOrderDel('${admEsc(r.id)}')" title="삭제">×</button>
-      </div></td>
+      <td>${adminStatusTag(r)}${r.expiresAt ? `<br /><span class="adm-sub">${admExpireText(r.expiresAt)}</span>` : ''}</td>
+      <td>${acts}</td>
     </tr>`;
   }).join('');
   adm$('admOrderTbl').innerHTML = head + `<tbody>${body}</tbody>`;
 }
+function shortProd(r){
+  const k = ADM_KIND[r.kind] || '';
+  return (k ? k + ' · ' : '') + (r.product || '');
+}
 function adminOrderFilter(f){
   adminFilter = f;
   adminRenderOrders();
+}
+async function adminSrvApprove(id){
+  if (!admIsAdmin()) return;
+  const r = await admServerPost('/saju/admin/orders', { id: id, action: 'approve' });
+  if (r && r.ok){ await admServerLoad(true); admRefreshAll(); mysToast('정회원으로 승인했습니다. 의뢰인이 로그인하면 바로 열립니다.'); }
+}
+async function adminSrvStatus(id, st){
+  if (!admIsAdmin()) return;
+  const r = await admServerPost('/saju/admin/orders', { id: id, action: st });
+  if (r && r.ok){ await admServerLoad(true); adminRenderOrders(); mysToast('상태를 바꿨습니다.'); }
+}
+async function adminSrvDelete(id){
+  if (!admIsAdmin()) return;
+  if (!window.confirm('이 접수를 삭제할까요? 되돌릴 수 없습니다.')) return;
+  const r = await admServerPost('/saju/admin/orders', { id: id, action: 'delete' });
+  if (r && r.ok){ await admServerLoad(true); adminRenderOrders(); mysToast('접수를 삭제했습니다.'); }
 }
 function adminOrderStatus(id){
   if (!admIsAdmin()) return;
@@ -7905,10 +8694,10 @@ function adminOrderDel(id){
 function adminClearOrders(){
   if (!admIsAdmin()) return;
   if (!adminOrdersRaw().length){ mysToast('삭제할 내역이 없습니다.'); return; }
-  if (!window.confirm('접수 내역을 모두 삭제할까요? 되돌릴 수 없습니다.')) return;
+  if (!window.confirm('이 브라우저에 저장된 접수 내역을 모두 삭제할까요? 서버 접수는 ② 목록에서 건별로 삭제합니다.')) return;
   adminOrdersSave([]);
   adminRenderOrders();
-  mysToast('접수 내역을 모두 삭제했습니다.');
+  mysToast('이 브라우저의 접수 내역을 모두 삭제했습니다.');
 }
 function adminAddTestOrder(){
   if (!admIsAdmin()) return;
@@ -7931,11 +8720,11 @@ function adminExportCSV(){
   if (!admIsAdmin()) return;
   const rows = adminFilteredOrders();
   if (!rows.length){ mysToast('내보낼 접수 내역이 없습니다.'); return; }
-  const head = ['접수일시', '접수번호', '구분', '상품', '금액', '의뢰인', '연락처', '생년월일', '태어난시간', '희망시간', '메모', '상태', '경로'];
+  const head = ['접수일시', '접수번호', '구분', '상품', '금액', '의뢰인', '연락처', '로그인 이메일', '입금자명', '생년월일', '태어난시간', '희망시간', '메모', '상태', '경로'];
   const q = s => '"' + String(s == null ? '' : s).replace(/"/g, '""') + '"';
   const lines = [head.join(',')].concat(rows.map(r => [
-    admDate(r.at), r.id, ADM_KIND[r.kind] || '', r.product, r.price, r.name, r.phone,
-    r.birth, r.time, r.when, r.memo, r.status, r.source
+    admDate(r.at), r.receipt || r.id, ADM_KIND[r.kind] || '', r.product, r.price, r.name, r.phone,
+    r.email || '', r.depositor || '', r.birth, r.time, r.when, r.memo, r.statusLabel || r.status, r.source
   ].map(q).join(',')));
   const csv = '\ufeff' + lines.join('\r\n');
   const d = new Date();
@@ -8073,6 +8862,9 @@ function adminFillSettingsUI(){
   const s = adminSettingsGet();
   const set = (id, v) => { const el = adm$(id); if (el) el.value = v; };
   set('stAi', s.ai); set('stPdf', s.pdf);
+  set('stPin', admPin());
+  const pn = adm$('stPinNote');
+  if (pn) pn.textContent = admPin() ? (ADM_SRV.ok ? '서버 연결됨' : 'PIN 저장됨 · 연결 확인 필요') : '아직 PIN을 넣지 않았습니다.';
   set('stCall15', s.call15); set('stCall40', s.call40); set('stCall60', s.call60);
   set('stNotice', s.notice || '');
   const note = adm$('stSavedNote');
@@ -8106,6 +8898,24 @@ function adminResetSettings(){
   const note = adm$('stSavedNote');
   if (note) note.textContent = '기본값으로 되돌렸습니다.';
   mysToast('기본값으로 복원했습니다.');
+}
+async function adminSavePin(){
+  if (!admIsAdmin()) return;
+  const v = (adm$('stPin').value || '').trim();
+  if (!v){ mysToast('관리자 PIN을 입력해 주세요.'); return; }
+  admPinSave(v);
+  ADM_SRV.tried = false;
+  await admServerLoad(true);
+  const pn = adm$('stPinNote');
+  if (ADM_SRV.ok){
+    if (pn) pn.textContent = `연결됨 · 접수 ${ADM_SRV.orders.length}건 · 회원 ${ADM_SRV.members.length}명`;
+    mysToast('서버에 연결했습니다. 모든 기기의 접수·회원이 보입니다.');
+  } else {
+    if (pn) pn.textContent = ADM_SRV.error === 'ADMIN_PIN' ? 'PIN이 맞지 않습니다.' : '서버에 연결하지 못했습니다.';
+    mysToast(ADM_SRV.error === 'ADMIN_PIN' ? '관리자 PIN이 맞지 않습니다.' : '서버에 연결하지 못했습니다.');
+  }
+  adminRenderMembers();
+  adminRenderOrders();
 }
 function adminApplySettings(){
   const s = adminSettingsGet();
