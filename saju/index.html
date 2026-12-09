@@ -626,7 +626,7 @@
   .modal-close{border:none;background:none;font-size:20px;line-height:1;color:#B3A48B;padding:2px 4px;}
   .modal-close:hover{color:#43331C;}
   .modal-body{padding:20px 24px 22px;overflow-y:auto;}
-  .modal-body .field{margin-bottom:13px;}
+  .modal-body .field{margin-bottom:11px;}
   .modal-body label{display:block;font-size:12.5px;font-weight:700;color:var(--ink-3);margin-bottom:6px;}
   .modal-body textarea{width:100%;padding:11px 13px;border:1px solid #E4D7BF;border-radius:10px;font-size:14px;font-family:inherit;resize:vertical;background:#FFFAF0;}
   .modal-body textarea:focus{outline:none;border-color:#C9A45C;box-shadow:0 0 0 3px rgba(184,134,45,.12);}
@@ -638,8 +638,8 @@
   .modal-body select{height:44px;font-size:14px;}
   .field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
   .modal-actions .m-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;}
-  .toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,14px);background:#2A1E10;color:#FFF3DC;font-size:13.5px;font-weight:700;line-height:1.55;padding:12px 20px;border-radius:12px;box-shadow:0 14px 34px rgba(40,26,12,.34);opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;z-index:200;max-width:calc(100vw - 40px);text-align:center;}
-  .toast.on{opacity:1;transform:translate(-50%,0);}
+  .toast{max-height:0;opacity:0;overflow:hidden;margin-top:0;padding:0 14px;border-radius:10px;background:#2A1E10;color:#FFF3DC;font-size:12.8px;font-weight:700;line-height:1.55;text-align:center;transition:max-height .24s ease,opacity .24s ease,padding .24s ease,margin .24s ease;}
+  .toast.on{max-height:130px;opacity:1;padding:10px 14px;margin-top:12px;}
 
   /* ================= motion ================= */
   @keyframes riseIn{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
@@ -1222,6 +1222,7 @@
       <div class="field"><label for="payWhen">상담 희망 시간</label><input type="text" id="payWhen" placeholder="예) 12월 11일(금) 저녁 8시 이후" /></div>
       <div class="field"><label for="payMemo">질문 메모 (선택)</label><textarea id="payMemo" rows="3" placeholder="상담에서 중점적으로 보고 싶은 내용을 적어 주세요."></textarea></div>
       <p class="m-note">신청서를 복사해 문자·메신저로 보내시거나 이메일로 바로 접수하시면, 확인 후 상담 일정과 결제 방법을 연락처로 안내해 드립니다.</p>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
       <div class="modal-actions">
         <button class="m-btn" type="button" onclick="copyBooking()">예약 신청서 복사</button>
         <a class="m-btn primary" id="mailBookingBtn" href="mailto:llanodiscovery@naver.com" onclick="return mailBooking()">이메일로 바로 접수</a>
@@ -1248,7 +1249,6 @@
 </div>
 
 <script src="assets/precision_data.js?v=20261209"></script>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 /* =========================================================
    1. 기본 상수
