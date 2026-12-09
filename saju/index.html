@@ -27,6 +27,10 @@
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="명운사주 — 내 사주를 이야기로, A4 17쪽 심층 리포트" />
+<meta property="og:video" content="https://myeongunsaju.com/assets/myeongun_promo_v2.mp4" />
+<meta property="og:video:type" content="video/mp4" />
+<meta property="og:video:width" content="1920" />
+<meta property="og:video:height" content="1080" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="명운사주 — 무료 사주풀이 · 24시간 AI 상담 · 1:1 전화 상담" />
 <meta name="twitter:description" content="입춘·24절기 기준 정밀 만세력으로 사주팔자를 무료로 풀고, 24시간 AI 사주 상담과 A4 17쪽 심층 리포트, 대표 1:1 전화 상담까지 한곳에서." />
@@ -414,6 +418,29 @@
   .svc-head .rule::after{right:-3px;}
   .svc-head .rule.b::after{right:auto;left:-3px;}
   .svc-head p{margin-top:12px;font-size:14.5px;color:var(--muted);}
+
+  /* ================= 홍보 영상 (무료 사주풀이 바로 아래) ================= */
+  .promo{padding:58px 0 10px;}
+  .promo-head{text-align:center;margin-bottom:26px;}
+  .promo-head h2{display:flex;align-items:center;justify-content:center;gap:16px;font-size:27px;font-weight:800;letter-spacing:-.035em;color:#221A11;}
+  .promo-head .rule{width:92px;height:1px;background:linear-gradient(90deg,rgba(191,153,78,0),#CDAE72);position:relative;flex:0 1 92px;}
+  .promo-head .rule.b{background:linear-gradient(270deg,rgba(191,153,78,0),#CDAE72);}
+  .promo-head .rule::after{content:"";position:absolute;top:-2.5px;width:6px;height:6px;background:#C9A45C;transform:rotate(45deg);right:-3px;}
+  .promo-head .rule.b::after{right:auto;left:-3px;}
+  .promo-head p{margin-top:12px;font-size:14.5px;color:var(--muted);}
+  .promo-card{
+    position:relative;max-width:920px;margin:0 auto;background:var(--paper);
+    border:1px solid var(--line);border-radius:18px;padding:10px;
+    box-shadow:0 16px 38px rgba(91,59,29,.10);
+  }
+  .promo-video{display:block;width:100%;aspect-ratio:16/9;height:auto;border-radius:12px;background:#1B1510;}
+  .promo-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 8px 4px;}
+  .promo-meta span{font-size:13.5px;color:var(--muted);}
+  .promo-cta{
+    display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#6E4823,#5B3B1D);color:#FFF6E2;
+    font-weight:800;font-size:14px;border-radius:999px;padding:11px 22px;box-shadow:0 6px 16px rgba(91,59,29,.22);
+  }
+  .promo-cta:hover{background:linear-gradient(180deg,#7A5128,#64421F);}
 
   .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
   .svc-card{
@@ -1446,6 +1473,16 @@
     .hero-mist.m2{display:none;}
     .hero::before{width:520px;height:520px;right:-160px;top:-150px;}
     .services{padding-top:44px;}
+    .promo{padding:38px 0 6px;}
+    .promo-head{margin-bottom:18px;}
+    .promo-head h2{font-size:21px;gap:10px;}
+    .promo-head .rule{flex:0 1 44px;width:44px;}
+    .promo-head p{font-size:12.8px;line-height:1.65;}
+    .promo-card{padding:6px;border-radius:14px;}
+    .promo-video{border-radius:10px;}
+    .promo-meta{padding:10px 4px 2px;gap:9px;}
+    .promo-meta span{font-size:12px;line-height:1.5;}
+    .promo-cta{width:100%;justify-content:center;font-size:13.5px;padding:11px 16px;}
     .svc-head h2{font-size:22px;gap:10px;}
     .svc-head .rule{flex:0 1 46px;width:46px;}
     .svc-grid{grid-template-columns:1fr;gap:16px;}
@@ -2245,6 +2282,26 @@
         <div><strong>정확한 분석</strong><span>전통 사주명리학 기반 분석</span></div>
       </li>
     </ul>
+  </div>
+</section>
+
+<!-- ================= 홍보 영상 (무료 사주풀이 바로 아래) ================= -->
+<section class="promo" id="promo">
+  <div class="wrap">
+    <div class="promo-head">
+      <h2><span class="rule"></span>명운사주 소개 영상<span class="rule b"></span></h2>
+      <p>무료 사주풀이부터 A4 17쪽 심층 리포트, 24시간 AI 음성 상담까지 — 30초로 먼저 보세요.</p>
+    </div>
+    <div class="promo-card">
+      <video class="promo-video" id="promoVideo" poster="assets/og_thumb_v2.jpg" controls playsinline preload="metadata" width="1920" height="1080" aria-label="명운사주 30초 소개 영상">
+        <source src="assets/myeongun_promo_v2.mp4" type="video/mp4" />
+        영상을 재생할 수 없습니다. <a href="assets/myeongun_promo_v2.mp4">영상 내려받기</a>
+      </video>
+      <div class="promo-meta">
+        <span>🎬 실제 사이트 화면 · AI 음성 상담 · A4 17쪽 리포트 · 2026~2028년 운세</span>
+        <a class="promo-cta" href="#free-saju">무료 사주풀이 바로 시작 →</a>
+      </div>
+    </div>
   </div>
 </section>
 
