@@ -795,23 +795,36 @@
   .qa:active{transform:scale(.97);}
   .qa:first-child{margin-left:0;}
 
-  .voice-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:4px 20px 0;}
-  .voice-btn{
-    display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 15px;border-radius:999px;
-    border:1px solid #DCC79F;background:linear-gradient(180deg,#FFFDF6,#FBF1DC);
-    font-size:12.6px;font-weight:800;color:#7A4C12;box-shadow:0 3px 9px rgba(140,94,26,.10);transition:.16s;
+  /* 음성 상담 — 시작/중지 버튼과 큰 상태 배지 (2026-12-09) */
+  .voice-bar{display:flex;flex-direction:column;gap:10px;padding:8px 20px 0;}
+  .voice-state.big{
+    display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 16px;border-radius:13px;
+    font-size:14.5px;font-weight:800;line-height:1.35;border:1px solid #E4D8C4;background:#F6F1E7;color:#6C5B44;
   }
-  .voice-btn:hover{background:#FBF1DC;border-color:#C9A45C;}
-  .voice-btn.on{background:linear-gradient(180deg,#7A5227,#5B3B1D);border-color:#5B3B1D;color:#FFF3DC;box-shadow:0 5px 14px rgba(91,59,29,.28);}
+  .voice-state.big .vs-ic{font-size:20px;line-height:1;flex:0 0 auto;}
+  .voice-state.big .vs-tx{letter-spacing:-.2px;}
+  .voice-state.off{background:#F2EFE9;border-color:#DED6C6;color:#6B6152;}
+  .voice-state.conn{background:#FFF7E3;border-color:#EEDCAF;color:#8A5A0B;}
+  .voice-state.listen{background:#E8F6EC;border-color:#B7E0C6;color:#166B3E;box-shadow:0 0 0 3px rgba(34,150,90,.08);}
+  .voice-state.speak{background:#FFF1E0;border-color:#F3D2A8;color:#9A4A08;}
+  .voice-state.ended{background:#F3F3F3;border-color:#DEDEDE;color:#5F5F5F;}
+  .voice-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .voice-btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;height:46px;padding:0 20px;border-radius:12px;
+    border:1px solid #DCC79F;background:linear-gradient(180deg,#FFFDF6,#FBF1DC);
+    font-size:14px;font-weight:900;color:#7A4C12;box-shadow:0 3px 9px rgba(140,94,26,.10);transition:.16s;
+  }
+  .voice-btn.start{background:linear-gradient(180deg,#2E8B57,#1F6B41);border-color:#1F6B41;color:#FFF;box-shadow:0 5px 14px rgba(31,107,65,.28);}
+  .voice-btn.start:hover{filter:brightness(1.05);}
+  .voice-btn.stop{background:linear-gradient(180deg,#D93A2B,#B3261E);border-color:#B3261E;color:#FFF;box-shadow:0 5px 14px rgba(179,38,30,.26);}
+  .voice-btn.stop:disabled,.voice-btn.start:disabled{background:#EDE7DB;border-color:#E0D6C4;color:#A99C86;box-shadow:none;cursor:default;filter:none;}
+  .voice-btn:active:not(:disabled){transform:scale(.985);}
   .voice-cut{
-    height:34px;padding:0 12px;border-radius:999px;border:1px solid #F0CFC6;background:#FCEDE8;
-    font-size:11.8px;font-weight:800;color:#A63428;
+    height:40px;padding:0 14px;border-radius:12px;border:1px solid #F0CFC6;background:#FCEDE8;
+    font-size:12.5px;font-weight:800;color:#A63428;
   }
   .voice-cut:hover{background:#FADFD8;}
-  .voice-state{font-size:11.4px;font-weight:600;color:#A3927A;line-height:1.5;}
-  .voice-state.listening{color:#2E6B4F;}
-  .voice-state.thinking{color:#8C5E1A;}
-  .voice-state.notice{color:#A63428;}
+  .voice-state:not(.big){font-size:11.4px;font-weight:600;}
   .bubble.ai .vx-lead{font-weight:800;color:#3A2E1C;}
   .bubble.ai .vx-more{margin-top:6px;font-size:11.6px;color:#9C8B72;}
 
@@ -1347,8 +1360,10 @@
     .oheng-grid{grid-template-columns:1fr;gap:16px;}
     .chat-body{min-height:420px;padding:16px 14px 6px;}
     .quick-asks{padding:0 14px 2px;}
-    .voice-bar{padding:4px 14px 0;}
-    .voice-state{flex-basis:100%;}
+    .voice-bar{padding:6px 14px 0;}
+    .voice-acts{width:100%;}
+    .voice-btn.start,.voice-btn.stop{flex:1 1 46%;height:48px;padding:0 10px;font-size:13.5px;}
+    .voice-state.big{font-size:13.5px;min-height:46px;padding:9px 13px;}
     .chat-input{padding:12px 14px 16px;}
     .cta-call{margin:0 14px 16px;padding:15px 16px;gap:12px;}
     .cta-call strong{font-size:16px;}
@@ -1997,9 +2012,14 @@
         </div>
 
         <div class="voice-bar">
-          <button class="voice-btn" id="voiceBtn" type="button" aria-pressed="false">🎙️ 음성 대화 시작</button>
-          <button class="voice-cut" id="voiceCut" type="button" hidden>✋ 말 끝고 질문</button>
-          <span class="voice-state" id="voiceState"></span>
+          <div class="voice-state big off" id="voiceState" role="status" aria-live="polite">
+            <span class="vs-ic">⏹️</span><span class="vs-tx">대기 중(꺼짐)</span>
+          </div>
+          <div class="voice-acts">
+            <button class="voice-btn start" id="voiceBtn" type="button" aria-pressed="false">🎙️ 상담 시작</button>
+            <button class="voice-btn stop" id="voiceStop" type="button" disabled>⏹️ 상담 중지</button>
+            <button class="voice-cut" id="voiceCut" type="button" hidden>✋ 말 끊고 질문</button>
+          </div>
         </div>
 
         <div class="chat-input">
@@ -7859,18 +7879,38 @@ const VX = {
 };
 
 function vxEl(id){ return document.getElementById(id); }
-function vxSetState(txt, cls){
+/* 상태 배지 — 지금 마이크가 켜졌는지 꺼졌는지 한눈에 */
+const VX_STATES = {
+  off:    ['⏹️', '대기 중(꺼짐)'],
+  conn:   ['⏳', '연결 중…'],
+  listen: ['🎧', '듣는 중… 말씀하세요'],
+  speak:  ['🗣️', 'AI가 답하는 중…'],
+  ended:  ['⏹️', '상담이 종료되었습니다']
+};
+function vxStatus(kind, msg){
   const el = vxEl('voiceState');
   if (!el) return;
-  el.textContent = txt || '';
-  el.className = 'voice-state' + (cls ? ' ' + cls : '');
+  const k = VX_STATES[kind] ? kind : 'off';
+  const m = VX_STATES[k];
+  el.className = 'voice-state big ' + k;
+  el.innerHTML = '<span class="vs-ic">' + m[0] + '</span><span class="vs-tx">' +
+    String(msg || m[1]).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</span>';
+}
+/* 예전 호출 호환: 클래스 이름을 상태로 옮겨 담습니다. */
+function vxSetState(txt, cls){
+  const map = { listening: 'listen', thinking: 'speak', notice: 'ended', off: 'off', conn: 'conn' };
+  vxStatus(map[cls] || 'off', txt);
 }
 function vxSetBtn(on){
   const b = vxEl('voiceBtn');
-  if (!b) return;
-  b.classList.toggle('on', on);
-  b.setAttribute('aria-pressed', on ? 'true' : 'false');
-  b.innerHTML = on ? '⏹️ 음성 대화 종료' : '🎙️ 음성 대화 시작';
+  const st = vxEl('voiceStop');
+  if (b) {
+    b.disabled = !!on;
+    b.classList.toggle('on', !!on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.innerHTML = on ? '🎙️ 상담 중' : '🎙️ 상담 시작';
+  }
+  if (st) st.disabled = !on;
 }
 function vxCut(show){
   const b = vxEl('voiceCut');
@@ -7917,13 +7957,13 @@ function vxSpeakChunks(chunks, done){
   const seq = ++VX.seq;
   VX.speaking = true;
   vxCut(true);
-  if (VX.on) vxSetState('제가 말씀드리고 있어요. 말 끊고 질문을 누르면 바로 멈춥니다.', 'thinking');
+  if (VX.on) vxStatus('speak');
   let i = 0;
   const next = () => {
     if (seq !== VX.seq || !VX.on){ VX.speaking = false; vxCut(false); return; }
     if (i >= chunks.length){
       VX.speaking = false; vxCut(false);
-      if (VX.on) vxSetState('듣고 있어요. 편하게 말씀하세요.', 'listening');
+      if (VX.on) vxStatus('listen');
       if (done) done();
       return;
     }
@@ -8038,9 +8078,9 @@ function vxInit(){
     try { window.speechSynthesis.onvoiceschanged = vxLoadVoices; } catch (e){}
   }
   vxSetBtn(false);
-  vxSetState(VX.supported ? '마이크를 누르면 사주 선생님과 말로 상담합니다' : '이 브라우저는 음성 인식을 지원하지 않아 텍스트 상담으로 안내합니다');
-  if (typeof vrtSupported === 'function' && vrtSupported()){
-    vxSetState('마이크를 누르면 사주 선생님과 실시간으로 말로 상담합니다');
+  vxStatus('off');
+  if (!VX.supported && !(typeof vrtSupported === 'function' && vrtSupported())){
+    vxStatus('off', '이 브라우저는 음성 인식을 지원하지 않아 텍스트 상담으로 안내합니다');
   }
   if (!VX.supported) vxEl('voiceBtn').title = '음성 인식 미지원 — 텍스트로 상담해 주세요';
 }
@@ -8057,7 +8097,7 @@ function vxListen(){
   rec.continuous = false;
   rec.interimResults = true;
   rec.maxAlternatives = 1;
-  rec.onstart = () => { if (VX.on && mySeq === VX.listenSeq) vxSetState('듣고 있어요. 편하게 말씀하세요.', 'listening'); };
+  rec.onstart = () => { if (VX.on && mySeq === VX.listenSeq) vxStatus('listen'); };
   rec.onresult = e => {
     if (mySeq !== VX.listenSeq || !VX.on) return;
     let finalTxt = '', interim = '';
@@ -8065,7 +8105,7 @@ function vxListen(){
       const t = e.results[i][0] ? e.results[i][0].transcript : '';
       if (e.results[i].isFinal) finalTxt += t; else interim += t;
     }
-    if (interim) vxSetState('“' + interim.trim() + '”', 'listening');
+    if (interim) vxStatus('listen', '“' + interim.trim() + '”');
     if (finalTxt.trim()){
       VX.errCount = 0;
       VX.processing = true;
@@ -8122,6 +8162,7 @@ function vxTakeTurn(text){
     vxSpeakChunks(script, () => {
       VX.processing = false;
       /* 말끝 메아리가 마이크로 다시 들어오지 않게 잠깐 쉰 뒤 듣는다 */
+      if (VX.on) vxStatus('listen');
       setTimeout(() => { if (VX.on) vxListen(); }, 450);
     });
   }, 380);
@@ -8137,13 +8178,13 @@ function vxStart(){
   }
   if (VX.on) return;
   if (typeof vrtSupported === 'function' && vrtSupported()){
-    vxSetState('실시간 음성 상담을 연결하고 있어요…', 'thinking');
+    vxStatus('conn', '실시간 음성 상담을 연결하고 있어요…');
     vxSetBtn(true);
     vrtStart().then(function (ok){
       if (ok) return;
       vxSetBtn(false);
       if (!VX.supported){ vxFallback(); return; }
-      vxSetState('실시간 연결이 지연돼 기존 음성 인식으로 이어 갑니다.', 'notice');
+      vxStatus('conn', '실시간 연결이 지연돼 기존 음성 인식으로 이어 갑니다.');
       vxLegacyStart();
     });
     return;
@@ -8184,7 +8225,7 @@ function vxStop(sayBye){
   try { if (VX.tts) window.speechSynthesis.cancel(); } catch (e){}
   vxCut(false);
   vxSetBtn(false);
-  vxSetState('음성 대화가 끝났어요. 다시 하시려면 마이크를 눌러 주세요.');
+  vxStatus('ended');
   if (sayBye && VX.tts){
     try {
       const u = new SpeechSynthesisUtterance('네, 여기까지 들을게요. 필요하실 때 다시 불러 주세요.');
@@ -8203,6 +8244,7 @@ function vxToggle(){
 /* 말 끊고 다시 듣기 */
 function vxBarge(){
   if (typeof VRT !== 'undefined' && VRT.on){ vrtBarge(); return; }
+  vxStatus('listen');
   if (!VX.on) return;
   VX.seq++;
   VX.listenSeq++;
@@ -8235,7 +8277,9 @@ function vxFallback(msg){
     if (!vxEl('voiceBtn')) return;
     vxInit();
     const b = vxEl('voiceBtn');
-    b.addEventListener('click', vxToggle);
+    if (b) b.addEventListener('click', vxToggle);
+    const sp = vxEl('voiceStop');
+    if (sp) sp.addEventListener('click', function (){ vxStop(true); });
     const cut = vxEl('voiceCut');
     if (cut) cut.addEventListener('click', vxBarge);
   };
@@ -8597,7 +8641,7 @@ async function vrtStart(){
   VRT.trialEnded = false;
   VRT.lastError = '';
   vxSetBtn(true);
-  vxSetState('실시간 음성 상담을 연결하고 있어요…', 'thinking');
+  vxStatus('conn', '실시간 음성 상담을 연결하고 있어요…');
   vxCut(false);
   try {
     await vrtSession();
@@ -8627,7 +8671,7 @@ function vrtOpened(){
   if (!VRT.micOk) {
     if (typeof addMsg === 'function') addMsg('ai', '<p class="vx-lead">마이크가 막혀 있어요. 아래 대화창에 글로 물어보시면 같은 목소리로 답해 드립니다.</p>');
   }
-  vxSetState('실시간 연결됐어요. 편하게 말씀하세요.', 'listening');
+  vxStatus('listen');
   vrtGreet();
   clearTimeout(VRT.timer);
   VRT.startedAt = Date.now();
@@ -8672,11 +8716,11 @@ function vrtEvent(ev){
   }
   if (t === 'input_audio_buffer.speech_started') {
     if (VRT.mode === 'webrtc' && VRT.audio) { try { VRT.audio.muted = true; } catch (e){} }
-    vxSetState('듣고 있어요. 편하게 말씀하세요.', 'listening');
+    vxStatus('listen');
     return;
   }
   if (t === 'input_audio_buffer.speech_stopped') {
-    vxSetState('생각하고 있어요…', 'thinking');
+    vxStatus('speak', '생각하고 있어요…');
     return;
   }
   if (t === 'conversation.item.input_audio_transcription.completed') {
@@ -8690,7 +8734,7 @@ function vrtEvent(ev){
     }
     VRT.asstText = '';
     VRT.asstEl = vrtNewAiBubble();
-    vxSetState('제가 말씀드리고 있어요. 말 끊고 질문을 누르면 바로 멈춥니다.', 'thinking');
+    vxStatus('speak');
     vxCut(true);
     return;
   }
@@ -8722,7 +8766,7 @@ function vrtDone(ev){
   if ((r.status || '') === 'completed') VRT.turns += 1;
   vxCut(false);
   if (VRT.limits && VRT.limits.trial && VRT.limits.maxTurns && VRT.turns >= VRT.limits.maxTurns) { vrtTrialEnd(); return; }
-  if (VRT.on) vxSetState('듣고 있어요. 편하게 말씀하세요.', 'listening');
+  if (VRT.on) vxStatus('listen');
 }
 
 function vrtTrialEnd(){
@@ -8730,7 +8774,7 @@ function vrtTrialEnd(){
   VRT.trialEnded = true;
   vrtStop();
   vxSetBtn(false);
-  vxSetState('무료 맛보기가 끝났어요. 정회원으로 이어서 상담하실 수 있습니다.', 'notice');
+  vxStatus('ended', '무료 맛보기가 끝났어요. 정회원으로 이어서 상담하실 수 있습니다.');
   if (typeof addMsg === 'function') {
     addMsg('ai',
       '<p class="vx-lead">무료 맛보기는 여기까지예요. 이어서 사주 선생님과 계속 이야기하시려면 정회원으로 열어 드릴게요.</p>' +
@@ -8753,7 +8797,7 @@ function vrtBarge(){
   if (VRT.mode === 'webrtc' && VRT.audio) { try { VRT.audio.muted = true; } catch (e){} }
   if (VRT.mode === 'ws') vrtStopPlay();
   vxCut(false);
-  vxSetState('말씀하세요.', 'listening');
+  vxStatus('listen');
 }
 
 function vrtStop(){
@@ -8793,7 +8837,7 @@ function vrtFail(msg){
   vrtStop();
   vxSetBtn(false);
   vxCut(false);
-  vxSetState(msg || '음성 연결에 실패했어요. 글로 질문해 주세요.', 'notice');
+  vxStatus('ended', msg || '음성 연결에 실패했어요. 글로 질문해 주세요.');
   if (why && typeof addMsg === 'function') addMsg('ai', '<p class="vx-lead">실시간 음성 연결 오류: ' + vrtCut(why, 80).replace(/</g, '&lt;') + '</p>');
 }
 
