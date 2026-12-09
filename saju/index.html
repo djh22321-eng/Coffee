@@ -2067,6 +2067,14 @@
   .op-row.now{background:linear-gradient(90deg,#FFF4E2,#FFFBF2);}
   .op-row.now span{color:#8C5E1A;}
   .op-row.now b{font-size:calc(23px*var(--fs));color:#A63428;}
+  .fam-row td{color:#6A4E17;background:#FFFBF0;}
+  .intro-fam{grid-column:1 / -1;margin:0 0 12px;border:1px dashed #D9C08A;border-radius:11px;background:#FFFBF0;padding:11px 13px;font-size:calc(13px*var(--fs));line-height:1.62;color:#5C4B33;}
+  .intro-fam b{color:#8C5E1A;font-weight:800;}
+  .intro-fam span{display:block;margin-top:3px;}
+  .pay-fam{margin:4px 0 10px;border:1px dashed #D9C08A;border-radius:11px;background:#FFFBF0;padding:11px 13px;font-size:calc(13px*var(--fs));line-height:1.62;color:#5C4B33;}
+  .pay-fam b{color:#8C5E1A;font-weight:800;}
+  .op-fam{margin:12px 0 2px;padding:9px 12px;border:1px dashed #E3C88E;border-radius:10px;background:#FFFBF0;font-size:calc(12.8px*var(--fs));line-height:1.55;color:#5C4B33;}
+  .op-fam b{color:#8C5E1A;font-weight:800;}
   .op-note{margin:2px 0 6px;font-size:calc(12.5px*var(--fs));font-weight:700;color:#8C7B62;text-align:center;}
   .op-lead b{font-weight:800;}
   .op-lead .op-from{color:#9C8B72;}
@@ -2757,6 +2765,8 @@
             <tr><td>기본 사주풀이 (원국·오행·6가지 해석)</td><td>기본 제공</td></tr>
             <tr><td>24시간 AI 채팅 상담 (1회 신청)</td><td id="prGuideAi">9,900원</td></tr>
             <tr><td>심층 사주 분석 리포트 (PDF)</td><td id="prGuidePdf">19,000원</td></tr>
+            <tr class="fam-row"><td>👨‍👩‍👧 가족 추가 (2인~) · 1인당 30% 할인 — AI 상담</td><td id="prGuideFamAi">6,900원</td></tr>
+            <tr class="fam-row"><td>👨‍👩‍👧 가족 추가 (2인~) · 1인당 30% 할인 — A4 PDF</td><td id="prGuideFamPdf">13,000원</td></tr>
             <tr><td>1:1 전문가 전화 상담 (15분 / 40분 / 60분)</td><td id="prGuideCall">15,000원 / 35,000원 / 50,000원</td></tr>
           </table>
         </div>
@@ -2815,6 +2825,10 @@
     </div>
     <div class="modal-body">
       <div class="field"><label for="payOption">상품 · 상담 시간 선택</label><select id="payOption" onchange="syncPayOption()"></select></div>
+      <div class="pay-fam">
+        👨‍👩‍👧 <b>가족 2인~ 신청 시 추가 1인당 30% 할인</b> — AI 상담 <b id="payFamAi">6,900원</b> · A4 17쪽 PDF <b id="payFamPdf">13,000원</b>.
+        신청서 <b>질문 메모</b>에 가족 추가 인원(예: 배우자 1명)을 적어 주시면 할인 금액으로 접수해 드립니다.
+      </div>
       <div class="pay-acct2" id="payResult" hidden></div>
       <div class="pay-bank">
         <div class="pb-h">🏦 입금 안내 · 사업자 정보</div>
@@ -2976,6 +2990,10 @@
           <div class="ip-card"><span>24시간 AI 상담 · 정회원</span><b id="ipAi">9,900원</b><small>웹 심층 풀이 전체 + AI 상담</small></div>
           <div class="ip-card"><span>단건 분석 자료</span><b id="ipPdf">19,000원</b><small>A4 사주풀이 PDF 1부</small></div>
         </div>
+        <div class="intro-fam">
+          <b>👨‍👩‍👧 가족 추가 할인</b>
+          <span>본인 + 가족 1명(2인)부터 <b>추가 1인당 30% 할인</b> — AI 상담 <b id="ipFamAi">6,900원</b> · A4 PDF <b id="ipFamPdf">13,000원</b></span>
+        </div>
         <div class="modal-actions">
           <button class="m-btn" type="button" id="btnAi" onclick="memberRequest('ai')">AI 상담 신청 (9,900원)</button>
           <button class="m-btn primary" type="button" id="btnPdf" onclick="memberRequest('pdf')">PDF 자료 신청 (19,000원)</button>
@@ -2998,6 +3016,7 @@
     <div class="modal-body">
       <h3 class="op-title" id="openPopTitle">첫 회원가입 특별할인</h3>
       <p class="op-lead"><b class="op-from">정가 19,000원</b> → <b class="op-to">특별할인가 9,900원</b><br />24시간 AI 음성·채팅 상담 + 웹 심층 풀이 전체</p>
+      <div class="op-fam">👨‍👩‍👧 <b>가족(2인~) 추가 시 1인당 30% 할인</b> — AI <b id="opFamAi">6,900원</b> · A4 PDF <b id="opFamPdf">13,000원</b></div>
       <div class="op-prices">
         <div class="op-row"><span>정가 (24시간 AI 상담 · 정회원)</span><s>19,000원</s></div>
         <div class="op-row now"><span>특별할인 <b class="op-rate">48%</b></span><b>9,900원</b></div>
@@ -6317,6 +6336,25 @@ const PAY_OPTIONS = {
 let payKey = 'chat';
 
 function won(n){ return Number(n || 0).toLocaleString('ko-KR') + '원'; }
+
+/* ---------- 가족 추가 할인 (2인~ · 추가 1인당 30%) ---------- */
+function famWon(base, kind){
+  const b = Number(base) || 0;
+  if (!b) return 0;
+  const r = b * 0.7;
+  return kind === 'pdf' ? Math.floor(r / 1000) * 1000 : Math.floor(r / 100) * 100;
+}
+function mysPaintFamPrices(ai, pdf){
+  const a = ai != null ? ai : (typeof MYS_PRICE === 'object' ? MYS_PRICE.ai : 9900);
+  const p = pdf != null ? pdf : (typeof MYS_PRICE === 'object' ? MYS_PRICE.pdf : 19000);
+  const put = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = won(v); };
+  put('ipFamAi', famWon(a, 'ai')); put('ipFamPdf', famWon(p, 'pdf'));
+  put('prGuideFamAi', famWon(a, 'ai')); put('prGuideFamPdf', famWon(p, 'pdf'));
+  put('payFamAi', famWon(a, 'ai')); put('payFamPdf', famWon(p, 'pdf'));
+  put('opFamAi', famWon(a, 'ai')); put('opFamPdf', famWon(p, 'pdf'));
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ try { mysPaintFamPrices(); } catch (e) {} });
+else { try { mysPaintFamPrices(); } catch (e) {} }
 
 /* 상단 1:1 전문가 상담 — 바로 예약 모달 */
 function navCall(e){
@@ -12405,11 +12443,12 @@ function adminApplySettings(){
   setHTML('prCall15', admNum(s.call15));
   setHTML('prCall40', admNum(s.call40));
   setHTML('prCall60', admNum(s.call60));
-  setHTML('prGate', 'AI 월 ' + admWon(s.ai) + ' · 단건 PDF ' + admWon(s.pdf));
-  setHTML('prGuideAi', '월 ' + admWon(s.ai));
+  setHTML('prGate', 'AI 상담 ' + admWon(s.ai) + ' · 단건 PDF ' + admWon(s.pdf));
+  setHTML('prGuideAi', admWon(s.ai));
   setHTML('prGuidePdf', admWon(s.pdf));
   setHTML('prGuideCall', admWon(s.call15) + ' / ' + admWon(s.call40) + ' / ' + admWon(s.call60));
   setHTML('ipAi', admWon(s.ai));
+  if (typeof mysPaintFamPrices === 'function') mysPaintFamPrices(Number(s.ai) || 0, Number(s.pdf) || 0);
   setHTML('ipPdf', admWon(s.pdf));
   const bAi = adm$('btnAi'); if (bAi) bAi.textContent = 'AI 상담 신청 (' + admWon(s.ai) + ')';
   const bPdf = adm$('btnPdf'); if (bPdf) bPdf.textContent = 'PDF 자료 신청 (' + admWon(s.pdf) + ')';
