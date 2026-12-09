@@ -635,6 +635,11 @@
   .m-btn{height:44px;padding:0 18px;border-radius:10px;border:1px solid #E4D7BF;background:var(--paper);font-size:14px;font-weight:700;color:var(--ink-3);}
   .m-btn.primary{background:linear-gradient(180deg,#7A5227,#5B3B1D);border-color:transparent;color:#FFF3DC;}
   .m-note{font-size:12px;color:#9C8B72;line-height:1.75;background:#FAF3E4;border:1px solid #EEE1C9;border-radius:10px;padding:12px 14px;margin-top:4px;}
+  .modal-body select{height:44px;font-size:14px;}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .modal-actions .m-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;}
+  .toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,14px);background:#2A1E10;color:#FFF3DC;font-size:13.5px;font-weight:700;line-height:1.55;padding:12px 20px;border-radius:12px;box-shadow:0 14px 34px rgba(40,26,12,.34);opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;z-index:200;max-width:calc(100vw - 40px);text-align:center;}
+  .toast.on{opacity:1;transform:translate(-50%,0);}
 
   /* ================= motion ================= */
   @keyframes riseIn{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
@@ -796,6 +801,7 @@
     .oh-name{font-size:12px;}
     .start-btn{font-size:15px;}
     .price{font-size:22px;}
+    .field-row{grid-template-columns:1fr;gap:0;}
   }
   @media (max-width:360px){
     .brand strong{font-size:18px;letter-spacing:-.05em;}
@@ -996,8 +1002,8 @@
           <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.6 12.2 2.3 2.4 4.6-4.8"/></svg>연도별 운세 및 직업/재물</li>
           <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.6 12.2 2.3 2.4 4.6-4.8"/></svg>PDF 리포트로 평생 소장</li>
         </ul>
-        <div class="price">19,900<small>원</small></div>
-        <button class="svc-btn" type="button" onclick="openPay('심층 사주 분석 리포트', 19900, 'report')">리포트 받기</button>
+        <div class="price">19,000<small>원</small></div>
+        <button class="svc-btn" type="button" onclick="openPay('심층 사주 분석 리포트', 19000, 'report')">리포트 받기</button>
       </article>
 
       <article class="svc-card">
@@ -1010,11 +1016,13 @@
         </div>
         <ul class="svc-list">
           <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.6 12.2 2.3 2.4 4.6-4.8"/></svg>전문 사주 상담사 1:1 상담</li>
-          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.6 12.2 2.3 2.4 4.6-4.8"/></svg>30분 / 60분 선택 가능</li>
+          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.6 12.2 2.3 2.4 4.6-4.8"/></svg>15분 집중사주 15,000원</li>
+          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.6 12.2 2.3 2.4 4.6-4.8"/></svg>40분 무제한 사주 35,000원</li>
+          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.6 12.2 2.3 2.4 4.6-4.8"/></svg>60분 무제한 · 가족사주 50,000원</li>
           <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.6 12.2 2.3 2.4 4.6-4.8"/></svg>예약제로 편리하게 상담</li>
         </ul>
-        <div class="price">30,000<small class="tilde">원~</small></div>
-        <button class="svc-btn gold" type="button" onclick="openPay('1:1 전화 상담 예약 (30,000원~)', 30000, 'call')">상담 예약하기</button>
+        <div class="price">15,000<small class="tilde">원~</small></div>
+        <button class="svc-btn gold" type="button" onclick="openPay('1:1 전문가 전화 상담', 15000, 'call')">상담 예약하기</button>
       </article>
     </div>
   </div>
@@ -1073,7 +1081,7 @@
               <span class="lock-ico"><svg viewBox="0 0 24 24"><rect x="4.8" y="10" width="14.4" height="9.6" rx="2"/><path d="M8.2 10V7.7a3.8 3.8 0 0 1 7.6 0V10"/><path d="M12 13.8v2"/></svg></span>
               <h4>대운 10년 흐름까지 보려면 심층 리포트</h4>
               <p>위 6가지 해석은 무료입니다. 대운·세운 시기별 흐름, 십신 심층 분석, 배우자 궁합 리포트(PDF)는 프리미엄으로 제공합니다.</p>
-              <button class="lock-btn" type="button" onclick="openPay('심층 사주 분석 리포트', 19900, 'report')">
+              <button class="lock-btn" type="button" onclick="openPay('심층 사주 분석 리포트', 19000, 'report')">
                 <svg viewBox="0 0 24 24"><rect x="4.8" y="10" width="14.4" height="9.6" rx="2"/><path d="M8.2 10V7.7a3.8 3.8 0 0 1 7.6 0V10"/></svg>
                 프리미엄 리포트 전체 보기
               </button>
@@ -1112,7 +1120,7 @@
           </button>
         </div>
 
-        <a class="cta-call" href="#" onclick="openPay('1:1 전화 상담 예약 (30,000원~)', 30000); return false;">
+        <a class="cta-call" href="#" onclick="openPay('1:1 전문가 전화 상담', 15000, 'call'); return false;">
           <span class="ph"><svg viewBox="0 0 24 24"><path d="M8.2 4.5c.9 0 1.5.6 1.9 1.6l.6 1.6c.3.8.1 1.4-.5 1.9l-1 .8c.9 1.9 2.4 3.4 4.3 4.3l.8-1c.5-.6 1.1-.8 1.9-.5l1.6.6c1 .4 1.6 1 1.6 1.9v1.6c0 1.5-1.2 2.6-2.7 2.4C9.4 19.1 4.9 14.6 3.8 6.6c-.2-1.2.8-2.1 2.2-2.1z"/></svg></span>
           <div>
             <strong>1:1 전문가 전화 상담 예약하기</strong>
@@ -1160,8 +1168,8 @@
           <table class="fees">
             <tr><td>무료 사주풀이 (원국·오행·6가지 해석)</td><td>무료</td></tr>
             <tr><td>24시간 AI 채팅 상담 (월정액)</td><td>월 9,900원</td></tr>
-            <tr><td>심층 사주 분석 리포트 (PDF)</td><td>19,900원</td></tr>
-            <tr><td>1:1 전화 상담 (30분 / 60분)</td><td>30,000원~</td></tr>
+            <tr><td>심층 사주 분석 리포트 (PDF)</td><td>19,000원</td></tr>
+            <tr><td>1:1 전문가 전화 상담 (15분 / 40분 / 60분)</td><td>15,000원 / 35,000원 / 50,000원</td></tr>
           </table>
         </div>
         <div>
@@ -1171,7 +1179,7 @@
             <li><b>2</b><span>사주팔자·오행과 6가지 해석(재물·직업·연애·올해·보완)을 무료로 확인하고, AI 상담으로 궁금한 점을 이어서 묻습니다.</span></li>
             <li><b>3</b><span>더 깊은 풀이는 심층 리포트 또는 1:1 전화 상담으로 예약해 진행합니다.</span></li>
           </ol>
-          <p class="notice">※ 본 페이지는 서비스 시안으로, 상품 신청 시 실제 결제는 이루어지지 않습니다. 음력 변환은 1900~2049년, 절입 시각은 천문 계산치(태양 황경, ±1분) 기준입니다.</p>
+          <p class="notice">※ 상품 신청은 예약 신청서를 접수한 뒤 확인 연락(문자·전화)으로 상담 일정과 결제 방법을 안내드립니다. 음력 변환은 1900~2049년, 절입 시각은 천문 계산치(태양 황경, ±1분) 기준입니다.</p>
         </div>
       </div>
     </div>
@@ -1193,24 +1201,30 @@
   </div>
 </footer>
 
-<!-- ================= 상품 신청 모달 ================= -->
+<!-- ================= 예약 신청 모달 ================= -->
 <div class="modal-bg" id="payModal">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-head">
       <div>
-        <h3 id="modalTitle">상품 신청</h3>
+        <h3 id="modalTitle">예약 신청</h3>
         <p id="modalPrice"></p>
       </div>
       <button class="modal-close" type="button" onclick="closeModal('payModal')" aria-label="닫기">×</button>
     </div>
     <div class="modal-body">
-      <div class="field"><label for="payName">신청자 성함</label><input type="text" id="payName" placeholder="홍길동" /></div>
-      <div class="field"><label for="payPhone">연락처 (안내 수신)</label><input type="text" id="payPhone" placeholder="010-0000-0000" inputmode="tel" /></div>
-      <div class="field"><label for="payMemo">핵심 고민 (선택)</label><textarea id="payMemo" rows="3" placeholder="상담에서 중점적으로 보고 싶은 내용을 적어 주세요."></textarea></div>
-      <p class="m-note">신청 내용은 상담 접수용으로만 사용되며, 실제 결제는 운영 시 안내됩니다. (시안 화면)</p>
+      <div class="field"><label for="payOption">상품 · 상담 시간 선택</label><select id="payOption" onchange="syncPayOption()"></select></div>
+      <div class="field"><label for="payName">신청자 성함</label><input type="text" id="payName" placeholder="홍길동" autocomplete="name" /></div>
+      <div class="field"><label for="payPhone">연락처 (안내 수신)</label><input type="text" id="payPhone" placeholder="010-0000-0000" inputmode="tel" autocomplete="tel" /></div>
+      <div class="field-row">
+        <div class="field"><label for="payBirth">생년월일</label><input type="text" id="payBirth" placeholder="예) 1969-07-23 (양력)" /></div>
+        <div class="field"><label for="payTime">태어난 시간</label><input type="text" id="payTime" placeholder="예) 오전 10:30 / 모름" /></div>
+      </div>
+      <div class="field"><label for="payWhen">상담 희망 시간</label><input type="text" id="payWhen" placeholder="예) 12월 11일(금) 저녁 8시 이후" /></div>
+      <div class="field"><label for="payMemo">질문 메모 (선택)</label><textarea id="payMemo" rows="3" placeholder="상담에서 중점적으로 보고 싶은 내용을 적어 주세요."></textarea></div>
+      <p class="m-note">신청서를 복사해 문자·메신저로 보내시거나 이메일로 바로 접수하시면, 확인 후 상담 일정과 결제 방법을 연락처로 안내해 드립니다.</p>
       <div class="modal-actions">
-        <button class="m-btn" type="button" onclick="closeModal('payModal')">닫기</button>
-        <button class="m-btn primary" type="button" onclick="submitPay()">접수하기</button>
+        <button class="m-btn" type="button" onclick="copyBooking()">예약 신청서 복사</button>
+        <a class="m-btn primary" id="mailBookingBtn" href="mailto:llanodiscovery@naver.com" onclick="return mailBooking()">이메일로 바로 접수</a>
       </div>
     </div>
   </div>
@@ -1234,6 +1248,7 @@
 </div>
 
 <script src="assets/precision_data.js?v=20261209"></script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 /* =========================================================
    1. 기본 상수
@@ -2842,16 +2857,53 @@ function tipHTML(text){
 const PAY_LINKS = {
   chat:   '',   // 24시간 AI 채팅 상담 (월정액)
   report: '',   // 심층 사주 분석 리포트 (PDF)
-  call:   ''    // 1:1 전화 상담 예약
+  call:   ''    // 1:1 전문가 전화 상담 예약
 };
 
+/* 예약 신청서 접수 메일 */
+const BOOK_MAIL = 'llanodiscovery@naver.com';
+
+/* 상품별 옵션 — 문의·표·카드와 같은 금액으로 맞춰 둔다. */
+const PAY_OPTIONS = {
+  chat:   [ { label:'24시간 AI 채팅 상담 (월정액)', price:9900 } ],
+  report: [ { label:'심층 사주 분석 리포트 (PDF)', price:19000 } ],
+  call:   [
+    { label:'15분 집중사주 상담', price:15000 },
+    { label:'40분 무제한 사주 상담', price:35000 },
+    { label:'60분 무제한 · 가족사주 상담', price:50000 }
+  ]
+};
+let payKey = 'chat';
+
+function won(n){ return Number(n || 0).toLocaleString('ko-KR') + '원'; }
+
 function openPay(title, price, key){
-  const url = key ? PAY_LINKS[key] : '';
+  key = (key && PAY_OPTIONS[key]) ? key : 'chat';
+  const url = PAY_LINKS[key];
   if (url){ window.open(url, '_blank', 'noopener'); return; }
-  $id('modalTitle').textContent = title || '상품 신청';
-  $id('modalPrice').textContent = price ? `결제 예정 금액 : ${Number(price).toLocaleString('ko-KR')}원` : '';
+  payKey = key;
+  const opts = PAY_OPTIONS[key];
+  const sel = $id('payOption');
+  sel.innerHTML = opts.map((o, i) =>
+    `<option value="${i}">${o.label} — ${won(o.price)}${key === 'chat' ? ' / 월' : ''}</option>`).join('');
+  sel.selectedIndex = 0;
+  $id('modalTitle').textContent = key === 'call' ? '1:1 전화 상담 예약'
+    : key === 'report' ? '심층 리포트 신청' : 'AI 상담 구독 신청';
+  syncPayOption();
   $id('payModal').classList.add('open');
   document.body.style.overflow = 'hidden';
+}
+function currentPayOption(){
+  const opts = PAY_OPTIONS[payKey] || [];
+  const sel = $id('payOption');
+  const i = sel && sel.selectedIndex >= 0 ? sel.selectedIndex : 0;
+  return opts[i] || opts[0] || { label:'', price:0 };
+}
+function syncPayOption(){
+  const o = currentPayOption();
+  $id('modalPrice').textContent = o.price
+    ? '선택 금액 : ' + won(o.price) + (payKey === 'chat' ? ' / 월' : '')
+    : '';
 }
 function openLogin(){
   $id('loginModal').classList.add('open');
@@ -2861,12 +2913,95 @@ function closeModal(id){
   $id(id).classList.remove('open');
   document.body.style.overflow = '';
 }
-function submitPay(){
-  const name = $id('payName').value.trim();
-  const phone = $id('payPhone').value.trim();
-  if (!name || !phone){ alert('성함과 연락처를 입력해 주세요.'); return; }
-  alert(`${name}님, 신청이 접수되었습니다.\n(시안 화면 — 실제 운영 시 결제·예약 안내가 발송됩니다.)`);
-  closeModal('payModal');
+
+/* ----- 토스트 ----- */
+let toastTimer = null;
+function toast(msg){
+  const el = $id('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('on'), 3200);
+}
+
+/* ----- 예약 신청서 ----- */
+function bookingFields(){
+  return {
+    name:  ($id('payName').value || '').trim(),
+    phone: ($id('payPhone').value || '').trim(),
+    birth: ($id('payBirth').value || '').trim(),
+    time:  ($id('payTime').value || '').trim(),
+    when:  ($id('payWhen').value || '').trim(),
+    memo:  ($id('payMemo').value || '').trim()
+  };
+}
+function bookingValid(){
+  const v = bookingFields();
+  const o = currentPayOption();
+  if (!o.label || !o.price){ toast('상품과 상담 시간을 먼저 선택해 주세요.'); return false; }
+  if (!v.name){ toast('신청자 성함을 입력해 주세요.'); $id('payName').focus(); return false; }
+  if (!v.phone){ toast('연락처를 입력해 주세요.'); $id('payPhone').focus(); return false; }
+  if (!v.birth){ toast('생년월일을 입력해 주세요.'); $id('payBirth').focus(); return false; }
+  if (payKey === 'call' && !v.when){ toast('상담 희망 시간을 적어 주세요.'); $id('payWhen').focus(); return false; }
+  return true;
+}
+function bookingText(){
+  const o = currentPayOption();
+  const v = bookingFields();
+  const priceLine = won(o.price) + (payKey === 'chat' ? ' / 월' : '');
+  const birthLine = (v.birth || '-') + (v.time ? ' ' + v.time : '');
+  return [
+    '[명운사주 예약 신청]',
+    '· 상품 : ' + o.label + ' (' + priceLine + ')',
+    '· 성함 : ' + (v.name || '-'),
+    '· 연락처 : ' + (v.phone || '-'),
+    '· 생년월일시 : ' + birthLine,
+    '· 상담 희망 시간 : ' + (v.when || '-'),
+    '· 질문 메모 : ' + (v.memo || '-'),
+    '· 신청일 : ' + new Date().toLocaleString('ko-KR'),
+    '',
+    '위 내용으로 예약 신청합니다. 상담 일정과 결제 방법을 연락처로 안내해 주세요.'
+  ].join('\n');
+}
+function legacyCopy(text){
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.top = '-1000px';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+function copyBooking(){
+  if (!bookingValid()) return;
+  const text = bookingText();
+  const done = () => toast('예약 신청서를 복사했습니다. 문자·메신저에 붙여넣어 보내 주세요.');
+  const fail = () => toast('복사가 막혀 있습니다. 신청서를 길게 눌러 직접 복사해 주세요.');
+  if (navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text).then(done).catch(() => { legacyCopy(text) ? done() : fail(); });
+  } else {
+    legacyCopy(text) ? done() : fail();
+  }
+}
+function bookingMailto(){
+  const o = currentPayOption();
+  const v = bookingFields();
+  const subject = '[명운사주 예약] ' + o.label + ' - ' + (v.name || '');
+  return 'mailto:' + BOOK_MAIL
+    + '?subject=' + encodeURIComponent(subject)
+    + '&body=' + encodeURIComponent(bookingText());
+}
+function mailBooking(){
+  if (!bookingValid()) return false;
+  const a = $id('mailBookingBtn');
+  a.setAttribute('href', bookingMailto());
+  toast('메일 앱이 열립니다. 내용을 확인한 뒤 전송해 주세요.');
+  return true; /* 기본 동작(mailto 이동)을 그대로 둔다 */
 }
 document.querySelectorAll('.modal-bg').forEach(bg => {
   bg.addEventListener('click', e => { if (e.target === bg) closeModal(bg.id); });
