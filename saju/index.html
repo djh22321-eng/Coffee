@@ -2496,7 +2496,7 @@ function answerHTML(r, meta, topic){
   const intro = `${name}님의 사주는 일간 <b>${STEM_KO[r.dS]}${EL_NAME[dayEl]}(${STEM_H[r.dS]})</b>에 ` +
     `${EL_NAME[strong]}(${EL_HAN[strong]}) 기운이 ${el[strong]}개로 가장 강하고, ` +
     `<b>${A.level}</b>(지지 ${Math.round(A.strength * 100)}%)입니다. 필요한 기운은 <b>${EL_NAME[A.yong]}(${EL_HAN[A.yong]})</b>, ` +
-    `피할 기운은 <b>${EL_NAME[A.avoid]}(${EL_HAN[A.avoid]})</b>으로 계산됩니다.`;
+    `피할 기운은 <b>${EL_NAME[A.avoid]}(${EL_HAN[A.avoid]})</b>${josa(EL_NAME[A.avoid], '으로', '로')} 계산됩니다.`;
 
   const yearSec = `
     <h5>📅 ${A.cur.sajuYear}년 · 이달 운세</h5>
