@@ -304,7 +304,12 @@
   /* ================= report + chat ================= */
   .fortune{padding:62px 0 0;}
   .fortune-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start;}
-  .fortune-grid.stretch{align-items:stretch;}
+  .fortune-grid.stretch{align-items:start;}
+  /* 채팅 패널은 늘어나지 않고 화면에 붙어 따라온다 (음성 대화 중에도 계속 보이도록) */
+  @media (min-width:901px){
+    .fortune-grid > .panel-card:last-child{position:sticky; top:84px; max-height:calc(100vh - 100px);}
+    .fortune-grid > .panel-card:last-child .chat-body{max-height:none;}
+  }
 
   .panel-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 28px rgba(91,59,29,.07);overflow:hidden;display:flex;flex-direction:column;}
   .panel-card .panel-body{flex:1;}
