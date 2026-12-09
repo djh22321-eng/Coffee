@@ -1103,7 +1103,9 @@ function renderSaju(r, name, input, lunarInfo){
   summary += `${ILGAN_TRAIT[dS]}을 타고났고, 오행에서는 <b>${EL_NAME[maxEl]}(${EL_HAN[maxEl]})</b>의 기운이 ${r.elements[maxEl]}개로 가장 두드러집니다. `;
   if (missing.length) summary += `반대로 ${missing.map(x => x).join('·')} 기운이 없어 그 부분을 채워 주는 선택이 운을 키웁니다. `;
   else summary += `다섯 기운이 모두 있어 균형을 잡는 힘이 좋습니다. `;
-  if (strongestGod) summary += `십성으로는 <b>${strongestGod}</b>의 작용이 많아, 인생의 중요한 장면에서 이 역할이 반복해서 나타납니다. `;
+  if (strongestGod) summary += r.godCount[strongestGod] >= 2
+    ? `십성으로는 <b>${strongestGod}</b>의 작용이 많아, 인생의 중요한 장면에서 이 역할이 반복해서 나타납니다. `
+    : `십성은 여러 역할이 고르게 섞여 있어 상황에 맞게 유연하게 쓸 수 있는 구성입니다. `;
   const mBranch = ['인','묘','진','사','오','미','신','유','술','해','자','축'][r.monthOrder-1];
   summary += `지금은 <b>${r.curTerm.name}</b> 절입 이후 <b>${mBranch}월(${BRANCH_H[(r.monthOrder+1)%12]}月)</b>의 기운 속에 있습니다.`;
   $('freeSummary').innerHTML = summary;
