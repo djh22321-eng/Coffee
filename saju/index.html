@@ -12947,7 +12947,28 @@ function adminPrefillLogin(){
     try { if (typeof global.currentPayOption === 'function') o = global.currentPayOption(); } catch (e) { o = null; }
     return (o && Number(o.price)) || 0;
   }
+  /* 상품 고르는 칸의 금액도 할인가로 — "24시간 AI 채팅 상담 (1회 신청) — 7,900원" */
+  function paintOptions() {
+    var sel = DOC.getElementById('payOption');
+    if (!sel || !sel.options) return;
+    var key = 'chat';
+    try { key = (typeof payKey === 'string') ? payKey : 'chat'; } catch (e) { key = 'chat'; }
+    var opts = null;
+    try { opts = (typeof PAY_OPTIONS === 'object' && PAY_OPTIONS) ? PAY_OPTIONS[key] : null; } catch (e) { opts = null; }
+    if (!opts) return;
+    var cp = couponCode();
+    for (var i = 0; i < sel.options.length && i < opts.length; i++) {
+      var base = Number(opts[i] && opts[i].price) || 0;
+      if (!base) continue;
+      var cut = cp ? Math.round(base * 0.5 / 10) * 10 : (REF.valid ? Math.min(DISCOUNT, Math.max(0, base - 1000)) : 0);
+      if (!cut) continue;
+      var txt = String(opts[i].label || '') + ' — ' + won(base - cut);
+      if (sel.options[i].textContent !== txt) sel.options[i].textContent = txt;
+    }
+  }
+
   function paintPrice() {
+    try { paintOptions(); } catch (e) { /* 무시 */ }
     var el = DOC.getElementById('modalPrice');
     if (!el) return;
     var base = currentPrice();
@@ -13230,6 +13251,10 @@ function adminPrefillLogin(){
     var code = fromUrl || stored();
     if (code) {
       check(code).then(function (d) {
+        /* 내 초대코드로 내가 들어온 경우에는 할인 띠를 띄우지 않습니다(자기 결제 자기 할인 방지). */
+        var mine = '';
+        try { mine = myCode(); } catch (e) { mine = ''; }
+        if (d && mine && d.code === mine) d = null;
         REF.checked = true;
         REF.code = d ? d.code : '';
         REF.valid = !!d;
