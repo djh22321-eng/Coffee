@@ -4271,6 +4271,7 @@ function vxVoiceAnswerScript(a, q){
   const jh = wg && wg.joohu ? wg.joohu : null;
   const dn = wg && wg.daeun && wg.daeun.current ? wg.daeun.current : null;
   const jaeW = wg ? (wg.gWeights['편재'] + wg.gWeights['정재']) : 0;
+  const jaeCnt = (r.godCount['편재'] || 0) + (r.godCount['정재'] || 0);
   const sikW = wg ? (wg.gWeights['식신'] + wg.gWeights['상관']) : 0;
   const gwanW = wg ? (wg.gWeights['편관'] + wg.gWeights['정관']) : 0;
   const inW = wg ? (wg.gWeights['편인'] + wg.gWeights['정인']) : 0;
@@ -4278,8 +4279,8 @@ function vxVoiceAnswerScript(a, q){
 
   if (topic === 'money'){
     out.push(`${call}은 ${de} 일간에 ${a.level}이라, 돈이 들어와도 감당하는 힘이 관건입니다.`);
-    out.push(jaeW >= 2 ? `재성이 ${jaeW.toFixed(1)}로 두터우니 벌어들이는 힘은 좋습니다. 다만 벌 줄 아는 만큼 남기는 장치를 먼저 만드셔야 해요.`
-      : `재성은 ${jaeW.toFixed(1)}로 많지 않아, 기술이나 신용을 거쳐 돈이 들어오는 구조입니다.`);
+    out.push(jaeW >= 2 ? `재성이 ${jaeCnt}개로 두터우니 벌어들이는 힘은 좋습니다. 다만 벌 줄 아는 만큼 남기는 장치를 먼저 만드셔야 해요.`
+      : `재성은 ${jaeCnt}개로 많지 않아, 기술이나 신용을 거쳐 돈이 들어오는 구조입니다.`);
     out.push(`1순위로 ${EL_NAME[a.yong]} 기운을 채우시면 돈이 남는 자리가 생깁니다. ${daeunLine ? daeunLine + '.' : ''}`);
   } else if (topic === 'job'){
     out.push(gy ? `월지가 ${gy}이라, ${gy === '정관격' || gy === '편관격' ? '책임과 직책이 있는 자리' : gy === '정재격' || gy === '편재격' ? '거래와 숫자가 보이는 자리' : gy === '식신격' || gy === '상관격' ? '만들고 표현하는 자리' : '배움과 전문성이 무기인 자리'}가 맞습니다.`
