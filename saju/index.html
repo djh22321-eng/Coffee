@@ -4425,6 +4425,11 @@ function vxStart(){
     return;
   }
   if (!VX.supported){ vxFallback(); return; }
+  if (VX.on) return;
+  /* 이전 발화가 남아 있으면 끊고 새로 시작 */
+  VX.seq++; VX.listenSeq++;
+  try { if (VX.tts) window.speechSynthesis.cancel(); } catch (e){}
+  if (VX.rec){ try { VX.rec.abort(); } catch (e){} }
   VX.on = true;
   VX.processing = false;
   vxSetBtn(true);
