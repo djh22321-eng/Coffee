@@ -6356,7 +6356,7 @@ function c6Build(a){
     const solo = a.sik >= a.gwan;
     const curGod = cur && WG ? (WG.daeunGod[cur.godStem] || '') : '';
     mk(2,
-      `${JOB_TYPE[a.domRel]} — ${a.domRel} ${Math.round(grp[a.domRel] || 0)}개 중심 · ${solo ? '독자·전문형' : '조직·관리형'}`,
+      `${JOB_TYPE[a.domRel]} — ${a.domRel} ${({ 비겁: a.biGyeop, 인성: a.inSung, 식상: a.sik, 재성: a.jae, 관성: a.gwan })[a.domRel] || 0}개 중심 · ${solo ? '독자·전문형' : '조직·관리형'}`,
       `${solo ? '내 방식으로 만들고 파는 일' : '조직 안에서 책임지는 일'}에서 성과가 큽니다`,
       [
         `<b>십성 구성</b> — 식상 <b>${a.sik}</b>, 재성 <b>${a.jae}</b>, 관성 <b>${a.gwan}</b>, 인성 <b>${a.inSung}</b>, 비겁 <b>${a.biGyeop}</b>입니다. 가장 두터운 축은 <b>${a.domRel}</b>(${JOB_TYPE[a.domRel]})이고, 그 자리에서 일의 방식이 정해집니다.`,
