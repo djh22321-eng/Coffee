@@ -1867,6 +1867,42 @@
   .pay-focus input{width:15px;height:15px;margin:0;accent-color:#B8862D;flex:0 0 auto;}
   @media (max-width:520px){ .pay-focus{grid-template-columns:1fr;} }
 
+  /* ===== 1:1 전화 상담 날짜·시간 예약 (2026-12-10) ===== */
+  .book-box{margin-top:10px;padding:12px 12px 11px;border:1.5px solid #E3CE9F;border-radius:12px;
+    background:linear-gradient(180deg,#FFFDF7,#FBF2DE);}
+  .book-h{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;}
+  .book-h b{font-size:calc(13.4px*var(--fs)*var(--fx));font-weight:900;color:#5B4526;letter-spacing:-.02em;}
+  .book-h span{font-size:calc(11.3px*var(--fs)*var(--fx));color:#8A7757;}
+  .book-days{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;}
+  .book-d{display:inline-flex;flex-direction:column;align-items:center;gap:1px;min-width:52px;padding:5px 7px 4px;
+    border:1px solid #E3D3B4;border-radius:9px;background:#fff;color:#4A3E2C;cursor:pointer;
+    font-size:calc(12px*var(--fs)*var(--fx));font-weight:800;line-height:1.15;-webkit-tap-highlight-color:transparent;}
+  .book-d i{font-style:normal;font-size:calc(10.3px*var(--fs)*var(--fx));font-weight:600;color:#9A8863;}
+  .book-d.on{background:#B8862D;border-color:#B8862D;color:#fff;box-shadow:0 2px 7px rgba(184,134,45,.3);}
+  .book-d.on i{color:#FFF3D6;}
+  .book-drow{display:flex;align-items:center;gap:7px;margin-top:7px;flex-wrap:wrap;}
+  .book-dk{font-size:calc(11.8px*var(--fs)*var(--fx));font-weight:900;color:#8A6A2E;flex:0 0 auto;}
+  .book-date{flex:0 0 auto;max-width:170px;height:31px;padding:0 8px;border:1.5px dashed #D9C39A;border-radius:9px;
+    background:#FFFBF0;font-size:calc(12px*var(--fs)*var(--fx));color:#5B4526;}
+  .book-times-h{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;margin-top:10px;}
+  .book-times-h b{font-size:calc(12.6px*var(--fs)*var(--fx));font-weight:900;color:#5B4526;}
+  .book-times-h span{font-size:calc(11.1px*var(--fs)*var(--fx));color:#8A7757;}
+  .book-times{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:6px;}
+  .book-t{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px 5px;border:1.4px solid #E3D3B4;
+    border-radius:9px;background:#fff;cursor:pointer;font-size:calc(12.2px*var(--fs)*var(--fx));color:#3E3427;line-height:1.1;
+    -webkit-tap-highlight-color:transparent;}
+  .book-t b{font-weight:900;letter-spacing:-.02em;}
+  .book-t i{font-style:normal;font-size:calc(9.8px*var(--fs)*var(--fx));color:#9A8863;}
+  .book-t.on{background:#B8862D;border-color:#B8862D;color:#fff;box-shadow:0 2px 8px rgba(184,134,45,.32);}
+  .book-t.on i{color:#FFF3D6;}
+  .book-t.off{background:#F4F0E7;border-color:#E7E1D5;color:#B3AA99;cursor:not-allowed;}
+  .book-t.off i{color:#B9AE99;}
+  .book-load{grid-column:1/-1;padding:10px 4px;font-size:calc(11.6px*var(--fs)*var(--fx));color:#8A7757;text-align:center;}
+  .book-load.err{color:#A8452F;}
+  .book-sum{margin-top:8px;padding-top:7px;border-top:1px dashed #E0CDA6;font-size:calc(11.6px*var(--fs)*var(--fx));line-height:1.55;color:#7A6544;}
+  .book-sum b{color:#8C5A10;font-weight:900;}
+  @media (max-width:400px){ .book-times{grid-template-columns:repeat(3,1fr);} .book-d{min-width:47px;padding:5px 5px 4px;} }
+
   /* ===== 신청서 · 집중 분석 원하는 연·월 ===== */
   .pay-when{margin-top:10px;padding:11px 12px 12px;border:1.5px solid #E7D6B4;border-radius:11px;
     background:linear-gradient(180deg,#FFFDF6,#FBF3E2);}
@@ -2846,7 +2882,18 @@
         <div class="field"><label for="payBirth">생년월일</label><input type="text" id="payBirth" placeholder="예) 1969-07-23 (양력)" /></div>
         <div class="field"><label for="payTime">태어난 시간</label><input type="text" id="payTime" placeholder="예) 오전 10:30 / 모름" /></div>
       </div>
-      <div class="field"><label for="payWhen">상담 희망 시간</label><input type="text" id="payWhen" placeholder="예) 12월 11일(금) 저녁 8시 이후" /></div>
+      <div class="field" id="payWhenField"><label for="payWhen">상담 희망 시간</label><input type="text" id="payWhen" placeholder="예) 12월 11일(금) 저녁 8시 이후" /></div>
+      <div class="book-box" id="bookBox" hidden>
+        <div class="book-h"><b>📅 상담 날짜 · 시간 예약</b><span>매일 10:00~20:00 · 30분 단위</span></div>
+        <div class="book-days" id="bookDays" role="group" aria-label="상담 날짜"></div>
+        <div class="book-drow">
+          <span class="book-dk">다른 날</span>
+          <input type="date" id="bookDate" class="book-date" aria-label="상담 날짜 직접 선택" onchange="bookSetDate(this.value)" />
+        </div>
+        <div class="book-times-h"><b id="bookDurLabel">15분 상담</b><span id="bookState">시간을 고르면 그 시간이 잠깁니다.</span></div>
+        <div class="book-times" id="bookTimes" role="group" aria-label="상담 시간"></div>
+        <div class="book-sum" id="bookSum">날짜와 시간을 고르면 접수와 동시에 그 시간이 <b>예약 마감</b>으로 잠깁니다.</div>
+      </div>
       <div id="payAccBox">
         <div class="field-row">
           <div class="field"><label for="payEmail">로그인 아이디 (이메일 주소)</label><input type="email" id="payEmail" placeholder="예) abc@naver.com" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" /></div>
@@ -4464,6 +4511,7 @@ async function memberSubmitOrder(){
       body: {
         product: mysProductKey(), name: v.name, email: email, contact: v.phone,
         depositor: depositor, birth: v.birth, time: v.time, when: v.when, memo: v.memo,
+        consultDate: v.consultDate || '', consultTime: v.consultTime || '', durationMin: v.durationMin || 0,
         pwHash: pay.pwHash || '', pwIter: pay.pwIter || 0, pwLegacy: pay.pwLegacy || '',
         hp: (document.getElementById('payHp') || {}).value || '', source: 'saju-site',
         focus: focus,
@@ -4471,6 +4519,13 @@ async function memberSubmitOrder(){
       }
     });
     if (!r || !r.ok){
+      /* 같은 시간을 방금 다른 분이 잡았으면 그 사실을 먼저 알리고 시간표를 새로 받습니다. */
+      if (r && r.error === 'SLOT_TAKEN'){
+        if (typeof bookConflict === 'function') bookConflict(r);
+        mysToast(r.message || '이미 예약된 시간입니다. 다른 시간을 골라 주세요.');
+        if (btn){ btn.disabled = false; btn.textContent = '다시 접수'; }
+        return;
+      }
       /* 서버에 못 닿으면 예전처럼 신청서 복사·이메일 접수로 안내합니다. */
       if (typeof adminRecordBooking === 'function') adminRecordBooking();
       const msg = (r && (r.message || r.error)) || '접수하지 못했습니다.';
@@ -4501,6 +4556,7 @@ async function memberSubmitOrder(){
     }
     try { document.querySelectorAll('#payFocus input:checked').forEach(function (x){ x.checked = false; }); } catch (e) {}
     try { if (typeof mysWhenReset === 'function') mysWhenReset(); } catch (e) {}
+    if (typeof bookAfterBooked === 'function') bookAfterBooked();
     mysToast('접수번호 ' + r.receipt + ' · 입금 확인 즉시 자동으로 정회원이 열립니다.');
   } finally {
     if (btn && btn.disabled){ btn.disabled = false; btn.textContent = '다시 접수'; }
@@ -6391,6 +6447,8 @@ function syncPayOption(){
   $id('modalPrice').textContent = o.price
     ? '선택 금액 : ' + won(o.price) + ''
     : '';
+  /* 상품(15/40/60분)을 바꾸면 예약 가능한 시간표를 다시 받아 옵니다. */
+  if (typeof bookSync === 'function') bookSync();
 }
 function openLogin(){
   if (typeof openAuth === 'function'){ openAuth('login'); return; }
@@ -6415,13 +6473,17 @@ function toast(msg){
 
 /* ----- 예약 신청서 ----- */
 function bookingFields(){
+  const call = (typeof bookIsCall === 'function') && bookIsCall();
   return {
     name:  ($id('payName').value || '').trim(),
     phone: ($id('payPhone').value || '').trim(),
     birth: ($id('payBirth').value || '').trim(),
     time:  ($id('payTime').value || '').trim(),
-    when:  ($id('payWhen').value || '').trim(),
-    memo:  ($id('payMemo').value || '').trim()
+    when:  call ? bookWhenText() : ($id('payWhen').value || '').trim(),
+    memo:  ($id('payMemo').value || '').trim(),
+    consultDate: call ? BOOKING.date : '',
+    consultTime: call ? BOOKING.time : '',
+    durationMin: call ? bookMinutes() : 0
   };
 }
 function bookingValid(){
@@ -6431,9 +6493,141 @@ function bookingValid(){
   if (!v.name){ toast('신청자 성함을 입력해 주세요.'); $id('payName').focus(); return false; }
   if (!v.phone){ toast('연락처를 입력해 주세요.'); $id('payPhone').focus(); return false; }
   if (!v.birth){ toast('생년월일을 입력해 주세요.'); $id('payBirth').focus(); return false; }
-  if (payKey === 'call' && !v.when){ toast('상담 희망 시간을 적어 주세요.'); $id('payWhen').focus(); return false; }
+  if (payKey === 'call'){
+    if (!BOOKING.date || !BOOKING.time){ toast('상담 날짜와 시간을 선택해 주세요.'); const t = $id('bookTimes'); if (t) t.scrollIntoView({ block: 'nearest' }); return false; }
+    if (BOOKING.loading){ toast('예약 시간표를 불러오는 중입니다. 잠시만 기다려 주세요.'); return false; }
+    if (BOOKING.error){ toast('예약 시간표를 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.'); return false; }
+  }
   return true;
 }
+/* =========================================================
+   1:1 전화 상담 날짜·시간 예약 (2026-12-10)
+   · 서버 /saju/slots 에서 그 날 이미 잡힌 시간을 받아 '예약 마감'으로 잠급니다.
+   · 접수와 동시에 서버가 그 시간을 잠그고, 겹치면 409(SLOT_TAKEN)로 막습니다.
+   ========================================================= */
+const BOOKING = { date: '', time: '', end: '', slots: [], loading: false, error: '', minDate: '', maxDate: '', loadedKey: '', autoJumped: false };
+const BOOK_PRODUCTS = ['call15', 'call40', 'call60'];
+function bookIsCall(){ return payKey === 'call'; }
+function bookProductKey(){
+  const sel = $id('payOption');
+  const i = sel && sel.selectedIndex >= 0 ? sel.selectedIndex : 0;
+  return BOOK_PRODUCTS[i] || 'call15';
+}
+function bookMinutes(){ return bookProductKey() === 'call15' ? 30 : 60; }
+function bookDuration(){ const k = bookProductKey(); return k === 'call15' ? '15분' : (k === 'call40' ? '40분' : '60분'); }
+function bookToday(){ return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10); }
+function bookAddDays(s, n){ return new Date(Date.parse(s + 'T00:00:00+09:00') + n * 86400000 + 9 * 3600000).toISOString().slice(0, 10); }
+function bookParts(s){ const d = new Date(Date.parse(s + 'T00:00:00+09:00') + 9 * 3600000); return { m: d.getUTCMonth() + 1, d: d.getUTCDate(), w: ['일', '월', '화', '수', '목', '금', '토'][d.getUTCDay()] }; }
+function bookDayLabel(s){ const p = bookParts(s); return p.m + '/' + p.d + '(' + p.w + ')'; }
+function bookLong(s){ const p = bookParts(s); return p.m + '월 ' + p.d + '일(' + p.w + ')'; }
+function bookWhenText(){ if (!bookIsCall() || !BOOKING.date || !BOOKING.time) return ''; return bookLong(BOOKING.date) + ' ' + BOOKING.time + '~' + BOOKING.end + ' · ' + bookDuration(); }
+function bookShow(on){ const b = $id('bookBox'); if (b) b.hidden = !on; const f = $id('payWhenField'); if (f) f.hidden = !!on; }
+function bookState(msg, err){ const el = $id('bookState'); if (!el) return; el.textContent = msg; el.style.color = err ? '#A8452F' : ''; }
+function bookKey(){ return BOOKING.date + '|' + bookProductKey(); }
+function bookRenderDays(){
+  const box = $id('bookDays');
+  if (!box) return;
+  const today = bookToday();
+  let out = '';
+  for (let i = 0; i < 8; i++){
+    const d = bookAddDays(today, i);
+    const on = BOOKING.date === d;
+    const top = i === 0 ? '오늘' : (i === 1 ? '내일' : bookDayLabel(d));
+    out += '<button type="button" class="book-d' + (on ? ' on' : '') + '" aria-pressed="' + (on ? 'true' : 'false') + '" onclick="bookSetDate(\'' + d + '\')">' + top + '<i>' + bookDayLabel(d) + '</i></button>';
+  }
+  box.innerHTML = out;
+}
+function bookRenderTimes(){
+  const box = $id('bookTimes');
+  if (!box) return;
+  if (BOOKING.loading){ box.innerHTML = '<div class="book-load">시간표 불러오는 중…</div>'; return; }
+  if (BOOKING.error){ box.innerHTML = '<div class="book-load err">' + BOOKING.error + '</div>'; return; }
+  const list = BOOKING.slots || [];
+  if (!list.length){ box.innerHTML = '<div class="book-load">예약 가능한 시간이 없습니다.</div>'; return; }
+  box.innerHTML = list.map(function(s){
+    const on = BOOKING.time === s.time;
+    const off = !s.available && !on;
+    let sub = s.end + '까지';
+    if (s.booked) sub = '예약 마감';
+    else if (s.reason === 'past') sub = '지난 시간';
+    return '<button type="button" class="book-t' + (on ? ' on' : '') + (off ? ' off' : '') + '"' +
+      (off ? ' disabled aria-disabled="true"' : '') + ' aria-pressed="' + (on ? 'true' : 'false') + '"' +
+      ' onclick="bookPick(\'' + s.time + '\')"><b>' + s.time + '</b><i>' + sub + '</i></button>';
+  }).join('');
+  const sum = $id('bookSum');
+  if (sum) sum.innerHTML = BOOKING.time
+    ? ('선택: <b>' + bookLong(BOOKING.date) + ' ' + BOOKING.time + '~' + BOOKING.end + '</b> · 접수와 동시에 이 시간이 <b>예약 마감</b>으로 잠깁니다.')
+    : '날짜와 시간을 고르면 접수와 동시에 그 시간이 <b>예약 마감</b>으로 잠깁니다.';
+}
+async function bookLoad(force){
+  if (!bookIsCall()) return;
+  const key = bookKey();
+  if (!force && BOOKING.loadedKey === key && !BOOKING.error && (BOOKING.slots || []).length) return;
+  BOOKING.loading = true; BOOKING.error = '';
+  bookRenderTimes(); bookState('시간표 불러오는 중…');
+  const r = (typeof mysApi === 'function')
+    ? await mysApi('/saju/slots?date=' + encodeURIComponent(BOOKING.date) + '&product=' + encodeURIComponent(bookProductKey()))
+    : null;
+  BOOKING.loading = false;
+  if (!r || !r.ok){
+    BOOKING.slots = []; BOOKING.loadedKey = '';
+    BOOKING.error = '예약 시간표를 불러오지 못했습니다. 잠시 뒤 다시 시도해 주세요.';
+    bookRenderTimes(); bookState('전화 상담 예약은 지금 잠시 후 다시 시도해 주세요.', true);
+    return;
+  }
+  BOOKING.loadedKey = key;
+  BOOKING.slots = r.slots || [];
+  BOOKING.minDate = r.minDate || BOOKING.date;
+  BOOKING.maxDate = r.maxDate || BOOKING.maxDate;
+  const any = BOOKING.slots.some(function(s){ return s.available; });
+  if (!any && !BOOKING.autoJumped && BOOKING.date === bookToday()){
+    BOOKING.autoJumped = true;
+    bookSetDate(bookAddDays(bookToday(), 1));
+    return;
+  }
+  bookRenderTimes();
+  bookState(any ? '고른 시간은 접수와 동시에 잠깁니다.' : '이 날은 예약 가능한 시간이 없습니다. 다른 날짜를 골라 주세요.', !any);
+}
+function bookSetDate(d){
+  if (!d || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
+  BOOKING.date = d; BOOKING.time = ''; BOOKING.end = '';
+  const inp = $id('bookDate'); if (inp) inp.value = d;
+  bookRenderDays(); bookLoad(true);
+}
+function bookPick(t){
+  const s = (BOOKING.slots || []).filter(function(x){ return x.time === t; })[0];
+  if (!s || !s.available) return;
+  BOOKING.time = s.time; BOOKING.end = s.end;
+  bookRenderTimes();
+  bookState('선택한 시간은 접수와 동시에 잠깁니다.');
+}
+function bookSync(){
+  const on = bookIsCall();
+  bookShow(on);
+  if (!on) return;
+  const today = bookToday();
+  const inp = $id('bookDate');
+  if (inp){ inp.min = today; inp.max = bookAddDays(today, 30); }
+  if (!BOOKING.date || BOOKING.date < today || BOOKING.date > bookAddDays(today, 30)) BOOKING.date = today;
+  if (inp) inp.value = BOOKING.date;
+  const dur = $id('bookDurLabel'); if (dur) dur.textContent = bookDuration() + ' 상담';
+  bookRenderDays();
+  if (BOOKING.time && BOOKING.loadedKey === bookKey()){ bookRenderTimes(); return; }
+  BOOKING.time = ''; BOOKING.end = '';
+  bookLoad();
+}
+function bookConflict(r){
+  BOOKING.time = ''; BOOKING.end = '';
+  if (r && r.date && /^\d{4}-\d{2}-\d{2}$/.test(r.date)) BOOKING.date = r.date;
+  bookLoad(true);
+  bookState('방금 다른 분이 예약했습니다. 다른 시간을 골라 주세요.', true);
+}
+function bookAfterBooked(){
+  BOOKING.time = ''; BOOKING.end = '';
+  bookLoad(true);
+  bookState('예약이 접수되어 이 시간은 예약 마감으로 잠겼습니다.');
+}
+
 function bookingText(){
   const o = currentPayOption();
   const v = bookingFields();
