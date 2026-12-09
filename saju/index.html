@@ -6542,8 +6542,10 @@ function bookRenderDays(){
   for (let i = 0; i < 8; i++){
     const d = bookAddDays(today, i);
     const on = BOOKING.date === d;
-    const top = i === 0 ? '오늘' : (i === 1 ? '내일' : bookDayLabel(d));
-    out += '<button type="button" class="book-d' + (on ? ' on' : '') + '" aria-pressed="' + (on ? 'true' : 'false') + '" onclick="bookSetDate(\'' + d + '\')">' + top + '<i>' + bookDayLabel(d) + '</i></button>';
+    const pp = bookParts(d);
+    const top = i === 0 ? '오늘' : (i === 1 ? '내일' : pp.m + '/' + pp.d);
+    const sub = (i === 0 || i === 1) ? (pp.m + '/' + pp.d + '(' + pp.w + ')') : pp.w;
+    out += '<button type="button" class="book-d' + (on ? ' on' : '') + '" aria-pressed="' + (on ? 'true' : 'false') + '" onclick="bookSetDate(\'' + d + '\')">' + top + '<i>' + sub + '</i></button>';
   }
   box.innerHTML = out;
 }
