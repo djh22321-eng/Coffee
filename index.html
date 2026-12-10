@@ -207,10 +207,6 @@ img{display:block;max-width:100%}
 .card-sold-ov{position:absolute;inset:0;background:rgba(255,255,255,.66);display:grid;place-items:center;font-weight:900;color:#41556B;letter-spacing:.08em;font-size:14px}
 .cur{font-size:.66em;font-weight:800;letter-spacing:0;margin-left:1px}
 @media(max-width:760px){
-  .listbar{flex-wrap:nowrap;gap:8px}
-  .chips{flex:1 1 auto;min-width:0;flex-wrap:nowrap}
-  .sortbox{margin-left:0;flex:0 0 auto}
-  .sortbox select{height:32px;font-size:12px;padding:0 24px 0 9px}
   .card{border-radius:14px}
   .card-img{border-radius:13px 13px 0 0}
   .card-body{padding:10px 11px 12px}
@@ -233,6 +229,13 @@ img{display:block;max-width:100%}
 .sortbox select{height:34px;border:1px solid var(--line-2);border-radius:9px;padding:0 28px 0 11px;background:#fff;font-size:13px;font-weight:600;color:var(--ink-2)}
 .result-count{font-size:13px;color:var(--ink-3);white-space:nowrap}
 .result-count b{color:var(--brand)}
+
+@media(max-width:760px){
+  .listbar{flex-wrap:nowrap;gap:8px}
+  .chips{flex:1 1 auto;min-width:0;flex-wrap:nowrap}
+  .sortbox{margin-left:0;flex:0 0 auto}
+  .sortbox select{height:32px;font-size:12px;padding:0 24px 0 9px}
+}
 
 /* ── 타임특가 띠 ── */
 .deal-strip{background:linear-gradient(120deg,#0B3B2E 0%,#065F46 55%,#0F766E 100%);color:#fff;border-radius:20px;padding:26px 30px;display:grid;grid-template-columns:250px 1fr;gap:26px;align-items:center;margin:10px 0 0}
