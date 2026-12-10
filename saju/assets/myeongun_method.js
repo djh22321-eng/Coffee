@@ -88,7 +88,7 @@
   var EL_BODY = ['간·근육·눈', '심장·혈압·정신', '위장·소화기·살', '폐·기관지·피부', '신장·방광·생식기'];
   var EL_DIR = ['동쪽', '남쪽', '중앙·가까운 곳', '서쪽', '북쪽'];
   var EL_COLOR = ['초록·청색', '빨강·분홍', '노랑·베이지', '흰색·은색', '검정·파랑'];
-  var EL_HABIT = ['아침 산책과 나무·화초', '햇볕과 가벼운 유산소', '규칙적인 식사와 흙·맨발 걷기', '호흡과 금연·정리정돈', '충분한 수면과 물 마시기'];
+  var EL_HABIT = ['아침 산책과 나무·화초 기르기', '햇볕 쬐기와 가벼운 유산소 운동', '규칙적인 식사와 맨발 걷기', '깊은 호흡과 금연·정리정돈', '충분한 수면과 물 마시기'];
 
   /* ---------- 기본 계산 ---------- */
   function elOfStem(s) { return STEM_EL[s]; }
@@ -309,7 +309,15 @@
     return x.slice(0, -1).join('·') + '·' + x[x.length - 1];
   }
   function pct(v) { return Math.round(v * 100); }
-  function grade(v) { return v >= 2.2 ? '넉넉함' : v >= 1.2 ? '보통' : v >= 0.6 ? '얇음' : '매우 얇음'; }
+  function grade(v) { return v >= 2.2 ? '넉넉한' : v >= 1.2 ? '보통 정도인' : v >= 0.6 ? '얇은' : '아주 얇은'; }
+  function hasJong(w) {
+    w = String(w || '');
+    if (!w) return false;
+    var c = w.charCodeAt(w.length - 1);
+    if (c < 0xAC00 || c > 0xD7A3) return false;
+    return (c - 0xAC00) % 28 !== 0;
+  }
+  function j(w, a, b) { return String(w == null ? '' : w) + (hasJong(w) ? a : b); }
   function pickBy(seed, arr) { return arr[Math.abs(seed) % arr.length]; }
   function seedOf(a) {
     var r = a.r, s = 0;
@@ -426,7 +434,7 @@
         (godGroup(cur.godStem) === godGroup(cur.godBranch) ? '겉으로 하는 일과 속으로 쌓이는 것이 같은 방향입니다.' : '겉으로 하는 일과 속에서 자라는 것이 서로 다릅니다. 그래서 남에게 보이는 성과와 내가 느끼는 만족이 어긋날 수 있습니다.');
       var st2 = '';
       if (luck.open.length) {
-        st2 = '이 대운이 원국과 부딪히는 자리가 있습니다 — ' + luck.open.map(function (x) { return '원국의 ' + x.ko.charAt(0) + '와 운의 ' + x.ko.charAt(1) + '가 ' + x.how + '(' + x.with + '주)'; }).join(', ') + '. ' +
+        st2 = '이 대운이 원국과 부딪히는 자리가 있습니다 — ' + luck.open.map(function (x) { return '원국의 ' + j(x.ko.charAt(0), '과', '와') + ' 운의 ' + j(x.ko.charAt(1), '이', '가') + ' ' + j(x.how, '을', '를') + ' 이루는 자리(' + x.with + '주)'; }).join(', ') + '. ' +
           '부딪힘이 있는 자리는 그 자리가 담당하던 일이 흔들린다는 뜻입니다. ' +
           (luck.open.some(function (x) { return x.with === '일'; }) ? '특히 나와 배우자 자리가 흔들리므로, 몸과 관계를 함께 살펴야 합니다.' :
             luck.open.some(function (x) { return x.with === '월'; }) ? '직장·사업의 판이 바뀌는 자리라 이직·이전을 진지하게 검토하게 됩니다.' :
@@ -434,7 +442,7 @@
       } else {
         st2 = '이 대운은 원국과 정면으로 부딪히지 않습니다. 크게 깨지는 일 없이 흐르는 대신, 스스로 판을 벌이지 않으면 변화도 오지 않습니다.';
       }
-      if (luck.hold.length) st2 += ' 반대로 ' + luck.hold.map(function (x) { return x.ko + '의 ' + x.how; }).join(', ') + '로 묶여 있는 자리는 이 10년 동안 잠잠합니다. 그 자리에 기대를 걸기보다 다른 문을 두드리는 편이 낫습니다.';
+      if (luck.hold.length) st2 += ' 반대로 ' + luck.hold.map(function (x) { return x.ko + '의 ' + j(x.how, '으로', '로'); }).join(', ') + ' 묶여 있는 자리는 이 10년 동안 잠잠합니다. 그 자리에 기대를 걸기보다 다른 문을 두드리는 편이 낫습니다.';
       var st3 = '';
       if (ysLuck) {
         var yRole = roleOf(a, STEM_EL[ys.yS]);
@@ -443,8 +451,11 @@
             '올해는 원국을 크게 건드리지 않아, 벌이기보다 다지는 해입니다.') + ' ' +
           (['용신', '희신'].indexOf(yRole) >= 0 ? '흐름 자체는 내 편이니 결정을 미루지 마세요.' : '흐름이 내 편은 아니니 확장보다 정비가 이득입니다.');
       }
-      var verdict = good ? (ysLuck && ['용신', '희신'].indexOf(roleOf(a, STEM_EL[ys.yS])) >= 0 ? '움직일 때 — 밀어붙이면 결실이 남는 구간' : '준비하며 기다릴 때 — 씨앗은 뿌리되 수확은 다음으로') :
-        bad ? '지킬 때 — 새 판을 벌이면 손실이 커지는 구간' : '정비할 때 — 방향을 고쳐 잡기 좋은 구간';
+      var yRoleOk = !!(ysLuck && ['용신', '희신'].indexOf(roleOf(a, STEM_EL[ys.yS])) >= 0);
+      var mode = good ? (yRoleOk ? 'go' : 'seed') : (bad ? 'hold' : 'fix');
+      var verdict = mode === 'go' ? '움직일 때 — 지금 밀면 결실이 남는 구간' :
+        mode === 'seed' ? '씨앗 뿌릴 때 — 수확은 다음 해로, 올해는 밑그림' :
+          mode === 'hold' ? '지킬 때 — 새 판을 벌이면 손실이 커지는 구간' : '정비할 때 — 방향을 고쳐 잡기 좋은 구간';
       var ev = [
         { k: '지금 10년', v: cur.name + ' (' + cur.fromAge + '~' + cur.toAge + '세) · 겉 ' + duRole + ' · 속 ' + duRoleB },
         { k: '대운 십성', v: cur.godStem + '·' + cur.godBranch + ' · 12운성 ' + cur.stage },
@@ -455,8 +466,9 @@
         id: 'now', no: 2, title: '지금의 계절과 올해의 날씨', emoji: '🌤',
         headline: verdict, story: [st1, st2, st3].filter(Boolean), ev: ev,
         when: '지금 10년: ' + cur.fromAge + '~' + cur.toAge + '세 / 올해: ' + (ysLuck ? ysLuck.name + '년' : '—'),
-        do: good ? ['결정을 미루지 말고, 올해 안에 매듭지을 일을 하나 정하세요.', '늘리기보다 이미 있는 것을 키우는 쪽이 남습니다.']
-          : ['큰 지출·보증·새 사업은 한 박자 늦추세요.', '실력·자격·건강처럼 남에게 빼앗기지 않는 것에 투자하세요.']
+        do: mode === 'go' ? ['결정을 미루지 말고, 올해 안에 매듭지을 일을 하나 정해 끝내세요.', '늘리기보다 이미 있는 것을 키우는 쪽이 남습니다.']
+          : mode === 'seed' ? ['큰 지출·보증·새 사업 시작은 한 박자 늦추세요.', '대신 실력·인맥·자격에 씨앗을 심으세요. 그 결실은 다음 해에 옵니다.']
+            : ['큰 지출·보증·새 사업은 한 박자 늦추세요.', '실력·자격·건강처럼 남에게 빼앗기지 않는 것에 투자하세요.']
       });
     })();
 
@@ -512,7 +524,7 @@
       var org = gwan >= 1.2 && inS >= 1.0;
       var indep = sik >= 1.6 || g.재성 >= 2.0;
       var st1 = '일하는 방식은 사주가 정해 둡니다. 이 사주는 ' + (gy ? gy.name : '격이 뚜렷하지 않은 구조') + '이고, ' +
-        '조직의 힘(관성)은 ' + grade(gwan) + ', 배움·문서(인성)는 ' + grade(inS) + ', 만들어 내는 힘(식상)은 ' + grade(sik) + ' 편입니다.';
+        '조직의 힘(관성)은 ' + grade(gwan) + ' 편, 배움·문서(인성)는 ' + grade(inS) + ' 편, 만들어 내는 힘(식상)은 ' + grade(sik) + ' 편입니다.';
       var st2 = org && !indep ? '조직 안에서 인정받는 구조가 뚜렷합니다. 규칙과 절차가 있는 곳에서 오래 일할수록 자리가 올라갑니다. 혼자 나오면 그 힘을 잃습니다.' :
         indep && !org ? '혼자 판을 벌이는 쪽이 맞습니다. 남이 정한 규칙 안에 있으면 능력의 절반도 안 나옵니다. 대신 스스로 기준을 세우지 않으면 흐지부지됩니다.' :
           '조직과 독립 사이에서 흔들리는 구조입니다. 한 곳에 오래 붙기보다, 조직에 있으면서 내 이름의 일을 하나씩 쌓는 방식이 안전합니다.';
@@ -550,7 +562,7 @@
       var starCnt = (D.godCnt[starGods[0]] || 0) + (D.godCnt[starGods[1]] || 0);
       var spStage = D.twelve['일'];
       var chung = D.rels.filter(function (x) { return (x.type === '충' || x.type === '형' || x.type === '원진') && (x.a === '일' || x.b === '일'); });
-      var st1 = '배우자 자리는 태어난 날의 아래 글자, ' + BRANCH_KO[r.branches[2]] + '입니다. 그 속의 중심 기운이 ' + spGod + '이라 ' +
+      var st1 = '배우자 자리는 태어난 날의 아래 글자, ' + BRANCH_KO[r.branches[2]] + '입니다. 그 속의 중심 기운이 ' + j(spGod, '이라', '라') + ' ' +
         (godGroup(spGod) === '재성' ? '현실적이고 생활력 있는 사람에게 끌립니다.' :
           godGroup(spGod) === '관성' ? '책임감 있고 반듯한 사람에게 끌립니다.' :
             godGroup(spGod) === '인성' ? '생각이 깊고 나를 편안하게 해 주는 사람에게 끌립니다.' :
@@ -562,7 +574,7 @@
             '드러난 인연의 별이 적습니다. 스스로 다가가고 표현해야 관계가 열립니다. 앉아서 기다리면 늦습니다.') + ' ' +
         (String(marital).indexOf('미혼') >= 0 ? '아직 혼인 전이라면, 위 시기를 기준으로 사람을 만나는 자리를 늘리는 것이 실제 도움이 됩니다.' :
           String(marital).indexOf('기혼') >= 0 ? '이미 가정이 있다면, 아래 갈등 지점을 미리 알아 두는 것이 이 자료의 쓸모입니다.' : '');
-      var st3 = chung.length ? '갈등이 생기는 지점은 분명합니다 — ' + chung.map(function (x) { return x.ko + '(' + x.type + ', ' + (x.a === '일' ? x.b : x.a) + '주)'; }).join(', ') + '. ' +
+      var st3 = chung.length ? '갈등이 생기는 지점은 분명합니다 — ' + chung.map(function (x) { return '일지 ' + j(x.ko.charAt(0), '과', '와') + ' ' + (x.a === '일' ? x.b : x.a) + '주 ' + j(x.ko.charAt(1), '이', '가') + ' 만드는 ' + x.type; }).join(', ') + '. ' +
         '이 자리는 상대를 바꾸려 할 때 가장 크게 다툽니다. 바꾸려는 대신 \'무엇을 함께 하지 않을지\'를 정하는 편이 관계를 지킵니다.' :
         '배우자 자리가 부딪히지 않아 관계 자체는 안정적입니다. 다만 잔잔한 만큼 표현하지 않으면 서로를 잊습니다. 말로 확인하는 습관이 필요합니다.';
       var nextL = nearestLuck(dn, function (d) { return starGods.indexOf(d.godStem) >= 0 || starGods.indexOf(d.godBranch) >= 0; });
@@ -598,7 +610,7 @@
       var st2 = over.length ? '많은 기운은 넘쳐서 병이 됩니다 — ' + over.map(function (e) { return EL_KO[e] + '(' + EL_BODY[e] + ')'; }).join(', ') + ' 쪽이 과열되기 쉽습니다. 흥분·과로·과식처럼 그 기운을 더하는 습관을 줄이세요.' :
         '넘치는 기운은 없어 급격한 병보다 만성 피로 쪽을 살피면 됩니다.';
       var st3 = lack.length ? '비어 있는 기운은 채워야 버팁니다 — ' + lack.map(function (e) { return EL_KO[e] + '(' + EL_BODY[e] + ')'; }).join(', ') + '. ' +
-        lack.map(function (e) { return EL_HABIT[e]; }).join(', ') + ' 같은 습관이 실제로 도움이 됩니다.' : '';
+        listKo(lack.map(function (e) { return EL_HABIT[e]; })) + ' 같은 습관이 실제로 도움이 됩니다.' : '';
       var risks = [];
       if (dn && dn.list) {
         dn.list.forEach(function (d) {
@@ -621,7 +633,7 @@
           { k: '넘침 / 비어 있음', v: (over.length ? over.map(function (e) { return EL_KO[e]; }).join('·') : '없음') + ' / ' + (lack.length ? lack.map(function (e) { return EL_KO[e]; }).join('·') : '없음') }
         ],
         when: risks.length ? risks.slice(0, 2).join(' · ') : '충이 큰 구간 없음',
-        do: [lack.length ? listKo(lack.map(function (e) { return EL_HABIT[e]; })) + '을 일상에 넣으세요.' : '규칙적인 수면과 식사가 최고의 보약입니다.',
+        do: [lack.length ? j(listKo(lack.map(function (e) { return EL_HABIT[e]; })), '을', '를') + ' 일상에 넣으세요.' : '규칙적인 수면과 식사가 최고의 보약입니다.',
              over.length ? listKo(over.map(function (e) { return EL_KO[e]; })) + ' 기운을 더하는 습관(과로·과식·흥분)을 줄이세요.' : '무리한 일정은 몸이 먼저 신호를 보냅니다.',
              '주의 구간 1년 전부터 검진 주기를 당기세요.']
       });
@@ -669,7 +681,7 @@
       var yongKo = EL_KO[a.yong];
       var st1 = '지금까지의 계산을 한 문장으로 줄이면 이렇습니다 — ' + t1.headline + ', 그리고 ' + t2.headline + '.';
       var st2 = '올해 할 일은 세 가지입니다. 첫째, ' + (t2.do[0] || '') + ' 둘째, ' + (M.topics[2].do[0] || '') + ' 셋째, ' + (M.topics[5].do[0] || '');
-      var st3 = '기운을 보태는 방법은 간단합니다. 부족한 ' + yongKo + ' 기운을 ' + EL_COLOR[a.yong] + ' 색, ' + EL_DIR[a.yong] + ' 방향, ' + EL_HABIT[a.yong] + '으로 채우세요. 좋은 일은 ' + EL_DIR[a.yong] + '에서, 큰 결정은 오전에 하는 것이 이 사주에 맞습니다.';
+      var st3 = '기운을 보태는 방법은 간단합니다. 부족한 ' + yongKo + ' 기운을 ' + EL_COLOR[a.yong] + ' 색과 ' + EL_DIR[a.yong] + ' 방향, 그리고 ' + j(EL_HABIT[a.yong], '으로', '로') + ' 채우세요. 좋은 일은 ' + EL_DIR[a.yong] + '에서, 큰 결정은 오전에 하는 것이 이 사주에 맞습니다.';
       M.topics.push({
         id: 'final', no: 8, title: '결론과 행동 처방', emoji: '🧾',
         headline: t1.headline + ' / ' + t2.headline,

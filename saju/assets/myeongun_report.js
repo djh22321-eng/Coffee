@@ -239,7 +239,7 @@
     /* 마지막 — 안내 */
     out += page(11, T,
       pageHead(ctx, docno, issued, 11, T, '심층 분석 리포트') +
-      '<div class="rp-h2"><span class="num">9</span>이 자료를 쓰는 방법</div>' + +
+      '<div class="rp-h2"><span class="num">9</span>이 자료를 쓰는 방법</div>' +
       '<ul class="mg-do">' +
       '<li>결론이 급할 때는 2쪽 요약표만 보세요. 항목별로 한 줄 결론이 모두 들어 있습니다.</li>' +
       '<li>납득이 안 되는 항목은 그 항목의 <b>‘왜 그런가’</b> 상자를 보세요. 실제 여덟 글자와 그 속 기운으로 근거를 적었습니다.</li>' +
