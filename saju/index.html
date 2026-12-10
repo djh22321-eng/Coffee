@@ -1576,6 +1576,16 @@
     .price{font-size:calc(22px*var(--fs)*var(--fx));}
     .field-row{grid-template-columns:1fr;gap:0;}
   }
+  /* 2026-12-10 : 패밀리 바 3개(명운사주·라노·라노마켓)가 좁은 화면에서도 한 줄에 */
+  @media (max-width:420px){
+    .llano-bar-in{gap:6px;padding:5px 0;min-height:42px;}
+    .fam-nav{gap:5px;flex-wrap:nowrap;}
+    .fam-item{flex:0 1 auto;height:32px;padding:0 8px;gap:5px;min-width:0;}
+    .fam-item .fam-ico-img{width:19px;height:19px;flex:0 0 19px;}
+    .fam-ico-svg{width:17px;height:17px;flex:0 0 17px;}
+    .fam-item .fam-tx b{font-size:calc(11.6px*var(--fs)*var(--fx));}
+    .fam-item .fam-go{display:none;}
+  }
   @media (max-width:360px){
     .brand strong{font-size:calc(18px*var(--fs)*var(--fx));letter-spacing:-.05em;}
     .brand{gap:7px;}

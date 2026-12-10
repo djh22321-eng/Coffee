@@ -568,15 +568,15 @@ img{display:block;max-width:100%}
 .ai-typing i:nth-child(3){animation-delay:.4s}
 @keyframes blink{0%,60%,100%{opacity:.25}30%{opacity:1}}
 @media(max-width:640px){
-  .ai-fab{right:10px;bottom:10px;height:42px;padding:0 12px 0 10px;font-size:12px;gap:6px;box-shadow:0 8px 20px rgba(6,95,70,.28)}
-  .ai-fab svg{width:17px;height:17px}
-  .ai-fab .dot{left:6px;top:6px;width:7px;height:7px}
+  /* 모바일 — 상품 카드 가격·담기 버튼을 가리지 않게 작은 원형 버튼으로 */
+  .ai-fab{right:10px;bottom:10px;width:52px;height:52px;padding:0;border-radius:50%;flex-direction:column;gap:1px;justify-content:center;font-size:9.5px;line-height:1;box-shadow:0 8px 20px rgba(6,95,70,.28)}
+  .ai-fab svg{width:18px;height:18px}
+  .ai-fab .dot{left:7px;top:7px;width:6px;height:6px}
   .ai-fab .fab-tx-full{display:none}
-  .ai-fab .fab-tx-mini{display:inline}
-  .ai-fab .fab-tx-mini b{font-weight:900}
+  .ai-fab .fab-tx-mini{display:block;font-size:9.5px;font-weight:900;letter-spacing:-.02em}
   .ai-panel{right:0;left:0;bottom:0;width:100%;height:86vh;border-radius:20px 20px 0 0}
   /* 마지막 상품 카드·푸터가 버튼에 가리지 않게 아래 여백 */
-  body{padding-bottom:56px}
+  body{padding-bottom:64px}
 }
 @media(max-width:600px){
   .ai-panel{right:0;left:0;bottom:0;width:100%;height:86vh;border-radius:20px 20px 0 0}
@@ -891,7 +891,7 @@ img{display:block;max-width:100%}
 </div>
 <button class="ai-fab" id="aiFab"><i class="dot"></i>
   <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H8l-4 3v-4.5A8 8 0 0 1 13 4a8 8 0 0 1 8 8z"/></svg>
-  <span class="fab-tx-full">AI 쇼핑 비서</span><span class="fab-tx-mini" aria-hidden="true">AI 상담</span>
+  <span class="fab-tx-full">AI 쇼핑 비서</span><span class="fab-tx-mini" aria-hidden="true">AI</span>
 </button>
 
 <div class="toast" id="toast"></div>
