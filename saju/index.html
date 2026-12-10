@@ -5147,9 +5147,82 @@ function showError(msg){
   el.classList.add('show');
 }
 function clearError(){ $id('formErr').classList.remove('show'); }
-['inName','inYear','inMonth','inDay','inAmpm','inHour12','inMin'].forEach(id => {
-  const el = $id(id); if (el) el.addEventListener('input', clearError);
-  if (el) el.addEventListener('change', clearError);
+
+const MYS_BIRTH_DRAFT_KEY = 'mys_form_draft_v1';
+function mysSaveBirthDraft(){
+  try {
+    const d = {
+      name: ($id('inName') && $id('inName').value) || '',
+      gender: state.gender === '여' ? '여' : '남',
+      cal: state.cal === 'lunar' ? 'lunar' : 'solar',
+      leap: !!($id('inLeap') && $id('inLeap').checked),
+      year: Number($id('inYear') && $id('inYear').value) || 1990,
+      month: Number($id('inMonth') && $id('inMonth').value) || 1,
+      day: Number($id('inDay') && $id('inDay').value) || 1,
+      hourUnknown: !!($id('inHourUnknown') && $id('inHourUnknown').checked),
+      ampm: ($id('inAmpm') && $id('inAmpm').value) || 'am',
+      hour12: Number($id('inHour12') && $id('inHour12').value) || 12,
+      min: Number($id('inMin') && $id('inMin').value) || 0,
+      region: ($id('inRegion') && $id('inRegion').value) || '-32',
+      situation: ($id('inSituation') && $id('inSituation').value) || '',
+      marital: ($id('inMarital') && $id('inMarital').value) || ''
+    };
+    localStorage.setItem(MYS_BIRTH_DRAFT_KEY, JSON.stringify(d));
+  } catch (e){}
+}
+function mysRestoreBirthDraft(){
+  try {
+    const raw = localStorage.getItem(MYS_BIRTH_DRAFT_KEY);
+    if (!raw) return;
+    const d = JSON.parse(raw);
+    if (!d || typeof d !== 'object') return;
+    if ($id('inName') && typeof d.name === 'string') $id('inName').value = d.name;
+    if (d.gender === '여' || d.gender === '남'){
+      state.gender = d.gender;
+      document.querySelectorAll('#genderSeg button').forEach(b => {
+        const on = b.dataset.g === state.gender;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+    if (d.cal === 'lunar' || d.cal === 'solar'){
+      state.cal = d.cal;
+      document.querySelectorAll('#calSeg button').forEach(b => b.classList.toggle('on', b.dataset.cal === state.cal));
+      if ($id('leapWrap')) $id('leapWrap').style.display = state.cal === 'lunar' ? 'inline-flex' : 'none';
+    }
+    if ($id('inLeap')) $id('inLeap').checked = !!d.leap;
+    if ($id('inYear') && d.year >= 1900 && d.year <= 2049) $id('inYear').value = String(d.year);
+    if ($id('inMonth') && d.month >= 1 && d.month <= 12) $id('inMonth').value = String(d.month);
+    rebuildDays();
+    if ($id('inDay') && d.day >= 1 && d.day <= 31){
+      const opt = Array.prototype.slice.call($id('inDay').options).some(o => Number(o.value) === Number(d.day));
+      if (opt) $id('inDay').value = String(d.day);
+    }
+    if ($id('inHourUnknown')){
+      const unk = !!d.hourUnknown;
+      $id('inHourUnknown').checked = unk;
+      if ($id('inAmpm')) $id('inAmpm').disabled = unk;
+      if ($id('inHour12')) $id('inHour12').disabled = unk;
+      if ($id('inMin')) $id('inMin').disabled = unk;
+    }
+    if ($id('inAmpm') && (d.ampm === 'am' || d.ampm === 'pm')) $id('inAmpm').value = d.ampm;
+    if ($id('inHour12') && d.hour12 >= 1 && d.hour12 <= 12) $id('inHour12').value = String(d.hour12);
+    if ($id('inMin') && d.min >= 0 && d.min < 60) $id('inMin').value = String(d.min);
+    if ($id('inRegion') && d.region != null) $id('inRegion').value = String(d.region);
+    if ($id('inSituation') && typeof d.situation === 'string') $id('inSituation').value = d.situation;
+    if ($id('inMarital') && typeof d.marital === 'string') $id('inMarital').value = d.marital;
+  } catch (e){}
+}
+mysRestoreBirthDraft();
+window.addEventListener('pageshow', mysRestoreBirthDraft);
+
+['inName','inYear','inMonth','inDay','inAmpm','inHour12','inMin','inLeap','inHourUnknown','inRegion','inSituation','inMarital'].forEach(id => {
+  const el = $id(id);
+  if (el) el.addEventListener('input', () => { clearError(); mysSaveBirthDraft(); });
+  if (el) el.addEventListener('change', () => { clearError(); mysSaveBirthDraft(); });
+});
+document.querySelectorAll('#genderSeg button, #calSeg button').forEach(btn => {
+  btn.addEventListener('click', () => { setTimeout(mysSaveBirthDraft, 0); });
 });
 
 /* =========================================================
@@ -5158,6 +5231,7 @@ function clearError(){ $id('formErr').classList.remove('show'); }
 $id('sajuForm').addEventListener('submit', e => {
   e.preventDefault();
   clearError();
+  mysSaveBirthDraft();
 
   const name = $id('inName').value.trim() || '고객';
   const yy = Number($id('inYear').value);
