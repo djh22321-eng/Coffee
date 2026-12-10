@@ -759,7 +759,7 @@ img{display:block;max-width:100%}
     <div class="info-cards">
       <div class="info-card"><div class="n">1</div><b>주문 → 주문번호 발급</b><p>장바구니에서 배송지와 연락처를 입력하면 주문번호가 즉시 발급됩니다.</p></div>
       <div class="info-card"><div class="n">2</div><b>무통장 입금</b><p>안내된 계좌로 입금하시면 입금자명과 금액을 대조해 확인합니다.</p></div>
-      <div class="info-card"><div class="n">3</div><b>로스팅 · 포장</b><p>입금 확인 후 원두는 로스팅, 용품은 검수 후 순차 출고됩니다.</p></div>
+      <div class="info-card"><div class="n">3</div><b>검수 · 포장 · 출고</b><p>입금 확인 후 전 품목 꼼꼼히 검수·포장하여 순차 출고됩니다.</p></div>
       <div class="info-card"><div class="n">4</div><b>주문조회</b><p>주문번호와 연락처로 언제든 입금·배송 상태를 확인하실 수 있습니다.</p></div>
     </div>
   </div>
@@ -1202,8 +1202,8 @@ img{display:block;max-width:100%}
       '<button class="btn btn-ghost" id="btnAddCart"' + (p.soldout ? ' disabled style="opacity:.5"' : '') + '>장바구니 담기</button>' +
       '<button class="btn btn-primary" id="btnBuyNow"' + (p.soldout ? ' disabled style="opacity:.5"' : '') + '>바로 구매하기</button>' +
       '</div>' +
-      '<div class="pd-note"><div><b>배송</b><span>입금 확인 후 순차 출고됩니다. 원두는 입금 확인 후 로스팅합니다.</span></div>' +
-      '<div><b>교환·반품</b><span>상품 수령 후 7일 이내 문의해 주세요. 원두는 개봉 후 교환이 어렵습니다.</span></div>' +
+      '<div class="pd-note"><div><b>배송</b><span>입금 확인 후 영업일 기준 1~3일 이내 순차 출고됩니다.</span></div>' +
+      '<div><b>교환·반품</b><span>상품 수령 후 7일 이내 문의해 주세요. 개봉·사용 후에는 교환이 어렵습니다.</span></div>' +
       '<div><b>입금계좌</b><span>' + BANK.bank + ' ' + BANK.no + ' (예금주 ' + BANK.holder + ')</span></div></div>' +
       (p.desc ? '<div class="pd-detail"><h4>상품 정보</h4><div class="txt">' + descHtml(p.desc) + '</div></div>' : '') +
       '</div></div>';
@@ -1862,7 +1862,7 @@ img{display:block;max-width:100%}
     if (has('배송', '택배', '출고', '도착', '언제 와', '언제와', '발송')) {
       aiChipSet = ['입금 계좌', '주문 조회', '교환·반품'];
       return {
-        html: '배송 안내드릴게요 🚚\n· <b>출고</b>: 입금 확인 후 순차 출고 (영업일 기준 1~3일)\n· <b>원두</b>: 입금 확인 후 그날 로스팅해 다음 영업일에 출고됩니다\n· <b>배송비</b>: 상품 금액에 포함되어 있습니다\n· <b>확인</b>: 주문번호와 연락처로 주문조회에서 실시간 상태를 보실 수 있어요.' +
+        html: '배송 안내드릴게요 🚚\n· <b>출고</b>: 입금 확인 후 순차 출고 (영업일 기준 1~3일)\n· <b>배송비</b>: 상품 금액에 포함되어 있습니다\n· <b>확인</b>: 주문번호와 연락처로 주문조회에서 실시간 상태를 보실 수 있어요.' +
           aiButtons([{ label: '주문조회 열기', lookup: '' }, { label: '입금 계좌', asks: '입금 계좌 알려줘' }])
       };
     }
