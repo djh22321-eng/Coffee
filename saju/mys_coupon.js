@@ -183,9 +183,24 @@
         if (to) to.textContent = 'VIP 쿠폰가 ' + won(PRICE.ai.to);
         var rate = pop.querySelector('.op-rate');
         if (rate) rate.textContent = '75%';
-        var nowRow = pop.querySelector('.op-row.now b');
-        if (nowRow) nowRow.textContent = won(PRICE.ai.to);
+        var nowB = pop.querySelector('.op-row.now > b');
+        if (nowB) nowB.textContent = won(PRICE.ai.to);
+        Array.prototype.forEach.call(pop.querySelectorAll('.op-row'), function (row) {
+          if (String(row.textContent || '').indexOf('A4') >= 0) {
+            var b = row.querySelector('b');
+            if (b) b.textContent = won(PRICE.pdf.to);
+          }
+        });
+        /* 쿠폰과 가족 할인은 겹쳐 쓰지 않습니다 — 헷갈리지 않게 이 줄은 감춥니다. */
+        var fam = pop.querySelector('.op-fam');
+        if (fam) fam.style.display = 'none';
       }
+      ['prGuideFamAi', 'prGuideFamPdf', 'payFamAi', 'payFamPdf'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        var row = el.closest('tr') || el.closest('.ip-card');
+        if (row) row.style.display = 'none';
+      });
     } catch (e) { /* 무시 */ }
   }
 
