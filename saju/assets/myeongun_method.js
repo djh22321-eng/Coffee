@@ -309,6 +309,7 @@
     return x.slice(0, -1).join('·') + '·' + x[x.length - 1];
   }
   function pct(v) { return Math.round(v * 100); }
+  function grade(v) { return v >= 2.2 ? '넉넉함' : v >= 1.2 ? '보통' : v >= 0.6 ? '얇음' : '매우 얇음'; }
   function pickBy(seed, arr) { return arr[Math.abs(seed) % arr.length]; }
   function seedOf(a) {
     var r = a.r, s = 0;
@@ -468,8 +469,7 @@
         h.items.forEach(function (it) { if (it.grp === '재성') jaeHidden.push({ pillar: h.key, god: it.god, role: it.role, exposed: it.exposed }); });
       });
       var style = pyeonjae > jeongjae ? '크게 벌고 크게 쓰는 쪽(편재형)' : jeongjae > 0 ? '정해진 돈을 꾸준히 모으는 쪽(정재형)' : '돈의 문이 아직 좁은 쪽';
-      var st1 = '돈은 성격이 아니라 구조에서 나옵니다. 이 사주에서 돈을 담는 그릇(재성)은 ' + jae.toFixed(1) + '점으로 ' +
-        (jae >= 2.2 ? '넉넉한 편' : jae >= 1 ? '보통' : '얇은 편') + '이고, 그릇에 물을 붓는 통로(식상)는 ' + sik.toFixed(1) + '점입니다. ' +
+      var st1 = '돈은 성격이 아니라 구조에서 나옵니다. 이 사주에서 돈을 담는 그릇(재성)은 ' + grade(jae) + ' 편이고, 그릇에 물을 붓는 통로(식상)는 ' + grade(sik) + ' 편입니다. ' +
         '그래서 당신의 방식은 ' + style + '입니다. ' + (GOD_MONEY[pyeonjae >= jeongjae ? '편재' : '정재'] || '') + '이 몸에 맞습니다.';
       var st2 = '';
       if (sik >= 1.2 && jae >= 1.2) st2 = '만들어서 파는 힘과 담는 그릇이 함께 있어, 내 기술·콘텐츠·서비스가 곧 수입이 되는 구조입니다. 이 통로를 막는 것이 가장 아깝습니다.';
@@ -494,9 +494,9 @@
         headline: style + ' · ' + (leaks.length ? '새는 곳 ' + Math.min(leaks.length, 3) + '가지' : '큰 구멍 없음'),
         story: [st1, st2, st3, st4].filter(Boolean),
         ev: [
-          { k: '재성', v: jae.toFixed(1) + '점 (정재 ' + jeongjae + ' · 편재 ' + pyeonjae + ')' },
-          { k: '식상(버는 통로)', v: sik.toFixed(1) + '점' },
-          { k: '비겁(나눠 갖는 힘)', v: bi.toFixed(1) + '점' },
+          { k: '재성(돈의 그릇)', v: grade(jae) + ' · 정재 ' + jeongjae + ' · 편재 ' + pyeonjae },
+          { k: '식상(버는 통로)', v: grade(sik) },
+          { k: '비겁(나눠 갖는 힘)', v: grade(bi) },
           { k: '지장간 재성', v: jaeHidden.length ? jaeHidden.map(function (h) { return h.pillar + '주 ' + h.god + '(' + h.role + ')'; }).join(' · ') : '없음' }
         ],
         when: nextJ ? nextJ.fromAge + '~' + nextJ.toAge + '세 (' + nextJ.fromYear + '~' + nextJ.toYear + ')' : '뚜렷한 재성 대운 없음',
@@ -512,7 +512,7 @@
       var org = gwan >= 1.2 && inS >= 1.0;
       var indep = sik >= 1.6 || g.재성 >= 2.0;
       var st1 = '일하는 방식은 사주가 정해 둡니다. 이 사주는 ' + (gy ? gy.name : '격이 뚜렷하지 않은 구조') + '이고, ' +
-        '조직의 힘(관성) ' + gwan.toFixed(1) + '점, 배움·문서(인성) ' + inS.toFixed(1) + '점, 만들어 내는 힘(식상) ' + sik.toFixed(1) + '점입니다.';
+        '조직의 힘(관성)은 ' + grade(gwan) + ', 배움·문서(인성)는 ' + grade(inS) + ', 만들어 내는 힘(식상)은 ' + grade(sik) + ' 편입니다.';
       var st2 = org && !indep ? '조직 안에서 인정받는 구조가 뚜렷합니다. 규칙과 절차가 있는 곳에서 오래 일할수록 자리가 올라갑니다. 혼자 나오면 그 힘을 잃습니다.' :
         indep && !org ? '혼자 판을 벌이는 쪽이 맞습니다. 남이 정한 규칙 안에 있으면 능력의 절반도 안 나옵니다. 대신 스스로 기준을 세우지 않으면 흐지부지됩니다.' :
           '조직과 독립 사이에서 흔들리는 구조입니다. 한 곳에 오래 붙기보다, 조직에 있으면서 내 이름의 일을 하나씩 쌓는 방식이 안전합니다.';
@@ -532,7 +532,7 @@
         story: [st1, st2, st3, st4].filter(Boolean),
         ev: [
           { k: '격', v: gy ? gy.name : '중화 구조' },
-          { k: '관성·인성·식상', v: gwan.toFixed(1) + ' / ' + inS.toFixed(1) + ' / ' + sik.toFixed(1) },
+          { k: '관성·인성·식상', v: grade(gwan) + ' / ' + grade(inS) + ' / ' + grade(sik) },
           { k: '대표 재능', v: best + ' — ' + (GOD_JOB[best] || '') }
         ],
         when: move ? move.name + ' 대운 ' + move.fromAge + '~' + move.toAge + '세 (' + move.fromYear + '~' + move.toYear + ')' : '조직 변화가 큰 대운은 지나거나 멀리 있음',
