@@ -187,10 +187,52 @@
     var M = global.MGMBuild ? global.MGMBuild(a) : null;
     if (!M) return '';
     var docno = global.a4DocNo(meta), issued = global.a4Today();
-    var T = 11;
-    var out = '';
+    var byId = {};
+    (M.topics || []).forEach(function (t) { byId[t.id] = t; });
 
-    /* 1쪽 — 표지 */
+    /* 쪽 구성 — 실제 높이를 재서 넘치지 않게 묶는다 */
+    var plan = [];
+    try {
+      if (!document.getElementById('mgCss')) {
+        var st = document.createElement('style');
+        st.id = 'mgCss';
+        st.textContent = MG_CSS;
+        document.head.appendChild(st);
+      }
+      var box = document.createElement('div');
+      box.style.cssText = 'position:absolute;left:-9999px;top:0;width:186mm;visibility:hidden';
+      document.body.appendChild(box);
+      var ids = ['talent', 'element', 'early', 'youth', 'prime', 'later', 'now', 'work', 'money', 'study', 'love', 'child', 'parent', 'health', 'final'];
+      var heights = {};
+      ids.forEach(function (id) {
+        if (!byId[id]) return;
+        box.innerHTML = '<div class="a4-page" style="width:186mm;min-height:0;padding:0;box-shadow:none;margin:0"><div class="rp-body">' + topicBlock(byId[id]) + '</div></div>';
+        heights[id] = box.firstChild.getBoundingClientRect().height;
+      });
+      document.body.removeChild(box);
+      var BUDGET = 950; /* 한 쪽에 담을 수 있는 대략의 높이(px) */
+      var curPage = [], used = 0;
+      ids.forEach(function (id) {
+        if (!byId[id]) return;
+        var h = (heights[id] || 400) + 10;
+        if (curPage.length && used + h > BUDGET) { plan.push(curPage); curPage = []; used = 0; }
+        curPage.push(id); used += h;
+      });
+      if (curPage.length) plan.push(curPage);
+    } catch (e) {
+      plan = [['talent'], ['element'], ['early', 'youth'], ['prime', 'later'], ['now'],
+              ['work'], ['money'], ['study', 'love'], ['child', 'parent'], ['health'], ['final']];
+    }
+    var T = plan.length + 3; /* 표지 + 요약 + 사용법 */
+
+    function P(n, title, inner) {
+      return page(n, T, pageHead(ctx, docno, issued, n, T, title) + inner, title);
+    }
+    var out = '';
+    var shorts = (M.topics || []).filter(function (t) { return ['talent', 'element', 'now', 'work', 'money', 'health', 'love', 'final'].indexOf(t.id) >= 0; });
+    var rows = (M.topics || []).map(function (t) { return '<tr><th>' + t.title + '</th><td>' + t.headline + '</td></tr>'; }).join('');
+
+    /* 1쪽 표지 */
     out += page(1, T,
       pageHead(ctx, docno, issued, 1, T, '심층 분석 리포트') +
       '<h1 class="rp-title">' + (meta.name || '고객') + '님의 사주 이야기<em>MYEONGUN SAJU DEEP REPORT</em></h1>' +
@@ -199,55 +241,40 @@
       '<p>' + M.topics[0].story[0] + '</p></div>' +
       pillarTable(a, M) +
       '<div class="rp-h2" style="margin-top:10px"><span class="num">五</span>다섯 기운의 분포</div>' + elBars(a) +
-      '<p class="rp-note">이 리포트는 사주 여덟 글자와 그 속에 든 기운(지장간), 10년 단위의 흐름(대운)과 해마다 오는 기운(세운)을 계산해 쓴 분석입니다. ' +
-      '모든 항목 끝에 <b>‘왜 그런가’</b>로 근거를 밝혔으니, 납득이 되는 항목부터 읽으셔도 좋습니다.</p>',
-      '표지') ;
+      '<p class="rp-note">이 리포트는 사주 여덟 글자와 그 속에 든 기운, 10년 단위의 흐름과 해마다 오는 기운을 계산해 쓴 분석입니다. ' +
+      '어려운 용어는 쓰지 않았고, 각 항목 끝의 <b>근거</b>에 실제 글자를 적어 두었습니다.</p>',
+      '표지');
 
-    /* 2쪽 — 요약 + 지금 고민 직격 */
-    var direct = findTopic(M, 'direct');
-    var sumRows = (M.topics || []).filter(function (t) { return ['talent', 'now', 'money', 'work', 'love', 'health', 'final'].indexOf(t.id) >= 0; })
-      .map(function (t) { return '<tr><th>' + t.title + '</th><td>' + t.headline + '</td></tr>'; }).join('');
+    /* 2쪽 요약 */
     out += page(2, T,
       pageHead(ctx, docno, issued, 2, T, '심층 분석 리포트') +
-      '<div class="rp-h2"><span class="num">1</span>먼저 결론부터</div>' +
-      '<table class="mg-sum"><tbody>' + sumRows + '</tbody></table>' +
-      (direct ? topicBlock(direct) : ''),
+      '<div class="rp-h2"><span class="num">1</span>한눈에 보는 이 사주</div>' +
+      '<table class="mg-sum"><tbody>' + rows + '</tbody></table>' +
+      '<p class="rp-note">아래부터 항목별로 자세히 이어집니다. 궁금한 항목부터 읽으셔도 좋습니다.</p>',
       '요약');
 
-    /* 3쪽 — 6단계 해석 순서 */
-    out += page(3, T,
-      pageHead(ctx, docno, issued, 3, T, '심층 분석 리포트') +
-      '<div class="rp-h2"><span class="num">2</span>상담의 여섯 단계로 본 이 사주</div>' +
-      '<p class="rp-p">의뢰인이 가장 알고 싶어 하는 순서대로 여섯 단계로 나누어 보았습니다. 왼쪽부터 읽어 내려가면 지금 궁금한 지점에서 바로 답을 만나게 됩니다.</p>' +
-      sixSteps(a, M) +
-      '<p class="rp-note">이 순서는 상담 현장에서 쓰는 기본 골격입니다. 각 단계의 근거와 자세한 풀이는 다음 장부터 항목별로 이어집니다.</p>',
-      '해석 순서');
-
-    /* 4~10쪽 — 항목별 */
-    var groups = [['talent'], ['now'], ['money'], ['work'], ['love'], ['health'], ['final']];
-    var pno = 4;
-    groups.forEach(function (gid) {
-      var inner = pageHead(ctx, docno, issued, pno, T, '심층 분석 리포트');
-      gid.forEach(function (id) {
-        var t = findTopic(M, id);
-        if (t) inner += topicBlock(t);
-      });
-      out += page(pno, T, inner, '본문');
+    /* 3쪽~ 항목 */
+    var pno = 3;
+    plan.forEach(function (ids) {
+      var inner = '';
+      ids.forEach(function (id) { if (byId[id]) inner += topicBlock(byId[id]); });
+      out += page(pno, T, pageHead(ctx, docno, issued, pno, T, '심층 분석 리포트') + inner, '본문');
       pno++;
     });
 
-    /* 마지막 — 안내 */
-    out += page(11, T,
-      pageHead(ctx, docno, issued, 11, T, '심층 분석 리포트') +
+    /* 마지막 사용법 */
+    out += page(pno, T,
+      pageHead(ctx, docno, issued, pno, T, '심층 분석 리포트') +
       '<div class="rp-h2"><span class="num">9</span>이 자료를 쓰는 방법</div>' +
       '<ul class="mg-do">' +
-      '<li>결론이 급할 때는 2쪽 요약표만 보세요. 항목별로 한 줄 결론이 모두 들어 있습니다.</li>' +
-      '<li>납득이 안 되는 항목은 그 항목의 <b>‘왜 그런가’</b> 상자를 보세요. 실제 여덟 글자와 그 속 기운으로 근거를 적었습니다.</li>' +
-      '<li>시기가 걸린 결정(이직·이사·투자·혼인)은 <b>시기</b> 줄에 적힌 구간의 앞뒤 1년을 기준으로 잡으세요.</li>' +
-      '<li>1:1 상담에서는 이 자료를 들고 오시면, 적혀 있지 않은 개별 사정까지 짚어 드립니다.</li>' +
+      '<li>결론이 급할 때는 2쪽 요약표만 보세요. 항목마다 한 줄 결론이 들어 있습니다.</li>' +
+      '<li>납득이 안 되는 항목은 그 항목의 <b>근거</b> 상자를 보세요. 실제 글자로 근거를 적었습니다.</li>' +
+      '<li>시기가 걸린 결정(이직·이사·투자·혼인)은 <b>시기</b> 줄의 앞뒤 1년을 기준으로 잡으세요.</li>' +
+      '<li>1:1 상담에서는 이 자료를 들고 오시면 적혀 있지 않은 개별 사정까지 짚어 드립니다.</li>' +
       '</ul>' +
       '<div class="mg-hero" style="margin-top:12px"><div class="mg-k">마지막 한마디</div>' +
-      '<h3>' + M.topics[0].headline + '</h3><p>' + (M.topics[M.topics.length - 1].story[1] || '') + '</p></div>' +
+      '<h3>' + (byId['final'] ? byId['final'].headline : M.topics[0].headline) + '</h3>' +
+      '<p>' + (byId['final'] ? byId['final'].story[1] : '') + '</p></div>' +
       '<p class="rp-note">문서번호 ' + docno + ' · 발행일 ' + issued + ' · 의뢰인 ' + (meta.name || '고객') + '(' + (meta.gender || '—') + ').<br />' +
       '본 자료는 전통 명리 규칙에 따른 참고 자료이며, 의료·법률·투자 등 중요한 결정의 근거로 삼지 마세요. © 2026 명운사주.</p>',
       '안내');
