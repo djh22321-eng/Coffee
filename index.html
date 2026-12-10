@@ -480,6 +480,31 @@ img{display:block;max-width:100%}
   .tabs{top:0}
 }
 
+/* ── 패밀리 사이트 바 (2026-12-10) — 라노 부동산 · 명운사주 ── */
+.fam-bar{background:linear-gradient(95deg,#F1F7F4 0%,#FFFFFF 55%,#F4FAF7 100%);border-bottom:1px solid #DCEAE3}
+.fam-bar-in{display:flex;align-items:center;gap:10px;min-height:42px;padding:5px 0;flex-wrap:nowrap;overflow:hidden}
+.fb-label{display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;font-size:11.5px;font-weight:900;letter-spacing:.01em;color:#0F6B4F;padding-right:11px;border-right:1px solid #D5E6DD}
+.fb-label .dot{width:6px;height:6px;border-radius:50%;background:#065F46;box-shadow:0 0 0 3px rgba(6,95,70,.14)}
+.fb-nav{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:nowrap}
+.fb-item{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:999px;border:1px solid #CFE3D9;background:#fff;color:#0F3F30;text-decoration:none;font-size:12.5px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 1px 2px rgba(6,95,70,.06);transition:border-color .15s,background .15s,box-shadow .15s}
+.fb-item:hover{border-color:#065F46;background:#F1FAF6;box-shadow:0 4px 12px -8px rgba(6,95,70,.7)}
+.fb-item .fb-ic{font-size:14px;line-height:1}
+.fb-item i{font-style:normal;font-size:10.5px;font-weight:800;color:#5C7F71;letter-spacing:-.01em}
+.fb-now{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:999px;background:#065F46;color:#fff;font-size:10.5px;font-weight:900;letter-spacing:-.01em}
+.fb-now i{width:5px;height:5px;border-radius:50%;background:#8BF0BE;font-style:normal}
+@media(max-width:760px){
+  .fam-bar-in{min-height:38px;gap:7px;padding:4px 0}
+  .fb-label{display:none}
+  .fb-nav{gap:6px;flex:1 1 auto;min-width:0}
+  .fb-item{height:30px;padding:0 10px;font-size:12px;gap:6px;flex:0 1 auto;min-width:0}
+  .fb-item i{display:none}
+  .fb-now{display:none}
+}
+@media(max-width:360px){
+  .fb-item{font-size:11.5px;padding:0 8px;gap:5px}
+  .fb-item .fb-ic{font-size:13px}
+}
+
 /* ── 원스톱 AI 상품 등록 ── */
 .aifill{border:1.5px dashed var(--brand);background:linear-gradient(135deg,#F1FAF6,#FFFFFF 70%);border-radius:14px;padding:16px 18px;margin-bottom:20px}
 .aifill h4{margin:0 0 4px;font-size:15px;color:var(--brand);display:flex;align-items:center;gap:7px}
@@ -502,6 +527,7 @@ img{display:block;max-width:100%}
 .ai-fab .dot{position:absolute;left:9px;top:9px;width:9px;height:9px;border-radius:50%;background:#4ADE9B;box-shadow:0 0 0 0 rgba(74,222,155,.7);animation:pulse2 2s infinite}
 @keyframes pulse2{0%{box-shadow:0 0 0 0 rgba(74,222,155,.65)}70%{box-shadow:0 0 0 10px rgba(74,222,155,0)}100%{box-shadow:0 0 0 0 rgba(74,222,155,0)}}
 .ai-fab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2}
+.ai-fab .fab-tx-mini{display:none}
 .ai-panel{position:fixed;right:24px;bottom:90px;z-index:121;width:min(392px,calc(100vw - 32px));height:min(590px,calc(100vh - 120px));background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow-lg);display:none;flex-direction:column;overflow:hidden}
 .ai-panel.on{display:flex}
 .ai-head{display:flex;align-items:center;gap:10px;padding:14px 16px;background:linear-gradient(135deg,#065F46,#0F766E);color:#fff}
@@ -541,13 +567,41 @@ img{display:block;max-width:100%}
 .ai-typing i:nth-child(2){animation-delay:.2s}
 .ai-typing i:nth-child(3){animation-delay:.4s}
 @keyframes blink{0%,60%,100%{opacity:.25}30%{opacity:1}}
+@media(max-width:640px){
+  .ai-fab{right:10px;bottom:10px;height:42px;padding:0 12px 0 10px;font-size:12px;gap:6px;box-shadow:0 8px 20px rgba(6,95,70,.28)}
+  .ai-fab svg{width:17px;height:17px}
+  .ai-fab .dot{left:6px;top:6px;width:7px;height:7px}
+  .ai-fab .fab-tx-full{display:none}
+  .ai-fab .fab-tx-mini{display:inline}
+  .ai-fab .fab-tx-mini b{font-weight:900}
+  .ai-panel{right:0;left:0;bottom:0;width:100%;height:86vh;border-radius:20px 20px 0 0}
+  /* 마지막 상품 카드·푸터가 버튼에 가리지 않게 아래 여백 */
+  body{padding-bottom:56px}
+}
 @media(max-width:600px){
-  .ai-fab{right:14px;bottom:14px;height:50px;padding:0 17px 0 14px;font-size:13.5px}
   .ai-panel{right:0;left:0;bottom:0;width:100%;height:86vh;border-radius:20px 20px 0 0}
 }
 </style>
 </head>
 <body>
+
+<!-- ══════ 패밀리 사이트 바 (라노 부동산 · 명운사주) ══════ -->
+<div class="fam-bar" id="famBar">
+  <div class="wrap fam-bar-in">
+    <span class="fb-label"><i class="dot" aria-hidden="true"></i>라노 패밀리</span>
+    <nav class="fb-nav" aria-label="패밀리 사이트 바로가기">
+      <a class="fb-item" href="https://llano.co.kr" target="_blank" rel="noopener"
+         title="라노 부동산 — 경매·NPL 권리분석 24시 포털 (새 창)" aria-label="라노 부동산 llano.co.kr (새 창 열림)">
+        <span class="fb-ic" aria-hidden="true">🏛️</span><b>라노 부동산</b><i>경매·NPL 권리분석</i>
+      </a>
+      <a class="fb-item" href="https://myeongunsaju.com" target="_blank" rel="noopener"
+         title="명운사주 — 24시간 AI 사주 상담 (새 창)" aria-label="명운사주 myeongunsaju.com (새 창 열림)">
+        <span class="fb-ic" aria-hidden="true">🔮</span><b>명운사주</b><i>24시 AI 사주 상담</i>
+      </a>
+    </nav>
+    <span class="fb-now"><i aria-hidden="true"></i>지금 라노마켓</span>
+  </div>
+</div>
 
 <!-- ══════ 상단 고정 헤더 ══════ -->
 <header class="hdr" id="header">
@@ -726,7 +780,7 @@ img{display:block;max-width:100%}
         <h4>패밀리 사이트</h4>
         <a href="https://llano.co.kr" target="_blank" rel="noopener">라노 부동산 (llano.co.kr)</a>
         <a href="https://myeongunsaju.com" target="_blank" rel="noopener">명운사주 (myeongunsaju.com)</a>
-        <a href="https://djh22321-eng.github.io/Coffee/saju/" target="_blank" rel="noopener">명운사주 · 사주풀이</a>
+        <a href="https://myeongunsaju.com/?coupon=SAJU-VIP-50" target="_blank" rel="noopener">명운사주 · 50% 우대권</a>
       </div>
     </div>
     <div class="foot-biz">
@@ -837,7 +891,7 @@ img{display:block;max-width:100%}
 </div>
 <button class="ai-fab" id="aiFab"><i class="dot"></i>
   <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H8l-4 3v-4.5A8 8 0 0 1 13 4a8 8 0 0 1 8 8z"/></svg>
-  AI 쇼핑 비서
+  <span class="fab-tx-full">AI 쇼핑 비서</span><span class="fab-tx-mini" aria-hidden="true">AI 상담</span>
 </button>
 
 <div class="toast" id="toast"></div>
@@ -996,7 +1050,7 @@ img{display:block;max-width:100%}
   function filtered() {
     const q = state.q.trim().toLowerCase();
     let list = state.products.filter((p) => !p.hidden);
-    if (state.group === 'deal') list = list.filter((p) => salePct(p) > 0);
+    if (state.group === 'deal') list = dealTop();
     else {
       const g = GROUPS.find((x) => x.id === state.group);
       if (g && g.cats) list = list.filter((p) => g.cats.indexOf(p.cat) >= 0);
@@ -1059,8 +1113,12 @@ img{display:block;max-width:100%}
     renderSubCats();
   }
 
+  /* 타임특가 대표 3종 — 상단 특가 스트립과 '타임특가' 탭이 같은 상품을 보여 줍니다. */
+  function dealTop() {
+    return state.products.filter((p) => salePct(p) > 0 && !p.hidden && !p.soldout).slice(0, 3);
+  }
   function renderDeals() {
-    const deals = state.products.filter((p) => salePct(p) > 0 && !p.hidden && !p.soldout).slice(0, 3);
+    const deals = dealTop();
     if (!deals.length) { $('#dealStrip').style.display = 'none'; return; }
     $('#dealStrip').style.display = '';
     $('#dealList').innerHTML = deals.map((p) => {
@@ -1267,6 +1325,11 @@ img{display:block;max-width:100%}
       '</tbody></table>' +
       '<div style="display:flex;align-items:baseline;justify-content:space-between;padding:14px 0;border-top:1px solid #E6ECF2;margin-top:6px"><b style="color:#0B2239;font-size:15px">결제 금액</b><b style="font-size:24px;font-weight:900;color:#065F46;letter-spacing:-.04em">' + won(o.total) + '</b></div>' +
       '<div style="background:#F6F9FB;border-radius:10px;padding:12px 14px;font-size:12.5px;color:#43566B;line-height:1.7">· 주문번호와 연락처로 <b>주문조회</b>에서 입금·배송 상태를 확인하실 수 있습니다.<br>· 24시간 AI 쇼핑 비서에게 주문번호를 말하면 바로 확인해 드립니다.</div>' +
+      '<div style="margin-top:12px;padding:10px 12px;border:1px dashed #CFE3D9;border-radius:10px;background:#F7FCF9;font-size:12px;line-height:1.65;color:#3C5A4E">' +
+        '🎁 <b style="color:#065F46">함께 쓰는 쿠폰</b> — 주문해 주셔서 감사합니다. 아래 쿠폰도 받아 가세요. ' +
+        '<a href="https://myeongunsaju.com/?coupon=SAJU-VIP-50" target="_blank" rel="noopener" style="color:#065F46;font-weight:800;text-decoration:underline">명운사주 50%</a> · ' +
+        '<a href="https://llano.co.kr/?coupon=LLANO-VIP-FREE" target="_blank" rel="noopener" style="color:#065F46;font-weight:800;text-decoration:underline">라노 권리분석 1건 무료</a>' +
+        '<span style="color:#7E90A3"> (1인 1회)</span></div>' +
       '<div style="display:flex;gap:10px;margin-top:16px"><button class="btn btn-ghost" style="flex:1" data-close="doneOverlay">쇼핑 계속하기</button><button class="btn btn-primary" style="flex:1" id="goLookup">주문조회</button></div>';
     openOverlay('doneOverlay');
     const c = $('#copyOrder');
