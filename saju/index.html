@@ -3337,8 +3337,9 @@
 <script src="assets/precision_data.js?v=20261209"></script>
 <script src="assets/wonguk_data.js?v=20261210"></script>
 <script src="assets/saju_core_v3.js?v=20261210c"></script>
-<script src="assets/saju_kb_v2.js?v=2"></script>
-<script src="assets/myeongun_method.js?v=20261210e"></script>
+<script src="assets/saju_kb_v3.js?v=3"></script>
+<script src="assets/myeongun_plain.js?v=20261210a"></script>
+<script src="assets/myeongun_method.js?v=20261210f"></script>
 <script src="assets/myeongun_report.js?v=20261210b"></script>
 <script>
 /* =========================================================
@@ -5606,8 +5607,8 @@ function analyse(r, meta){
 
   const sup = grp.비겁 + grp.인성;
   const drn = grp.식상 + grp.재성 + grp.관성;
-  const strength = sup / (sup + drn);
-  const level = strength >= 0.55 ? '신강' : strength <= 0.45 ? '신약' : '중화';
+  let strength = sup / (sup + drn);
+  let level = strength >= 0.55 ? '신강' : strength <= 0.45 ? '신약' : '중화';
 
   const mEl = BRANCH_EL[r.branches[1]];
   const dEl = BRANCH_EL[r.branches[2]];
@@ -5629,6 +5630,25 @@ function analyse(r, meta){
     const cand = byCount([0, 1, 2, 3, 4]);
     yong = cand[0]; yong2 = cand[1];
     avoid = [0, 1, 2, 3, 4].slice().sort((x, y) => cnt[y] - cnt[x])[0];
+  }
+
+  /* ===== v3 코어 통일 (2026-12-10) =====
+     17대 핵심·6단계·A4 리포트가 모두 같은 용신·기신·강약을 쓰도록
+     saju_core_v3.js 의 판정으로 값을 덮어쓴다. */
+  let v3 = null;
+  try {
+    if (typeof window !== 'undefined' && window.SAJU_CORE_V3) {
+      v3 = window.SAJU_CORE_V3.analyze({
+        dS: r.dS, yS: r.yS, mS: r.mS, mB: r.mB,
+        stems: r.stems, branches: r.branches, solar: r.solar || null, gender
+      }, { gender, nowYear: (new Date()).getFullYear() });
+    }
+  } catch (e) { v3 = null; }
+  if (v3 && v3.Y) {
+    yong = v3.Y.yong; yong2 = v3.Y.hee; avoid = v3.Y.gi;
+    strength = v3.S.pct;
+    level = (v3.S.level === '신강' || v3.S.level === '중화신강') ? '신강'
+      : v3.S.level === '신약' ? '신약' : '중화';
   }
 
   const strongEl = [0, 1, 2, 3, 4].slice().sort((x, y) => cnt[y] - cnt[x])[0];
@@ -5672,7 +5692,7 @@ function analyse(r, meta){
     relCount, relTotal, domRel, jae, sik, gwan, inSung, biGyeop,
     cur, yGodS, yGodB, yElS, yElB, yRole, mGodS, mGodB, mStemEl, mRole,
     spouseEl:dEl, spouseGod:r.gods.day.branch,
-    pd:PD, ilju, wolji, sinsal, wg
+    pd:PD, ilju, wolji, sinsal, wg, v3
   };
 }
 

@@ -681,7 +681,8 @@
       story: [p1, p2, p3, p4].filter(Boolean),
       ev: [{ k: '배움의 별', v: in_ + '개' }, { k: '문서의 재주', v: mun ? '있음(문창)' : '없음' }, { k: '직책의 별', v: gwan + '개' }],
       when: goodYear.slice(0, 3).map(function (s) { return s.year + '년'; }).join(' · '),
-      do: ['목표를 자격·수료처럼 형태로 남기는 공부를 고르세요.', goodYear.length ? goodYear[0].year + '년' : '올해', '에 시험·자격 일정을 몰아 두세요.']
+      do: ['목표를 자격·수료처럼 형태로 남기는 공부를 고르세요.',
+        (goodYear.length ? goodYear[0].year + '년' : '올해') + '에 시험·자격 일정을 몰아 두세요.']
     };
   }
 
@@ -728,8 +729,18 @@
     var mar = marriageTime(CF);
     var ageN2 = ageNow(CF);
     var p5 = '';
-    if (mar.past.length) p5 += '혼인이 실제로 정해졌을 신호는 ' + mar.past.map(function (x) { return x.year + '년(' + x.ko + ', ' + x.why + ')'; }).join(', ') + ' 부근입니다. 그 무렵 배우자 자리가 직접 움직였으니, 그때 인연이 정해졌거나 결혼·동거의 형태가 바뀌었을 것입니다. ';
-    if (mar.future.length) p5 += '앞으로 이 자리가 다시 움직이는 해는 ' + mar.future.map(function (x) { return x.year + '년(' + x.ko + ', ' + x.why + ')'; }).join(', ') + '입니다. 자녀의 혼사나 가족 구성의 변화가 이때 옵니다.';
+    var marEarly = (mar.past || []).filter(function (x) { return x.age >= 20 && x.age <= 36; });
+    var marLate = (mar.past || []).filter(function (x) { return x.age > 36; });
+    if (marEarly.length) {
+      p5 += '혼인이 정해졌을 신호는 ' + marEarly.map(function (x) { return x.year + '년(' + x.age + '세, ' + x.ko + ', ' + x.why + ')'; }).join(', ') +
+        ' 부근입니다. 20~36세 사이에 배우자 자리가 직접 움직였으니, 이 무렵 인연이 정해졌거나 결혼·동거의 형태가 바뀌었을 것입니다. ';
+    } else if (marLate.length) {
+      p5 += '20~36세 혼인 적령기에는 배우자 자리가 크게 흔들리지 않았습니다. 배우자 자리가 실제로 움직인 해는 ' +
+        marLate.map(function (x) { return x.year + '년(' + x.age + '세, ' + x.ko + ', ' + x.why + ')'; }).join(', ') +
+        '입니다. 그 무렵은 초혼 시기로 단정하지 않고, 부부 관계의 형태가 바뀌거나 집·가족 구성이 달라지는 쪽으로 봅니다(이사·자녀 독립·사업 확장 등). ';
+    }
+    if (mar.future.length) p5 += '앞으로 이 자리가 다시 움직이는 해는 ' + mar.future.map(function (x) { return x.year + '년(' + x.age + '세, ' + x.ko + ', ' + x.why + ')'; }).join(', ') + '입니다. ' +
+      (ageN2 >= 45 ? '자녀의 혼사나 거처·가족 구성의 변화가 이때 옵니다.' : '결혼·동거처럼 관계의 형태가 정해지는 일이 이때 옵니다.');
     if (!p5) p5 = '배우자 자리가 좀처럼 움직이지 않아, 관계는 크게 흔들리지 않는 대신 스스로 새로 만드는 노력이 필요합니다.';
     var risk = (CF.daeun || []).filter(function (d) { return d.toAge >= 30 && touchD(d, '일').some(function (r) { return r.type === '충' || r.type === '형'; }); });
     var p6 = risk.length ? '부부 사이가 실제로 시험대에 오르는 구간은 ' + risk.map(span).join(', ') + '입니다. 이 구간에는 함께 결정하기보다 각자의 자리를 먼저 정리해야 오래 갑니다.' : '';
@@ -786,21 +797,22 @@
   function marriageTime(CF) {
     var out = { past: [], future: [] };
     var now = CF.nowYear;
+    var birth = (CF.R.solar && CF.R.solar.y) || (now - 40);
     (CF.daeun || []).forEach(function (d) {
       (d.rels || []).forEach(function (r) {
         if ((r.a !== '대운' && r.b !== '대운')) return;
         var other = r.a === '대운' ? r.b : r.a;
         if (other !== '일') return;
         if (r.type !== '육합' && r.type !== '합' && r.type !== '충') return;
-        var item = { year: d.fromYear, ko: d.ko, why: r.type === '충' ? '배우자 자리와 충' : '배우자 자리와 합' };
+        var item = { year: d.fromYear, ko: d.ko, why: r.type === '충' ? '배우자 자리와 충' : '배우자 자리와 합', age: d.fromAge };
         if (d.toYear < now) out.past.push(item); else if (d.fromYear > now) out.future.push(item);
       });
     });
     (CF.seun || []).forEach(function (s) {
       var hit = (s.rels || []).some(function (r) { return (r.a === '세운' || r.b === '세운') && (r.a === '일' || r.b === '일') && (r.type === '육합' || r.type === '합' || r.type === '충'); });
-      if (hit && s.year >= now) out.future.push({ year: s.year, ko: s.ko, why: '배우자 자리와 합충' });
+      if (hit && s.year >= now) out.future.push({ year: s.year, ko: s.ko, why: '배우자 자리와 합충', age: s.year - birth + 1 });
     });
-    out.past = out.past.filter(function (x) { return x.year - CF.R.solar.y >= 22; }).slice(-2);
+    out.past = out.past.filter(function (x) { return x.age >= 22; }).slice(-2);
     out.future = out.future.slice(0, 2);
     return out;
   }
@@ -869,9 +881,24 @@
     var in_ = gCount(CF, '인성'), jae = gCount(CF, '재성');
     var p1 = '부모 자리는 태어난 해(' + (y ? y.bKo : '—') + ')와 태어난 달(' + (m ? m.bKo : '—') + ') 두 자리로 봅니다. ' +
       '집안의 결은 ' + (y ? homeTone(y.bGod) : '—') + '이고, 부모 세대의 결은 ' + (m ? homeTone(m.bGod) : '—') + '입니다.';
-    var p2 = '어머니의 별(인성)은 ' + in_ + '개' + (in_ === 0 ? '로 겉으로 없습니다. 어머니와 정서적으로 거리가 있거나, 일찍부터 스스로 서야 했던 환경입니다. 대신 지장간에 인성이 있으면 늦게 그 정을 확인하게 됩니다.' : '입니다. ' + (in_ >= 2 ? '어머니의 영향이 오래 남고, 배움·집·문서로 보호받는 힘이 있습니다.' : '어머니와의 인연이 분명해, 결정적인 순간에 힘이 됩니다.')) ;
-    var fatherStar = CF.gender === '남' ? '재성' : '재성';
-    var p3 = '아버지의 별(재성)은 ' + jae + '개' + (jae === 0 ? '로 겉으로 없습니다. 아버지와의 인연이 멀거나, 아버지가 집을 오래 비우는 환경이었습니다.' : '입니다.');
+    var inPos = [];
+    ['년', '월', '일', '시'].forEach(function (k) {
+      var p = pillar(CF, k); if (!p) return;
+      if (p.sGod && C.GROUP[p.sGod] === '인성') inPos.push(k + '간');
+      if (p.bGod && C.GROUP[p.bGod] === '인성') inPos.push(k + '지');
+    });
+    var p2 = '어머니의 별(인성)은 ' + in_ + '개' + (in_ === 0 ? '로 겉으로 없습니다. 어머니와 정서적으로 거리가 있거나, 일찍부터 스스로 서야 했던 환경입니다. 대신 지장간에 인성이 있으면 늦게 그 정을 확인하게 됩니다.' : in_ >= 2 ? '입니다. 어머니의 영향이 오래 남고, 배움·집·문서로 보호받는 힘이 있습니다.' : '입니다. 그 하나가 ' + (inPos.join('·') || '지장간') + '에 앉아, 어머니와의 인연은 한 갈래로 분명합니다. 다만 그 힘이 하나뿐이라 곁에 기대기보다 스스로 서는 힘으로 바뀌었고, 결정적인 순간에만 어머니의 도움이 들어옵니다.');
+    var jaePos = [];
+    ['년', '월', '일', '시'].forEach(function (k) {
+      var p = pillar(CF, k); if (!p) return;
+      if (p.sGod && C.GROUP[p.sGod] === '재성') jaePos.push(k + '간');
+      if (p.bGod && C.GROUP[p.bGod] === '재성') jaePos.push(k + '지');
+    });
+    var jaeD = (CF.daeun || []).filter(function (d) { return d.toAge >= 18 && d.fromAge <= 62 && (C.GROUP[d.sGod] === '재성' || C.GROUP[d.bGod] === '재성'); });
+    var p3 = '아버지의 별(재성)은 ' + jae + '개' + (jae === 0 ? '로 겉으로 없습니다. 아버지와의 인연이 멀거나, 아버지가 집을 오래 비우는 환경이었습니다. 그 빈자리는 돈을 직접 벌어야 한다는 기준으로 남았습니다.' :
+      jae === 1 ? '로, ' + (jaePos.join('·') || '지장간') + ' 한 자리에만 앉아 있습니다. 아버지의 기운이 한 갈래로 모여 있다는 뜻이라, 인연은 넓게 퍼지기보다 한두 번의 결정적인 장면으로 남습니다. 그 별은 집안의 살림과 초년의 형편을 통해 ‘내 손으로 벌어야 한다’는 기준으로 들어왔습니다.' :
+        '로 ' + jaePos.join('·') + '에 퍼져 있습니다. 아버지의 영향이 집안·직장·내 자리까지 넓게 닿아, 일과 돈을 다루는 방식을 아버지에게서 배운 쪽입니다.') +
+      (jaeD.length ? ' 아버지와의 인연이 재물·일로 얽히는 구간은 ' + jaeD.map(span).join(', ') + '입니다. 이 시기에 아버지의 일이나 집안 재산 문제가 내 결정에 직접 들어옵니다.' : '');
     var relP = (CF.rels || []).filter(function (r) { return r.a === '년' || r.b === '년' || r.a === '월' || r.b === '월'; });
     var p4 = relP.length ? '부모 자리는 ' + relP.map(function (r) { return r.text + '(' + r.where + ')'; }).join(', ') + '과 얽혀 있습니다. ' +
       (relP.some(function (r) { return r.type === '충'; }) ? '충이 있어 부모와의 거리, 혹은 부모의 형편 변화가 일찍 찾아옵니다. 그 시기를 지나면 오히려 관계가 편해집니다.' :
@@ -1063,6 +1090,51 @@
     })) return false;
     return true;
   }
+  /* ---------------- 문장·문단 중복 제거 (2026-12-10) ---------------- */
+  function normKey(s) { return String(s || '').replace(/[^가-힣a-zA-Z0-9]/g, ''); }
+  function bigramMap(s) {
+    var t = normKey(s), m = {}, i, g;
+    for (i = 0; i < t.length - 1; i++) { g = t.substr(i, 2); m[g] = (m[g] || 0) + 1; }
+    return { m: m, n: Math.max(0, t.length - 1) };
+  }
+  function dice(a, b) {
+    if (!a || !b) return 0;
+    var ka = normKey(a), kb = normKey(b);
+    if (!ka || !kb) return 0;
+    if (ka === kb) return 1;
+    var A = bigramMap(ka), B = bigramMap(kb), common = 0, k;
+    if (!A.n || !B.n) return 0;
+    for (k in A.m) { if (B.m[k]) common += Math.min(A.m[k], B.m[k]); }
+    return (2 * common) / (A.n + B.n);
+  }
+  function splitSent(p) {
+    return String(p || '').split(/(?<=[.!?])\s+/).map(function (s) { return s.trim(); }).filter(Boolean);
+  }
+  /* 같은 항목 안에서 거의 같은 문장·문단을 하나만 남긴다 */
+  function dedupeStory(story) {
+    var paras = []   /* { p: 문단, heads: [], sents: [] } */;
+    (story || []).forEach(function (p) {
+      if (!p || !String(p).trim()) return;
+      var sents = splitSent(p);
+      var head = sents[0] || String(p);
+      for (var i = 0; i < paras.length; i++) {
+        if (dice(p, paras[i].p) >= 0.62 || dice(head, paras[i].head) >= 0.72) return;
+      }
+      paras.push({ p: String(p), head: head, sents: sents });
+    });
+    var seen = [], out = [];
+    paras.forEach(function (o) {
+      var keep = [];
+      o.sents.forEach(function (s) {
+        var dup = false;
+        for (var i = 0; i < seen.length; i++) { if (dice(s, seen[i]) >= 0.68) { dup = true; break; } }
+        if (!dup) { seen.push(s); keep.push(s); }
+      });
+      if (keep.length) out.push(keep.join(' '));
+    });
+    return out;
+  }
+
   function enrich(CF, T, kb) {
     if (!kb || !kb.cards) return T;
     var byId = {};
@@ -1089,6 +1161,28 @@
     return T;
   }
 
+  /* 짧은 통변용 — 강의 카드에서 한 문장만 포인트로 보탠다 */
+  function enrichShort(CF, T, kb) {
+    if (!kb || !kb.cards) return T;
+    var byId = {};
+    T.forEach(function (t) { byId[t.id] = t; });
+    kb.cards.forEach(function (card) {
+      if (!cardOk(card, CF)) return;
+      var t = byId[card.domain];
+      if (!t) return;
+      if ((t.points || []).length >= 2) return;
+      if (!card.verdict) return;
+      var first = card.verdict;
+      if (/육합|합충|합으로|합이 |충|형|파|해|격국|운성|조후|조열|신살|도화|역마|문창|장성|건록|양인|공망|식상|비겁|재성|관성|인성|천간|지지|지장간|대운|세운|기세|胎/.test(first)) return;
+      var leadFirst = splitSent(t.lead || '')[0] || '';
+      var dup = (t.points || []).some(function (p) { return dice(p, first) >= 0.42 || dice(leadFirst, first) >= 0.34; });
+      if (dup) return;
+      t.points.push(first);
+      if (t.story) t.story.push(first);
+    });
+    return T;
+  }
+
   /* =====================================================================
      엔트리: MGMBuild(a) — index.html 의 analyse() 결과를 받아 15분야를 만든다
      ===================================================================== */
@@ -1107,8 +1201,21 @@
       if (first && typeof first.fromAge === 'number') R.startAge = first.fromAge;
     }
     var CF = C.analyze(R, { gender: R.gender, nowYear: (new Date()).getFullYear() });
-    var T = buildTopics(CF, meta);
-    if (global.SAJU_KB) enrich(CF, T, global.SAJU_KB);
+    CF.meta = meta;
+    var T;
+    if (global.MGM_PLAIN) {
+      /* 쉽고 짧은 직설 통변 (2026-12-10) */
+      T = global.MGM_PLAIN.build(CF);
+      if (global.SAJU_KB) enrichShort(CF, T, global.SAJU_KB);
+    } else {
+      T = buildTopics(CF, meta);
+      if (global.SAJU_KB) enrich(CF, T, global.SAJU_KB);
+    }
+    /* 같은 항목 안의 중복 문장·문단을 걷어낸다 (2026-12-10) */
+    T.forEach(function (t) {
+      t.story = dedupeStory(t.story);
+      if (t.do) t.do = t.do.filter(function (d, i, arr) { return d && arr.indexOf(d) === i; });
+    });
     /* 지면에 맞게 다듬는다: 한 항목이 A4 한 쪽을 넘지 않도록 */
     T.forEach(function (t) {
       if (t.story && t.story.length > 6) t.story = t.story.slice(0, 6);

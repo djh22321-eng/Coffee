@@ -15,26 +15,23 @@
     '.mg-hero .mg-k{font-size:8.4pt;letter-spacing:.18em;color:#A08553;font-weight:800;text-transform:uppercase}' +
     '.mg-hero h3{margin:4px 0 6px;font-size:15pt;font-weight:800;letter-spacing:-.045em;color:#241D14;line-height:1.32}' +
     '.mg-hero p{margin:0;font-size:10pt;color:#4A3E2C;line-height:1.75}' +
-    '.mg-topic{border:1px solid #EFE3CB;border-radius:13px;background:#FFFDF8;padding:15px 17px;margin:0 0 10px}' +
+    '.mg-topic{border:1px solid #EFE3CB;border-radius:13px;background:#FFFDF8;padding:19px 21px;margin:0 0 11px}' +
     '.mg-topic>.mg-th{display:flex;align-items:center;gap:8px;margin:0 0 8px}' +
-    '.mg-topic .mg-num{display:inline-flex;width:19px;height:19px;border-radius:6px;background:linear-gradient(160deg,#C9A45C,#A97922);color:#FFF8E7;font-size:9pt;font-weight:800;align-items:center;justify-content:center;flex:0 0 19px}' +
-    '.mg-topic h4{margin:0;font-size:11.6pt;font-weight:800;color:#3A2A12;letter-spacing:-.035em}' +
+    '.mg-topic .mg-num{display:inline-flex;width:22px;height:22px;border-radius:7px;background:linear-gradient(160deg,#C9A45C,#A97922);color:#FFF8E7;font-size:10pt;font-weight:800;align-items:center;justify-content:center;flex:0 0 22px}' +
+    '.mg-topic h4{margin:0;font-size:13.2pt;font-weight:800;color:#3A2A12;letter-spacing:-.035em}' +
     '.mg-topic .mg-emoji{font-size:11pt}' +
-    '.mg-verdict{background:#FBF2DF;border:1px solid #EFDFBE;border-left:3px solid #B8862D;border-radius:9px;padding:9px 12px;margin:0 0 9px;font-size:10.8pt;font-weight:800;color:#7A4C12;line-height:1.6}' +
-    '.mg-topic p{margin:0 0 7px;font-size:10.5pt;line-height:1.95;color:#42382A}' +
-    '.mg-topic p b{color:#241D14;font-weight:800}' +
-    '.mg-why{background:#F7F4EC;border:1px dashed #DCCDAE;border-radius:9px;padding:7px 10px;margin:6px 0 0}' +
-    '.mg-why .mg-why-h{font-size:8pt;font-weight:800;color:#8A7550;letter-spacing:.04em;margin:0 0 3px}' +
-    '.mg-why ul{margin:0;padding-left:0;list-style:none;display:grid;gap:2px}' +
-    '.mg-why li{font-size:8.2pt;color:#6A5B45;line-height:1.55}' +
-    '.mg-why li b{color:#5B3B1D;font-weight:800;margin-right:5px}' +
-    '.mg-when{display:flex;gap:6px;align-items:flex-start;margin:7px 0 0;font-size:8.6pt;color:#7A4C12;background:#FFF7E6;border:1px solid #F0DFBB;border-radius:8px;padding:6px 9px;line-height:1.55}' +
+    '.mg-verdict{background:#FBF2DF;border:1px solid #EFDFBE;border-left:4px solid #B8862D;border-radius:9px;padding:13px 15px;margin:0 0 12px;font-size:14pt;font-weight:800;color:#5E3809;line-height:1.62;letter-spacing:-.02em}' +
+    '.mg-points{margin:0;padding:0;list-style:none;display:grid;gap:8px}' +
+    '.mg-points li{position:relative;padding-left:17px;font-size:12.4pt;line-height:1.72;color:#241C11;font-weight:700}' +
+    '.mg-points li::before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:99px;background:#B8862D}' +
+    '.mg-ref{margin:11px 0 0;padding-top:7px;border-top:1px dashed #E4D5B8;font-size:8pt;color:#9A8763;line-height:1.55}' +
+    '.mg-when{display:flex;gap:6px;align-items:flex-start;margin:11px 0 0;font-size:10.2pt;color:#5E3809;background:#FFF7E6;border:1px solid #F0DFBB;border-radius:8px;padding:8px 11px;line-height:1.55;font-weight:700}' +
     '.mg-when b{font-weight:800;flex:0 0 auto}' +
-    '.mg-do{margin:7px 0 0;padding:0;list-style:none;display:grid;gap:4px}' +
-    '.mg-do li{font-size:9.2pt;color:#3E3427;line-height:1.6;padding-left:15px;position:relative}' +
+    '.mg-do{margin:9px 0 0;padding:0;list-style:none;display:grid;gap:5px}' +
+    '.mg-do li{font-size:11pt;color:#32281B;line-height:1.62;padding-left:18px;position:relative;font-weight:700}' +
     '.mg-do li::before{content:"→";position:absolute;left:0;color:#B8862D;font-weight:800}' +
     '.mg-sum{width:100%;border-collapse:collapse;font-size:9pt}' +
-    '.mg-sum th,.mg-sum td{border:1px solid #E4D3B2;padding:5px 7px;text-align:left;vertical-align:top;line-height:1.55}' +
+    '.mg-sum th,.mg-sum td{border:1px solid #E4D3B2;padding:6px 8px;text-align:left;vertical-align:top;line-height:1.55;font-size:9.6pt}' +
     '.mg-sum th{background:#F7EDD8;font-weight:800;color:#5B3B1D;white-space:nowrap;width:31mm}' +
     '.mg-pill{display:inline-flex;align-items:center;justify-content:center;min-width:19mm;padding:2px 7px;border-radius:999px;background:#F6E7C6;border:1px solid #E7D3A8;font-size:8pt;font-weight:800;color:#7A4C12}' +
     '.mg-grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}' +
@@ -55,18 +52,12 @@
   function topicBlock(t) {
     var h = '<section class="mg-topic">' +
       '<div class="mg-th"><span class="mg-num">' + t.no + '</span><h4>' + t.title + '</h4><span class="mg-emoji">' + (t.emoji || '') + '</span></div>' +
-      '<div class="mg-verdict">' + t.headline + '</div>' +
-      (t.verdict ? '<p style="margin:-4px 0 8px;font-size:9.6pt;font-weight:800;color:#7A4C12">→ ' + t.verdict + '</p>' : '');
-    (t.story || []).forEach(function (p) { h += '<p>' + p + '</p>'; });
-    if (t.ev && t.ev.length) {
-      h += '<div class="mg-why"><div class="mg-why-h">왜 그런가 — 이 사주의 실제 글자</div><ul>';
-      t.ev.forEach(function (e) { h += '<li><b>' + e.k + '</b>' + e.v + '</li>'; });
-      h += '</ul></div>';
-    }
+      '<div class="mg-verdict">' + (t.lead || t.headline || '') + '</div>';
+    var pts = t.points || t.story || [];
+    if (pts.length) h += '<ul class="mg-points">' + pts.filter(Boolean).map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ul>';
     if (t.when) h += '<div class="mg-when"><b>시기</b><span>' + t.when + '</span></div>';
-    if (t.do && t.do.length) {
-      h += '<ul class="mg-do">' + t.do.filter(Boolean).map(function (d) { return '<li>' + d + '</li>'; }).join('') + '</ul>';
-    }
+    if (t.ref) h += '<p class="mg-ref">참고 · ' + t.ref + '</p>';
+    else if (t.ev && t.ev.length) h += '<p class="mg-ref">참고 · ' + t.ev.map(function (e) { return e.v; }).join(' · ') + '</p>';
     h += '</section>';
     return h;
   }
@@ -81,7 +72,7 @@
     if (!M) return '';
     var h = css() + '<div class="mg-wrap">';
     h += '<div class="mg-hero"><div class="mg-k">핵심 통변</div><h3>' + M.oneLine + '</h3>' +
-      '<p>아래 여덟 가지는 이 사주의 글자를 실제로 계산해 얻은 결론입니다. 각 항목 끝의 <b>‘왜 그런가’</b>에 근거를 함께 적었으니, 궁금한 항목만 읽어도 됩니다.</p></div>';
+      '<p>항목마다 맨 위 굵은 글씨가 결론입니다. 그 아래 짧은 줄은 이유와 시기, 마지막은 바로 할 일입니다.</p></div>';
     h += '<table class="mg-sum"><tbody>';
     (M.topics || []).forEach(function (t) {
       if (t.id === 'direct') return;
@@ -131,8 +122,6 @@
       var i = idx[k], b = r.branches[i];
       h += '<td>' + (b === null || b === undefined ? '—' : '<span class="rp-glyph">' + BH(b) + '</span>') + '</td>';
     });
-    h += '</tr><tr><th>12운성</th>';
-    keys.forEach(function (k) { h += '<td>' + (M.D.twelve[k] || '—') + '</td>'; });
     h += '</tr><tr><th>속에 든 기운</th>';
     keys.forEach(function (k) {
       var hp = M.D.hidden[idx[k]] || { items: [] };
@@ -211,7 +200,7 @@
         heights[id] = box.firstChild.getBoundingClientRect().height;
       });
       document.body.removeChild(box);
-      var BUDGET = 950; /* 한 쪽에 담을 수 있는 대략의 높이(px) */
+      var BUDGET = 1010; /* 한 쪽에 담을 수 있는 대략의 높이(px) */
       var curPage = [], used = 0;
       ids.forEach(function (id) {
         if (!byId[id]) return;
@@ -243,7 +232,7 @@
       pillarTable(a, M) +
       '<div class="rp-h2" style="margin-top:10px"><span class="num">五</span>다섯 기운의 분포</div>' + elBars(a) +
       '<p class="rp-note">이 리포트는 사주 여덟 글자와 그 속에 든 기운, 10년 단위의 흐름과 해마다 오는 기운을 계산해 쓴 분석입니다. ' +
-      '어려운 용어는 쓰지 않았고, 각 항목 끝의 <b>근거</b>에 실제 글자를 적어 두었습니다.</p>',
+      '어려운 명리 용어는 쓰지 않았습니다. 항목마다 맨 위 굵은 글씨가 결론이고, 그 아래는 짧은 이유입니다.</p>',
       '표지');
 
     /* 2쪽 요약 */
