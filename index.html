@@ -1122,7 +1122,7 @@ img{display:block;max-width:100%}
       (p.short ? '<p style="margin:-2px 0 14px;color:#7E90A3;font-size:14px">' + esc(p.short) + '</p>' : '') +
       '<div class="pd-price">' + (pct > 0 ? '<span class="pct">' + pct + '%</span>' : '') + '<span class="now">' + priceHTML(pr.min) + (pr.vary ? '~' + priceHTML(pr.max) : '') + '</span>' +
       (pct > 0 ? '<span class="was">' + won(p.listPrice) + '</span>' : '') + '</div>' +
-      (p.desc ? '<p class="pd-desc">' + esc(p.desc) + '</p>' : '') +
+      (p.desc ? '<p class="pd-desc">' + descHtml(p.desc) + '</p>' : '') +
       optHTML +
       '<div class="opt-group"><div class="lbl">수량</div><div class="qty"><button type="button" data-q="-1">−</button><input id="pdQty" value="' + sel.qty + '" inputmode="numeric" aria-label="수량"><button type="button" data-q="1">+</button></div></div>' +
       '<div class="pd-total"><span>선택 금액</span><b id="pdTotal">' + won(unit * sel.qty) + '</b></div>' +
@@ -1133,7 +1133,7 @@ img{display:block;max-width:100%}
       '<div class="pd-note"><div><b>배송</b><span>입금 확인 후 순차 출고됩니다. 원두는 입금 확인 후 로스팅합니다.</span></div>' +
       '<div><b>교환·반품</b><span>상품 수령 후 7일 이내 문의해 주세요. 원두는 개봉 후 교환이 어렵습니다.</span></div>' +
       '<div><b>입금계좌</b><span>' + BANK.bank + ' ' + BANK.no + ' (예금주 ' + BANK.holder + ')</span></div></div>' +
-      (p.desc ? '<div class="pd-detail"><h4>상품 정보</h4><div class="txt">' + esc(p.desc) + '</div></div>' : '') +
+      (p.desc ? '<div class="pd-detail"><h4>상품 정보</h4><div class="txt">' + descHtml(p.desc) + '</div></div>' : '') +
       '</div></div>';
   }
   function openOverlay(id) {
@@ -1689,6 +1689,7 @@ img{display:block;max-width:100%}
     const cached = read(LS.cache, null);
     state.products = normalize(Array.isArray(cached) && cached.length ? cached : SEED);
   }
+  function descHtml(s) { return esc(s).replace(/\n/g, '<br>'); }
   function renderBokdaStory() {
     const el = document.getElementById('storyBokda');
     if (!el) return;
