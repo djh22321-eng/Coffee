@@ -55,7 +55,8 @@
   function topicBlock(t) {
     var h = '<section class="mg-topic">' +
       '<div class="mg-th"><span class="mg-num">' + t.no + '</span><h4>' + t.title + '</h4><span class="mg-emoji">' + (t.emoji || '') + '</span></div>' +
-      '<div class="mg-verdict">' + t.headline + '</div>';
+      '<div class="mg-verdict">' + t.headline + '</div>' +
+      (t.verdict ? '<p style="margin:-4px 0 8px;font-size:9.6pt;font-weight:800;color:#7A4C12">→ ' + t.verdict + '</p>' : '');
     (t.story || []).forEach(function (p) { h += '<p>' + p + '</p>'; });
     if (t.ev && t.ev.length) {
       h += '<div class="mg-why"><div class="mg-why-h">왜 그런가 — 이 사주의 실제 글자</div><ul>';
