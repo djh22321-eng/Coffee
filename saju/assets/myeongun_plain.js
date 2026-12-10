@@ -397,7 +397,7 @@
       id: 'parent', no: 9, title: '부모·집안 인연', emoji: '🍂',
       lead: lead, points: pts.slice(0, 4),
       ref: '어머니 별 ' + in_ + '개 · 아버지 별 ' + jae + '개',
-      when: care.length ? care[0].fromYear + '년 이후' : '',
+      when: lastHelp ? (lastHelp.toYear + 1) + '년(' + (lastHelp.toAge + 1) + '세)부터' : (care.length ? care[0].fromYear + '년 이후' : ''),
       do: ['부모 재산·의료는 형제와 문서로 정리하세요.', care.length ? care[0].fromYear + '년 전후로 부모의 건강과 거처를 점검하세요.' : '부모와의 시간을 정해 두세요.']
     };
   }
