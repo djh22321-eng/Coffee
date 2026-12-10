@@ -2226,6 +2226,12 @@
         <span class="fam-tx"><b>LLANO 라노</b><i>경매 · NPL 24시 포털</i></span>
         <span class="fam-go" aria-hidden="true">↗</span>
       </a>
+      <a class="fam-item" href="https://llanomarket.com" target="_blank" rel="noopener"
+         title="라노마켓 — 생활용품·아이디어 상품 쇼핑몰 (새 창)" aria-label="라노마켓 쇼핑몰 바로가기 (새 창 열림)">
+        <svg class="fam-ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 8.4h14.8l-1.2 11.2H5.8z"/><path d="M9 8.4V6.8a3 3 0 0 1 6 0v1.6"/></svg>
+        <span class="fam-tx"><b>라노마켓</b><i>생활용품 · 아이디어 마켓</i></span>
+        <span class="fam-go" aria-hidden="true">↗</span>
+      </a>
     </nav>
     <div class="bar-tools" aria-label="실시간 정보">
       <span class="bt-pill" id="btClock" title="현재 시각"><span class="bt-ic" aria-hidden="true">🕐</span><span class="bt-tx">--.--(--) --:--:--</span></span>
@@ -13226,9 +13232,28 @@ function adminPrefillLogin(){
   }
 
   /* ────────────────────────────────── 결제창 금액 반영 ── */
+  /* 2026-12-10 : VIP 우대권(SAJU-VIP-50)도 50% 쿠폰으로 인정합니다. */
+  var MYS_VIP_CODE = 'SAJU-VIP-50';
+  var MYS_VIP_LABEL = '명운사주 50% VIP 우대권';
   function couponCode() {
     var c = String(ls(LS_COUPON) || '').toUpperCase();
+    if (c === MYS_VIP_CODE) return c;
     return /^RV-[A-Z0-9]{4,6}$/.test(c) ? c : '';
+  }
+  function couponLabel(cp) {
+    return cp === MYS_VIP_CODE ? MYS_VIP_LABEL : '가족·궁합 50% 할인권';
+  }
+  /* 이 브라우저를 가리키는 기기 값 — VIP 쿠폰 1인 1회 확인용 */
+  function vipDevice() {
+    try {
+      var v = String(global.localStorage.getItem('mys_device') || '');
+      if (/^dv-[a-z0-9-]{8,40}$/.test(v)) return v;
+      var a = 'abcdefghijkmnpqrstuvwxyz23456789', s = '';
+      for (var i = 0; i < 6; i++) s += a[Math.floor(Math.random() * a.length)];
+      v = 'dv-' + Date.now().toString(36) + '-' + s;
+      global.localStorage.setItem('mys_device', v);
+      return v;
+    } catch (e) { return ''; }
   }
   function currentPrice() {
     var o = null;
@@ -13264,7 +13289,7 @@ function adminPrefillLogin(){
     if (!base) { if (note) note.parentNode && note.parentNode.removeChild(note); return; }
     var cp = couponCode();
     var cut = 0, label = '';
-    if (cp) { cut = Math.round(base * 0.5 / 10) * 10; label = '가족·궁합 50% 할인권'; }
+    if (cp) { cut = Math.round(base * 0.5 / 10) * 10; label = couponLabel(cp); }
     else if (REF.valid) { cut = Math.min(DISCOUNT, Math.max(0, base - 1000)); label = '지인 초대 2,000원 추가 할인'; }
     if (!cut) {
       if (note && note.parentNode) note.parentNode.removeChild(note);
@@ -13321,6 +13346,7 @@ function adminPrefillLogin(){
             var cp = couponCode();
             if (REF.valid && !cp && !body.ref) body.ref = REF.code;
             if (cp && !body.coupon) body.coupon = cp;
+            if (cp === MYS_VIP_CODE && !body.device) body.device = vipDevice();
           }
         }
       } catch (e) { /* 본문을 못 건드려도 접수는 그대로 */ }
@@ -13567,5 +13593,6 @@ function adminPrefillLogin(){
 })(window);
 
 </script>
+<script src="mys_coupon.js"></script>
 </body>
 </html>
