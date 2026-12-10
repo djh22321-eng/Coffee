@@ -446,6 +446,24 @@
   .promo-cta:hover{background:linear-gradient(180deg,#7A5128,#64421F);}
 
   .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  /* 2026-12-10 : 라노마켓 상품 구매 → 명운사주 50% 1회용 금장 쿠폰 안내 1줄 */
+  .mkt-line{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+    margin:22px auto 0;max-width:1000px;padding:13px 18px;border-radius:12px;
+    background:linear-gradient(180deg,#FFFCF3 0%,#FBF1DC 100%);border:1px solid #EADFC2;
+    color:#4A3A22;font-size:calc(13.2px*var(--fx));line-height:1.65;text-decoration:none;
+    box-shadow:0 6px 16px rgba(120,92,35,.07);transition:border-color .18s,box-shadow .18s,background .18s;}
+  .mkt-line:hover{border-color:#D8C08C;background:linear-gradient(180deg,#FFFDF7 0%,#F8ECD4 100%);box-shadow:0 10px 22px rgba(120,92,35,.11);}
+  .mkt-line .ml-ic{font-size:calc(17px*var(--fx));line-height:1}
+  .mkt-line .ml-tx{flex:1 1 340px;text-align:center;min-width:0;word-break:keep-all}
+  .mkt-line b{color:#33240E;font-weight:800}
+  .mkt-line .ml-go{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;height:30px;padding:0 14px;border-radius:999px;
+    background:linear-gradient(180deg,#6E4823 0%,#523519 100%);color:#FFF4DC;font-weight:800;font-size:calc(12px*var(--fx));white-space:nowrap}
+  @media (max-width:700px){
+    .mkt-line{padding:12px 14px;gap:7px;margin-top:18px}
+    .mkt-line .ml-tx{flex:1 1 100%;text-align:left;font-size:calc(12.3px*var(--fx))}
+    .mkt-line .ml-go{height:28px;padding:0 12px}
+  }
+  @media print{.mkt-line{display:none!important}}
   .svc-card{
     position:relative;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:14px;
     padding:26px 24px 24px;display:flex;flex-direction:column;
@@ -2630,6 +2648,14 @@
         <button class="svc-btn gold" type="button" onclick="openPay('1:1 전문가 전화 상담', 15000, 'call')">상담 예약하기</button>
       </article>
     </div>
+
+    <!-- 2026-12-10 : 라노마켓 크로스 혜택 — 1줄 안내(조건부 쿠폰) -->
+    <a class="mkt-line" href="https://llanomarket.com/?from=saju" target="_blank" rel="noopener"
+       title="라노마켓 — 1~2만 원대 상품을 구매하면 명운사주 50% 1회용 금장 쿠폰 + 라노 리포트 1건 무료 쿠폰을 주문 완료 화면에서 바로 발급 (새 창)">
+      <span class="ml-ic" aria-hidden="true">🎟️</span>
+      <span class="ml-tx"><b>라노마켓</b>에서 <b>1~2만 원대 상품</b>을 구매하시면, 이 사주 서비스에 쓸 수 있는 <b>50% 할인 1회용 금장 쿠폰</b>(SJ-XXXX-XXXX)과 <b>라노 리포트 1건 무료</b>(5,900원 상당) 쿠폰을 주문 완료 화면에서 바로 드립니다.</span>
+      <span class="ml-go">라노마켓 →</span>
+    </a>
   </div>
 </section>
 
