@@ -1700,7 +1700,7 @@ img{display:block;max-width:100%}
 
   /* ══════════════════ 24시간 AI 쇼핑 비서 ══════════════════ */
   const aiState = { log: [], busy: false, open: false };
-  const AI_CHIPS = ['오늘 특가 상품', '선물세트 추천', '배송·출고 안내', '입금 계좌', '주문 조회', '커피 원두 추천'];
+  const AI_CHIPS = ['오늘 특가 상품', '선물세트 추천', '배송·출고 안내', '입금 계좌', '주문 조회', '커피·드립백 추천'];
   const AI_HELLO = '안녕하세요, 라노마켓 <b>AI 쇼핑 비서</b>입니다 🙂\n24시간 언제든 상품 추천 · 배송/입금 안내 · 주문 확인을 도와드려요.\n아래 버튼을 누르거나 편하게 물어보세요.';
 
   function aiRender() {
@@ -1812,7 +1812,7 @@ img{display:block;max-width:100%}
     // 7) 가격/가성비
     if (has('싼', '저렴', '가성비', '최저', '가격대', '얼마부터')) {
       const list = state.products.filter((p) => !p.hidden && !p.soldout).sort((a, b) => priceRange(a).min - priceRange(b).min).slice(0, 3);
-      aiChipSet = ['베스트 상품', '선물세트 추천', '커피 원두 추천'];
+      aiChipSet = ['베스트 상품', '선물세트 추천', '커피·드립백 추천'];
       return { html: '가격이 부담 없는 상품부터 모아봤어요. (배송비 포함)' + aiProductBlock(list) };
     }
     // 8) 선물
@@ -1826,21 +1826,21 @@ img{display:block;max-width:100%}
     if (has('디카페인', '산미', '고소', '쓴', '아이스', '핸드드립', '에스프레소', '라떼')) {
       const list = aiSearch(t).filter((p) => p.cat === 'beans' || p.cat === 'drip');
       const fallback = state.products.filter((p) => p.cat === 'beans' && !p.hidden).slice(0, 3);
-      aiChipSet = ['원두 5종 보기', '그라인더 추천', '배송·출고 안내'];
-      return { html: '취향에 맞는 원두를 골라봤어요 ☕\n· 산미·향 위주 → 예가체프·케냐\n· 고소·부드러움 → 후일라·시그니처\n· 늦은 밤에도 → 디카페인' + aiProductBlock(list.length ? list : fallback) };
+      aiChipSet = ['드립백·캡슐 보기', '그라인더 추천', '배송·출고 안내'];
+      return { html: '지금 준비된 커피로 골라봤어요 ☕\n· 진하고 묵직하게 → 킴보 에스프레소 캡슐\n· 간편하게 한 잔 → 커피빈 드립백' + aiProductBlock(list.length ? list : fallback) };
     }
     // 10) 커피 일반
     if (has('원두', '커피', '드립백', '콜드브루', '홈카페', '그라인더', '머신', '드리퍼')) {
       const found = aiSearch(t);
       const list = found.length ? found : state.products.filter((p) => (p.cat === 'beans' || p.cat === 'drip') && !p.hidden).slice(0, 3);
       aiChipSet = ['디카페인 원두', '그라인더 추천', '선물세트 추천', '배송·출고 안내'];
-      return { html: '커피 라인업에서 골라봤어요 ☕ 주문 시 <b>용량·분쇄도</b>를 고르시면 그대로 내려 드립니다.' + aiProductBlock(list) };
+      return { html: '커피 라인업에서 골라봤어요 ☕ 옵션이 있는 상품은 주문서에서 옵션을 선택해 주세요.' + aiProductBlock(list) };
     }
     // 11) 베스트/특가
     if (has('베스트', '인기', '특가', '할인', '세일', '타임')) {
       const deals = state.products.filter((p) => !p.hidden && salePct(p) > 0).slice(0, 3);
       const list = deals.length ? deals : state.products.filter((p) => !p.hidden).slice(0, 3);
-      aiChipSet = ['오늘 특가 상품', '선물세트 추천', '커피 원두 추천'];
+      aiChipSet = ['오늘 특가 상품', '선물세트 추천', '커피·드립백 추천'];
       return { html: '지금 가장 많이 담기는 상품이에요. 특가는 <b>오늘 자정</b>에 종료됩니다 ⚡' + aiProductBlock(list) };
     }
     // 12) 배송비만
