@@ -1768,6 +1768,42 @@
   .fam-item.fam-home .fam-go{font-size:calc(9.4px*var(--fs)*var(--fx));font-weight:800;letter-spacing:.02em;color:#8C5E1A;
     background:#F4E2BC;border:1px solid #E0C48A;border-radius:999px;padding:1px 6px;margin-left:1px;}
 
+  /* ===== 날씨 · 지역 선택 (2026-12-10) ===== */
+  .bt-wx{cursor:pointer;font-family:inherit;padding-right:9px;-webkit-tap-highlight-color:transparent;transition:background .16s,border-color .16s,color .16s;}
+  .bt-wx:hover,.bt-wx:focus-visible{background:#FFF6E0;border-color:#C9A45C;outline:none;}
+  .bt-wx:focus-visible{box-shadow:0 0 0 2px rgba(201,164,92,.45);}
+  .bt-wx[aria-expanded="true"]{background:linear-gradient(180deg,#7A5227,#5B3B1D);border-color:#5B3B1D;color:#FFF3D8;}
+  .bt-wx .bt-caret{font-size:calc(8.4px*var(--fs)*var(--fx));line-height:1;opacity:.7;margin-left:1px;}
+  .bt-wx[aria-expanded="true"] .bt-caret{opacity:1;}
+  .wx-pop{position:fixed;z-index:80;left:10px;top:70px;width:min(326px,calc(100vw - 20px));
+    max-height:calc(100vh - 24px);overflow:auto;-webkit-overflow-scrolling:touch;
+    background:linear-gradient(180deg,#FFFCF3,#FBF3E1);border:1px solid #D9BC82;border-radius:14px;
+    box-shadow:0 16px 38px rgba(72,45,14,.26),inset 0 1px 0 #FFFDF6;padding:12px 12px 10px;
+    font-family:inherit;color:#4A3A24;animation:wxPopIn .16s ease-out;}
+  .wx-pop[hidden]{display:none;}
+  @keyframes wxPopIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+  .wx-pop-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;}
+  .wx-pop-t{font-size:calc(12.8px*var(--fs)*var(--fx));font-weight:800;color:#5B3B1D;letter-spacing:-.01em;}
+  .wx-pop-x{width:26px;height:26px;flex:0 0 26px;border-radius:8px;border:1px solid #E2CC9C;background:#FFFDF6;
+    color:#8C7B62;font-family:inherit;font-size:calc(11px*var(--fs));line-height:1;cursor:pointer;}
+  .wx-pop-x:hover{background:#FFF6E0;border-color:#C9A45C;color:#6B4E22;}
+  .wx-geo{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:36px;margin-bottom:9px;
+    border:1px solid #C9A45C;border-radius:10px;background:linear-gradient(180deg,#FFF9E6,#FBEBC8);color:#7A5227;
+    font-family:inherit;font-size:calc(12px*var(--fs)*var(--fx));font-weight:800;cursor:pointer;
+    transition:background .16s,border-color .16s,box-shadow .16s;}
+  .wx-geo:hover{background:linear-gradient(180deg,#FFFCF0,#F6DFAE);border-color:#B8862D;box-shadow:0 2px 8px rgba(160,115,45,.16);}
+  .wx-geo[disabled]{opacity:.6;cursor:progress;}
+  .wx-geo-ic{font-size:calc(13px*var(--fs)*var(--fx));line-height:1;}
+  .wx-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;}
+  .wx-rg{height:36px;border:1px solid #E2CC9C;border-radius:9px;background:#FFFDF6;color:#6B4E22;
+    font-family:inherit;font-size:calc(11.8px*var(--fs)*var(--fx));font-weight:700;letter-spacing:-.01em;cursor:pointer;
+    transition:background .14s,border-color .14s,color .14s;}
+  .wx-rg:hover{background:#FFF6E0;border-color:#C9A45C;}
+  .wx-rg.on{background:linear-gradient(180deg,#7A5227,#5B3B1D);border-color:#5B3B1D;color:#FFF3D8;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14);}
+  .wx-note{margin:9px 1px 0;font-size:calc(10.8px*var(--fs)*var(--fx));line-height:1.55;color:#8C7B62;letter-spacing:-.01em;}
+  .wx-note.hit{color:#7A5227;font-weight:700;}
+
   /* ===== 음악 · 라디오 재생/정지 컨트롤 ===== */
   .bt-music{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;}
   .bt-state{display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 9px;border-radius:999px;cursor:pointer;
@@ -1809,6 +1845,9 @@
     .bar-tools{order:3;width:100%;justify-content:space-between;gap:5px;margin-left:0;padding-bottom:1px;}
   }
   @media (max-width:560px){
+    .bt-wx{padding:0 8px;}
+    .wx-pop{padding:11px 10px 9px;border-radius:13px;}
+    .wx-rg,.wx-geo{height:34px;font-size:calc(11.4px*var(--fs)*var(--fx));}
     .bt-music{gap:4px;}
     .bt-state{height:30px;padding:0 8px;font-size:calc(10.8px*var(--fs)*var(--fx));}
     .bt-play,.bt-stop{height:30px;padding:0 9px;font-size:calc(10.8px*var(--fs)*var(--fx));}
@@ -2190,7 +2229,7 @@
     </nav>
     <div class="bar-tools" aria-label="실시간 정보">
       <span class="bt-pill" id="btClock" title="현재 시각"><span class="bt-ic" aria-hidden="true">🕐</span><span class="bt-tx">--.--(--) --:--:--</span></span>
-      <span class="bt-pill" id="btWx" title="서울 현재 날씨"><span class="bt-tx">🌤️ 서울 날씨</span></span>
+      <button class="bt-pill bt-wx" id="btWx" type="button" aria-haspopup="dialog" aria-controls="wxPop" aria-expanded="false" title="날씨 지역 바꾸기"><span class="bt-tx">🌤️ 서울 날씨</span><span class="bt-caret" aria-hidden="true">▾</span></button>
       <div class="bt-music" id="btMusicBox">
         <button class="bt-state" id="btMusicState" type="button" aria-expanded="false" aria-controls="mysRadioPop"
                 title="지금 재생 상태 · 눌러서 채널 고르기">
@@ -10283,9 +10322,6 @@ document.addEventListener('keydown', e => {
    ========================================================= */
 (function(){
   const DAYS = ['일', '월', '화', '수', '목', '금', '토'];
-  const WX_KEY = 'mys_wx_v1';
-  const LAT = 37.5665, LON = 126.9780; /* 서울시청 */
-
   /* ---------- 시계 ---------- */
   function startClock(){
     const el = document.getElementById('btClock');
@@ -10308,7 +10344,42 @@ document.addEventListener('keydown', e => {
     setInterval(tick, 1000);
   }
 
-  /* ---------- 날씨 ---------- */
+  /* ---------- 날씨 · 지역 선택 (2026-12-10) ----------
+     · 방문자 위치를 한 번 감지해 가장 가까운 시·도를 골라 보여 주고,
+     · 상단 날씨 버튼을 누르면 전국 17개 시·도 중에서 직접 고를 수 있습니다.
+     · 고른 지역은 localStorage 에 남겨 다음 방문에도 그 지역으로 보여 줍니다.
+     · 날씨는 Open-Meteo(키 없이 사용) — 지역별 30분 캐시
+     ------------------------------------------------------- */
+  const WX_REGION_KEY = 'mys_wx_region_v2';   /* {k:'busan', auto:true|false} */
+  const WX_CACHE_PREFIX = 'mys_wx_cache_v2:'; /* sessionStorage, 지역별 30분 */
+  const WX_GEO_KEY = 'mys_wx_geo_v2';         /* 'denied' 면 자동 감지를 다시 묻지 않음 */
+  const WX_DEFAULT_KEY = 'seoul';
+
+  /* 기상청 광역시·도 대표 지점 좌표 */
+  const WX_REGIONS = [
+    { k: 'seoul',     n: '서울', lat: 37.5665, lon: 126.9780 },
+    { k: 'gyeonggi',  n: '경기', lat: 37.2636, lon: 127.0286 },
+    { k: 'incheon',   n: '인천', lat: 37.4563, lon: 126.7052 },
+    { k: 'gangwon',   n: '강원', lat: 37.8813, lon: 127.7298 },
+    { k: 'daejeon',   n: '대전', lat: 36.3504, lon: 127.3845 },
+    { k: 'sejong',    n: '세종', lat: 36.4800, lon: 127.2890 },
+    { k: 'chungbuk',  n: '충북', lat: 36.6424, lon: 127.4890 },
+    { k: 'chungnam',  n: '충남', lat: 36.6588, lon: 126.6728 },
+    { k: 'daegu',     n: '대구', lat: 35.8714, lon: 128.6014 },
+    { k: 'gyeongbuk', n: '경북', lat: 36.5684, lon: 128.7294 },
+    { k: 'busan',     n: '부산', lat: 35.1796, lon: 129.0756 },
+    { k: 'ulsan',     n: '울산', lat: 35.5384, lon: 129.3114 },
+    { k: 'gyeongnam', n: '경남', lat: 35.2280, lon: 128.6811 },
+    { k: 'gwangju',   n: '광주', lat: 35.1595, lon: 126.8526 },
+    { k: 'jeonbuk',   n: '전북', lat: 35.8242, lon: 127.1480 },
+    { k: 'jeonnam',   n: '전남', lat: 34.8118, lon: 126.3922 },
+    { k: 'jeju',      n: '제주', lat: 33.4996, lon: 126.5312 }
+  ];
+  const WX_NOTE_DEFAULT = '지역을 누르면 바로 그 지역 날씨로 바뀌고, 다음 방문에도 기억합니다.';
+
+  let WX_CUR = null;      /* 지금 화면에 보이는 지역 */
+  let wxPopEl = null;     /* 지역 선택 팝업 */
+
   function wxIcon(code){
     if (code === 0) return ['☀️', '맑음'];
     if (code <= 2) return ['🌤️', '구름조금'];
@@ -10322,38 +10393,255 @@ document.addEventListener('keydown', e => {
     if (code >= 95) return ['⛈️', '뇌우'];
     return ['🌤️', '맑음'];
   }
-  function paintWx(temp, code){
+  function wxRegionByKey(k){
+    for (let i = 0; i < WX_REGIONS.length; i++) if (WX_REGIONS[i].k === k) return WX_REGIONS[i];
+    return null;
+  }
+  function wxReadSaved(){
+    try {
+      const raw = localStorage.getItem(WX_REGION_KEY);
+      if (!raw) return null;
+      let o = null;
+      try { o = JSON.parse(raw); } catch (e) { o = { k: raw }; }
+      const r = o && wxRegionByKey(o.k);
+      return r ? { region: r, auto: !!(o && o.auto) } : null;
+    } catch (e) { return null; }
+  }
+  function wxWriteSaved(r, auto){
+    try { localStorage.setItem(WX_REGION_KEY, JSON.stringify({ k: r.k, auto: !!auto })); } catch (e) {}
+  }
+  function wxDistanceKm(aLat, aLon, bLat, bLon){
+    const R = 6371, rad = Math.PI / 180;
+    const dLat = (bLat - aLat) * rad, dLon = (bLon - aLon) * rad;
+    const s = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(aLat * rad) * Math.cos(bLat * rad) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(s)));
+  }
+  function wxNearest(lat, lon){
+    let best = null, bestD = Infinity;
+    for (let i = 0; i < WX_REGIONS.length; i++){
+      const d = wxDistanceKm(lat, lon, WX_REGIONS[i].lat, WX_REGIONS[i].lon);
+      if (d < bestD){ bestD = d; best = WX_REGIONS[i]; }
+    }
+    return best;
+  }
+
+  function wxPaint(r, temp, code){
     const el = document.getElementById('btWx');
     if (!el) return;
     const tx = el.querySelector('.bt-tx') || el;
     const [ico, label] = wxIcon(code);
-    tx.textContent = `${ico} 서울 ${Math.round(temp)}°`;
-    el.setAttribute('title', `서울 현재 ${label} ${Math.round(temp)}°C — open-meteo 실시간`);
+    tx.textContent = `${ico} ${r.n} ${Math.round(temp)}°`;
+    el.setAttribute('title', `${r.n} 현재 ${label} ${Math.round(temp)}°C — 눌러서 지역 바꾸기`);
+    el.setAttribute('aria-label', `${r.n} 현재 날씨 ${label} 섭씨 ${Math.round(temp)}도 — 눌러서 지역 바꾸기`);
   }
-  function loadWeather(){
+  function wxPaintIdle(r){
     const el = document.getElementById('btWx');
     if (!el) return;
+    const tx = el.querySelector('.bt-tx') || el;
+    tx.textContent = `🌤️ ${r.n} 날씨`;
+    el.setAttribute('title', `${r.n} 날씨 — 눌러서 지역 바꾸기`);
+    el.setAttribute('aria-label', `${r.n} 날씨 — 눌러서 지역 바꾸기`);
+  }
+
+  function wxLoad(r){
+    const el = document.getElementById('btWx');
+    if (!el || !r) return;
     let cached = null;
-    try { cached = JSON.parse(sessionStorage.getItem(WX_KEY) || 'null'); } catch (e){}
-    if (cached && cached.t && Date.now() - cached.t < 30 * 60 * 1000 && typeof cached.temp === 'number'){
-      paintWx(cached.temp, cached.code);
+    try { cached = JSON.parse(sessionStorage.getItem(WX_CACHE_PREFIX + r.k) || 'null'); } catch (e) {}
+    if (cached && typeof cached.temp === 'number' && Date.now() - cached.t < 30 * 60 * 1000){
+      wxPaint(r, cached.temp, cached.code);
+    } else {
+      wxPaintIdle(r);
     }
-    const url = `https://api.open-meteo.com/v1/forecast?latitude=${LAT}&longitude=${LON}&current=temperature_2m,weather_code&timezone=Asia%2FSeoul`;
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${r.lat}&longitude=${r.lon}&current=temperature_2m,weather_code&timezone=Asia%2FSeoul`;
+    const mine = r.k;
     fetch(url, { cache: 'no-store' })
-      .then(r => r.json())
+      .then(res => res.json())
       .then(j => {
         const c = j && j.current;
         if (!c || typeof c.temperature_2m !== 'number') throw new Error('no data');
         const code = Number(c.weather_code || 0);
-        paintWx(c.temperature_2m, code);
-        try { sessionStorage.setItem(WX_KEY, JSON.stringify({ t: Date.now(), temp: c.temperature_2m, code: code })); } catch (e){}
+        try { sessionStorage.setItem(WX_CACHE_PREFIX + mine, JSON.stringify({ t: Date.now(), temp: c.temperature_2m, code: code })); } catch (e) {}
+        if (WX_CUR && WX_CUR.k === mine) wxPaint(r, c.temperature_2m, code);
       })
       .catch(() => {
-        const tx = el.querySelector('.bt-tx') || el;
-        if (!cached) tx.textContent = '🌤️ 서울 날씨';
-        el.setAttribute('title', '날씨 정보를 불러오지 못했습니다. 잠시 후 다시 시도합니다.');
+        if (!cached && WX_CUR && WX_CUR.k === mine) wxPaintIdle(r);
       });
-    setInterval(loadWeather, 30 * 60 * 1000);
+  }
+
+  function wxNote(msg){
+    if (!wxPopEl) return;
+    const el = wxPopEl.querySelector('.wx-note');
+    if (!el) return;
+    el.textContent = msg || WX_NOTE_DEFAULT;
+    el.classList.toggle('hit', !!msg);
+  }
+  function wxSyncActive(){
+    if (!wxPopEl || !WX_CUR) return;
+    const btns = wxPopEl.querySelectorAll('.wx-rg');
+    for (let i = 0; i < btns.length; i++){
+      const on = btns[i].getAttribute('data-wx') === WX_CUR.k;
+      btns[i].classList.toggle('on', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+      btns[i].setAttribute('title', on ? WX_CUR.n + ' (지금 보는 지역)' : btns[i].textContent + ' 날씨로 바꾸기');
+    }
+  }
+
+  function wxSetRegion(r, opts){
+    if (!r) return;
+    WX_CUR = r;
+    if (!opts || opts.save !== false) wxWriteSaved(r, !!(opts && opts.auto));
+    wxPaintIdle(r);
+    wxSyncActive();
+    wxLoad(r);
+  }
+
+  function wxPosition(){
+    if (!wxPopEl || wxPopEl.hidden) return;
+    const pill = document.getElementById('btWx');
+    if (!pill) return;
+    const r = pill.getBoundingClientRect();
+    const vw = document.documentElement.clientWidth;
+    const w = wxPopEl.offsetWidth || 320;
+    let left = r.left + r.width / 2 - w / 2;
+    left = Math.max(10, Math.min(left, vw - w - 10));
+    let top = r.bottom + 8;
+    const h = wxPopEl.offsetHeight || 300;
+    if (top + h > window.innerHeight - 10 && r.top - h - 8 > 10) top = r.top - h - 8;
+    top = Math.max(8, top);
+    wxPopEl.style.left = Math.round(left) + 'px';
+    wxPopEl.style.top = Math.round(top) + 'px';
+    wxPopEl.style.maxHeight = Math.max(180, window.innerHeight - top - 12) + 'px';
+  }
+  function wxOpen(){
+    if (!wxPopEl) return;
+    wxPopEl.hidden = false;
+    const pill = document.getElementById('btWx');
+    if (pill) pill.setAttribute('aria-expanded', 'true');
+    wxSyncActive();
+    wxNote('');
+    wxPosition();
+  }
+  function wxClose(){
+    if (!wxPopEl || wxPopEl.hidden) return;
+    wxPopEl.hidden = true;
+    const pill = document.getElementById('btWx');
+    if (pill) pill.setAttribute('aria-expanded', 'false');
+  }
+
+  function wxGeo(userAsked){
+    const pill = document.getElementById('btWx');
+    if (!navigator.geolocation){
+      wxNote('이 브라우저에서는 현재 위치를 찾을 수 없습니다. 지역을 눌러 주세요.');
+      return;
+    }
+    const geoBtn = wxPopEl && wxPopEl.querySelector('.wx-geo');
+    if (geoBtn) geoBtn.disabled = true;
+    if (userAsked) wxNote('현재 위치를 확인하는 중입니다…');
+    const finish = () => { if (geoBtn) geoBtn.disabled = false; };
+    navigator.geolocation.getCurrentPosition(
+      pos => {
+        finish();
+        const r = wxNearest(pos.coords.latitude, pos.coords.longitude);
+        if (!r) return;
+        const changed = !WX_CUR || WX_CUR.k !== r.k;
+        wxSetRegion(r, { auto: true });
+        try { localStorage.removeItem(WX_GEO_KEY); } catch (e) {}
+        if (typeof window.mysToast === 'function' && userAsked){
+          window.mysToast(`📍 현재 위치에서 가장 가까운 지역은 ${r.n}입니다. ${r.n} 날씨로 보여 드립니다.`);
+        }
+        if (userAsked || changed) wxNote(`📍 현재 위치에서 가장 가까운 지역은 ${r.n}입니다.`);
+        if (userAsked) setTimeout(wxClose, 900);
+        else if (wxPopEl && !wxPopEl.hidden) wxNote(`📍 현재 위치에서 가장 가까운 지역은 ${r.n}입니다.`);
+      },
+      err => {
+        finish();
+        try { if (err && err.code === 1) localStorage.setItem(WX_GEO_KEY, 'denied'); } catch (e) {}
+        wxNote('위치를 확인할 수 없습니다. 아래에서 지역을 눌러 주세요.');
+        if (pill && !wxPopEl) pill.setAttribute('title', '눌러서 지역 바꾸기');
+        if (typeof window.mysToast === 'function' && userAsked){
+          window.mysToast('위치 권한이 꺼져 있어 현재 위치를 찾지 못했습니다. 지역을 직접 골라 주세요.');
+        }
+      },
+      { enableHighAccuracy: false, timeout: 8000, maximumAge: 10 * 60 * 1000 }
+    );
+  }
+
+  function wxBuildPop(){
+    if (wxPopEl) return;
+    const el = document.createElement('div');
+    el.className = 'wx-pop';
+    el.id = 'wxPop';
+    el.hidden = true;
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-label', '날씨 지역 선택');
+    el.innerHTML =
+      '<div class="wx-pop-h"><span class="wx-pop-t">🌤️ 지역 선택</span>' +
+      '<button type="button" class="wx-pop-x" aria-label="지역 선택 닫기">✕</button></div>' +
+      '<button type="button" class="wx-geo"><span class="wx-geo-ic" aria-hidden="true">📍</span> 현재 위치 자동 찾기</button>' +
+      '<div class="wx-grid" role="group" aria-label="전국 주요 지역"></div>' +
+      '<p class="wx-note"></p>';
+    const grid = el.querySelector('.wx-grid');
+    WX_REGIONS.forEach(r => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'wx-rg';
+      b.setAttribute('data-wx', r.k);
+      b.setAttribute('aria-pressed', 'false');
+      b.textContent = r.n;
+      b.addEventListener('click', () => {
+        wxSetRegion(r, { auto: false });
+        wxClose();
+        if (typeof window.mysToast === 'function') window.mysToast(`${r.n} 날씨로 바꿨습니다. 다음에도 ${r.n}으로 보여 드립니다.`);
+      });
+      grid.appendChild(b);
+    });
+    el.querySelector('.wx-pop-x').addEventListener('click', wxClose);
+    el.querySelector('.wx-geo').addEventListener('click', () => wxGeo(true));
+    document.body.appendChild(el);
+    wxPopEl = el;
+    wxNote('');
+
+    document.addEventListener('click', e => {
+      if (!wxPopEl || wxPopEl.hidden) return;
+      if (wxPopEl.contains(e.target)) return;
+      const pill = document.getElementById('btWx');
+      if (pill && pill.contains(e.target)) return;
+      wxClose();
+    }, true);
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && wxPopEl && !wxPopEl.hidden){ wxClose(); const p = document.getElementById('btWx'); if (p) p.focus(); }
+    });
+    window.addEventListener('resize', wxPosition);
+    window.addEventListener('scroll', wxPosition, { passive: true });
+  }
+
+  function wxInit(){
+    const pill = document.getElementById('btWx');
+    if (!pill) return;
+    wxBuildPop();
+    pill.addEventListener('click', e => {
+      e.preventDefault();
+      if (wxPopEl.hidden) wxOpen(); else wxClose();
+    });
+    const saved = wxReadSaved();
+    WX_CUR = saved ? saved.region : wxRegionByKey(WX_DEFAULT_KEY);
+    wxPaintIdle(WX_CUR);
+    wxSyncActive();
+    wxLoad(WX_CUR);
+    setInterval(() => { if (WX_CUR) wxLoad(WX_CUR); }, 30 * 60 * 1000);
+
+    /* 첫 방문이거나, 전에 자동 감지로 잡힌 지역이면 위치를 한 번 조용히 확인한다.
+       거부·실패하면 저장된 지역(없으면 서울)을 그대로 보여 준다. */
+    let denied = '';
+    try { denied = localStorage.getItem(WX_GEO_KEY) || ''; } catch (e) {}
+    if (!denied && (!saved || saved.auto) && navigator.geolocation){
+      setTimeout(() => {
+        if (document.querySelector('.modal-bg.open')){ setTimeout(() => wxGeo(false), 4000); return; }
+        wxGeo(false);
+      }, 2600);
+    }
   }
 
   /* ---------- 라디오 · 음악 (라노와 같은 KBS 실시간 라디오 + 잔잔한 피아노) ----------
@@ -10628,7 +10916,7 @@ document.addEventListener('keydown', e => {
 
   function boot(){
     startClock();
-    loadWeather();
+    wxInit();
     initRadio();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
