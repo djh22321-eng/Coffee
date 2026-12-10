@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /#admin
+
+# 네이버 검색 로봇(Yeti)
+User-agent: Yeti
+Allow: /
+Disallow: /admin
+Disallow: /#admin
+
+# 다음/카카오 검색 로봇(Daumoa)
+User-agent: Daumoa
+Allow: /
+Disallow: /admin
+
+Sitemap: https://llanomarket.com/sitemap.xml
