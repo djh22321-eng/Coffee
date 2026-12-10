@@ -1825,15 +1825,15 @@ img{display:block;max-width:100%}
     // 9) 디카페인/산미/고소 등 취향
     if (has('디카페인', '산미', '고소', '쓴', '아이스', '핸드드립', '에스프레소', '라떼')) {
       const list = aiSearch(t).filter((p) => p.cat === 'beans' || p.cat === 'drip');
-      const fallback = state.products.filter((p) => p.cat === 'beans' && !p.hidden).slice(0, 3);
-      aiChipSet = ['드립백·캡슐 보기', '그라인더 추천', '배송·출고 안내'];
+      const fallback = state.products.filter((p) => (p.cat === 'beans' || p.cat === 'drip') && !p.hidden).slice(0, 3);
+      aiChipSet = ['드립백·캡슐 보기', '전기포트 보기', '배송·출고 안내'];
       return { html: '지금 준비된 커피로 골라봤어요 ☕\n· 진하고 묵직하게 → 킴보 에스프레소 캡슐\n· 간편하게 한 잔 → 커피빈 드립백' + aiProductBlock(list.length ? list : fallback) };
     }
     // 10) 커피 일반
     if (has('원두', '커피', '드립백', '콜드브루', '홈카페', '그라인더', '머신', '드리퍼')) {
       const found = aiSearch(t);
       const list = found.length ? found : state.products.filter((p) => (p.cat === 'beans' || p.cat === 'drip') && !p.hidden).slice(0, 3);
-      aiChipSet = ['디카페인 원두', '그라인더 추천', '선물세트 추천', '배송·출고 안내'];
+      aiChipSet = ['캡슐커피 보기', '전기포트 보기', '선물세트 추천', '배송·출고 안내'];
       return { html: '커피 라인업에서 골라봤어요 ☕ 옵션이 있는 상품은 주문서에서 옵션을 선택해 주세요.' + aiProductBlock(list) };
     }
     // 11) 베스트/특가
