@@ -3326,6 +3326,7 @@
   <div class="a4-toolbar">
     <span class="tb-title" id="a4Title">명운사주 A4 사주풀이 분석 자료 (17쪽)</span>
     <span class="tb-sample" id="a4SampleTag" hidden>예시 샘플 · 홍길동</span>
+    <button type="button" id="a4AiBtn" onclick="mysAiGenerate()" hidden>AI 정밀 통변</button>
     <button class="primary" type="button" onclick="printA4Report()">PDF로 저장 / 인쇄</button>
     <button type="button" class="sample" id="a4SampleCta" onclick="a4SampleToPay()" hidden>내 사주로 신청 (19,000원)</button>
     <button type="button" onclick="closeA4Report()">닫기</button>
@@ -3341,6 +3342,7 @@
 <script src="assets/myeongun_plain.js?v=20261210a"></script>
 <script src="assets/myeongun_method.js?v=20261210f"></script>
 <script src="assets/myeongun_report.js?v=20261210b"></script>
+<script src="assets/mys_ai_report.js?v=20261210a"></script>
 <script>
 /* =========================================================
    1. 기본 상수
@@ -9513,7 +9515,9 @@ function a4First(s){
   if (!m) return '';
   return /[.!?]$/.test(m) ? m : m + '.';
 }
+let A4_SAMPLE_CTX = null;
 function a4Context(){
+  if (state && state.a4sample && A4_SAMPLE_CTX) return A4_SAMPLE_CTX;
   if (!state || !state.last) return null;
   const a = state.analysis || analyse(state.last.result, state.last.meta);
   return { a: a, r: a.r, meta: a.meta, lunar: state.last.lunarInfo, input: state.last.input };
@@ -10363,6 +10367,7 @@ function openA4Report(){
   root.scrollTop = 0;
   document.body.style.overflow = 'hidden';
   state.a4open = true;
+  if (typeof mysAiShowButton === 'function') mysAiShowButton();
 }
 function closeA4Report(){
   const root = document.getElementById('a4PrintRoot');
@@ -10408,6 +10413,7 @@ function a4SampleHTML(){
     } catch (e){ lunarInfo = null; }
     state.last = { input: input, result: result, name: A4_SAMPLE.name, meta: meta, lunarInfo: lunarInfo };
     state.analysis = analyse(result, meta);
+    A4_SAMPLE_CTX = { a: state.analysis, r: state.analysis.r, meta: meta, lunar: lunarInfo, input: input };
     html = buildA4Report();
   } finally {
     state.last = keep.last;
@@ -10434,6 +10440,7 @@ function openA4SampleReport(){
   document.body.style.overflow = 'hidden';
   state.a4open = true;
   state.a4sample = true;
+  if (typeof mysAiShowButton === 'function') mysAiShowButton();
   if (typeof mysToast === 'function'){
     mysToast('가상 인물 홍길동으로 실제 전체 리포트를 그대로 만들었습니다. 본인 사주는 신청하면 이대로 나옵니다.');
   }
