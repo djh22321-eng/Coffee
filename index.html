@@ -667,7 +667,7 @@ img{display:block;max-width:100%}
 </section>
 
 <!-- ══════ 브랜드 스토리 ══════ -->
-<section class="section tight">
+<section class="section tight" id="storyBokda">
   <div class="wrap">
     <div class="story">
       <div>
@@ -979,14 +979,14 @@ img{display:block;max-width:100%}
     if (!el) return;
     if (state.group === 'deal') { el.innerHTML = ''; return; }
     const g = GROUPS.find((x) => x.id === state.group);
-    const cats = CATS.filter((c) => !g || !g.cats || g.cats.indexOf(c.id) >= 0);
+    const cats = CATS.filter((c) => !g || !g.cats || g.cats.indexOf(c.id) >= 0).filter((c) => state.products.some((p) => p.cat === c.id && !p.hidden));
     el.innerHTML = '<button class="chip' + (state.cat === 'all' ? ' on' : '') + '" data-sub="all">전체</button>' +
       cats.map((c) => '<button class="chip' + (state.cat === c.id ? ' on' : '') + '" data-sub="' + c.id + '">' + esc(c.name) + '</button>').join('');
   }
   function renderTiles() {
     const el = $('#catTiles');
     const count = (id) => state.products.filter((p) => p.cat === id && !p.hidden).length;
-    el.innerHTML = CATS.map((c) => '<a class="cat-tile" href="#products" data-tile-cat="' + c.id + '"><div class="ic">' + iconOf(c.id) + '</div><b>' + esc(c.name) + '</b><span>' + count(c.id) + '개 상품</span></a>').join('');
+    el.innerHTML = CATS.filter((c) => count(c.id) > 0).map((c) => '<a class="cat-tile" href="#products" data-tile-cat="' + c.id + '"><div class="ic">' + iconOf(c.id) + '</div><b>' + esc(c.name) + '</b><span>' + count(c.id) + '개 상품</span></a>').join('');
   }
 
   /* ══════════════════ 상품 목록 ══════════════════ */
@@ -1689,7 +1689,13 @@ img{display:block;max-width:100%}
     const cached = read(LS.cache, null);
     state.products = normalize(Array.isArray(cached) && cached.length ? cached : SEED);
   }
-  function renderAll() { renderNav(); renderTiles(); renderList(); renderDeals(); }
+  function renderBokdaStory() {
+    const el = document.getElementById('storyBokda');
+    if (!el) return;
+    const hasBeans = state.products.some((p) => p.cat === 'beans' && !p.hidden);
+    el.style.display = hasBeans ? '' : 'none';
+  }
+  function renderAll() { renderNav(); renderTiles(); renderList(); renderDeals(); renderBokdaStory(); }
 
   /* ══════════════════ 24시간 AI 쇼핑 비서 ══════════════════ */
   const aiState = { log: [], busy: false, open: false };
