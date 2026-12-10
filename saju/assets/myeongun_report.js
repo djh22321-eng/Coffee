@@ -200,7 +200,7 @@
         heights[id] = box.firstChild.getBoundingClientRect().height;
       });
       document.body.removeChild(box);
-      var BUDGET = 1010; /* 한 쪽에 담을 수 있는 대략의 높이(px) */
+      var BUDGET = 930; /* 한 쪽에 담을 수 있는 대략의 높이(px) */
       var curPage = [], used = 0;
       ids.forEach(function (id) {
         if (!byId[id]) return;
