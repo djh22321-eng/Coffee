@@ -196,8 +196,13 @@
       var p2 = '그래서 이 사람에게 약이 되는 기운은 ' + j(yongEl, '입니다', '입니다') + '. ' + Y.why +
         (JK.need === 4 ? ' 특히 몸에 물기를 계속 대 주어야 합니다. 마르면 판단이 급해지고 화가 먼저 나옵니다.' : '');
       var p3 = '색은 ' + EL_COLOR[Y.yong] + ', 방향은 ' + EL_DIR[Y.yong] + ', 숫자는 ' + EL_NUM[Y.yong] + '입니다. 옷·지갑·방석처럼 몸에 닿는 것부터 이 색으로 바꾸면 실제로 결정이 차분해집니다.';
+      var cntGi = cnt[Y.gi] || 0;
       var p4 = '반대로 ' + j(giEl, '은', '는') + ' 이 사주를 누르는 기운입니다. ' +
-        (JK.need === 4 ? '불기운이 이미 강해 조열하므로, 뜨거운 곳·과한 흥분·자극은 몸과 판단을 함께 망칩니다.' : '이 기운이 겹치는 달에는 돈이 나가고 몸이 무겁습니다.');
+        (giEl === '토' ? '흙이 이미 ' + cntGi + '개로 두터워, 여기에 흙을 더하면 판단이 굳고 기회가 막힙니다. 답답할 때는 자리를 옮기고 몸을 움직이는 것이 풀리는 길입니다.' :
+          giEl === '화' ? '불기운이 이미 강해 조열하므로, 뜨거운 곳·과한 흥분·자극은 몸과 판단을 함께 망칩니다.' :
+            giEl === '금' ? '쇠 기운이 과해지면 말이 날카로워지고 사람을 자르게 됩니다. 결정을 서두르지 마세요.' :
+              giEl === '수' ? '물기운이 과해지면 생각이 많아지고 실행이 늦어집니다. 몸을 따뜻하게 하세요.' :
+                '나무 기운이 과해지면 시작만 하고 끝맺지 못합니다. 하나를 끝내는 데 집중하세요.');
       var p5 = '생활 처방은 ' + EL_PLACE[Y.yong] + '에 오래 머무는 것입니다. 집이나 사무실에서 ' + EL_DIR[Y.yong] + ' 자리에 앉아 중요한 결정을 하고, ' + EL_FOOD[Y.yong] + '을 자주 드세요.';
       T.push({
         id: 'element', no: 2, title: '도움이 되는 기운 · 색 · 환경', emoji: '🎨',
@@ -434,9 +439,22 @@
       story.push('내년 ' + next.year + '년은 ' + j(next.ko, '으로', '로') + ' 바뀝니다. ' + seunAdvice(CF, next));
     }
     var months = C.monthList(nowYear, 12);
-    var strongM = months.filter(function (m) { return C.STEM_EL[m.stem] === Y.yong || C.BR_EL[m.branch] === Y.yong || C.STEM_EL[m.stem] === Y.hee || C.BR_EL[m.branch] === Y.hee; });
-    story.push('올해 안에서도 달마다 기운이 다릅니다. ' + j(strongM.map(function (m) { return m.m + '월'; }).join('·'), '이', '가') + ' 상대적으로 힘이 실리는 달이고, ' +
-      j(months.filter(function (m) { return C.STEM_EL[m.stem] === Y.gi || C.BR_EL[m.branch] === Y.gi; }).map(function (m) { return m.m + '월'; }).join('·'), '은', '는') + ' 돈이 나가고 판단이 급해지는 달입니다. 계약·지출은 힘 실리는 달로 미루세요.');
+    var scored = months.map(function (m) {
+      var sc = 0;
+      [C.STEM_EL[m.stem], C.BR_EL[m.branch]].forEach(function (e) {
+        var r = C.roleOfEl ? C.roleOfEl(e, Y) : '한신';
+        sc += (r === '용신' ? 2 : r === '희신' ? 1 : r === '기신' ? -2 : r === '구신' ? -1 : 0);
+      });
+      return { m: m.m, sc: sc };
+    }).sort(function (a, b) { return b.sc - a.sc; });
+    var goodM = scored.filter(function (x) { return x.sc >= 2; }).slice(0, 4).sort(function (a, b) { return a.m - b.m; });
+    var badM = scored.filter(function (x) { return x.sc <= -1; }).slice(-3).sort(function (a, b) { return a.m - b.m; });
+    if (goodM.length || badM.length) {
+      story.push('올해 안에서도 달마다 기운이 다릅니다. ' +
+        (goodM.length ? j(goodM.map(function (x) { return x.m + '월'; }).join('·'), '이', '가') + ' 힘이 실리는 달이고, ' : '') +
+        (badM.length ? j(badM.map(function (x) { return x.m + '월'; }).join('·'), '은', '는') + ' 돈이 나가고 판단이 급해지는 달입니다. ' : '') +
+        '계약과 지출은 힘 실리는 달로 미루세요.');
+    }
     verdict = nowVerdict(CF, cur, seun);
     ev.push({ k: '현재 대운', v: span(cur) + ' ' + cur.ko + ' · ' + dTen });
     ev.push({ k: '이 대운의 성격', v: cur.role + ' · 기세 ' + cur.stage });
@@ -535,7 +553,7 @@
     fields = uniq(fields);
     var p4 = fields.length ? '어울리는 분야는 ' + fields.slice(0, 3).join(', ') + '입니다. 이 중 하나를 간판으로 정하면 나머지는 그 간판을 받쳐 주는 도구가 됩니다.' : '';
     var jobTime = (CF.daeun || []).filter(function (d) { return d.toAge >= 25 && d.fromAge <= 70 && (d.role === '용신' || d.role === '희신' || C.GROUP[d.sGod] === '관성'); });
-    var p5 = jobTime.length ? '일의 판이 실제로 커지는 구간은 ' + jobTime.slice(0, 3).map(function (d) { return span(d) + ' ' + d.ko; }).join(', ') + '입니다. 이 중 하나는 이미 지나왔고, 하나는 지금입니다.' : '';
+    var p5 = jobTime.length ? '일의 판이 실제로 커지는 구간은 ' + jobTime.slice(0, 3).map(function (d) { return span(d) + ' ' + d.ko; }).join(', ') + '입니다. 이 중 지금 구간에 힘을 모으면 남는 것이 큽니다.' : '';
     var bid = (CF.daeun || []).filter(function (d) { return d.toAge >= 20 && d.role === '기신' && (C.GROUP[d.sGod] === '비겁' || C.GROUP[d.bGod] === '비겁'); });
     var p6 = bid.length ? '반대로 ' + bid.map(function (d) { return span(d); }).join(', ') + '에는 동업·보증·확장에 돈을 넣지 마세요. 그 구간의 확장은 대부분 회수되지 않습니다.' : '';
     return {
@@ -545,7 +563,7 @@
       story: [p1, p2, p3, p4, p5, p6].filter(Boolean),
       ev: [
         { k: '격', v: G.name + ' (' + G.by + ')' },
-        { k: '직장의 별', v: '겉으로 ' + gwan + '개 · 지장간 포함 ' + (D.godPos['정관'] || []).length + (D.godPos['편관'] || []).length + '자리' },
+        { k: '직장의 별', v: '겉으로 ' + gwan + '개 · 지장간 포함 ' + gCountAll(CF, '관성') + '자리' },
         { k: '재주의 별', v: sik + '개' },
         { k: '유리한 분야', v: fields.slice(0, 3).join(' / ') || '—' }
       ],
@@ -782,7 +800,7 @@
       var hit = (s.rels || []).some(function (r) { return (r.a === '세운' || r.b === '세운') && (r.a === '일' || r.b === '일') && (r.type === '육합' || r.type === '합' || r.type === '충'); });
       if (hit && s.year >= now) out.future.push({ year: s.year, ko: s.ko, why: '배우자 자리와 합충' });
     });
-    out.past = out.past.slice(-2);
+    out.past = out.past.filter(function (x) { return x.year - CF.R.solar.y >= 22; }).slice(-2);
     out.future = out.future.slice(0, 2);
     return out;
   }
@@ -1091,6 +1109,16 @@
     var CF = C.analyze(R, { gender: R.gender, nowYear: (new Date()).getFullYear() });
     var T = buildTopics(CF, meta);
     if (global.SAJU_KB) enrich(CF, T, global.SAJU_KB);
+    /* 지면에 맞게 다듬는다: 한 항목이 A4 한 쪽을 넘지 않도록 */
+    T.forEach(function (t) {
+      if (t.story && t.story.length > 6) t.story = t.story.slice(0, 6);
+      if (t.ev && t.ev.length > 6) {
+        var core = t.ev.filter(function (e) { return e.k !== '강의 규칙'; });
+        var rule = t.ev.filter(function (e) { return e.k === '강의 규칙'; }).slice(0, 2);
+        t.ev = core.slice(0, 4).concat(rule);
+      }
+      if (t.do && t.do.length > 3) t.do = t.do.slice(0, 3);
+    });
 
     /* 리포트 호환: M.D.twelve / M.D.hidden */
     var twelve = {}, hidden = [];
