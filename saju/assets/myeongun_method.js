@@ -1140,7 +1140,8 @@
     var byId = {};
     T.forEach(function (t) { byId[t.id] = t; });
     var used = {};
-    kb.cards.forEach(function (card) {
+    /* weight가 높은 카드부터 배치해, 한 항목에 담기는 문단이 더 정확한 규칙으로 채워지게 한다 (2026-12-11) */
+    kb.cards.slice().sort(function (a, b) { return (b.weight || 0) - (a.weight || 0); }).forEach(function (card) {
       if (!cardOk(card, CF)) return;
       var t = byId[card.domain];
       if (!t) return;
@@ -1166,7 +1167,8 @@
     if (!kb || !kb.cards) return T;
     var byId = {};
     T.forEach(function (t) { byId[t.id] = t; });
-    kb.cards.forEach(function (card) {
+    /* weight가 높은 카드부터 배치해, 한 항목에 담기는 문단이 더 정확한 규칙으로 채워지게 한다 (2026-12-11) */
+    kb.cards.slice().sort(function (a, b) { return (b.weight || 0) - (a.weight || 0); }).forEach(function (card) {
       if (!cardOk(card, CF)) return;
       var t = byId[card.domain];
       if (!t) return;
