@@ -2621,7 +2621,7 @@
           <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.6 12.2 2.3 2.4 4.6-4.8"/></svg>PDF 리포트로 평생 소장</li>
         </ul>
         <button class="svc-sample" type="button" onclick="openA4SampleReport()"
-                title="가상 인물 홍길동으로 만든 실제 11쪽 리포트를 결제 없이 그대로 확인합니다">
+                title="가상 인물 홍길동으로 만든 실제 전체 리포트를 결제 없이 그대로 확인합니다">
           <span class="ss-ico" aria-hidden="true">📄</span>
           <span class="ss-tx"><b>홍길동 예시 리포트 보기 (17쪽 샘플)</b><i>결제 전에 실제 리포트 전체를 그대로 확인</i></span>
         </button>
@@ -2746,7 +2746,7 @@
           <div class="rep-actions">
             <button class="a4-btn" id="a4Btn" type="button" onclick="openA4Report()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7.5L19 8v12.5H7z"/><path d="M14.2 3.5V8H19"/><path d="M10 12h6M10 15.5h4"/></svg>A4 사주풀이 분석 자료 (PDF)</button>
             <button class="a4-sample-btn" type="button" onclick="openA4SampleReport()"
-                    title="가상 인물 홍길동으로 만든 실제 11쪽 리포트를 결제 없이 그대로 확인합니다">📄 홍길동 예시 17쪽 리포트</button>
+                    title="가상 인물 홍길동으로 만든 실제 전체 리포트를 결제 없이 그대로 확인합니다">📄 홍길동 예시 17쪽 리포트</button>
             <span class="a4-note" id="a4Note">🔒 정회원 전용 — 맛보기에서는 잠겨 있습니다</span>
           </div>
 
@@ -10407,13 +10407,13 @@ function openA4SampleReport(){
     if (el) el.hidden = false;
   });
   const t = document.getElementById('a4Title');
-  if (t) t.textContent = '심층 사주 분석 리포트 — 예시 샘플 (11쪽) · 홍길동';
+  if (t) t.textContent = '심층 사주 분석 리포트 — 예시 샘플 (전체) · 홍길동';
   root.scrollTop = 0;
   document.body.style.overflow = 'hidden';
   state.a4open = true;
   state.a4sample = true;
   if (typeof mysToast === 'function'){
-    mysToast('가상 인물 홍길동으로 실제 11쪽 리포트를 그대로 만들었습니다. 본인 사주는 신청하면 이대로 나옵니다.');
+    mysToast('가상 인물 홍길동으로 실제 전체 리포트를 그대로 만들었습니다. 본인 사주는 신청하면 이대로 나옵니다.');
   }
 }
 
