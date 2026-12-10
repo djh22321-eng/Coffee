@@ -1,0 +1,37 @@
+{
+  "name": "라노마켓",
+  "short_name": "라노마켓",
+  "description": "라노마켓 — 볶다 로스팅 원두부터 드립백·커피용품·선물세트·생활용품까지, 좋은 물건을 소싱하는 대로 바로 올려 판매하는 종합 쇼핑몰. 주문번호 즉시 발급, 무통장 입금, 실시간 주문조회, 24시간 AI 쇼핑 비서.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait",
+  "background_color": "#FFFFFF",
+  "theme_color": "#065F46",
+  "categories": ["shopping", "lifestyle"],
+  "icons": [
+    { "src": "icon-192.png?v=1", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png?v=1", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-192-maskable.png?v=1", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon-512-maskable.png?v=1", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "전체 상품",
+      "short_name": "상품",
+      "description": "라노마켓 전체 상품 보기",
+      "url": "./#products",
+      "icons": [{ "src": "icon-192.png?v=1", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "주문조회",
+      "short_name": "주문조회",
+      "description": "주문번호로 배송 상태 확인",
+      "url": "./#order",
+      "icons": [{ "src": "icon-192.png?v=1", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}
