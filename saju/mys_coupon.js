@@ -1,16 +1,20 @@
 /* ============================================================================
-   명운사주 — VIP 쿠폰(SAJU-VIP-50) 자동 인식 (2026-12-10)
+   명운사주 — VIP 쿠폰 자동 인식 (2026-12-10)
    ----------------------------------------------------------------------------
-   · 주소에 ?coupon=SAJU-VIP-50 이 있거나 화면에서 코드를 넣으면
-     서버(llano-api /coupon/verify)에서 확인한 뒤 50% 할인이 자동 적용됩니다.
-       AI 상담 9,900 → 4,950원 · A4 심층 리포트 19,000 → 9,500원
-   · 1인 1회 — 이 브라우저(기기)에서 한 번만. 접수되는 순간 서버가 기기에 묶습니다.
+   · 주소에 ?coupon=SJ-XXXX-XXXX(1회용 일련번호) 또는 옛 고정 코드(SAJU-VIP-50)가
+     있거나 화면에서 코드를 넣으면 서버(llano-api /coupon/verify)에서 확인한 뒤
+     50% 할인이 자동 적용됩니다.  AI 상담 9,900 → 4,950원 · A4 리포트 19,000 → 9,500원
+   · 1회용 일련번호는 접수되는 순간 서버에서 사용완료(used)로 바뀌어
+     어느 기기에서도 다시 쓸 수 없습니다. 옛 고정 코드만 예전 기기 1회 제한입니다.
    · 실제 결제 금액도 할인 금액으로 접수되므로 입금 자동 확인도 그 금액으로 맞습니다.
    ========================================================================== */
 (function (global) {
   'use strict';
 
-  var CODE = 'SAJU-VIP-50';
+  var CODE = 'SAJU-VIP-50';                 // 옛 홍보용 고정 코드(하위 호환)
+  var SERIAL_RE = /^(LN|SJ)-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}$/;
+  function isSerial(v) { return SERIAL_RE.test(String(v || '').toUpperCase()); }
+  function isAny(v) { return String(v || '').toUpperCase() === CODE || isSerial(v); }
   var LSK = 'mys_coupon_code';       // 페이지 본체가 읽는 쿠폰 코드 칸
   var STK = 'mys_coupon';            // 이 화면의 쿠폰 상태
   var DEVK = 'mys_device';           // 기기 값(1인 1회)
@@ -48,8 +52,8 @@
   function load() {
     try {
       var j = JSON.parse(lsGet(STK) || 'null');
-      if (j && j.code === CODE) {
-        STATE.code = CODE; STATE.used = !!j.used; STATE.at = Number(j.at || 0);
+      if (j && isAny(j.code)) {
+        STATE.code = String(j.code || '').toUpperCase(); STATE.used = !!j.used; STATE.at = Number(j.at || 0);
         STATE.receipt = String(j.receipt || ''); STATE.label = String(j.label || LABEL);
       }
     } catch (e) { /* 무시 */ }
@@ -57,7 +61,7 @@
   function save() {
     lsSet(STK, JSON.stringify({ code: STATE.code, used: STATE.used, at: STATE.at, receipt: STATE.receipt, label: STATE.label }));
   }
-  function active() { return STATE.code === CODE && !STATE.used; }
+  function active() { return !!STATE.code && !STATE.used; }
 
   /* ───────────────────────────────────────────────────── 스타일 */
   function css() {
@@ -243,11 +247,11 @@
       '<div class="mc-b2">' +
       '<div>받으신 쿠폰의 코드를 넣으면 <b>정밀 사주풀이 50% 할인</b>이 자동 적용됩니다.<br>' +
       'AI 상담 ' + won(PRICE.ai.from) + ' → <b>' + won(PRICE.ai.to) + '</b> · A4 리포트 ' + won(PRICE.pdf.from) + ' → <b>' + won(PRICE.pdf.to) + '</b></div>' +
-      '<input type="text" id="mc-code" autocomplete="off" spellcheck="false" placeholder="SAJU-VIP-50" maxlength="24">' +
+      '<input type="text" id="mc-code" autocomplete="off" spellcheck="false" placeholder="SJ-XXXX-XXXX" maxlength="24">' +
       '<div class="mc-err" id="mc-err"></div>' +
       '<div class="mc-act"><button type="button" class="mc-go" id="mc-ok">쿠폰 적용하기</button>' +
       '<button type="button" class="mc-close" id="mc-cancel">닫기</button></div>' +
-      '<div class="mc-note">· 쿠폰은 <b>1인 1회</b>만 사용할 수 있습니다(기기 기준).<br>· 사용기간 2027년 3월 31일까지 · 다른 할인과 중복 불가</div>' +
+      '<div class="mc-note">· 쿠폰 1장은 <b>한 번만</b> 쓸 수 있습니다(접수 즉시 소멸).<br>· 사용기간 2027년 3월 31일까지 · 다른 할인과 중복 불가</div>' +
       '</div></div>';
     document.body.appendChild(mask);
     var input = document.getElementById('mc-code');
@@ -258,7 +262,7 @@
     document.getElementById('mc-cancel').onclick = close;
     function submit() {
       var code = String(input.value || '').toUpperCase().replace(/\s+/g, '');
-      if (code !== CODE) { err.textContent = '쿠폰 코드를 확인해 주세요. (예: SAJU-VIP-50)'; input.focus(); return; }
+      if (!isAny(code)) { err.textContent = '일련번호를 확인해 주세요. (예: SJ-4K7P-9QMX)'; input.focus(); return; }
       go.disabled = true; go.textContent = '확인 중…';
       apply(code, { fromModal: true }).then(function (ok) {
         if (ok) close();
@@ -274,28 +278,49 @@
   function apply(code) {
     css();
     var c = String(code || '').toUpperCase().replace(/\s+/g, '');
-    if (c !== CODE) { toast('쿠폰 코드를 확인해 주세요.'); return Promise.resolve(false); }
-    return api('/coupon/verify?code=' + encodeURIComponent(CODE) + '&device=' + encodeURIComponent(deviceId()))
+    if (!isAny(c)) { toast('쿠폰 일련번호를 확인해 주세요.'); return Promise.resolve(false); }
+    return api('/coupon/verify?code=' + encodeURIComponent(c) + '&device=' + encodeURIComponent(deviceId()))
       .then(function (d) {
+        /* ── 1회용 고유 일련번호 — 서버 기록이 최종 판단 ── */
+        if (d && d.serial) {
+          if (d.error === 'BAD_CODE') { toast('일련번호를 확인해 주세요.'); return false; }
+          if (d.revoked) { toast('회수된 쿠폰입니다 · 발급한 곳에 문의해 주세요'); return false; }
+          if (d.expired) { toast('사용기간이 지난 쿠폰입니다'); return false; }
+          if (d.used) {
+            STATE.code = c; STATE.used = true; STATE.at = Date.now(); STATE.label = LABEL;
+            STATE.receipt = String(d.usedWhere || '').slice(0, 40);
+            save(); lsDel(LSK);
+            paintBar(); refreshEntry();
+            toast('이미 사용한 쿠폰입니다 · 1회용 쿠폰입니다');
+            return false;
+          }
+          STATE.code = c; STATE.used = false; STATE.at = Date.now(); STATE.label = LABEL; STATE.receipt = '';
+          save(); lsSet(LSK, c);
+          paintBar(); paintPrices(); refreshEntry();
+          toast('🎁 VIP 50% 우대권이 적용되었습니다 · AI ' + won(PRICE.ai.to) + ' · PDF ' + won(PRICE.pdf.to));
+          return true;
+        }
         if (d && d.expired) { toast('사용기간이 지난 쿠폰입니다'); return false; }
         if (d && d.used) {
-          STATE.code = CODE; STATE.used = true; STATE.at = Date.now(); STATE.label = LABEL;
+          STATE.code = c; STATE.used = true; STATE.at = Date.now(); STATE.label = LABEL;
           STATE.receipt = String(d.usedReceipt || '');
           save(); lsDel(LSK);
           paintBar(); refreshEntry();
           toast('이미 사용한 쿠폰입니다 · 쿠폰은 1인 1회만 사용할 수 있습니다');
           return false;
         }
-        STATE.code = CODE; STATE.used = false; STATE.at = Date.now(); STATE.label = LABEL; STATE.receipt = '';
-        save(); lsSet(LSK, CODE);
+        STATE.code = c; STATE.used = false; STATE.at = Date.now(); STATE.label = LABEL; STATE.receipt = '';
+        save(); lsSet(LSK, c);
         paintBar(); paintPrices(); refreshEntry();
         toast('🎁 VIP 50% 우대권이 적용되었습니다 · AI ' + won(PRICE.ai.to) + ' · PDF ' + won(PRICE.pdf.to));
         return true;
       })
       .catch(function () {
+        /* 1회용 일련번호는 서버 확인 없이 적용하지 않습니다(재사용 방지). 옛 고정 코드만 예전처럼. */
+        if (isSerial(c)) { toast('쿠폰을 확인하지 못했습니다 · 잠시 뒤 다시 시도해 주세요'); return false; }
         /* 서버에 못 닿아도 코드가 맞으면 이 브라우저에서 적용(접수 때 서버가 다시 확인) */
-        STATE.code = CODE; STATE.used = false; STATE.at = Date.now(); STATE.label = LABEL;
-        save(); lsSet(LSK, CODE);
+        STATE.code = c; STATE.used = false; STATE.at = Date.now(); STATE.label = LABEL;
+        save(); lsSet(LSK, c);
         paintBar(); paintPrices(); refreshEntry();
         toast('🎁 쿠폰이 적용되었습니다 (서버 확인은 접수 때 다시 합니다)');
         return true;
@@ -350,7 +375,7 @@
     if (urlCode) {
       apply(urlCode);
     } else if (STATE.code && !STATE.used) {
-      lsSet(LSK, CODE);
+      lsSet(LSK, STATE.code);
       paintBar(); paintPrices();
     } else if (STATE.code && STATE.used) {
       paintBar();

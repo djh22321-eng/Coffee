@@ -13245,13 +13245,16 @@ function adminPrefillLogin(){
   /* 2026-12-10 : VIP 우대권(SAJU-VIP-50)도 50% 쿠폰으로 인정합니다. */
   var MYS_VIP_CODE = 'SAJU-VIP-50';
   var MYS_VIP_LABEL = '명운사주 50% VIP 우대권';
+  /* 2026-12-10 : 관제실이 발급하는 1회용 일련번호(SJ-XXXX-XXXX)도 VIP 50% 쿠폰으로 인정합니다. */
+  var MYS_VIP_SERIAL = /^(LN|SJ)-[2-9A-HJ-NP-Z]{4}-[2-9A-HJ-NP-Z]{4}$/;
+  function isVipCoupon(c) { return c === MYS_VIP_CODE || MYS_VIP_SERIAL.test(String(c || '')); }
   function couponCode() {
     var c = String(ls(LS_COUPON) || '').toUpperCase();
-    if (c === MYS_VIP_CODE) return c;
+    if (isVipCoupon(c)) return c;
     return /^RV-[A-Z0-9]{4,6}$/.test(c) ? c : '';
   }
   function couponLabel(cp) {
-    return cp === MYS_VIP_CODE ? MYS_VIP_LABEL : '가족·궁합 50% 할인권';
+    return isVipCoupon(cp) ? MYS_VIP_LABEL : '가족·궁합 50% 할인권';
   }
   /* 이 브라우저를 가리키는 기기 값 — VIP 쿠폰 1인 1회 확인용 */
   function vipDevice() {
@@ -13356,7 +13359,7 @@ function adminPrefillLogin(){
             var cp = couponCode();
             if (REF.valid && !cp && !body.ref) body.ref = REF.code;
             if (cp && !body.coupon) body.coupon = cp;
-            if (cp === MYS_VIP_CODE && !body.device) body.device = vipDevice();
+            if (isVipCoupon(cp) && !body.device) body.device = vipDevice();
           }
         }
       } catch (e) { /* 본문을 못 건드려도 접수는 그대로 */ }
@@ -13603,6 +13606,6 @@ function adminPrefillLogin(){
 })(window);
 
 </script>
-<script src="mys_coupon.js"></script>
+<script src="mys_coupon.js?v=20261210b"></script>
 </body>
 </html>

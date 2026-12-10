@@ -426,6 +426,18 @@ img{display:block;max-width:100%}
 .status.ship{background:#E8F1FB;color:#1D4E89}
 .status.done{background:#EEF2F6;color:#41556B}
 .status.cancel{background:#FDECEA;color:#A5281B}
+/* 주문완료 — 주문 전용 1회용 쿠폰 */
+.cpn-box{margin-top:12px;border:1px solid #CFE3D9;border-radius:12px;background:linear-gradient(180deg,#F7FCF9,#F1FAF5);padding:12px 14px}
+.cpn-hd{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13px;color:#0B6B4F}
+.cpn-hd b{font-weight:900}
+.cpn-hd span{font-size:11.5px;font-weight:700;color:#7E90A3}
+.cpn-row{display:flex;align-items:center;gap:8px;margin-top:9px;padding:9px 10px;background:#fff;border:1px solid #E2EFE8;border-radius:10px}
+.cpn-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.cpn-tx b{font-size:12.5px;font-weight:900;color:#0B2239}
+.cpn-tx span{font-size:11.5px;color:#6B8497;font-weight:700}
+.cpn-tx em{font-style:normal;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:900;letter-spacing:.03em;color:#065F46}
+.cpn-ft{margin-top:9px;font-size:11px;line-height:1.6;color:#7E90A3}
+@media(max-width:420px){.cpn-row{flex-wrap:wrap}.cpn-row .mini{flex:1 1 auto;text-align:center}}
 
 /* ── 관리자 ── */
 .admin-modal{max-width:1080px}
@@ -780,7 +792,6 @@ img{display:block;max-width:100%}
         <h4>패밀리 사이트</h4>
         <a href="https://llano.co.kr" target="_blank" rel="noopener">라노 부동산 (llano.co.kr)</a>
         <a href="https://myeongunsaju.com" target="_blank" rel="noopener">명운사주 (myeongunsaju.com)</a>
-        <a href="https://myeongunsaju.com/?coupon=SAJU-VIP-50" target="_blank" rel="noopener">명운사주 · 50% 우대권</a>
       </div>
     </div>
     <div class="foot-biz">
@@ -1316,6 +1327,19 @@ img{display:block;max-width:100%}
     loadProducts();
   }
   function showDone(o) {
+    /* 이 주문에만 발급된 1회용 일련번호 1쌍(라노 무료권 · 명운사주 50%) */
+    const cps = Array.isArray(o.coupons) ? o.coupons : [];
+    const cpnHTML = !cps.length ? '' :
+      '<div class="cpn-box">' +
+        '<div class="cpn-hd">🎟️ <b>이 주문에만 발급된 쿠폰</b><span>주문마다 새로 나온 1회용 번호입니다</span></div>' +
+        cps.map((c) => '<div class="cpn-row">' +
+          '<div class="cpn-tx"><b>' + esc(c.label || c.short || '쿠폰') + '</b>' +
+          '<span><em>' + esc(c.code) + '</em> · 1회용 · ' + esc(String(c.until || '').replace(/-/g, '.')) + '까지</span></div>' +
+          '<button type="button" class="mini" data-cpcopy="' + esc(c.code) + '">복사</button>' +
+          '<a class="mini primary" href="' + esc(c.link || '#') + '" target="_blank" rel="noopener">바로 쓰기</a>' +
+          '</div>').join('') +
+        '<div class="cpn-ft">받은 분께 번호를 그대로 전해 주세요. 한 번 쓰면 사라지는 번호입니다.</div>' +
+      '</div>';
     $('#doneBody').innerHTML = '<div class="done-hero"><div class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg></div>' +
       '<h3>주문이 정상 접수되었습니다</h3><p>' + esc(o.name || '') + '님, 아래 계좌로 입금해 주시면 확인 후 순차 출고됩니다.</p>' +
       '<div class="order-no">' + esc(o.id) + '<button class="mini" id="copyOrder">복사</button></div></div>' +
@@ -1325,15 +1349,12 @@ img{display:block;max-width:100%}
       '</tbody></table>' +
       '<div style="display:flex;align-items:baseline;justify-content:space-between;padding:14px 0;border-top:1px solid #E6ECF2;margin-top:6px"><b style="color:#0B2239;font-size:15px">결제 금액</b><b style="font-size:24px;font-weight:900;color:#065F46;letter-spacing:-.04em">' + won(o.total) + '</b></div>' +
       '<div style="background:#F6F9FB;border-radius:10px;padding:12px 14px;font-size:12.5px;color:#43566B;line-height:1.7">· 주문번호와 연락처로 <b>주문조회</b>에서 입금·배송 상태를 확인하실 수 있습니다.<br>· 24시간 AI 쇼핑 비서에게 주문번호를 말하면 바로 확인해 드립니다.</div>' +
-      '<div style="margin-top:12px;padding:10px 12px;border:1px dashed #CFE3D9;border-radius:10px;background:#F7FCF9;font-size:12px;line-height:1.65;color:#3C5A4E">' +
-        '🎁 <b style="color:#065F46">함께 쓰는 쿠폰</b> — 주문해 주셔서 감사합니다. 아래 쿠폰도 받아 가세요. ' +
-        '<a href="https://myeongunsaju.com/?coupon=SAJU-VIP-50" target="_blank" rel="noopener" style="color:#065F46;font-weight:800;text-decoration:underline">명운사주 50%</a> · ' +
-        '<a href="https://llano.co.kr/?coupon=LLANO-VIP-FREE" target="_blank" rel="noopener" style="color:#065F46;font-weight:800;text-decoration:underline">라노 권리분석 1건 무료</a>' +
-        '<span style="color:#7E90A3"> (1인 1회)</span></div>' +
+      cpnHTML +
       '<div style="display:flex;gap:10px;margin-top:16px"><button class="btn btn-ghost" style="flex:1" data-close="doneOverlay">쇼핑 계속하기</button><button class="btn btn-primary" style="flex:1" id="goLookup">주문조회</button></div>';
     openOverlay('doneOverlay');
     const c = $('#copyOrder');
     if (c) c.onclick = () => { copyText(o.id); };
+    $$('#doneBody [data-cpcopy]').forEach((b) => { b.onclick = () => { copyText(b.getAttribute('data-cpcopy')); }; });
     const g = $('#goLookup');
     if (g) g.onclick = () => { closeOverlay('doneOverlay'); openLookup(o.id); };
   }
