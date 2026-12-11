@@ -1365,6 +1365,8 @@
   @page{ size:A4; margin:12mm; }
   #a4PrintRoot{display:none;}
   body.a4-open #mysSecretaryHost{display:none !important;}
+  /* 누끼 상담실장 호스트가 화면 클릭을 가로채지 않게 (2026-12-12) */
+  #mysSecretaryHost{pointer-events:none !important;}
   #a4PrintRoot.open{display:block;position:fixed;inset:0;z-index:3000;background:#2A2118;overflow:auto;padding:0 0 46px;-webkit-overflow-scrolling:touch;}
   .a4-toolbar{position:sticky;top:0;z-index:5;display:flex;gap:9px;align-items:center;justify-content:center;flex-wrap:wrap;
     padding:11px 14px;background:rgba(36,27,18,.95);backdrop-filter:blur(8px);border-bottom:1px solid rgba(201,164,92,.3);}
