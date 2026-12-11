@@ -12477,8 +12477,32 @@ function vxClean(s){
     .replace(/\s+/g, ' ')
     .trim();
 }
+/* 브라우저 TTS 한 문장 — 일레븐랩스 성우가 막혔을 때만 쓰는 보조 목소리 */
+function vxSpeakOne(text, seq, go){
+  if (!VX.tts || !text){ go(); return; }
+  let u;
+  try { u = new SpeechSynthesisUtterance(text); } catch (e){ go(); return; }
+  u.lang = 'ko-KR';
+  const v = vxPickVoice();
+  if (v) u.voice = v;
+  u.rate = vxRate();
+  u.pitch = 1.0;
+  u.volume = 1;
+  let advanced = false;
+  const once = () => {
+    if (advanced || seq !== VX.seq) return;
+    advanced = true;
+    setTimeout(() => { if (seq === VX.seq) go(); }, 170);
+  };
+  /* 발화가 끝나지 않는 브라우저(백그라운드 탭·오디오 장치 없음) 대비 안전장치 */
+  const guard = setTimeout(once, Math.min(20000, 1400 + text.length * 95));
+  u.onend = () => { clearTimeout(guard); once(); };
+  u.onerror = () => { clearTimeout(guard); once(); };
+  try { window.speechSynthesis.speak(u); } catch (e){ clearTimeout(guard); once(); }
+}
 function vxSpeakChunks(chunks, done){
-  if (!VX.tts || !chunks || !chunks.length){ if (done) done(); return; }
+  const elOk = !!(window.ELTTS && ELTTS.usable());
+  if ((!VX.tts && !elOk) || !chunks || !chunks.length){ if (done) done(); return; }
   const seq = ++VX.seq;
   VX.speaking = true;
   vxCut(true);
@@ -12494,25 +12518,15 @@ function vxSpeakChunks(chunks, done){
     }
     const text = vxClean(chunks[i++]);
     if (!text){ next(); return; }
-    let u;
-    try { u = new SpeechSynthesisUtterance(text); } catch (e){ next(); return; }
-    u.lang = 'ko-KR';
-    const v = vxPickVoice();
-    if (v) u.voice = v;
-    u.rate = vxRate();
-    u.pitch = 1.0;
-    u.volume = 1;
-    let advanced = false;
-    const go = () => {
-      if (advanced || seq !== VX.seq) return;
-      advanced = true;
-      setTimeout(() => { if (seq === VX.seq) next(); }, 170);
-    };
-    /* 발화가 끝나지 않는 브라우저(백그라운드 탭·오디오 장치 없음) 대비 안전장치 */
-    const guard = setTimeout(go, Math.min(20000, 1400 + text.length * 95));
-    u.onend = () => { clearTimeout(guard); go(); };
-    u.onerror = () => { clearTimeout(guard); go(); };
-    try { window.speechSynthesis.speak(u); } catch (e){ clearTimeout(guard); go(); }
+    const go = () => setTimeout(() => { if (seq === VX.seq) next(); }, 140);
+    /* ① 일레븐랩스 성우(미리 · 올드트리) 목소리로 먼저 읽어 봅니다 */
+    if (window.ELTTS && ELTTS.usable()){
+      try { if (VRT && (VRT.on || VRT.connecting)) ELTTS.stop(); } catch (e){}
+      ELTTS.speakOnce(text).then(ok => { if (seq === VX.seq) { if (ok) go(); else vxSpeakOne(text, seq, go); } });
+      return;
+    }
+    /* ② 성우가 막혔으면 지금까지처럼 브라우저 TTS */
+    vxSpeakOne(text, seq, go);
   };
   next();
 }
@@ -12757,7 +12771,7 @@ function vxLegacyStart(){
       ? window.M40LGreetText()
       : `안녕하세요, 명운사주입니다. ${vxName()}의 원국을 제가 직접 읽어 드릴게요. 어떤 점이 가장 궁금하신가요?`;
     addMsg('ai', `<p class="vx-lead">${hello}</p><p class="vx-more">말로 편하게 물어보세요. “그만”이라고 하시면 끝납니다.</p>`);
-    if (VX.tts) vxSpeakChunks([hello], () => { setTimeout(() => { if (VX.on) vxListen(); }, 450); });
+    if (VX.tts || (window.ELTTS && ELTTS.usable())) vxSpeakChunks([hello], () => { setTimeout(() => { if (VX.on) vxListen(); }, 450); });
     else vxListen();
   } else {
     vxListen();
@@ -12910,7 +12924,200 @@ function vrtPcm(f32){
   return new Uint8Array(out.buffer);
 }
 
+/* ══════════════════════════════════════════════════════════════════
+   🎙️ 일레븐랩스 성우 목소리 — 미리(여성) · 올드트리(남성)     2026-12-11
+   ──────────────────────────────────────────────────────────────
+   · AI가 말할 때 OpenAI 기계음 대신 llano-api `/ai/tts-el` 로 **문장 단위**로
+     보내 그 성우의 목소리(mp3)로 재생합니다.
+   · 음성 인식(한국어 semantic_vad · gpt-4o-transcribe)과 사주 지식·컨텍스트는
+     지금 그대로 살아 있습니다 — 바뀐 것은 '말하는 소리'뿐입니다.
+   · 문장 끝(. ! ? … 줄바꿈)마다 잘라 순서대로 재생 — 첫 문장이 곧바로 나옵니다.
+   · 월 글자 예산(Starter 4만자)을 지키려고: 같은 문장은 서버가 30분 캐시,
+     실패 2번이면 이 통화에서는 더 시도하지 않고 기존 음성으로 폴백합니다.
+   · 재생 파형을 AnalyserNode 로 읽어 입·표정 모션(--voice-amp)에 그대로 씁니다.
+   ══════════════════════════════════════════════════════════════════ */
+var ELTTS = (function () {
+  var st = { on: true, active: false, fails: 0, until: 0, buf: '', queue: [], pumping: false,
+             actx: null, an: null, cur: null, buf8: null, onFail: null, sp: 0 };
+
+  function base() {
+    try { return vxApiBase(); } catch (e) { return 'https://llano-api.djh22321.workers.dev'; }
+  }
+  function gender() {
+    try { return (VRT.persona && VRT.persona.gender === '남') ? 'male' : 'female'; } catch (e) { return 'female'; }
+  }
+  function speed() {
+    try { return (typeof mysSpeedRead === 'function') ? mysSpeedRead() : 1.1; } catch (e) { return 1.1; }
+  }
+  function usable() { return !!st.on && Date.now() >= st.until; }
+
+  function actx() {
+    if (st.actx) return st.actx;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try { st.actx = new AC(); } catch (e) { st.actx = null; }
+    return st.actx;
+  }
+  try {
+    document.addEventListener('pointerdown', function () {
+      try { if (st.actx && st.actx.state === 'suspended') st.actx.resume(); } catch (e) {}
+    }, { passive: true });
+  } catch (e) {}
+
+  /* 글자 정리 — 말로 읽으면 어색한 기호를 걷어냅니다 */
+  function clean(t) {
+    return String(t == null ? '' : t)
+      .replace(/<[^>]*>/g, ' ')
+      .replace(/[*#_`>|~^]/g, '')
+      .replace(/\[[^\]]*\]/g, ' ')
+      .replace(/\(([^)]*)\)/g, ' ')
+      .replace(/[·•∙]/g, ', ')
+      .replace(/[“”"]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  /* 문장 자르기 — 소수점(3.5)은 자르지 않습니다 */
+  function split(text, final) {
+    var out = [], last = 0, s = String(text || '');
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charAt(i);
+      if ('.!?。！？\n…'.indexOf(c) < 0) continue;
+      if (c === '.' && /\d/.test(s.charAt(i + 1) || '')) continue;
+      out.push(s.slice(last, i + 1));
+      last = i + 1;
+    }
+    st.buf = s.slice(last);
+    if (final && st.buf.trim()) { out.push(st.buf); st.buf = ''; }
+    return out;
+  }
+
+  /* 서버에서 성우 목소리(mp3)를 받아 AudioBuffer 로 */
+  function fetchSay(text) {
+    var url = base() + '/ai/tts-el';
+    return fetch(url, {
+      method: 'POST', cache: 'no-store',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: text.slice(0, 600), gender: gender(), speed: speed() })
+    }).then(function (res) {
+      if (!res.ok) {
+        return res.json().catch(function () { return {}; }).then(function (j) {
+          if (j && j.error === 'BUDGET_EXCEEDED') st.until = Date.now() + 30 * 60 * 1000;   /* 이번 달 예산 소진 — 30분 쉼 */
+          if (j && j.error === 'TTS_KEY_MISSING') { st.on = false; }
+          return null;
+        });
+      }
+      return res.arrayBuffer().then(function (ab) {
+        var ctx = actx();
+        if (!ctx || !ctx.decodeAudioData) return null;
+        return ctx.decodeAudioData(ab).catch(function () { return null; });
+      });
+    }).catch(function () { return null; });
+  }
+
+  function play(buf) {
+    return new Promise(function (resolve) {
+      var ctx = actx();
+      if (!ctx) { resolve(false); return; }
+      try { if (ctx.state === 'suspended') ctx.resume(); } catch (e) {}
+      try {
+        if (!st.an) {
+          st.an = ctx.createAnalyser();
+          st.an.fftSize = 512;
+          st.an.smoothingTimeConstant = 0.6;
+          st.an.connect(ctx.destination);
+        }
+        var src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.connect(st.an);
+        src.onended = function () { if (st.cur === src) st.cur = null; resolve(true); };
+        st.cur = src;
+        src.start(0);
+      } catch (e) { resolve(false); }
+    });
+  }
+
+  /* 한 문장 재생 — 실패하면 한 번만 더 시도 */
+  function say(text) {
+    var t = clean(text);
+    if (!t || !usable()) return Promise.resolve(false);
+    return fetchSay(t).then(function (buf) {
+      if (buf) return play(buf);
+      return fetchSay(t).then(function (b2) { return b2 ? play(b2) : false; });
+    }).then(function (ok) {
+      if (ok) { st.fails = 0; return true; }
+      st.fails += 1;
+      if (st.fails >= 2) st.until = Date.now() + 10 * 60 * 1000;   /* 두 번 실패 → 이 통화는 기존 음성으로 */
+      return false;
+    });
+  }
+
+  function pump() {
+    if (st.pumping || !st.queue.length) return;
+    st.pumping = true;
+    (function loop() {
+      if (!st.queue.length) { st.pumping = false; return; }
+      var t = st.queue.shift();
+      say(t).then(function (ok) {
+        if (!ok) {
+          st.queue.length = 0;
+          st.pumping = false;
+          try { if (st.onFail) st.onFail(); } catch (e) {}
+          return;
+        }
+        loop();
+      });
+    })();
+  }
+
+  function enqueue(list) {
+    list.forEach(function (t) { var x = clean(t); if (x) st.queue.push(x); });
+    pump();
+  }
+
+  return {
+    usable: usable,
+    /* 응답이 시작될 때 — OpenAI 쪽 소리는 음소거하고 성우 목소리로 갈아탑니다 */
+    begin: function () { st.active = usable(); st.buf = ''; st.queue.length = 0; },
+    /* 답변이 흘러오는 동안 — 문장이 끝날 때마다 큐에 */
+    push: function (delta) {
+      if (!st.active) return;
+      var s = String(delta || '');
+      if (!s) return;
+      st.buf += s;
+      var cut = split(st.buf, false);   /* split 이 st.buf 를 남은 조각으로 바꿔 둩니다 */
+      if (cut.length) enqueue(cut);
+    },
+    /* 답변 끝 — 남은 문장까지 큐에. 생성이 끝나도 큐에 남은 문장은 끝까지 재생합니다. */
+    end: function () { if (!st.active) return; enqueue(split(st.buf, true)); },
+    finish: function () { st.buf = ''; },
+    stop: function () {
+      st.active = false; st.buf = ''; st.queue.length = 0;
+      try { if (st.cur) { var c = st.cur; st.cur = null; c.onended = null; c.stop(); } } catch (e) {}
+    },
+    /* 성우가 말하는 중(생성 중이거나 재생 중·대기 중) — OpenAI PCM·음성은 쉬게 합니다 */
+    owns: function () { return usable() && (!!st.active || !!st.cur || st.queue.length > 0); },
+    playing: function () { return !!st.cur; },
+    /* 입·표정 모션용 실시간 세기(0~1) */
+    level: function () {
+      if (!st.cur || !st.an) return 0;
+      if (!st.buf8 || st.buf8.length !== st.an.fftSize) st.buf8 = new Uint8Array(st.an.fftSize);
+      try { st.an.getByteTimeDomainData(st.buf8); } catch (e) { return 0; }
+      var s = 0, n = st.buf8.length;
+      for (var i = 0; i < n; i += 2) { var v = (st.buf8[i] - 128) / 128; s += v * v; }
+      var rms = Math.sqrt(s / Math.max(1, n >> 1));
+      var x = Math.max(0, Math.min(1, (rms - 0.006) / 0.075));
+      return Math.pow(x, 0.85);
+    },
+    onFail: function (fn) { st.onFail = fn; },
+    /* 한 문장 읽어 주기(읽어주기·첫 인사) — 실패하면 false */
+    speakOnce: say
+  };
+})();
+
 function vrtPlay(b64){
+  /* 일레븐랩스 성우 목소리가 말하는 중이면 OpenAI PCM 조각은 재생하지 않습니다(이중 소리 방지) */
+  try { if (window.ELTTS && ELTTS.owns()) return; } catch (e) {}
   if (!VRT.outCtx) return;
   try {
     const bytes = vrtBytes(b64);
@@ -13529,6 +13736,7 @@ function vrtEvent(ev){
   }
   if (t === 'input_audio_buffer.speech_started') {
     if (VRT.mode === 'webrtc' && VRT.audio) { try { VRT.audio.muted = true; } catch (e){} }
+    try { if (window.ELTTS) ELTTS.stop(); } catch (e){}   /* 끼어들면 성우 목소리도 바로 멈춤 */
     vxStatus('listen');
     return;
   }
@@ -13544,8 +13752,17 @@ function vrtEvent(ev){
   }
   if (t === 'response.created') {
     if (VRT.mode === 'webrtc' && VRT.audio) {
-      try { VRT.audio.muted = false; const p = VRT.audio.play(); if (p && p.catch) p.catch(function (){}); } catch (e){}
+      /* 일레븐랩스 성우가 말할 때는 OpenAI 음성을 음소거 — 소리는 /ai/tts-el 에서만 나옵니다.
+         성우 연결이 막힌 기기·예산 소진 때는 예전처럼 OpenAI 음성 그대로 나가게 둡니다. */
+      var elOn = false;
+      try { elOn = !!(window.ELTTS && ELTTS.usable()); } catch (e) { elOn = false; }
+      try { VRT.audio.muted = elOn; const p = VRT.audio.play(); if (p && p.catch) p.catch(function (){}); } catch (e){}
+      if (elOn && !vrtEvent._elFail) {
+        vrtEvent._elFail = true;
+        try { ELTTS.onFail(function (){ try { if (VRT.audio) VRT.audio.muted = false; } catch (e){} }); } catch (e){}
+      }
     }
+    try { if (window.ELTTS) ELTTS.begin(); } catch (e){}
     VRT.asstText = '';
     VRT.asstEl = vrtNewAiBubble();
     vxStatus('speak');
@@ -13554,12 +13771,14 @@ function vrtEvent(ev){
   }
   if (t === 'response.output_audio_transcript.delta' || t === 'response.audio_transcript.delta') {
     VRT.asstText += String(ev.delta || '');
+    try { if (window.ELTTS) ELTTS.push(String(ev.delta || '')); } catch (e){}
     vrtPaint(false);
     return;
   }
   if (t === 'response.output_audio_transcript.done' || t === 'response.audio_transcript.done') {
     if (ev.transcript) VRT.asstText = String(ev.transcript);
     if (VRT.asstText && typeof vrtMemAdd === 'function') vrtMemAdd('ai', VRT.asstText);
+    try { if (window.ELTTS) ELTTS.end(); } catch (e){}
     vrtPaint(true);
     return;
   }
@@ -13570,6 +13789,7 @@ function vrtEvent(ev){
 
 function vrtDone(ev){
   const r = (ev && ev.response) || {};
+  try { if (window.ELTTS) { ELTTS.end(); ELTTS.finish(); } } catch (e){}
   if (VRT.asstEl && !VRT.asstText) {
     try {
       const row = VRT.asstEl.closest ? VRT.asstEl.closest('.row') : null;
@@ -13634,6 +13854,7 @@ function vrtBarge(){
 function vrtStop(){
   clearTimeout(VRT.timer);
   VRT.timer = null;
+  try { if (window.ELTTS) ELTTS.stop(); } catch (e){}
   try { if (VRT.on) vrtSend({ type: 'response.cancel' }); } catch (e){}
   vrtTeardown();
   VRT.on = false;
@@ -17158,6 +17379,17 @@ function adminPrefillLogin(){
       VM.mode = 'synth';
     } else {
       VM.mode = 'idle';
+    }
+
+    /* ①-b 일레븐랩스 성우 목소리 — 실제 재생 파형으로 입·표정을 움직입니다 */
+    var elv = 0;
+    try { elv = (window.ELTTS && window.ELTTS.level) ? window.ELTTS.level() : 0; } catch (e) { elv = 0; }
+    if (elv > 0.002) {
+      VM.mode = 'el';
+      if (elv > lvl) {
+        lvl = elv;
+        for (i = 0; i < 7; i++) tgt[i] = Math.max(0, Math.min(1, elv * (0.55 + 0.45 * Math.sin(now / 1000 * 7.1 + i * 1.05))));
+      }
     }
 
     /* ② 첫 인사 타이핑 · 글자 읽기(TTS) */

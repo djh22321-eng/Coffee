@@ -2426,5 +2426,87 @@ img{display:block;max-width:100%}
   window.LlanoZoom = { set: set, step: function () { set(nextPreset()); }, get: function () { return scale; } };
 })();
 </script>
+<script>
+/* ══════════════════════════════════════════════════════════════════
+   라노마켓 공용 목소리 — 일레븐랩스 성우 미리(여성)·올드트리(남성)   2026-12-11
+   ──────────────────────────────────────────────────────────────
+   · 상품·주문을 말로 안내할 때 부르는 목소리입니다(브라우저 기본 TTS 대신).
+   · 어는 화면에 붙여도 그 자리에서 성우 목소리가 나게 하려고 미리 싩어 둡니다.
+     화면 배치·기존 기능은 그대로입니다. (오늘 이 화면에는 말하는 자리가 없습니다.)
+   · 쒸는 법:  LLANO_TTS.say('문장을 고르셨습니다.')   /   LLANO_TTS.usable()
+   · 서버가 429(월 글자 예산)를 주면 false 를 돌려주므로, 부르는 쪽이
+     기존 음성(브라우저 TTS)으로 폴백하면 됩니다.
+   ══════════════════════════════════════════════════════════════════ */
+(function (global) {
+  'use strict';
+  if (global.LLANO_TTS) return;
+  var API = 'https://llano-api.djh22321.workers.dev';
+  var st = { on: true, until: 0, ctx: null, an: null, cur: null, buf: null };
+  function usable() { return !!st.on && Date.now() >= st.until; }
+  function ctx() {
+    if (st.ctx) return st.ctx;
+    var AC = global.AudioContext || global.webkitAudioContext;
+    if (!AC) return null;
+    try { st.ctx = new AC(); } catch (e) { st.ctx = null; }
+    return st.ctx;
+  }
+  try {
+    document.addEventListener('pointerdown', function () {
+      try { if (st.ctx && st.ctx.state === 'suspended') st.ctx.resume(); } catch (e) {}
+    }, { passive: true });
+  } catch (e) {}
+  function clean(t) {
+    return String(t == null ? '' : t).replace(/<[^>]*>/g, ' ').replace(/[*#_`>|~^]/g, '')
+      .replace(/\[[^\]]*\]/g, ' ').replace(/[·•∙]/g, ', ').replace(/[“”"]/g, '')
+      .replace(/\s+/g, ' ').trim();
+  }
+  function say(text, opts) {
+    var o = opts || {};
+    var t = clean(text);
+    if (!t || !usable()) return Promise.resolve(false);
+    return fetch(API + '/ai/tts-el', {
+      method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: t.slice(0, 600), gender: o.gender || 'female', speed: o.speed || 1.04 })
+    }).then(function (res) {
+      if (!res.ok) {
+        return res.json().catch(function () { return {}; }).then(function (j) {
+          if (j && j.error === 'BUDGET_EXCEEDED') st.until = Date.now() + 30 * 60 * 1000;
+          if (j && j.error === 'TTS_KEY_MISSING') st.on = false;
+          return false;
+        });
+      }
+      return res.arrayBuffer().then(function (ab) {
+        var c = ctx();
+        if (!c || !c.decodeAudioData) return false;
+        return c.decodeAudioData(ab).then(function (buf) {
+          return new Promise(function (resolve) {
+            try {
+              if (c.state === 'suspended') c.resume();
+              if (!st.an) { st.an = c.createAnalyser(); st.an.fftSize = 512; st.an.connect(c.destination); }
+              var src = c.createBufferSource();
+              src.buffer = buf; src.connect(st.an);
+              src.onended = function () { if (st.cur === src) st.cur = null; if (o.onDone) { try { o.onDone(); } catch (e) {} } resolve(true); };
+              st.cur = src; src.start(0);
+            } catch (e) { resolve(false); }
+          });
+        }).catch(function () { return false; });
+      });
+    }).catch(function () { return false; });
+  }
+  global.LLANO_TTS = {
+    usable: usable,
+    say: say,
+    stop: function () { try { if (st.cur) { var c = st.cur; st.cur = null; c.onended = null; c.stop(); } } catch (e) {} },
+    level: function () {
+      if (!st.cur || !st.an) return 0;
+      if (!st.buf || st.buf.length !== st.an.fftSize) st.buf = new Uint8Array(st.an.fftSize);
+      try { st.an.getByteTimeDomainData(st.buf); } catch (e) { return 0; }
+      var sum = 0, n = st.buf.length;
+      for (var i = 0; i < n; i += 2) { var v = (st.buf[i] - 128) / 128; sum += v * v; }
+      return Math.pow(Math.max(0, Math.min(1, (Math.sqrt(sum / Math.max(1, n >> 1)) - 0.006) / 0.075)), 0.85);
+    }
+  };
+})(window);
+</script>
 </body>
 </html>
