@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.3, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
 <title>라노마켓 LLANO MARKET — 일상을 채우는 프리미엄 큐레이션</title>
 <meta name="description" content="라노마켓(LLANO MARKET)은 볶다 로스팅 원두를 시작으로 드립백·커피용품·선물세트·생활용품까지, 좋은 물건을 소싱하는 대로 바로 올려 판매하는 종합 쇼핑몰입니다. 주문번호 즉시 발급, 무통장 입금, 실시간 주문조회, 24시간 AI 쇼핑 비서.">
 <meta name="theme-color" content="#065F46">
@@ -2323,6 +2323,106 @@ img{display:block;max-width:100%}
     if (!state.online) toast('상품 서버에 연결하지 못해 저장된 목록을 보여드립니다.', true);
   }
   document.addEventListener('DOMContentLoaded', init);
+})();
+</script>
+<!-- 두 손가락 핀치 줌 + 「🔍 100%」 배지 (2026-12-11)
+     인앱 브라우저(WebView)·홈 화면 앱처럼 브라우저 자체 핀치 줌이 막힌 곳에서도
+     두 손가락을 쥐었다 펴면 55%~220% 사이에서 화면이 커지고 작아집니다.
+     한 손가락 스크롤·탭은 건드리지 않고, 누르면 100% → 125% → 75% → 100% 로 바뀝니다. -->
+<script id="pinch-zoom-20261211">
+(function () {
+  if (window.__llanoPinch) return;
+  window.__llanoPinch = true;
+  var MIN = 0.55, MAX = 2.2, PRESETS = [1, 1.25, 0.75];
+  var root = document.documentElement, scale = 1, px = null, btn = null, raf = 0, pending = null;
+
+  function clamp(v) { v = Math.round(v * 100) / 100; return v < MIN ? MIN : (v > MAX ? MAX : v); }
+  function nextPreset() {
+    for (var i = 0; i < PRESETS.length; i++) {
+      if (Math.abs(PRESETS[i] - scale) < 0.02) return PRESETS[(i + 1) % PRESETS.length];
+    }
+    return 1;
+  }
+  function paint() {
+    if (!btn) return;
+    var pct = Math.round(scale * 100);
+    var tx = btn.querySelector('.lz-tx');
+    if (tx) tx.textContent = pct + '%';
+    btn.setAttribute('aria-label', '화면 ' + pct + '% — 누르면 ' + Math.round(nextPreset() * 100) + '%로');
+    btn.title = '🔍 화면 ' + pct + '%';
+  }
+  function flush() {
+    raf = 0;
+    if (pending === null) return;
+    var v = pending; pending = null;
+    if (v === 1) root.style.zoom = ''; else root.style.zoom = String(v);
+    if (root.classList) root.classList.toggle('lz-big', v > 1.001);
+  }
+  function set(v) {
+    scale = clamp(v); pending = scale;
+    if (!raf) raf = (window.requestAnimationFrame || function (f) { return setTimeout(f, 16); })(flush);
+    paint();
+  }
+  function dist(t) {
+    var dx = t[0].clientX - t[1].clientX, dy = t[0].clientY - t[1].clientY;
+    return Math.sqrt(dx * dx + dy * dy) || 0;
+  }
+  function exempt(el) { return !!(el && el.closest && el.closest('[data-pinch-off],.maplibregl-map,.maplibregl-canvas')); }
+
+  window.addEventListener('touchstart', function (e) {
+    if (e.touches.length !== 2 || exempt(e.target)) { px = null; return; }
+    var d = dist(e.touches);
+    if (!d) { px = null; return; }
+    px = { d0: d, s0: scale };
+  }, { passive: true });
+
+  window.addEventListener('touchmove', function (e) {
+    if (!px || e.touches.length !== 2) return;
+    var d = dist(e.touches);
+    if (!d || !px.d0) return;
+    if (e.cancelable !== false) e.preventDefault();
+    set(px.s0 * d / px.d0);
+  }, { passive: false });
+
+  ['touchend', 'touchcancel'].forEach(function (n) {
+    window.addEventListener(n, function (e) {
+      if (!px) return;
+      if (e.touches && e.touches.length >= 2) return;
+      px = null;
+    }, { passive: true });
+  });
+
+  function mount() {
+    if (btn || !document.body) return;
+    var st = document.createElement('style');
+    st.id = 'llano-pinch-css';
+    st.appendChild(document.createTextNode(
+      'html,body{touch-action:pan-x pan-y pinch-zoom}' +
+      '.lz-btn{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:110;' +
+      'display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border-radius:999px;' +
+      'border:1px solid rgba(6,95,70,.22);background:rgba(255,255,255,.94);color:#065F46;' +
+      "font:900 11.5px/1 -apple-system,BlinkMacSystemFont,'Malgun Gothic',system-ui,sans-serif;" +
+      'letter-spacing:-.02em;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;' +
+      'box-shadow:0 6px 16px -8px rgba(6,95,70,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);' +
+      'transition:transform .12s}' +
+      '.lz-btn:active{transform:scale(.94)}' +
+      '.lz-btn .lz-ic{font-size:12px;line-height:1}' +
+      '@media print{.lz-btn{display:none!important}}'
+    ));
+    (document.head || document.documentElement).appendChild(st);
+
+    btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'llanoZoomBtn';
+    btn.className = 'lz-btn';
+    btn.innerHTML = '<span class="lz-ic" aria-hidden="true">🔍</span><span class="lz-tx">100%</span>';
+    btn.addEventListener('click', function (e) { e.preventDefault(); set(nextPreset()); });
+    document.body.appendChild(btn);
+    paint();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
+  else mount();
+  window.LlanoZoom = { set: set, step: function () { set(nextPreset()); }, get: function () { return scale; } };
 })();
 </script>
 </body>
