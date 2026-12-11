@@ -44,6 +44,50 @@
   };
   var cur = 'female';
 
+  /* ── 관제실(컨트롤 박스) 비서 설정 — 얼굴·누끼 영상·성우 자동 반영 (2026-12-11) ── */
+  var PCFG_PERSONA = { voiceId: '' };
+  function applyPersona(p) {
+    if (!p || !p.id) return;
+    var slot = (String(p.gender) === 'male') ? 'male' : 'female';
+    if (!WHO[slot]) return;
+    var W = WHO[slot];
+    if (p.faceUrl) W.face = p.faceUrl;
+    if (p.videoUrl) W.video = p.videoUrl;
+    if (p.posterUrl) W.poster = p.posterUrl;
+    if (p.name) { W.name = p.name; if ('full' in W) W.full = p.name; if ('cname' in W) W.cname = p.name; }
+    PCFG_PERSONA.voiceId = String(p.voice || '');
+
+    var vm = $('#vm'), vf = $('#vf'), pf = $('#pf');
+    if (vm) { vm.src = WHO.male.video; vm.poster = WHO.male.poster; try { vm.load(); } catch (e0) {} }
+    if (vf) { vf.src = WHO.female.video; vf.poster = WHO.female.poster; try { vf.load(); } catch (e0) {} }
+    if (pf) pf.src = WHO[slot].poster;
+    var face = $('#bbFace'); if (face) face.src = WHO[slot].face;
+    var nm = $('#bbName'); if (nm) nm.textContent = WHO[slot].name;
+    var role = $('#bbRole'); if (role) role.textContent = WHO[slot].sub;
+    $$('#whoSwitch button').forEach(function (b) {
+      var k = b.getAttribute('data-who'); var W2 = WHO[k]; if (!W2) return;
+      var im = b.querySelector('img'); if (im) im.src = W2.face;
+      var sp = b.querySelector('span'); if (sp) sp.innerHTML = W2.name + '<small>' + (k === 'male' ? '남성' : '여성') + '</small>';
+    });
+    cur = slot;
+    try { markWho(slot); } catch (e1) {}
+    try { playVideos(); } catch (e2) {}
+
+  }
+  function loadPersonaCfg() {
+    try {
+      fetch(apiBase() + '/ai/assistant-config', { cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (!d || !d.ok || !d.updatedAt) return;      /* 관제실에서 저장한 적이 없으면 사이트 기본 그대로 */
+          var want = String((d.sites || {}).saju || '');
+          var list = d.personas || [], p = null;
+          for (var i = 0; i < list.length; i++) if (list[i] && list[i].id === want) p = list[i];
+          if (p) applyPersona(p);
+        }).catch(function () { /* 설정을 못 받아도 화면은 그대로 */ });
+    } catch (e) { /* 무시 */ }
+  }
+
   /* ─────────── 마운트 ─────────── */
   var host = document.createElement('div');
   host.id = 'mysSecretaryHost';
@@ -247,7 +291,7 @@
       st.says++;
       return fetch(apiBase() + '/ai/tts-el', {
         method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text: text.slice(0, 600), gender: g, speed: 1.06 })
+        body: JSON.stringify({ text: text.slice(0, 600), gender: g, voiceId: PCFG_PERSONA.voiceId || '', speed: 1.06 })
       }).then(function (res) {
         if (!res.ok) {
           return res.json().catch(function () { return {}; }).then(function (j) {
@@ -1304,6 +1348,7 @@
     else document.addEventListener('DOMContentLoaded', function () { autoGreet(0); });
   }
   boot();
+  setTimeout(function () { try { loadPersonaCfg(); } catch (e) {} }, 300);
 
   /* 다른 화면·프로그램이 부를 수 있게 (라노 studio 와 같은 이름) */
   window.MYS_SECRETARY = {
