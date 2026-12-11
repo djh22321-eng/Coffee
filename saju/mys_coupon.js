@@ -7,6 +7,9 @@
    · 1회용 일련번호는 접수되는 순간 서버에서 사용완료(used)로 바뀌어
      어느 기기에서도 다시 쓸 수 없습니다. 옛 고정 코드만 예전 기기 1회 제한입니다.
    · 실제 결제 금액도 할인 금액으로 접수되므로 입금 자동 확인도 그 금액으로 맞습니다.
+   · 2026-12-11 — 관제실 'VIP 기간권'(perm:'unlimited')을 지원합니다.
+     기간(until) 안에서는 쿠폰이 소멸하지 않고 계속 쓸 수 있고, 기간이 지나면 막힙니다.
+     서버가 무제한 0원 결제를 지원하면(d.free === true) 화면 금액도 0원으로 보여 줍니다.
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -20,7 +23,28 @@
   var DEVK = 'mys_device';           // 기기 값(1인 1회)
   var LABEL = '명운사주 50% VIP 우대권';
   var PRICE = { ai: { from: 9900, to: 4950 }, pdf: { from: 19000, to: 9500 } };
-  var STATE = { code: '', used: false, at: 0, receipt: '', label: '' };
+  var STATE = { code: '', used: false, at: 0, receipt: '', label: '', perm: 'single', until: '', free: false };
+
+  /* ── VIP 기간권(perm:'unlimited') — until(YYYY-MM-DD) 그날 23:59:59(한국시간)까지 ── */
+  function untilEndMs(u) {
+    var v = String(u || '');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return 0;
+    var t = Date.parse(v + 'T23:59:59+09:00');
+    return isFinite(t) ? t : 0;
+  }
+  function isUnlimited() {
+    if (String(STATE.perm || '') !== 'unlimited') return false;
+    var end = untilEndMs(STATE.until);
+    return !!end && Date.now() <= end;
+  }
+  function daysLeft() {
+    var end = untilEndMs(STATE.until);
+    if (!end) return 0;
+    var left = Math.ceil((end - Date.now()) / 86400000);
+    return left > 0 ? left : 0;
+  }
+  /* 서버가 무제한 0원 결제를 지원할 때만 0원으로 표시합니다(화면 금액 = 실제 결제액). */
+  function isFreePass() { return isUnlimited() && !!STATE.free; }
 
   function lsGet(k) { try { return global.localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { global.localStorage.setItem(k, v); } catch (e) { /* 무시 */ } }
@@ -55,11 +79,14 @@
       if (j && isAny(j.code)) {
         STATE.code = String(j.code || '').toUpperCase(); STATE.used = !!j.used; STATE.at = Number(j.at || 0);
         STATE.receipt = String(j.receipt || ''); STATE.label = String(j.label || LABEL);
+        STATE.perm = (String(j.perm || 'single') === 'unlimited') ? 'unlimited' : 'single';
+        STATE.until = String(j.until || '');
+        STATE.free = !!j.free;
       }
     } catch (e) { /* 무시 */ }
   }
   function save() {
-    lsSet(STK, JSON.stringify({ code: STATE.code, used: STATE.used, at: STATE.at, receipt: STATE.receipt, label: STATE.label }));
+    lsSet(STK, JSON.stringify({ code: STATE.code, used: STATE.used, at: STATE.at, receipt: STATE.receipt, label: STATE.label, perm: STATE.perm, until: STATE.until, free: STATE.free }));
   }
   function active() { return !!STATE.code && !STATE.used; }
 
@@ -122,6 +149,25 @@
     css();
     var old = document.getElementById('mcBar');
     if (!STATE.code) { if (old && old.parentNode) old.parentNode.removeChild(old); return; }
+    if (isUnlimited()) {
+      var ut = String(STATE.until || '').replace(/-/g, '.');
+      var uhtml = '<div class="mc-in"><span class="mc-ico">👑</span>' +
+        '<span class="mc-tx"><b>VIP 기간권이 적용되었습니다</b> — ' + esc(ut) + '까지 (' + daysLeft() + '일 남음) ' +
+        (isFreePass()
+          ? 'AI 상담·A4 리포트를 <b>결제 없이(0원)</b> 무제한으로 이용하실 수 있습니다.'
+          : 'AI 상담 <b>' + won(PRICE.ai.to) + '</b> · A4 리포트 <b>' + won(PRICE.pdf.to) + '</b>로 계속 이용하실 수 있습니다.') +
+        '<span class="mc-code">' + esc(STATE.code) + '</span></span>' +
+        '<a class="mc-b" href="#products" data-mc="go">신청하기 ▸</a>' +
+        '<button type="button" class="mc-x" data-mc="x" aria-label="쿠폰 안내 닫기">✕</button></div>';
+      if (old) { old.innerHTML = uhtml; bindBar(old); return; }
+      var ubar = document.createElement('div');
+      ubar.id = 'mcBar'; ubar.innerHTML = uhtml;
+      var ufam = document.querySelector('.llano-bar');
+      if (ufam && ufam.parentNode) ufam.parentNode.insertBefore(ubar, ufam.nextSibling);
+      else if (document.body) document.body.insertBefore(ubar, document.body.firstChild);
+      bindBar(ubar);
+      return;
+    }
     var html = STATE.used
       ? '<div class="mc-in"><span class="mc-ico">✅</span>' +
         '<span class="mc-tx"><b>VIP 우대권 사용 완료</b>' + (STATE.receipt ? ' · 접수번호 <b>' + esc(STATE.receipt) + '</b>' : '') +
@@ -163,6 +209,25 @@
   }
   function paintPrices() {
     if (!active()) return;
+    if (isFreePass()) {
+      /* 무제한 기간권 — 결제 0원 */
+      [['prChat', 'prReport']].forEach(function () { });
+      var a0 = document.getElementById('prChat');
+      if (a0) a0.innerHTML = '<span class="mc-old">' + won(PRICE.ai.from) + '</span>0<small>원</small><span class="mc-badge">기간권 무료</span>';
+      var p0 = document.getElementById('prReport');
+      if (p0) p0.innerHTML = '<span class="mc-old">' + won(PRICE.pdf.from) + '</span>0<small>원</small><span class="mc-badge">기간권 무료</span>';
+      setText('prGate', 'VIP 기간권 · 결제 없이 무제한');
+      setText('prGuideAi', '0원');
+      setText('prGuidePdf', '0원');
+      setText('ipAi', '0원');
+      setText('ipPdf', '0원');
+      var ba0 = document.getElementById('btnAi');
+      if (ba0) ba0.textContent = 'AI 상담 신청 (0원)';
+      var bp0 = document.getElementById('btnPdf');
+      if (bp0) bp0.textContent = 'PDF 자료 신청 (0원)';
+      try { if (typeof MYS_PRICE === 'object' && MYS_PRICE) { MYS_PRICE.ai = 0; MYS_PRICE.pdf = 0; } } catch (e0) { /* 무시 */ }
+      return;
+    }
     setPriceHTML('prChat', PRICE.ai.from, PRICE.ai.to);
     setPriceHTML('prReport', PRICE.pdf.from, PRICE.pdf.to);
     setText('prGate', 'AI 상담 ' + won(PRICE.ai.to) + ' · 단건 PDF ' + won(PRICE.pdf.to));
@@ -217,8 +282,12 @@
     box.className = 'mc-entry';
     box.id = 'mcEntry';
     box.innerHTML = active()
-      ? '🎁 <b>' + esc(STATE.code) + '</b> VIP 우대권 적용 중 — AI 상담 <b>' + won(PRICE.ai.to) + '</b> · A4 리포트 <b>' + won(PRICE.pdf.to) + '</b>' +
-        '<button type="button" data-mc="clear">쿠폰 해제</button>'
+      ? (isUnlimited()
+        ? '👑 <b>' + esc(STATE.code) + '</b> VIP 기간권 적용 중 — ' + esc(String(STATE.until || '').replace(/-/g, '.')) + '까지 (' + daysLeft() + '일 남음) ' +
+          (isFreePass() ? '결제 없이(0원) 무제한' : 'AI 상담 <b>' + won(PRICE.ai.to) + '</b> · A4 리포트 <b>' + won(PRICE.pdf.to) + '</b>') +
+          '<button type="button" data-mc="clear">쿠폰 해제</button>'
+        : '🎁 <b>' + esc(STATE.code) + '</b> VIP 우대권 적용 중 — AI 상담 <b>' + won(PRICE.ai.to) + '</b> · A4 리포트 <b>' + won(PRICE.pdf.to) + '</b>' +
+          '<button type="button" data-mc="clear">쿠폰 해제</button>')
       : '🎁 받으신 <b>VIP 50% 우대권</b>이 있으신가요? 코드를 넣으면 9,900원 → <b>' + won(PRICE.ai.to) + '</b> · 19,000원 → <b>' + won(PRICE.pdf.to) + '</b> 로 바로 적용됩니다.' +
         '<button type="button" data-mc="open">쿠폰 코드 입력</button>';
     if (grid.parentNode) grid.parentNode.insertBefore(box, grid.nextSibling);
@@ -295,9 +364,25 @@
             return false;
           }
           STATE.code = c; STATE.used = false; STATE.at = Date.now(); STATE.label = LABEL; STATE.receipt = '';
+          STATE.perm = (d.coupon && d.coupon.perm === 'unlimited') ? 'unlimited' : 'single';
+          STATE.until = String((d.coupon && d.coupon.until) || '');
+          STATE.free = (STATE.perm === 'unlimited') && (d.free === true);
+          /* 기간권인데 기간이 지났으면 적용하지 않습니다. */
+          if (STATE.perm === 'unlimited' && !isUnlimited()) {
+            STATE.code = ''; STATE.used = false; STATE.perm = 'single'; STATE.until = ''; STATE.free = false;
+            save(); lsDel(LSK); paintBar(); refreshEntry();
+            toast('사용기간이 지난 기간권입니다 · 발급한 곳에 문의해 주세요');
+            return false;
+          }
           save(); lsSet(LSK, c);
           paintBar(); paintPrices(); refreshEntry();
-          toast('🎁 VIP 50% 우대권이 적용되었습니다 · AI ' + won(PRICE.ai.to) + ' · PDF ' + won(PRICE.pdf.to));
+          if (STATE.perm === 'unlimited') {
+            toast(isFreePass()
+              ? ('👑 VIP 기간권이 적용되었습니다 · ' + String(STATE.until).replace(/-/g, '.') + '까지 결제 없이(0원) 무제한')
+              : ('👑 VIP 기간권이 적용되었습니다 · ' + String(STATE.until).replace(/-/g, '.') + '까지 무제한'));
+          } else {
+            toast('🎁 VIP 50% 우대권이 적용되었습니다 · AI ' + won(PRICE.ai.to) + ' · PDF ' + won(PRICE.pdf.to));
+          }
           return true;
         }
         if (d && d.expired) { toast('사용기간이 지난 쿠폰입니다'); return false; }
@@ -343,6 +428,14 @@
   }
   function markUsed(receipt) {
     if (!STATE.code) return;
+    /* VIP 기간권 — 접수해도 쿠폰이 소멸하지 않습니다(기간 동안 계속). */
+    if (isUnlimited()) {
+      STATE.receipt = String(receipt || '');
+      save();
+      try { toast('👑 VIP 기간권으로 접수했습니다 · ' + String(STATE.until).replace(/-/g, '.') + '까지 계속 이용하실 수 있습니다'); } catch (e0) { /* 무시 */ }
+      paintBar(); refreshEntry();
+      return;
+    }
     STATE.used = true; STATE.at = Date.now(); STATE.receipt = String(receipt || '');
     save(); lsDel(LSK);
     paintBar(); refreshEntry();
@@ -386,7 +479,9 @@
   }
 
   global.MYS_COUPON = {
-    state: function () { return { code: STATE.code, used: STATE.used, at: STATE.at, receipt: STATE.receipt }; },
+    state: function () { return { code: STATE.code, used: STATE.used, at: STATE.at, receipt: STATE.receipt, perm: STATE.perm, until: STATE.until, unlimited: isUnlimited(), free: isFreePass(), daysLeft: daysLeft() }; },
+    isUnlimited: isUnlimited,
+    isFree: isFreePass,
     apply: apply,
     open: openModal,
     clear: clearCoupon,
