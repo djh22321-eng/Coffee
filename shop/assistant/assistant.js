@@ -17,7 +17,7 @@
 
   var API = 'https://llano-api.djh22321.workers.dev';
   var BASE = 'shop/assistant/';
-  var CSS_HREF = BASE + 'assistant.css?v=20261211m2';
+  var CSS_HREF = BASE + 'assistant.css?v=20261211m3';
   var IMG = BASE + 'img/';
   var IDLE_MS = 20000;
   var BANK = { bank: '카카오뱅크', no: '3333-01-4424380', holder: '임동호', mail: 'llanodiscovery@naver.com' };
@@ -278,7 +278,7 @@
         + '<span class="go">보기</span></button>';
     }).join('');
     box.hidden = false;
-    var b = $('#bbTxt'); if (b) b.scrollTop = 0;
+    var bb = $('#bubble'); if (bb) bb.scrollTop = 0;
   }
   function openProduct(id) {
     try {
@@ -640,7 +640,10 @@
     }).then(function (res) { return res.json().catch(function () { return {}; }); }).then(function (j) {
       if (!j || !j.ok || !j.clientSecret || !j.clientSecret.value) {
         var err = new Error((j && (j.error || j.message)) || 'SESSION');
-        err.payload = j; throw err;
+        err.payload = j;
+        err.code = (j && j.error) || '';
+        RT.lastErr = err.code + ' ' + (j && (j.message || ''));
+        throw err;
       }
       RT.token = j.clientSecret.value;
       RT.model = j.model || 'gpt-realtime';
@@ -834,7 +837,10 @@
 
   function rtNoVoiceNote(why) {
     var micBlocked = /mic:/.test(RT.lastErr || '') || /NotAllowed/i.test(why || '') || /Permission/i.test(why || '');
-    showStatus(micBlocked ? '마이크가 막혀 있어요 · 글로 물어보셔도 됩니다' : '글로 물어보셔도 똑같이 도와드려요');
+    var capped = /DAILY_LIMIT|RATE_LIMIT|RATE_LIMITED/i.test(RT.lastErr || '');
+    showStatus(capped ? '음성 통화가 잠시 붐벼요 · 글로 물어보셔도 됩니다'
+      : (micBlocked ? '마이크가 막혀 있어요 · 글로 물어보셔도 됩니다' : '글로 물어보셔도 똑같이 도와드려요'));
+    if (capped) toast('지금 음성 통화가 잠시 붐빕니다. 글로 물어보시면 성우 목소리로 바로 안내해 드려요.');
     if (micBlocked) toast('마이크 권한을 허용하시면 말로도 대화할 수 있어요. 지금은 글로 물어보셔도 됩니다.');
     var mic = $('#micBtn'); if (mic) mic.classList.remove('rec');
   }
@@ -1382,18 +1388,7 @@
     touch();
   });
 
-  try {
-    ['pointerdown', 'wheel', 'scroll', 'touchstart'].forEach(function (ev) {
-      window.addEventListener(ev, function (e) {
-        try {
-          if (!opened) return;
-          var path = e.composedPath ? e.composedPath() : [];
-          if (path.indexOf(host) >= 0) return;
-          touch();
-        } catch (err) {}
-      }, { passive: true });
-    });
-  } catch (e) {}
+  /* 20초 자동 수납은 '비서에게 한 입력' 기준입니다 — 페이지를 스크롤해도 비서와 대화가 없으면 들어갑니다. */
 
   /* 기존 텍스트 비서 FAB 을 누르면 새 사람 비서가 나옵니다 (텍스트 창은 히어로 버튼·'채팅 창'으로). */
   var bypassFab = false;
