@@ -1320,8 +1320,8 @@ img{display:block;max-width:100%}
       '<div class="pd-brand">' + esc(p.brand) + '</div>' +
       '<h2 class="pd-name" id="pdName">' + esc(p.name) + '</h2>' +
       (p.short ? '<p style="margin:-2px 0 14px;color:#7E90A3;font-size:14px">' + esc(p.short) + '</p>' : '') +
-      '<div class="pd-price">' + (pct > 0 ? '<span class="pct">' + pct + '%</span>' : '') + '<span class="now">' + priceHTML(pr.min) + (pr.vary ? '~' + priceHTML(pr.max) : '') + '</span>' +
-      (pct > 0 ? '<span class="was">' + won(p.listPrice) + '</span>' : '') + '</div>' +
+      '<div class="pd-price">' + (pct > 0 ? '<span class="pct">' + pct + '%</span>' : '') + '<span class="now">' + priceHTML(pr.min) + (pr.vary ? '부터' : '') + '</span>' +
+      (pct > 0 && !pr.vary ? '<span class="was">' + won(p.listPrice) + '</span>' : '') + '</div>' +
       (p.desc ? '<p class="pd-desc">' + descHtml(p.desc) + '</p>' : '') +
       optHTML +
       '<div class="opt-group"><div class="lbl">수량</div><div class="qty"><button type="button" data-q="-1">−</button><input id="pdQty" value="' + sel.qty + '" inputmode="numeric" aria-label="수량"><button type="button" data-q="1">+</button></div></div>' +
