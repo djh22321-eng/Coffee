@@ -129,7 +129,42 @@
     c.toggle('ms-w1024', vw <= 1024);
     c.toggle('ms-mob', vw <= 940);
     c.toggle('ms-w390', vw <= 390);
+    placeTopbar();
   }
+  /* 사이트의 머리글(상단 메뉴)을 가리지 않게 — 머리글 바로 아래에 비서 컨트롤을 둡니다. */
+  function placeTopbar() {
+    var tb = $('#topbar'); if (!tb) return;
+    var hb = 0;
+    try {
+      var list = document.querySelectorAll('header, .hd, .site-head, .fam, .fam-bar');
+      var lim = (window.innerHeight || 800) * 0.4;
+      for (var i = 0; i < list.length; i++) {
+        var r = list[i].getBoundingClientRect();
+        if (r.height > 16 && r.bottom > 0 && r.bottom < lim && r.bottom > hb) hb = r.bottom;
+      }
+    } catch (e) {}
+    var top = hb + 8, right = 14;
+    /* 말풍선 바로 위에 붙여 '비서 패널의 머리' 처럼 보이게 */
+    var bb = $('#bubble');
+    if (bb) {
+      var br = bb.getBoundingClientRect();
+      if (br.width > 40 && br.height > 20) {
+        top = br.top - 52;
+        right = Math.max(8, Math.round((window.innerWidth || 390) - br.right));
+      }
+    }
+    if (top < hb + 8) top = hb + 8;
+    tb.style.top = Math.round(top) + 'px';
+    tb.style.right = right + 'px';
+  }
+  function scheduleTopbar() {
+    [60, 320, 700].forEach(function (ms) { setTimeout(function () { try { placeTopbar(); } catch (e) {} }, ms); });
+  }
+  var scT = null;
+  window.addEventListener('scroll', function () {
+    if (scT) return;
+    scT = setTimeout(function () { scT = null; placeTopbar(); }, 160);
+  }, { passive: true });
   layout();
   window.addEventListener('resize', function () { layout(); });
   window.addEventListener('orientationchange', function () { setTimeout(layout, 220); });
@@ -350,7 +385,7 @@
         i += 1; span.textContent = full.slice(0, i);
         if (i % 16 === 0) scrollBubble();
         if (i >= full.length) {
-          clearInterval(typeTimer); curEl.remove(); scrollBubble();
+          clearInterval(typeTimer); curEl.remove(); scrollBubble(); scheduleTopbar();
           if (opts.hold) setTimeout(res, opts.hold); else res();
         }
       }, step);
@@ -506,6 +541,7 @@
     opts = opts || {};
     if (opened) { touch(); return; }
     opened = true;
+    try { clearTimeout(AI.s.closeT); AI.s.closeT = null; } catch (e) {}
     var el = $('#vr'), orb = $('#orb');
     var warp = el.querySelector('.warp');
     try {
@@ -537,6 +573,8 @@
     } catch (e) { unfold(); }
     playVideos();
     touch();
+    placeTopbar();
+    scheduleTopbar();
     var inp = $('#askInput'); if (inp) inp.value = '';
     if (!opts.silentGreet) setTimeout(greet, 480);
     /* 상담 음성이 살아 있으면 두 목소리가 겹치지 않게 잠시 멈춥니다 */
@@ -557,7 +595,11 @@
     el.dataset.state = 'idle';
     try { wrap.classList.remove('is-open'); } catch (e) {}
     try { VE.stop(); } catch (e) {}
-    try { aiClose(); } catch (e) {}
+    /* 세션은 바로 닫지 않습니다 — 5분 안에 다시 부르면 그대로 이어 씁니다(세션 생성 절약). */
+    try {
+      clearTimeout(AI.s.closeT);
+      AI.s.closeT = setTimeout(function () { try { aiClose(); } catch (e) {} }, 5 * 60 * 1000);
+    } catch (e) {}
     try {
       if (AI.s.cur && AI.s.cur.done) { var c = AI.s.cur; AI.s.cur = null; c.done('fail'); }
       busy = false;
@@ -648,7 +690,23 @@
         navTo('products', '리포트 신청은 상품 카드에서 하실 수 있어요');
       }, 260);
     },
-    share: function () { minimize('command'); setTimeout(function () { safe(window.shareSite); }, 240); }
+    share: function () { minimize('command'); setTimeout(function () { safe(window.shareSite); }, 240); },
+    /* 실시간 연결이 막힌 곳에서는 화면의 상담창이 계산된 원국으로 바로 답합니다. */
+    askChat: function (text) {
+      minimize('command');
+      setTimeout(function () {
+        try {
+          var inp = document.getElementById('chatInput');
+          if (inp && typeof window.sendChat === 'function') {
+            inp.value = String(text || '');
+            window.sendChat();
+            scrollToId('fortune');
+            return;
+          }
+        } catch (e) {}
+        ACTS.navFortune();
+      }, 260);
+    }
   };
 
   /* ══════════════════════════════════════════════════════════════════
@@ -800,6 +858,7 @@
     if (a.html) setHTML(a.html); else if (a.say) typeText(a.say);
     chips(a.chips || null);
     acts(a.acts || null);
+    scheduleTopbar();
     status('speak', '말하고 있어요');
     VE.say(a.say || '', whoInfo().voice, function () {
       if (opened) status('listen', '말씀을 기다리고 있어요');
@@ -809,6 +868,13 @@
 
   function fallbackAnswer(text) {
     var b = hasBirth();
+    if (b) {
+      return {
+        say: '지금은 제 음성 연결이 잠시 막혀 있어서, 계산된 원국 그대로 선생님이 바로 답해 드리게 넘겨 드릴게요. 화면 아래 상담창에서 이어서 보세요.',
+        html: '제 실시간 연결이 잠시 막혀 있어서, <b>계산된 원국 그대로</b> 선생님이 답하실 수 있게 넘겨 드릴게요.<br>아래 상담창에서 이어서 확인하실 수 있습니다.',
+        acts: [{ label: '상담창으로 가기', go: 1, run: function () { ACTS.askChat(text); } }]
+      };
+    }
     return {
       say: b
         ? '그 부분은 지금 계산된 원국으로 선생님이 직접 읽어 드리는 게 정확해요. 아래 상담실로 들어오시면 이어서 봐 드릴게요.'
@@ -828,7 +894,7 @@
      ══════════════════════════════════════════════════════════════════ */
   var AI = {
     s: {
-      state: 'off', pc: null, dc: null, tok: '', model: '', turns: 0, limit: null,
+      state: 'off', pc: null, dc: null, ws: null, mode: '', tok: '', model: '', turns: 0, limit: null,
       lastErr: '', restart: false, gen: 0, started: false, cur: null, getNext: true
     }
   };
@@ -836,9 +902,14 @@
     var s = AI.s;
     try { if (s.dc) s.dc.close(); } catch (e) {}
     try { if (s.pc) s.pc.close(); } catch (e) {}
-    s.pc = null; s.dc = null; s.state = 'off'; s.started = false; s.tok = '';
+    try { if (s.ws && s.ws.readyState < 2) { s.ws.onclose = null; s.ws.close(); } } catch (e) {}
+    s.pc = null; s.dc = null; s.ws = null; s.mode = ''; s.state = 'off'; s.started = false; s.tok = '';
   }
-  function aiClose() { aiReset(); try { VE.stop(); } catch (e) {} }
+  function aiClose() {
+    try { clearTimeout(AI.s.closeT); AI.s.closeT = null; } catch (e) {}
+    aiReset();
+    try { VE.stop(); } catch (e) {}
+  }
 
   function aiPlan() {
     try { if (typeof memberIsAdmin === 'function' && memberIsAdmin()) return 'admin'; } catch (e) {}
@@ -873,13 +944,94 @@
     });
   }
   function aiSend(obj) {
-    try { if (AI.s.dc && AI.s.dc.readyState === 'open') { AI.s.dc.send(JSON.stringify(obj)); return true; } } catch (e) {}
+    try {
+      if (AI.s.mode === 'ws' && AI.s.ws && AI.s.ws.readyState === 1) { AI.s.ws.send(JSON.stringify(obj)); return true; }
+      if (AI.s.dc && AI.s.dc.readyState === 'open') { AI.s.dc.send(JSON.stringify(obj)); return true; }
+    } catch (e) {}
     return false;
+  }
+
+  /* ── 연결 ①: WebSocket (443 하나로 붙음 — UDP/ICE 가 막힌 망에서도 가장 잘 붙습니다) ── */
+  function aiWs(token, model) {
+    return new Promise(function (resolve, reject) {
+      var ws;
+      try {
+        ws = new WebSocket('wss://api.openai.com/v1/realtime?model=' + encodeURIComponent(model || 'gpt-realtime-mini'),
+          ['realtime', 'openai-insecure-api-key.' + token]);
+      } catch (e) { reject(e); return; }
+      var done = false;
+      var timer = setTimeout(function () { if (!done) { done = true; try { ws.close(); } catch (e) {} reject(new Error('ws-timeout')); } }, 8000);
+      ws.addEventListener('open', function () {
+        if (done) return;
+        done = true; clearTimeout(timer);
+        AI.s.ws = ws; AI.s.mode = 'ws';
+        resolve(true);
+      });
+      ws.addEventListener('message', function (e) {
+        var ev = null;
+        try { ev = JSON.parse(e.data); } catch (x) { return; }
+        aiEvent(ev);
+      });
+      ws.addEventListener('error', function () { if (!done) { done = true; clearTimeout(timer); reject(new Error('ws-error')); } });
+      ws.addEventListener('close', function (e) {
+        if (!done) { done = true; clearTimeout(timer); reject(new Error('ws-close ' + ((e && e.code) || '') + ' ' + ((e && e.reason) || ''))); }
+        else if (AI.s.state === 'on' && AI.s.mode === 'ws') { aiReset(); }
+      });
+    });
+  }
+  /* ── 연결 ②: WebRTC (ICE 가 되는 망에서는 지연이 가장 짧습니다) ── */
+  async function aiWebrtc(token) {
+    var pc = new RTCPeerConnection({
+      iceServers: [
+        { urls: 'stun:stun.l.google.com:19302' },
+        { urls: 'stun:stun1.l.google.com:19302' },
+        { urls: 'stun:stun.cloudflare.com:3478' }
+      ]
+    });
+    AI.s.pc = pc;
+    pc.addTransceiver('audio', { direction: 'recvonly' });
+    pc.ontrack = function (e) { try { if (e.track) e.track.enabled = false; } catch (x) {} };  /* ① OpenAI 음성은 절대 재생하지 않음 */
+    var dc = pc.createDataChannel('oai-events');
+    AI.s.dc = dc;
+    dc.addEventListener('message', function (e) {
+      var ev = null;
+      try { ev = JSON.parse(e.data); } catch (x) { return; }
+      aiEvent(ev);
+    });
+    await pc.setLocalDescription(await pc.createOffer());
+    await aiWaitIce(pc, 3200);
+    var sdp = (pc.localDescription && pc.localDescription.sdp) || '';
+    if (!/a=candidate:/.test(sdp)) throw new Error('no-ice');
+    var res = null;
+    try {
+      res = await fetch('https://api.openai.com/v1/realtime/calls', {
+        method: 'POST', body: sdp,
+        headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/sdp' }
+      });
+    } catch (x) { res = null; }
+    if (!res || !res.ok) {
+      res = await fetch(apiBase() + '/ai/realtime-sdp', {
+        method: 'POST', body: sdp,
+        headers: { 'Content-Type': 'application/sdp', 'X-RT-Token': token }
+      });
+    }
+    if (!res || !res.ok) throw new Error('sdp');
+    await pc.setRemoteDescription({ type: 'answer', sdp: await res.text() });
+    await new Promise(function (ok, bad) {
+      var t0 = Date.now();
+      (function tick() {
+        if (AI.s.dc && AI.s.dc.readyState === 'open') return ok();
+        if (Date.now() - t0 > 5000) return bad(new Error('dc'));
+        setTimeout(tick, 120);
+      })();
+    });
+    AI.s.mode = 'webrtc';
   }
 
   async function aiConnect() {
     if (AI.s.state === 'on' && !AI.s.restart) return true;
     if (AI.s.state === 'connecting') return false;
+    if (AI.s.blocked && Date.now() < AI.s.blocked) return false;
     aiReset();
     AI.s.state = 'connecting';
     try {
@@ -894,59 +1046,23 @@
         body: JSON.stringify(body)
       });
       var j = await r.json().catch(function () { return {}; });
-      if (!j || !j.ok || !j.clientSecret || !j.clientSecret.value) throw new Error((j && (j.error || j.message)) || 'session');
+      if (!j || !j.ok || !j.clientSecret || !j.clientSecret.value) {
+        var why = (j && (j.error || j.message)) || 'session';
+        if (why === 'DAILY_LIMIT' || why === 'RATE_LIMIT') { try { AI.s.blocked = Date.now() + 10 * 60 * 1000; } catch (e) {} }
+        throw new Error(why);
+      }
       AI.s.tok = j.clientSecret.value;
       AI.s.model = j.model || '';
       AI.s.limit = j.limits || null;
       AI.s.turns = 0;
 
-      var pc = new RTCPeerConnection({
-        iceServers: [
-          { urls: 'stun:stun.l.google.com:19302' },
-          { urls: 'stun:stun1.l.google.com:19302' },
-          { urls: 'stun:stun.cloudflare.com:3478' }
-        ]
-      });
-      AI.s.pc = pc;
-      pc.addTransceiver('audio', { direction: 'recvonly' });
-      pc.ontrack = function (e) { try { if (e.track) e.track.enabled = false; } catch (x) {} };  /* ① OpenAI 음성은 절대 재생하지 않음 */
-      var dc = pc.createDataChannel('oai-events');
-      AI.s.dc = dc;
-      dc.addEventListener('message', function (e) {
-        var ev = null;
-        try { ev = JSON.parse(e.data); } catch (x) { return; }
-        aiEvent(ev);
-      });
-      await pc.setLocalDescription(await pc.createOffer());
-      await aiWaitIce(pc, 2000);
-      var sdp = (pc.localDescription && pc.localDescription.sdp) || '';
-      if (!/a=candidate:/.test(sdp)) throw new Error('no-ice');
-      var res = null;
-      try {
-        res = await fetch('https://api.openai.com/v1/realtime/calls', {
-          method: 'POST', body: sdp,
-          headers: { Authorization: 'Bearer ' + AI.s.tok, 'Content-Type': 'application/sdp' }
-        });
-      } catch (x) { res = null; }
-      if (!res || !res.ok) {
-        res = await fetch(apiBase() + '/ai/realtime-sdp', {
-          method: 'POST', body: sdp,
-          headers: { 'Content-Type': 'application/sdp', 'X-RT-Token': AI.s.tok }
-        });
-      }
-      if (!res || !res.ok) throw new Error('sdp');
-      await pc.setRemoteDescription({ type: 'answer', sdp: await res.text() });
-      await new Promise(function (ok, bad) {
-        var t0 = Date.now();
-        (function tick() {
-          if (AI.s.dc && AI.s.dc.readyState === 'open') return ok();
-          if (Date.now() - t0 > 4200) return bad(new Error('dc'));
-          setTimeout(tick, 120);
-        })();
-      });
-      AI.s.state = 'on';
-      AI.s.restart = false;
-      return true;
+      /* 1순위 WebRTC — 지연이 가장 짧습니다(보통 1초 안에 붙습니다). */
+      try { await aiWebrtc(AI.s.tok); AI.s.state = 'on'; AI.s.restart = false; return true; }
+      catch (e1) { AI.s.lastErr = String((e1 && e1.message) || e1); }
+      /* 2순위 WebSocket — UDP/ICE 가 막힌 망에서도 443 하나로 붙습니다. */
+      try { await aiWs(AI.s.tok, AI.s.model); AI.s.state = 'on'; AI.s.restart = false; return true; }
+      catch (e2) { AI.s.lastErr = String((e2 && e2.message) || e2); }
+      throw new Error(AI.s.lastErr || 'connect');
     } catch (e) {
       AI.s.lastErr = String((e && e.message) || e);
       aiReset();
@@ -956,7 +1072,9 @@
 
   function aiAskStream(text, h) {
     return new Promise(function (resolve) {
-      if (!AI.s.dc || AI.s.dc.readyState !== 'open') { resolve('fail'); return; }
+      var live = (AI.s.mode === 'ws' && AI.s.ws && AI.s.ws.readyState === 1) ||
+                 (AI.s.dc && AI.s.dc.readyState === 'open');
+      if (!live) { resolve('fail'); return; }
       var q = ++AI.s.gen;
       AI.s.cur = { q: q, h: h, done: resolve, t0: Date.now(), started: false, text: '' };
       var ok = aiSend({ type: 'conversation.item.create', item: { type: 'message', role: 'user', content: [{ type: 'input_text', text: text }] } }) &&
@@ -1071,6 +1189,7 @@
         busy = false;
         var fb = fallbackAnswer(text);
         reply(fb);
+        if (hasBirth()) setTimeout(function () { if (opened) ACTS.askChat(text); }, 3000);
         return;
       }
       var res = await aiAskStream(text, {});
@@ -1079,6 +1198,7 @@
         try { aiReset(); } catch (e) {}
         var fb2 = fallbackAnswer(text);
         reply(fb2);
+        if (hasBirth()) setTimeout(function () { if (opened) ACTS.askChat(text); }, 3000);
       }
     })();
   }
