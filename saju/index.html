@@ -250,6 +250,36 @@
   .nav a.active{color:#221A11;font-weight:700;}
   .nav a.active::after{content:"";position:absolute;left:-2px;right:-2px;bottom:0;height:2px;background:linear-gradient(90deg,var(--gold-2),var(--brown));border-radius:2px;}
   .nav .nav-login{display:none;}
+  /* ===== 2026-12-11 : 상단 3종 핵심 메뉴(🎙️ AI 수제자 · 🖨️ 프린트 자료 · 📞 원장님 직접 상담) =====
+     · 글자가 잘리거나 옆 메뉴와 겹쳐 보이지 않도록 nowrap + flex:0 0 auto 를 못 박습니다.
+     · 폭이 모자라면 스크립트(nav-fold)가 접어 햄버거로 넘기고, 그 아래 3종 진입 바가 그대로 보입니다. */
+  .site-head .nav{gap:14px;min-width:0;}
+  .nav > a{white-space:nowrap;flex:0 0 auto;}
+  .nav a.nav-core{
+    gap:6px;height:38px;padding:0 12px;border-radius:999px;border:1px solid #E0C48A;
+    background:linear-gradient(180deg,#FFFDF6,#F7E8C8);color:#4A2F10;
+    font-weight:800;font-size:calc(13px*var(--fx));letter-spacing:-.02em;
+    box-shadow:0 2px 6px rgba(160,115,45,.10);transition:background .16s,border-color .16s,color .16s,box-shadow .16s;
+  }
+  .nav a.nav-core .nc-e{font-size:calc(13.5px*var(--fx));line-height:1;}
+  .nav a.nav-core .nc-t{white-space:nowrap;}
+  .nav a.nav-core:hover{background:linear-gradient(180deg,#FFF8E6,#EFD9AC);border-color:#C9A45C;color:#3B2410;}
+  .nav a.nav-core::after{display:none;}
+  .nav a.nav-core.gold{background:linear-gradient(170deg,#7A5227,#5B3B1D);border-color:#5B3B1D;color:#FFF6E4;box-shadow:0 3px 10px rgba(91,59,29,.22);}
+  .nav a.nav-core.gold:hover{background:linear-gradient(170deg,#8A5C2B,#67431F);border-color:#67431F;color:#FFF9EB;}
+  .nav a.nav-core:active{transform:scale(.98);}
+  /* 모바일 메뉴 — 3종 핵심 메뉴를 맨 위에 큰 줄로 */
+  .mobile-menu a.m-core{justify-content:flex-start;gap:10px;margin:0 0 8px;padding:11px 13px;border-radius:13px;
+    border:1px solid #E6D3A9;background:linear-gradient(170deg,#FFFDF7,#FBF1DC);color:#3B2A16;border-bottom:1px solid #E6D3A9;}
+  .mobile-menu a.m-core .mc-ic{flex:0 0 30px;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:calc(15px*var(--fs));background:#FFF7E6;border:1px solid #E9D6AE;}
+  .mobile-menu a.m-core .mc-tx{display:flex;flex-direction:column;line-height:1.3;min-width:0;}
+  .mobile-menu a.m-core .mc-tx b{font-size:calc(14.6px*var(--fs)*var(--fx));font-weight:800;color:#2A1C0D;letter-spacing:-.03em;white-space:nowrap;}
+  .mobile-menu a.m-core .mc-tx i{font-style:normal;font-size:calc(11.2px*var(--fs));font-weight:700;color:#8A6E45;}
+  .mobile-menu a.m-core .arr{margin-left:auto;font-size:calc(15px*var(--fs)*var(--fx));color:#B8862D;font-weight:800;}
+  .mobile-menu a.m-core.gold{background:linear-gradient(170deg,#7A5227,#5B3B1D);border-color:#5B3B1D;}
+  .mobile-menu a.m-core.gold .mc-tx b{color:#FFF7E6;} .mobile-menu a.m-core.gold .mc-tx i{color:rgba(255,240,214,.82);}
+  .mobile-menu a.m-core.gold .mc-ic{background:rgba(255,247,230,.16);border-color:rgba(255,240,214,.34);} .mobile-menu a.m-core.gold .arr{color:#F4D08A;}
   .head-right{justify-self:end;display:flex;align-items:center;gap:10px;}
   .head-right .join-btn,.head-right .install-btn,.head-right .logout-btn{white-space:nowrap;}
   @media (max-width:1400px){ .nav{gap:20px;} .nav a{font-size:calc(15px*var(--fs)*var(--fx));} }
@@ -2490,6 +2520,47 @@ html.mz-pinch, html.mz-pinch body{ touch-action: pan-x pan-y; }
 }
 
 /* ══════════════════════════════════════════════════════════════════
+   2026-12-11 : 최상단 3종 핵심 진입 바
+   · 손님이 첫 화면에서 바로 고르는 세 갈래 — ① AI 수제자 ② 프린트 자료 ③ 원장님 직접 상담
+   · PC·태블릿은 3칸, 좁은 화면(≤860px)은 세 줄. 어떤 폭에서도 넘침 0.
+   ══════════════════════════════════════════════════════════════════ */
+.core3{position:relative;z-index:4;background:linear-gradient(180deg,#FFFCF5 0%,#FDF7EA 100%);padding:12px 0 6px;border-bottom:1px solid #F0E2C8;}
+.core3-head{display:flex;align-items:center;gap:7px;margin:0 0 9px;font-size:calc(12.4px*var(--fs));font-weight:800;color:#8C6B33;letter-spacing:.01em;}
+.core3-head .dot{width:6px;height:6px;border-radius:50%;background:#B8862D;box-shadow:0 0 0 3px rgba(184,134,45,.16);flex:0 0 6px;}
+.core3-head b{color:#5B3B1D;}
+.core3-in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;}
+.c3{display:flex;align-items:center;gap:11px;padding:12px 14px;border-radius:16px;border:1px solid #E6D3A9;
+  background:linear-gradient(180deg,#FFFDF7,#FBF1DC);box-shadow:0 3px 10px rgba(150,105,40,.08);
+  text-align:left;font-family:inherit;cursor:pointer;transition:border-color .16s,background .16s,box-shadow .16s,transform .16s;
+  position:relative;min-width:0;}
+.c3:hover{border-color:#C9A45C;background:linear-gradient(180deg,#FFFCF0,#F7E8C8);box-shadow:0 6px 16px rgba(160,115,45,.16);transform:translateY(-1px);}
+.c3:active{transform:scale(.99);}
+.c3 .c3-ic{flex:0 0 42px;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:calc(20px*var(--fs));background:#FFF7E6;border:1px solid #E9D6AE;box-shadow:inset 0 1px 0 #fff;}
+.c3 .c3-bd{min-width:0;flex:1 1 auto;}
+.c3 .c3-t{display:block;font-size:calc(15.2px*var(--fs)*var(--fx));font-weight:800;color:#2A1C0D;letter-spacing:-.03em;line-height:1.32;
+  word-break:keep-all;overflow-wrap:break-word;}
+.c3 .c3-s{display:block;margin-top:3px;font-size:calc(11.6px*var(--fs));font-weight:700;color:#8A6E45;line-height:1.45;word-break:keep-all;}
+.c3 .c3-go{flex:0 0 auto;font-size:calc(16px*var(--fs));color:#B8862D;font-weight:800;}
+.c3.gold{background:linear-gradient(170deg,#7A5227,#5B3B1D);border-color:#5B3B1D;box-shadow:0 6px 18px rgba(91,59,29,.22);}
+.c3.gold:hover{background:linear-gradient(170deg,#8A5C2B,#67431F);border-color:#67431F;}
+.c3.gold .c3-t{color:#FFF7E6;} .c3.gold .c3-s{color:rgba(255,240,214,.84);} .c3.gold .c3-go{color:#F4D08A;}
+.c3.gold .c3-ic{background:rgba(255,247,230,.14);border-color:rgba(255,240,214,.34);}
+.c3-flash{animation:c3flash 1.05s ease-out 2;}
+@keyframes c3flash{0%,100%{box-shadow:0 0 0 0 rgba(184,134,45,0);}45%{box-shadow:0 0 0 6px rgba(201,164,92,.34);}}
+#m40,#products,#fortune{scroll-margin-top:104px;}
+@media (max-width:860px){
+  .core3{padding:9px 0 4px;}
+  .core3-head{font-size:calc(11.8px*var(--fs));margin-bottom:7px;}
+  .core3-in{grid-template-columns:1fr;gap:7px;}
+  .c3{padding:9px 11px;border-radius:13px;}
+  .c3 .c3-ic{flex:0 0 34px;width:34px;height:34px;font-size:calc(17px*var(--fs));}
+  .c3 .c3-t{font-size:calc(14px*var(--fs)*var(--fx));}
+  .c3 .c3-s{font-size:calc(11px*var(--fs));margin-top:2px;}
+  .c3 .c3-go{font-size:calc(14px*var(--fs));}
+}
+
+/* ══════════════════════════════════════════════════════════════════
    전용 풀스크린 상담창 (2026-12-11)
    · 상담을 시작하면 페이지 이동 없이 이 창이 화면 전체로 바로 뜹니다.
    · 따뜻한 아이보리 바탕 + 큰 말풍선 글씨 (2040 시안 톤 그대로)
@@ -2552,6 +2623,24 @@ html.mz-pinch, html.mz-pinch body{ touch-action: pan-x pan-y; }
   white-space:nowrap; flex:1; }
 .m40l-birth .ed{ flex:0 0 auto; height:28px; padding:0 11px; border-radius:999px; border:1px solid #DCC79F;
   background:#FFFDF6; color:#7A4C12; font-size:calc(11.6px*var(--fs)); font-weight:800; font-family:inherit; }
+
+/* ── 말하기 속도 조절 (2026-12-11) — 🐢 천천히 / 🙂 보통 / ⚡ 빠르게 ── */
+.m40l-spd{ display:flex; align-items:center; gap:5px; padding:7px 12px 1px; flex:0 0 auto; }
+.m40l-spd .sp-lab{ flex:0 0 auto; font-size:calc(11.2px*var(--fs)); font-weight:800; color:#9A7B45;
+  letter-spacing:-.01em; padding-right:2px; white-space:nowrap; }
+.m40l-spd .sp-b{ flex:1 1 0; min-width:0; height:32px; display:flex; align-items:center; justify-content:center; gap:4px;
+  border-radius:10px; border:1px solid #E7D9BE; background:#FFFDF8; color:#6B5230; font-family:inherit;
+  font-size:calc(11.6px*var(--fs)); font-weight:800; letter-spacing:-.02em; white-space:nowrap;
+  transition:background .15s, border-color .15s, color .15s, box-shadow .15s; }
+.m40l-spd .sp-b .e{ font-size:calc(13px*var(--fs)); line-height:1; }
+.m40l-spd .sp-b:active{ transform:scale(.97); }
+.m40l-spd .sp-b.on{ background:linear-gradient(180deg,#FFF3D6,#F7E2B4); border-color:#D9B96E; color:#6B4610;
+  box-shadow:0 2px 8px rgba(160,115,45,.14); }
+@media (max-width:430px){
+  .m40l-spd{ gap:4px; padding:6px 10px 1px; }
+  .m40l-spd .sp-lab{ font-size:calc(10.6px*var(--fs)); }
+  .m40l-spd .sp-b{ height:31px; font-size:calc(11.2px*var(--fs)); gap:3px; }
+}
 
 /* ── 제어 줄 ── */
 .m40l-ctrl{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; padding:8px 12px 6px; flex:0 0 auto; }
@@ -3090,6 +3179,40 @@ html.mz-pinch, html.mz-pinch body{ touch-action: pan-x pan-y; }
 #m40l.va .st-img{ animation-duration:7.2s; }
 #m40l.va.speak .st-img{ animation-duration:5.2s; }
 
+/* ── 상담창 맨 위 — 홈으로 / 다른 선생님 / 닫기 (2026-12-11) ── */
+#m40l .m40l-nav{
+  display:flex; align-items:center; gap:7px; padding:8px 12px; flex:0 0 auto;
+  background:linear-gradient(180deg,#FFF9EC,#FBF1DC); border-bottom:1px solid #EFE1CB;
+}
+#m40l .m40l-nav button{
+  display:inline-flex; align-items:center; justify-content:center; gap:5px; height:40px; padding:0 14px;
+  border-radius:12px; border:1px solid #E3CFA4; background:#FFFDF8; color:#5B3B1D; font-family:inherit;
+  font-size:calc(13.4px*var(--fs)); font-weight:800; letter-spacing:-.02em; white-space:nowrap;
+  transition:background .15s,border-color .15s,transform .12s;
+}
+#m40l .m40l-nav button span[aria-hidden]{ font-size:calc(15px*var(--fs)); line-height:1; }
+#m40l .m40l-nav button:active{ transform:scale(.97); }
+#m40l .m40l-nav #m40lHome{
+  background:linear-gradient(170deg,#7A5227,#5B3B1D); border-color:#5B3B1D; color:#FFF6E4;
+  box-shadow:0 3px 10px rgba(91,59,29,.22);
+}
+#m40l .m40l-nav #m40lHome:hover{ background:linear-gradient(170deg,#8A5C2B,#67431F); }
+#m40l .m40l-nav #m40lSwap2:hover{ background:#FFF6E0; border-color:#C9A45C; }
+#m40l .m40l-nav .m40l-navsp{ flex:1 1 auto; min-width:0; }
+#m40l .m40l-nav #m40lClose{ padding:0 12px; background:#F7EFE0; border-color:#E0CFB0; color:#6B5A44; }
+@media (max-width:430px){
+  #m40l .m40l-nav{ padding:7px 10px; gap:6px; }
+  #m40l .m40l-nav button{ height:38px; padding:0 11px; font-size:calc(12.8px*var(--fs)); }
+}
+/* PC 2단 격자에서는 맨 위 한 줄을 양쪽 열에 걸칩니다 */
+@media (min-width:900px){
+  #m40l .m40l-card{ grid-template-rows:auto minmax(0,1fr); }
+  #m40l .m40l-nav{ grid-column:1 / -1; grid-row:1; }
+  #m40l .m40l-stage{ grid-column:1; grid-row:2; }
+  #m40l .m40l-side{ grid-column:2; grid-row:2; }
+  #m40l .m40l-nav button{ height:42px; padding:0 16px; font-size:calc(13.8px*var(--fs)); }
+}
+
 /* 기기는 그대로, 움직임은 조용하게 */
 @media (prefers-reduced-motion:reduce){
   #m40l .st-face{ transform:none !important; }
@@ -3171,14 +3294,16 @@ html.mz-pinch, html.mz-pinch body{ touch-action: pan-x pan-y; }
       <span class="brand-ceo" title="명운사주 대표"><img src="assets/profile.jpg" alt="명운사주 대표 프로필" /></span>
     </a>
 
-    <nav class="nav" aria-label="주요 메뉴">
-      <a href="#free-saju" class="active">사주풀이</a>
-      <a href="#fortune">운세보기</a>
-      <a href="#products" class="nav-call" onclick="navCall(event)" title="1:1 전문가 전화 상담 예약">
-        <img class="nc-face" src="assets/profile.jpg" alt="명운사주 대표" />
-        <span class="nc-tx">1:1 전문가 상담</span>
-      </a>
-      <a href="#guide">이용안내</a>
+    <nav class="nav" aria-label="주요 메뉴 — AI 수제자 · 프린트 자료 · 원장님 직접 상담">
+      <a href="#m40" class="nav-core gold" onclick="coreGo('ai', event)"
+         title="명운 원장님이 비법을 전수한 AI 수제자 — 102시간 직강·실전 통변 비법 전수, 24시간 음성·문자 상담"
+         aria-label="명운 원장님이 비법을 전수한 AI 수제자 — 24시간 음성·문자 상담"><span class="nc-e" aria-hidden="true">🎙️</span><span class="nc-t">AI 수제자</span></a>
+      <a href="#products" class="nav-core" onclick="coreGo('print', event)"
+         title="정밀 사주 프린트 자료 — A4 17쪽 심층 리포트 소장·출력(PDF)"
+         aria-label="정밀 사주 프린트 자료 — A4 17쪽 심층 리포트"><span class="nc-e" aria-hidden="true">🖨️</span><span class="nc-t">프린트 자료</span></a>
+      <a href="#products" class="nav-core" onclick="coreGo('call', event)"
+         title="명운 원장님 직접 상담 예약 — 15분·40분·60분 1:1 전화·대면"
+         aria-label="명운 원장님 직접 상담 예약 — 15분·40분·60분 1:1 전화·대면"><span class="nc-e" aria-hidden="true">📞</span><span class="nc-t">원장님 직접 상담</span></a>
       <a href="#" class="nav-login">로그인</a>
     </nav>
 
@@ -3201,12 +3326,20 @@ html.mz-pinch, html.mz-pinch body{ touch-action: pan-x pan-y; }
   </div>
   <div class="mobile-menu" id="mobileMenu">
     <div class="wrap">
-      <a href="#free-saju" onclick="closeMenu()">사주풀이 <span>›</span></a>
-      <a href="#fortune" onclick="closeMenu()">운세보기 <span>›</span></a>
-      <a href="#products" class="m-call" onclick="closeMenu(); navCall(); return false;">
-        <img src="assets/profile.jpg" alt="명운사주 대표" />
-        <span><b>1:1 전문가 상담</b><i>대표 직접 통화 예약</i></span>
-        <span class="arr">📞</span>
+      <a href="#m40" class="m-core gold" onclick="coreGo('ai'); closeMenu(); return false;">
+        <span class="mc-ic" aria-hidden="true">🎙️</span>
+        <span class="mc-tx"><b>AI 수제자</b><i>102시간 직강 · 실전 통변 비법 전수</i></span>
+        <span class="arr" aria-hidden="true">›</span>
+      </a>
+      <a href="#products" class="m-core" onclick="coreGo('print'); closeMenu(); return false;">
+        <span class="mc-ic" aria-hidden="true">🖨️</span>
+        <span class="mc-tx"><b>정밀 사주 프린트 자료</b><i>A4 17쪽 심층 리포트 · 소장·출력</i></span>
+        <span class="arr" aria-hidden="true">›</span>
+      </a>
+      <a href="#products" class="m-core" onclick="coreGo('call'); closeMenu(); return false;">
+        <span class="mc-ic" aria-hidden="true">📞</span>
+        <span class="mc-tx"><b>명운 원장님 직접 상담 예약</b><i>15분 · 40분 · 60분 1:1 전화·대면</i></span>
+        <span class="arr" aria-hidden="true">›</span>
       </a>
       <a href="#guide" onclick="closeMenu()">이용안내 <span>›</span></a>
       <a href="#" onclick="memberMenuAuth(); return false;"><span id="mLoginLabel">로그인 / 정회원 안내</span> <span>›</span></a>
@@ -3248,6 +3381,42 @@ html.mz-pinch, html.mz-pinch body{ touch-action: pan-x pan-y; }
     <span class="nb-tx" id="noticeTx"></span>
   </div>
 </div>
+
+<!-- ================= 최상단 3종 핵심 진입 (2026-12-11) ================= -->
+<section class="core3" id="core3" aria-label="명운사주 세 가지 상담 방법">
+  <div class="wrap">
+    <p class="core3-head"><span class="dot" aria-hidden="true"></span><b>지금 바로 고르는 세 가지</b> — AI 수제자 · 프린트 자료 · 원장님 직접 상담</p>
+    <div class="core3-in">
+      <button type="button" class="c3 gold" onclick="coreGo('ai', event)"
+              title="명운 원장님이 비법을 전수한 AI 수제자 — 102시간 직강·실전 통변 비법 전수, 24시간 음성·문자 상담">
+        <span class="c3-ic" aria-hidden="true">🎙️</span>
+        <span class="c3-bd">
+          <span class="c3-t">명운 원장님이 비법을 전수한 AI 수제자</span>
+          <span class="c3-s">102시간 직강 · 실전 통변 비법 전수 — 24시간 음성·문자 상담</span>
+        </span>
+        <span class="c3-go" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="c3" onclick="coreGo('print', event)"
+              title="정밀 사주 프린트 자료 — A4 17쪽 심층 리포트 소장·출력(PDF)">
+        <span class="c3-ic" aria-hidden="true">🖨️</span>
+        <span class="c3-bd">
+          <span class="c3-t">정밀 사주 프린트 자료</span>
+          <span class="c3-s">A4 17쪽 심층 리포트 — 소장 · 출력(PDF)</span>
+        </span>
+        <span class="c3-go" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="c3" onclick="coreGo('call', event)"
+              title="명운 원장님 직접 상담 예약 — 15분·40분·60분 1:1 전화·대면">
+        <span class="c3-ic" aria-hidden="true">📞</span>
+        <span class="c3-bd">
+          <span class="c3-t">명운 원장님 직접 상담 예약</span>
+          <span class="c3-s">15분 · 40분 · 60분 — 1:1 전화 · 대면</span>
+        </span>
+        <span class="c3-go" aria-hidden="true">›</span>
+      </button>
+    </div>
+  </div>
+</section>
 
 <!-- ================= HERO + 사주풀이 ================= -->
 <section class="hero" id="free-saju">
@@ -3546,7 +3715,7 @@ html.mz-pinch, html.mz-pinch body{ touch-action: pan-x pan-y; }
         <button class="svc-btn" type="button" onclick="openPay('24시간 AI 채팅 상담 (9,900원)', 9900, 'chat')">신청하기</button>
       </article>
 
-      <article class="svc-card">
+      <article class="svc-card" id="svcReport">
         <div class="svc-top">
           <span class="svc-ico"><svg viewBox="0 0 24 24"><path d="M7 3.5h7.5L19 8v12.5H7z"/><path d="M14.2 3.5V8H19"/><path d="M10 12h6M10 15.5h6"/></svg></span>
           <div><h3>심층 사주 분석 리포트</h3><p>PDF로 받아보는 상세 분석 리포트</p></div>
@@ -3873,9 +4042,9 @@ html.mz-pinch, html.mz-pinch body{ touch-action: pan-x pan-y; }
       </p>
     </div>
     <nav class="foot-links">
-      <a href="#free-saju">사주풀이</a>
-      <a href="#fortune">운세보기</a>
-      <a href="#products">1:1 전문가 상담</a>
+      <a href="#m40" onclick="coreGo('ai', event)">AI 수제자</a>
+      <a href="#products" onclick="coreGo('print', event)">프린트 자료</a>
+      <a href="#products" onclick="coreGo('call', event)">원장님 직접 상담</a>
       <a href="#guide">이용안내</a>
     </nav>
   </div>
@@ -12331,7 +12500,7 @@ function vxSpeakChunks(chunks, done){
     u.lang = 'ko-KR';
     const v = vxPickVoice();
     if (v) u.voice = v;
-    u.rate = 1.02;
+    u.rate = vxRate();
     u.pitch = 1.0;
     u.volume = 1;
     let advanced = false;
@@ -12612,7 +12781,7 @@ function vxStop(sayBye){
   if (sayBye && VX.tts){
     try {
       const u = new SpeechSynthesisUtterance('네, 여기까지 들을게요. 필요하실 때 다시 불러 주세요.');
-      u.lang = 'ko-KR'; u.rate = 1.02; u.pitch = 1.0;
+      u.lang = 'ko-KR'; u.rate = vxRate(); u.pitch = 1.0;
       const v = vxPickVoice(); if (v) u.voice = v;
       window.speechSynthesis.speak(u);
     } catch (e){}
@@ -13031,6 +13200,77 @@ function vrtSend(obj){
   return false;
 }
 
+/* ══════════════════════════════════════════════════════════════════
+   ⚙️ 말하기 속도 (2026-12-11)
+   · 🐢 천천히 0.9 / 🙂 보통 1.1 / ⚡ 빠르게 1.3 — 고른 값은 이 기기에 저장(localStorage)됩니다.
+   · 통화를 시작할 때 POST /ai/realtime-session 의 speed 로 보내고,
+     통화 중에 바꾸면 dataChannel(WebSocket)로 session.update(audio.output.speed)를 보내 그 자리에서 반영합니다.
+   · 브라우저 TTS 로 넘어간 경우에는 utterance.rate 에 같은 비율로 반영합니다.
+   ══════════════════════════════════════════════════════════════════ */
+var MYS_SPD_KEY = 'mys_speed_v1';
+function mysSpeedRead(){
+  try {
+    var v = Math.round(Number(localStorage.getItem(MYS_SPD_KEY)) * 100) / 100;
+    if (v === 0.9 || v === 1.1 || v === 1.3) return v;
+  } catch (e) {}
+  return 1.1;
+}
+function mysSpeedPaint(){
+  var v = mysSpeedRead();
+  var bs = document.querySelectorAll('#m40lSpd .sp-b');
+  for (var i = 0; i < bs.length; i++){
+    var on = Math.abs(Number(bs[i].getAttribute('data-sp')) - v) < 0.001;
+    if (on) { bs[i].classList.add('on'); } else { bs[i].classList.remove('on'); }
+    bs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  return v;
+}
+function mysSpeedName(v){ return v === 0.9 ? '천천히' : (v === 1.3 ? '빠르게' : '보통'); }
+function mysSpeedSet(v){
+  v = Math.round(Number(v) * 100) / 100;
+  if (v !== 0.9 && v !== 1.1 && v !== 1.3) v = 1.1;
+  try { localStorage.setItem(MYS_SPD_KEY, String(v)); } catch (e) {}
+  var live = false, sent = false;
+  try { live = !!(VRT.on || VRT.connecting) && !!(VRT.dc || VRT.ws); } catch (e) { live = false; }
+  if (live){
+    try { sent = vrtSend({ type: 'session.update', session: { type: 'realtime', audio: { output: { speed: v } } } }); }
+    catch (e) { sent = false; }
+  }
+  mysSpeedPaint();
+  try { if (typeof VRT !== 'undefined' && VRT.persona) VRT.persona.speed = v; } catch (e) {}
+  var tip = document.getElementById('m40lTip');
+  if (tip){
+    if (!tip.getAttribute('data-orig')) tip.setAttribute('data-orig', tip.textContent);
+    tip.textContent = live && sent
+      ? '말 빠르기를 ' + mysSpeedName(v) + '(으)로 바꿨습니다 — 지금 바로 적용돼요.'
+      : '말 빠르기 ' + mysSpeedName(v) + '(으)로 저장했습니다 — 통화를 시작하면 이 빠르기로 말해요.';
+    clearTimeout(mysSpeedSet._t);
+    mysSpeedSet._t = setTimeout(function (){
+      var o = tip.getAttribute('data-orig');
+      if (o) { tip.textContent = o; tip.removeAttribute('data-orig'); }
+    }, 4600);
+  }
+  return v;
+}
+/* 브라우저 TTS 폴백 — 1.1 을 보통(1.02)로 두고 같은 비율로 빠르기를 맞춥니다. */
+function vxRate(){
+  var s = mysSpeedRead();
+  return Math.max(0.6, Math.min(1.5, Math.round(1.02 * (s / 1.1) * 100) / 100));
+}
+document.addEventListener('click', function (e){
+  var t = e.target;
+  while (t && t !== document){
+    if (t.classList && t.classList.contains('sp-b') && t.parentNode && t.parentNode.id === 'm40lSpd'){
+      mysSpeedSet(t.getAttribute('data-sp'));
+      return;
+    }
+    t = t.parentNode;
+  }
+});
+if (document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', function (){ try { mysSpeedPaint(); } catch (e) {} });
+} else { try { mysSpeedPaint(); } catch (e) {} }
+
 async function vrtSession(){
   const res = await fetch(vxApiBase() + '/ai/realtime-session', {
     method: 'POST',
@@ -13041,7 +13281,7 @@ async function vrtSession(){
       greeting: (typeof window.M40LGreetText === 'function') ? window.M40LGreetText() : '',
       weather: (typeof window.M40LWeather === 'function') ? window.M40LWeather() : null,
       voice: (VRT.persona && VRT.persona.voice) || '',
-      speed: (VRT.persona && VRT.persona.speed) || 1,
+      speed: mysSpeedRead(),
       counselor: VRT.persona ? {
         name: VRT.persona.name, gender: VRT.persona.gender, age: VRT.persona.age,
         field: VRT.persona.field, tone: VRT.persona.tone
@@ -14992,6 +15232,14 @@ function adminPrefillLogin(){
 <div class="m40l" id="m40l" role="dialog" aria-modal="true" aria-labelledby="m40lNm" hidden>
   <div class="m40l-card" id="m40lCard">
 
+    <!-- ── 맨 위: 홈으로 · 다른 선생님 · 닫기 (2026-12-11) ── -->
+    <div class="m40l-nav">
+      <button type="button" id="m40lHome" title="상담을 마치고 홈(선생님 목록)으로 돌아갑니다"><span aria-hidden="true">🏠</span><b class="nn">홈으로</b></button>
+      <button type="button" id="m40lSwap2" title="다른 선생님을 골라 새로 상담합니다"><span aria-hidden="true">🔄</span><b class="nn">다른 선생님</b></button>
+      <span class="m40l-navsp" aria-hidden="true"></span>
+      <button type="button" id="m40lClose" title="상담창을 닫습니다"><span aria-hidden="true">✕</span><b class="nn">닫기</b></button>
+    </div>
+
     <!-- ── 대면 상담실 스테이지 ── -->
     <section class="m40l-stage" id="m40lStage" aria-label="대면 상담실">
       <div class="st-room" aria-hidden="true">
@@ -15037,6 +15285,14 @@ function adminPrefillLogin(){
         <span class="k">내 사주</span>
         <span class="v" id="m40lBirthTx">생년월일을 확인하고 있어요</span>
         <button class="ed" id="m40lBirthEd" type="button">수정</button>
+      </div>
+
+      <!-- 말하기 속도 조절 (2026-12-11) — 누르면 바로 적용, 선택은 이 기기에 저장 -->
+      <div class="m40l-spd" id="m40lSpd" role="group" aria-label="선생님 말하기 속도 조절">
+        <span class="sp-lab">말 빠르기</span>
+        <button type="button" class="sp-b" data-sp="0.9" aria-pressed="false" title="천천히 말합니다 (0.9배) — 어르신께"><span class="e" aria-hidden="true">🐢</span>천천히</button>
+        <button type="button" class="sp-b on" data-sp="1.1" aria-pressed="true" title="보통 대화 빠르기 (1.1배) — 기본"><span class="e" aria-hidden="true">🙂</span>보통</button>
+        <button type="button" class="sp-b" data-sp="1.3" aria-pressed="false" title="빠르게 말합니다 (1.3배)"><span class="e" aria-hidden="true">⚡</span>빠르게</button>
       </div>
 
       <div class="m40l-ctrl">
@@ -16091,6 +16347,8 @@ function adminPrefillLogin(){
       M.scrollY = window.pageYOffset || 0;
       M.t0 = Date.now();
       var p = passRead(); M.left = p.left; M.tickets = p.tickets; M.granted = p.granted;
+      /* 2026-12-11 : 모바일 뒤로가기 버튼을 상담창 닫기로 쓰기 위해 이력 한 칸을 둡니다. */
+      try { if (!(history.state && history.state.m40l)) history.pushState({ m40l: 1 }, ''); } catch (e) {}
     }
     M.open = true;
     root.hidden = false;
@@ -16100,6 +16358,7 @@ function adminPrefillLogin(){
     moveIn();
     setCounselor(M.i);
     paintBirth();
+    try { if (typeof mysSpeedPaint === 'function') mysSpeedPaint(); } catch (e) {}
     paintMic(); paintSnd(); paintTkNow();
     startTick();
     vmStart();
@@ -16111,22 +16370,42 @@ function adminPrefillLogin(){
     if (body) body.scrollTop = body.scrollHeight;
   }
 
-  function close() {
-    if (!M.open) return;
+  function close(goHome) {
+    if (!M.open) { if (goHome) goHomeScroll(); return; }
+    /* 2026-12-11 : 닫을 때는 마이크·스피커·음성 연결을 확실하게 끊습니다. (이탈을 막는 가드는 없습니다) */
     try { vmStop(); } catch (e) {}
-    try { if (typeof vxIsLive === 'function' && vxIsLive() && typeof vxStop === 'function') vxStop(false); } catch (e) {}
+    try { if (typeof vxStop === 'function') vxStop(false); } catch (e) {}
+    try { if (typeof vrtStop === 'function') vrtStop(); } catch (e) {}
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    try { if (typeof VRT !== 'undefined' && VRT.audio) VRT.audio.pause(); } catch (e) {}
     closeSheets();
     stopTick();
     clearInterval(M.poll); M.poll = null;
     M.open = false;
+    M.mic = true; M.snd = true;
+    M.greeted = false; M.helloText = ''; M.helloBub = null; M.helloAdopted = false; M.helloAt = 0;
+    if (M.helloTimer) { try { clearInterval(M.helloTimer); } catch (e) {} M.helloTimer = null; }
     root.classList.remove('on', 'speak', 'conn', 'ended');
     root.hidden = true;
     root.style.zIndex = '';
     document.documentElement.classList.remove('m40l-on');
     document.body.style.overflow = '';
     moveOut();
-    try { window.scrollTo(0, M.scrollY || 0); } catch (e) {}
     try { if (typeof vxStatus === 'function') vxStatus('off'); } catch (e) {}
+    if (goHome) { goHomeScroll(); } else { try { window.scrollTo(0, M.scrollY || 0); } catch (e) {} }
+  }
+  /* 홈(10인 선생님 목록)으로 — 닫은 뒤 그 자리로 부드럽게 데려다 줍니다 */
+  function goHomeScroll() {
+    setTimeout(function () {
+      try {
+        var el = document.getElementById('m40') || document.getElementById('core3');
+        if (!el) return;
+        var top = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - 96;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+        el.classList.remove('c3-flash'); void el.offsetWidth; el.classList.add('c3-flash');
+        setTimeout(function () { el.classList.remove('c3-flash'); }, 2300);
+      } catch (e) {}
+    }, 90);
   }
   window.M40L = {
     open: open, close: close,
@@ -16510,7 +16789,12 @@ function adminPrefillLogin(){
 
   /* ── 버튼 연결 ── */
   function on(id, ev, fn) { var el = $(id); if (el) el.addEventListener(ev, fn); }
-  on('m40lX', 'click', function () { close(); });
+  on('m40lX', 'click', function () { close(true); });
+  on('m40lHome', 'click', function () { close(true); });
+  on('m40lClose', 'click', function () { close(false); });
+  on('m40lSwap2', 'click', function () { openSheet('m40lPick'); });
+  /* 모바일·브라우저 뒤로가기 = 상담창 닫기 */
+  window.addEventListener('popstate', function () { if (M.open) close(false); });
   on('m40lMic', 'click', toggleMic);
   on('m40lSnd', 'click', toggleSnd);
   on('m40lBirthEd', 'click', editBirth);
