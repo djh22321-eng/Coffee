@@ -727,6 +727,9 @@ img{display:block;max-width:100%}
       <span class="result-count" id="resultCount"></span>
     </div>
     <div class="listbar">
+      <div class="chips" id="tagChips"></div>
+    </div>
+    <div class="listbar">
       <div class="chips" id="subCats"></div>
       <div class="sortbox">
         <select id="sortSel" aria-label="정렬">
@@ -796,7 +799,7 @@ img{display:block;max-width:100%}
       <h3>개업·이사 인사, <em>한 번에 준비</em>하세요</h3>
       <p class="b2b-lead">사무소 개업·이전 인사, 거래 감사 인사, 명절 거래처 선물까지 — 보자기·리본 포장이 되는 답례품을 묶음으로 준비해 드립니다. <b style="color:#0F3E2E">10세트 이상</b>은 담당자가 수량·포장·배송일을 확인해 견적을 드립니다.</p>
       <ul class="b2b-perks">
-        <li><span class="dot" aria-hidden="true"></span><b>10세트 이상</b> 라노 정회원 1개월 무료(19,000원 상당)</li>
+        <li><span class="dot" aria-hidden="true"></span><b>10세트 이상</b> 라노 정회원 1개월 이용권(19,000원 상당)</li>
         <li><span class="dot" aria-hidden="true"></span>보자기·리본 포장 상담</li>
         <li><span class="dot" aria-hidden="true"></span>세금계산서 발행 · 사무소로 배송</li>
       </ul>
@@ -1009,16 +1012,29 @@ img{display:block;max-width:100%}
     { id: 'beans', name: '로스팅 원두', short: '볶다 라인업' },
     { id: 'drip', name: '드립백·콜드브루', short: '간편 추출' },
     { id: 'gear', name: '커피용품·기기', short: '드리퍼·그라인더' },
+    { id: 'winter', name: '겨울 방한·온열', short: '넥워머·손난로' },
+    { id: 'homecafe', name: '홈카페', short: '라떼·디저트' },
+    { id: 'desk', name: '문구·데스크', short: '다이어리·소품' },
+    { id: 'beauty', name: '뷰티', short: '핸드크림·보습' },
+    { id: 'inner', name: '이너뷰티', short: '콜라겐·젤리' },
     { id: 'gift', name: '선물세트', short: '감사와 마음' },
     { id: 'living', name: '생활·리빙', short: '집안 소품' }
   ];
-  const CATNAME = { beans: '로스팅 원두', drip: '드립백·콜드브루', gear: '커피용품·기기', gift: '선물세트', living: '생활·리빙' };
+  const CATNAME = { beans: '로스팅 원두', drip: '드립백·콜드브루', gear: '커피용품·기기', gift: '선물세트', living: '생활·리빙', winter: '겨울 방한·온열', homecafe: '홈카페', desk: '문구·데스크', beauty: '뷰티', inner: '이너뷰티' };
   const GROUPS = [
     { id: 'all', name: '전체', icon: 'all', cats: null },
     { id: 'coffee', name: '원두·커피', icon: 'beans', cats: ['beans', 'drip'] },
-    { id: 'living', name: '리빙·가전', icon: 'living', cats: ['gear', 'living'] },
-    { id: 'food', name: '건강·식품', icon: 'gift', cats: ['gift'] },
+    { id: 'living', name: '리빙·가전', icon: 'living', cats: ['gear', 'living', 'winter', 'homecafe', 'desk'] },
+    { id: 'food', name: '건강·식품', icon: 'gift', cats: ['gift', 'beauty', 'inner'] },
     { id: 'deal', name: '타임특가', icon: 'bolt', cats: null, deal: true }
+  ];
+  /* 테마(태그) — 계절·상황·연령대로 한 번에 찾기. '고마진'은 내부 관리용이라 화면에는 노출하지 않습니다. */
+  const THEMES = [
+    { tag: '겨울특가', label: '❄️ 겨울특가' },
+    { tag: '연말선물', label: '🎁 연말선물' },
+    { tag: '2040인기', label: '✨ 2040 인기' },
+    { tag: '1인가구', label: '🏠 1인가구' },
+    { tag: '홈카페', label: '☕ 홈카페' }
   ];
   const ORDER_STATUS = {
     wait: { label: '입금대기', cls: 'wait' },
@@ -1031,7 +1047,7 @@ img{display:block;max-width:100%}
 
   const LS = { cart: 'lm_cart_v2', cache: 'lm_products_v2', pin: 'lm_pin_v2', wish: 'lm_wish_v1', supplier: 'lm_supplier_v1', ai: 'lm_ai_v2' };
   const state = {
-    products: [], group: 'all', cat: 'all', q: '', sort: 'recommend',
+    products: [], group: 'all', cat: 'all', tag: 'all', q: '', sort: 'recommend',
     cart: [], wish: [], online: false, pin: '', tab: 'products',
     admOrders: [], admFilter: 'all', editing: null, newImage: ''
   };
@@ -1096,6 +1112,7 @@ img{display:block;max-width:100%}
       short: String(p.short || ''),
       desc: String(p.desc || ''),
       badges: Array.isArray(p.badges) ? p.badges : [],
+      tags: Array.isArray(p.tags) ? p.tags.map(String) : [],
       soldout: !!p.soldout,
       hidden: !!p.hidden,
       sort: Number(p.sort) || 0,
@@ -1121,7 +1138,12 @@ img{display:block;max-width:100%}
     gear: '<svg viewBox="0 0 24 24"><path d="M6 3h12l-1 5H7z"/><path d="M9 8v9a3 3 0 0 0 6 0V8"/><path d="M12 3v5"/></svg>',
     gift: '<svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12"/><path d="M12 9c-3 0-5-1.2-5-3a2 2 0 0 1 4 0c0 1.2 1 3 1 3s1-1.8 1-3a2 2 0 0 1 4 0c0 1.8-2 3-5 3z"/></svg>',
     living: '<svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg>',
-    bolt: '<svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>'
+    bolt: '<svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
+    winter: '<svg viewBox="0 0 24 24"><path d="M12 2v20M4 7l16 10M20 7L4 17"/><path d="M9 4l3 2 3-2M9 20l3-2 3 2"/></svg>',
+    homecafe: '<svg viewBox="0 0 24 24"><path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 9h2a2.5 2.5 0 0 1 0 5h-2M4 21h13"/></svg>',
+    desk: '<svg viewBox="0 0 24 24"><rect x="4" y="3" width="13" height="18" rx="2"/><path d="M8 8h5M8 12h5M8 16h3"/></svg>',
+    beauty: '<svg viewBox="0 0 24 24"><path d="M12 3c3 4 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 3-6 6-10z"/></svg>',
+    inner: '<svg viewBox="0 0 24 24"><path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg>'
   };
   const iconOf = (id) => ICON[id] || ICON.all;
 
@@ -1159,7 +1181,8 @@ img{display:block;max-width:100%}
       if (g && g.cats) list = list.filter((p) => g.cats.indexOf(p.cat) >= 0);
       if (state.cat !== 'all') list = list.filter((p) => p.cat === state.cat);
     }
-    if (q) list = list.filter((p) => (p.name + ' ' + p.brand + ' ' + p.short + ' ' + p.desc + ' ' + CATNAME[p.cat]).toLowerCase().indexOf(q) >= 0);
+    if (state.tag !== 'all') list = list.filter((p) => (p.tags || []).indexOf(state.tag) >= 0);
+    if (q) list = list.filter((p) => (p.name + ' ' + p.brand + ' ' + p.short + ' ' + p.desc + ' ' + CATNAME[p.cat] + ' ' + (p.tags || []).join(' ')).toLowerCase().indexOf(q) >= 0);
     const s = state.sort;
     return list.slice().sort((a, b) => {
       if (s === 'priceAsc') return priceRange(a).min - priceRange(b).min;
@@ -1198,22 +1221,35 @@ img{display:block;max-width:100%}
       '</div></div></article>';
   }
 
+  function renderThemeChips() {
+    const el = $('#tagChips');
+    if (!el) return;
+    const has = (t) => state.products.some((p) => !p.hidden && (p.tags || []).indexOf(t) >= 0);
+    const list = THEMES.filter((t) => has(t.tag));
+    if (!list.length) { el.innerHTML = ''; el.style.display = 'none'; return; }
+    el.style.display = '';
+    el.innerHTML = '<button class="chip' + (state.tag === 'all' ? ' on' : '') + '" data-tag="all">테마 전체</button>' +
+      list.map((t) => '<button class="chip' + (state.tag === t.tag ? ' on' : '') + '" data-tag="' + esc(t.tag) + '">' + esc(t.label) + '</button>').join('');
+  }
+
   function renderList() {
     const list = filtered();
     const grid = $('#productGrid');
     $('#resultCount').innerHTML = '<b>' + list.length + '</b>개 상품';
     const g = GROUPS.find((x) => x.id === state.group);
+    const theme = THEMES.find((t) => t.tag === state.tag);
     const label = state.q.trim() ? '검색 결과' : (state.cat !== 'all' && state.group !== 'deal' ? CATNAME[state.cat] : (g ? g.name : '전체 상품'));
-    $('#listTitle').textContent = state.group === 'all' && !state.q.trim() && state.cat === 'all' ? '지금 가장 인기 있는 상품' : label;
-    $('#listSub').textContent = state.q.trim() ? '“' + state.q.trim() + '” 검색 결과입니다.' : '라노마켓이 직접 소싱해 바로 보내드리는 상품입니다.';
+    $('#listTitle').textContent = theme ? theme.label.replace(/^\S+\s/, '') + ' 모음' : (state.group === 'all' && !state.q.trim() && state.cat === 'all' ? '지금 가장 인기 있는 상품' : label);
+    $('#listSub').textContent = state.q.trim() ? '“' + state.q.trim() + '” 검색 결과입니다.' : (theme ? '라노마켓이 고른 ' + theme.label.replace(/^\S+\s/, '') + ' 상품입니다.' : '라노마켓이 직접 소싱해 바로 보내드리는 상품입니다.');
     if (!list.length) {
       grid.innerHTML = '<div class="empty"><b style="font-size:16px;color:#0B2239">조건에 맞는 상품이 없습니다</b><p style="margin:8px 0 0">다른 카테고리를 보거나 검색어를 바꿔 보세요.</p></div>';
-      renderNav(); renderSubCats();
+      renderNav(); renderSubCats(); renderThemeChips();
       return;
     }
     grid.innerHTML = list.map(cardHTML).join('');
     renderNav();
     renderSubCats();
+    renderThemeChips();
   }
 
   /* 타임특가 대표 3종 — 상단 특가 스트립과 '타임특가' 탭이 같은 상품을 보여 줍니다. */
@@ -1858,15 +1894,28 @@ img{display:block;max-width:100%}
   async function loadProducts() {
     let r = null;
     try { r = await api('/shop/products'); } catch (e) { r = null; }
+    let base = [];
     if (r && r.ok && Array.isArray(r.products)) {
       state.online = true;
-      state.products = normalize(r.products);
-      store(LS.cache, state.products);
-      return;
+      base = normalize(r.products);
+    } else {
+      state.online = false;
+      const cached = read(LS.cache, null);
+      base = normalize(Array.isArray(cached) && cached.length ? cached : SEED);
     }
-    state.online = false;
-    const cached = read(LS.cache, null);
-    state.products = normalize(Array.isArray(cached) && cached.length ? cached : SEED);
+    /* 시즌 큐레이션 상품(shop/catalog-winter.json) — 서버에 같은 id가 있으면 서버 값이 우선 */
+    let extra = [];
+    try {
+      const res = await fetch('shop/catalog-winter.json', { cache: 'no-store' });
+      if (res.ok) {
+        const j = await res.json();
+        extra = normalize(Array.isArray(j) ? j : ((j && j.products) || []));
+      }
+    } catch (e) { extra = []; }
+    const seen = {};
+    base.forEach((p) => { seen[p.id] = 1; });
+    state.products = base.concat(extra.filter((p) => !seen[p.id]));
+    if (state.online) store(LS.cache, state.products);
   }
   function descHtml(s) { return esc(s).replace(/\n/g, '<br>'); }
   function renderBokdaStory() {
@@ -2093,6 +2142,14 @@ img{display:block;max-width:100%}
       }
       const sub = e.target.closest('[data-sub]');
       if (sub) { state.cat = sub.dataset.sub; renderList(); return; }
+      const tagBtn = e.target.closest('[data-tag]');
+      if (tagBtn) {
+        state.tag = tagBtn.dataset.tag;
+        if (state.tag !== 'all') { state.group = 'all'; state.cat = 'all'; }
+        renderList();
+        document.getElementById('products').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
       const tile = e.target.closest('[data-tile-cat]');
       if (tile) {
         const cat = tile.dataset.tileCat;
