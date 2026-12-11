@@ -1,0 +1,1198 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   명운사주 · 실사 누끼 AI 비서  (2026-12-11)
+   · 라노(studio)의 '요술 램프' 누끼 비서를 명운사주 메인에 그대로 옮겼습니다.
+     - 부르기 버튼 좌표에서 scale(.06)→1 로 0.55초 줌인, [비서 숨기기 ✕] 원클릭,
+       20초 무입력 자동 수납, 접속 시 먼저 인사.
+     - 기본 여성 '서연'(미리 성우) · 상단에서 남성 '도경'(올드트리 성우)으로 전환.
+   · 화면은 shadow DOM 안에서만 그립니다 — 명운사주의 기존 기능·CSS 는 건드리지 않습니다.
+   · 말하는 소리는 llano-api `/ai/tts-el` 한 곳(미리·올드트리)에서만 나옵니다.
+     · 첫 구절을 쉼표·구절(12~30자)에서 먼저 끊고, 다음 문장은 말하는 동안 미리 받아 둡니다.
+     · 오디오 3중 잠금 ① OpenAI 실시간 음성 트랙은 재생하지 않음(disabled)
+       ② 브라우저 기본 TTS(speechSynthesis) 사용 안 함 ③ 들리는 소리는 /ai/tts-el 하나뿐.
+   · 상품·가격·예약·입금·바로가기는 화면의 실제 값으로 즉답하고, 사주 질문은
+     llano-api 실시간 세션(텍스트→자막)으로 답한 뒤 같은 성우 목소리로 읽어 줍니다.
+   ══════════════════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+  if (window.__MYS_SECRETARY__) return;
+  window.__MYS_SECRETARY__ = true;
+
+  var ROOT_URL = (function () {
+    try {
+      var s = document.currentScript && document.currentScript.src;
+      if (s) return s.replace(/[^\/]*$/, '');
+    } catch (e) {}
+    return 'assets/';
+  })();
+  var CSS_HREF = ROOT_URL + 'mys_secretary.css?v=20261211a';
+  var IMG = ROOT_URL + 'sec/';
+
+  /* ─────────── 비서 2인 ─────────── */
+  var WHO = {
+    female: {
+      key: 'female', name: '서연', full: '서연 비서', sub: '사주 안내 · 24시간',
+      face: IMG + 'face_seoyeon.jpg', video: IMG + 'seoyeon.webm', poster: IMG + 'seoyeon.png',
+      voice: 'female', cname: '서연', gender: 'female', age: '29', field: '연애·재회·속마음', tone: '짧게 공감하고 속마음부터',
+      greet: '안녕하세요, 명운사주 비서 서연입니다. 사주 상품 안내부터 바로가기까지 도와드릴게요. 무엇이 궁금하세요?'
+    },
+    male: {
+      key: 'male', name: '도경', full: '도경 비서', sub: '사주 안내 · 24시간',
+      face: IMG + 'face_dogyeong.jpg', video: IMG + 'dogyeong.webm', poster: IMG + 'dogyeong.png',
+      voice: 'male', cname: '도경', gender: 'male', age: '34', field: '돈·내 집·투자 타이밍', tone: '낮고 안정되게, 숫자 또렷이',
+      greet: '안녕하세요, 명운사주 비서 도경입니다. 가격도 예약도 바로 안내해 드릴게요. 무엇을 도와드릴까요?'
+    }
+  };
+  var cur = 'female';
+
+  /* ─────────── 마운트 ─────────── */
+  var host = document.createElement('div');
+  host.id = 'mysSecretaryHost';
+  host.setAttribute('aria-label', '명운사주 AI 비서');
+  document.body.appendChild(host);
+  var shadow = host.attachShadow({ mode: 'open' });
+  var link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = CSS_HREF;
+  shadow.appendChild(link);
+
+  var wrap = document.createElement('div');
+  wrap.className = 'ms-scale';
+  wrap.innerHTML =
+    '<button id="orb" aria-label="AI 비서 부르기">' +
+      '<span class="ico">🔮</span>' +
+      '<span class="tt"><b>AI 비서 부르기</b><small><i></i>서연 · 도경 24시간 안내</small></span>' +
+    '</button>' +
+    '<div id="vr" aria-hidden="true" data-state="idle">' +
+      '<div class="veil" id="veil"></div>' +
+      '<div class="warp">' +
+        '<div class="figure" id="figure">' +
+          '<span class="rim"></span><span class="beam"></span>' +
+          '<div class="base"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>' +
+          '<div class="person">' +
+            '<video id="vm" src="' + WHO.male.video + '" poster="' + WHO.male.poster + '" muted loop playsinline preload="auto"></video>' +
+            '<video id="vf" class="a on" src="' + WHO.female.video + '" poster="' + WHO.female.poster + '" muted loop playsinline preload="auto"></video>' +
+            '<img id="pf" class="fallback" src="' + WHO.female.poster + '" alt="" style="display:none">' +
+          '</div>' +
+        '</div>' +
+        '<div class="bubble" id="bubble">' +
+          '<div class="bb-head"><img id="bbFace" src="' + WHO.female.face + '" alt="">' +
+            '<div class="nm"><b id="bbName">서연</b><small id="bbRole">사주 안내 비서 · 24시간</small></div>' +
+            '<span class="live"><i></i>AI 비서</span></div>' +
+          '<p class="bb-txt" id="bbTxt"></p>' +
+          '<div class="bb-chips" id="bbChips" hidden></div>' +
+          '<div class="bb-acts" id="bbActs" hidden></div>' +
+          '<div class="bb-status" id="bbStatus"><i></i><span id="statusTxt">말씀을 기다리고 있어요</span></div>' +
+        '</div>' +
+        '<div class="topbar" id="topbar">' +
+          '<div class="who2" id="whoSwitch">' +
+            '<button type="button" data-who="female" class="on"><img src="' + WHO.female.face + '" alt=""><span>서연<small>여성</small></span></button>' +
+            '<button type="button" data-who="male"><img src="' + WHO.male.face + '" alt=""><span>도경<small>남성</small></span></button>' +
+          '</div>' +
+          '<button class="pillbtn" id="autoBox" type="button" title="20초 동안 입력이 없으면 비서가 들어갑니다">' +
+            '<span class="cd"><svg viewBox="0 0 22 22"><circle class="bgc" cx="11" cy="11" r="9"></circle>' +
+            '<circle class="fgc" id="cdRing" cx="11" cy="11" r="9"></circle></svg><b id="cdNum">20</b></span>' +
+            '<span class="lbl">자동 수납</span>' +
+          '</button>' +
+          '<button class="pillbtn hide" id="hideBtn" type="button" aria-label="비서 숨기기"><b>비서 숨기기</b> ✕</button>' +
+        '</div>' +
+        '<div class="askecho" id="askEcho"><b>🎙️</b><span id="askEchoTxt"></span></div>' +
+        '<div class="dock" id="dock">' +
+          '<span class="hint" id="dockHint">“가격 얼마예요?” · “올해 재물운” · “원장님 예약”</span>' +
+          '<input id="askInput" type="text" placeholder="궁금한 것을 물어보세요" autocomplete="off">' +
+          '<button class="mic" id="micBtn" type="button" aria-label="말로 묻기"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2Z"/></svg></button>' +
+          '<button class="go" id="send" type="button" aria-label="보내기">↑</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>' +
+    '<div class="ms-toast" id="toast"></div>';
+  shadow.appendChild(wrap);
+
+  var $ = function (s) { return wrap.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(wrap.querySelectorAll(s)); };
+
+  function firstName() { return WHO[cur].name; }
+  function whoInfo() { return WHO[cur] || WHO.female; }
+  function apiBase() {
+    try {
+      var v = (window.LLANO_API_BASE || (window.localStorage && localStorage.getItem('llanoApiBase')) || '').toString().trim();
+      return (v || 'https://llano-api.djh22321.workers.dev').replace(/\/+$/, '');
+    } catch (e) { return 'https://llano-api.djh22321.workers.dev'; }
+  }
+
+  /* ─────────── 배율·폭 클래스 (본 화면은 device-width 라 배율은 1) ─────────── */
+  function layout() {
+    var vw = window.innerWidth || 390, vh = window.innerHeight || 800;
+    wrap.style.setProperty('--ms-vw', vw + 'px');
+    wrap.style.setProperty('--ms-vh', vh + 'px');
+    var c = wrap.classList;
+    c.toggle('ms-short', vh <= 560);
+    c.toggle('ms-w1024', vw <= 1024);
+    c.toggle('ms-mob', vw <= 940);
+    c.toggle('ms-w390', vw <= 390);
+  }
+  layout();
+  window.addEventListener('resize', function () { layout(); });
+  window.addEventListener('orientationchange', function () { setTimeout(layout, 220); });
+
+  /* ══════════════════════════════════════════════════════════════════
+     성우 목소리 엔진 (/ai/tts-el) — 짧은 첫 구절 + 프리페치
+     ══════════════════════════════════════════════════════════════════ */
+  var VE = (function () {
+    var st = {
+      on: true, fails: 0, until: 0, buf: '', queue: [], pumping: false, tok: 0,
+      actx: null, cur: null, onDrain: null, gender: 'female', ahead: 2, says: 0, plays: 0, lastErr: ''
+    };
+    function usable() { return !!st.on && Date.now() >= st.until; }
+    function ctx() {
+      if (st.actx) return st.actx;
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      try { st.actx = new AC(); } catch (e) { st.actx = null; }
+      return st.actx;
+    }
+    function unlock() {
+      var c = ctx(); if (!c) return false;
+      try { if (c.state === 'suspended') c.resume(); } catch (e) {}
+      return c.state === 'running';
+    }
+    try {
+      ['pointerdown', 'touchstart', 'click'].forEach(function (ev) {
+        document.addEventListener(ev, function () { try { unlock(); } catch (e) {} }, { passive: true, capture: true });
+      });
+    } catch (e) {}
+
+    function clean(t) {
+      return String(t == null ? '' : t).replace(/<[^>]*>/g, ' ').replace(/[*#_`>|~^]/g, '')
+        .replace(/\[[^\]]*\]/g, ' ').replace(/\(([^)]*)\)/g, ' ').replace(/[·•∙]/g, ', ')
+        .replace(/[“”"]/g, '').replace(/\s+/g, ' ').trim();
+    }
+    function softCut(str) {
+      for (var i = 12; i < str.length && i <= 30; i++) {
+        var c = str.charAt(i);
+        if (c === ',' || c === '，' || c === '、' || c === '·') {
+          var a = str.charAt(i - 1), b = str.charAt(i + 1);
+          if (/[0-9]/.test(a) && /[0-9]/.test(b)) continue;
+          return i + 1;
+        }
+        if (c === ' ' && i >= 15) return i + 1;
+      }
+      return -1;
+    }
+    function split(text, final) {
+      var out = [], rest = String(text || '');
+      while (rest.length) {
+        var cut = -1;
+        for (var i = 0; i < rest.length; i++) {
+          var c = rest.charAt(i);
+          if ('。！？!?…\n'.indexOf(c) >= 0) { cut = i + 1; break; }
+          if (c === '.' && !/\d/.test(rest.charAt(i + 1) || '')) { cut = i + 1; break; }
+        }
+        if (cut < 0 || cut > 28) {
+          var sc = softCut(rest);
+          if (sc > 0 && (cut < 0 || sc < cut)) cut = sc;
+        }
+        if (cut < 0) {
+          if (final) { if (rest.trim()) out.push(rest); rest = ''; break; }
+          if (rest.length >= 42) { var sp = rest.lastIndexOf(' ', 42); cut = (sp > 16 ? sp + 1 : 42); }
+          else break;
+        }
+        var piece = rest.slice(0, cut);
+        rest = rest.slice(cut);
+        if (piece.trim()) out.push(piece);
+      }
+      st.buf = rest;
+      return out;
+    }
+    function halt() {
+      st.tok++;
+      st.buf = ''; st.queue.length = 0; st.pumping = false;
+      try { if (st.cur) { var c = st.cur; st.cur = null; c.onended = null; c.stop(); } } catch (e) {}
+    }
+    function fetchSay(text, g) {
+      st.says++;
+      return fetch(apiBase() + '/ai/tts-el', {
+        method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: text.slice(0, 600), gender: g, speed: 1.06 })
+      }).then(function (res) {
+        if (!res.ok) {
+          return res.json().catch(function () { return {}; }).then(function (j) {
+            st.lastErr = String((j && (j.error || j.message)) || ('HTTP ' + res.status));
+            if (j && j.error === 'BUDGET_EXCEEDED') st.until = Date.now() + 30 * 60 * 1000;
+            if (j && j.error === 'TTS_KEY_MISSING') st.on = false;
+            return null;
+          });
+        }
+        return res.arrayBuffer().then(function (ab) {
+          var c = ctx();
+          if (!c || !c.decodeAudioData) return null;
+          return c.decodeAudioData(ab).catch(function () { return null; });
+        });
+      }).catch(function (e) { st.lastErr = String((e && e.message) || e); return null; });
+    }
+    function ensure(item) {
+      if (!item.p) item.p = fetchSay(item.t, item.g).then(function (b) { return b || fetchSay(item.t, item.g); });
+      return item.p;
+    }
+    function prefetch() {
+      for (var i = 0; i < st.ahead; i++) { var it = st.queue[i]; if (it && !it.p) ensure(it); }
+    }
+    function play(buf) {
+      return new Promise(function (resolve) {
+        var c = ctx();
+        if (!c) { resolve('fail'); return; }
+        try { if (c.state === 'suspended') { var p = c.resume(); if (p && p.catch) p.catch(function () {}); } } catch (e) {}
+        try {
+          var src = c.createBufferSource();
+          src.buffer = buf; src.connect(c.destination);
+          st.cur = src;
+          src.onended = function () { if (st.cur === src) st.cur = null; resolve('ok'); };
+          src.start(0); st.plays++;
+        } catch (e) { resolve('fail'); }
+      });
+    }
+    function drain() {
+      if (st.queue.length || st.pumping) return;
+      var f = st.onDrain; st.onDrain = null;
+      if (f) { try { f(); } catch (e) {} }
+    }
+    function pump() {
+      if (st.pumping || !st.queue.length) return;
+      st.pumping = true;
+      var tok = st.tok;
+      (function loop() {
+        if (tok !== st.tok) { st.pumping = false; return; }
+        var item = st.queue[0];
+        if (!item) { st.pumping = false; drain(); return; }
+        ensure(item).then(function (buf) {
+          if (tok !== st.tok) { st.pumping = false; return; }
+          if (!buf) {
+            st.queue.shift(); st.fails++;
+            if (st.fails >= 2) { st.until = Date.now() + 10 * 60 * 1000; st.queue.length = 0; st.pumping = false; drain(); return; }
+            loop(); return;
+          }
+          st.queue.shift();
+          prefetch();
+          play(buf).then(function (r) {
+            if (tok !== st.tok) { st.pumping = false; return; }
+            if (r === 'ok') { st.fails = 0; loop(); return; }
+            st.fails++;
+            if (st.fails >= 2) { st.until = Date.now() + 10 * 60 * 1000; st.queue.length = 0; st.pumping = false; drain(); return; }
+            loop();
+          });
+        });
+      })();
+    }
+    function enqueue(list, g) {
+      var n = 0;
+      list.map(clean).filter(Boolean).forEach(function (t) { st.queue.push({ t: t, g: g, p: null }); n++; });
+      if (n) { prefetch(); pump(); }
+    }
+    return {
+      usable: usable, unlock: unlock,
+      busy: function () { return !!(st.cur || st.queue.length || st.pumping); },
+      gender: function () { return st.gender; },
+      stop: function () { halt(); },
+      /* 스트리밍 응답 — 자막이 흘러오는 대로 문장·구절 단위로 읽습니다 */
+      begin: function (g) {
+        try { if (window.ELTTS && window.ELTTS.stop) window.ELTTS.stop(); } catch (e) {}
+        halt();
+        st.gender = (g === 'male' || g === 'female') ? g : st.gender;
+      },
+      push: function (delta) {
+        var d = String(delta || ''); if (!d) return;
+        st.buf += d;
+        var cut = split(st.buf, false);
+        if (cut.length) enqueue(cut, st.gender);
+      },
+      end: function () { var rest = split(st.buf, true); if (rest.length) enqueue(rest, st.gender); },
+      /* 한 번에 읽어 주기(인사·즉답) — 첫 구절을 최대한 빨리 띄웁니다 */
+      say: function (text, g, done) {
+        if (!usable()) { if (done) done(false); return; }
+        try { if (window.ELTTS && window.ELTTS.stop) window.ELTTS.stop(); } catch (e) {}
+        halt();
+        st.gender = (g === 'male' || g === 'female') ? g : st.gender;
+        st.onDrain = function () { if (done) done(true); };
+        var parts = split(clean(text), true);
+        if (!parts.length) { st.onDrain = null; if (done) done(false); return; }
+        enqueue(parts, st.gender);
+      }
+    };
+  })();
+
+  /* ══════════════════════════════════════════════════════════════════
+     화면
+     ══════════════════════════════════════════════════════════════════ */
+  var typeTimer = null, cdTimer = null, lastAct = Date.now(), opened = false, autoHide = true;
+  var IDLE_MS = 20000, CD = 2 * Math.PI * 9;
+
+  function setMode(m) {
+    var el = $('#vr'); if (!el) return;
+    el.classList.toggle('greet', m === 'greet');
+  }
+  function cutOn() { var el = $('#vr'); if (el) el.classList.add('cut-on'); }
+  function clearBubble() { var b = $('#bbTxt'); if (b) { b.textContent = ''; b.scrollTop = 0; } }
+  function scrollBubble() { var b = $('#bbTxt'); if (b) b.scrollTop = b.scrollHeight; }
+
+  function typeText(text, opts) {
+    opts = opts || {};
+    var box = $('#bbTxt'); if (!box) return Promise.resolve();
+    clearTimeout(typeTimer);
+    box.textContent = '';
+    var span = document.createElement('span');
+    var curEl = document.createElement('i');
+    curEl.className = 'cur';
+    box.appendChild(span); box.appendChild(curEl);
+    cutOn(); touch();
+    var full = String(text == null ? '' : text);
+    return new Promise(function (res) {
+      var i = 0, step = full.length > 200 ? 10 : 16;
+      typeTimer = setInterval(function () {
+        i += 1; span.textContent = full.slice(0, i);
+        if (i % 16 === 0) scrollBubble();
+        if (i >= full.length) {
+          clearInterval(typeTimer); curEl.remove(); scrollBubble();
+          if (opts.hold) setTimeout(res, opts.hold); else res();
+        }
+      }, step);
+    });
+  }
+  function setHTML(html) {
+    var box = $('#bbTxt'); if (!box) return;
+    clearTimeout(typeTimer);
+    box.innerHTML = html;
+    scrollBubble();
+    cutOn(); touch();
+  }
+  function chips(list) {
+    var box = $('#bbChips'); if (!box) return;
+    box.innerHTML = '';
+    if (!list || !list.length) { box.hidden = true; return; }
+    list.forEach(function (t) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = t;
+      b.addEventListener('click', function () { ask(t, true); });
+      box.appendChild(b);
+    });
+    box.hidden = false;
+  }
+  function acts(list) {
+    var box = $('#bbActs'); if (!box) return;
+    box.innerHTML = '';
+    if (!list || !list.length) { box.hidden = true; return; }
+    list.forEach(function (a) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = a.go ? 'go' : 'ghost'; b.textContent = a.label;
+      b.addEventListener('click', function () { touch(); try { a.run(); } catch (e) {} });
+      box.appendChild(b);
+    });
+    box.hidden = false;
+  }
+  function status(kind, text) {    var box = $('#bbStatus'), tx = $('#statusTxt');
+    if (box) box.classList.toggle('busy', kind === 'think' || kind === 'speak');
+    if (tx) tx.textContent = text || '말씀을 기다리고 있어요';
+  }
+  var echoTimer = null;
+  function showEcho(text) {
+    var box = $('#askEcho'), tx = $('#askEchoTxt');
+    if (!box || !tx) return;
+    tx.textContent = String(text || '').slice(0, 90);
+    box.classList.add('on');
+    clearTimeout(echoTimer);
+    echoTimer = setTimeout(function () { box.classList.remove('on'); }, 5200);
+  }
+  var toastTimer = null;
+  function toast(text) {
+    var t = $('#toast'); if (!t) return;
+    t.textContent = text; t.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('on'); }, 3200);
+  }
+
+  /* ══════════════════════════════════════════════════════════════════
+     자동 수납 (20초)
+     ══════════════════════════════════════════════════════════════════ */
+  function paintCd(left) {
+    var n = $('#cdNum'), ring = $('#cdRing');
+    if (!n || !ring) return;
+    if (!autoHide) { n.textContent = 'OFF'; ring.style.strokeDashoffset = 0; return; }
+    n.textContent = String(Math.max(0, Math.ceil(left / 1000)));
+    ring.style.strokeDashoffset = String(CD * (1 - Math.max(0, left) / IDLE_MS));
+  }
+  function touch() { lastAct = Date.now(); paintCd(IDLE_MS); }
+  function tickIdle() {
+    if (!opened) return;
+    var inp = $('#askInput');
+    if (inp && document.activeElement === inp) lastAct = Date.now();
+    if (VE.busy()) lastAct = Date.now();
+    if (AI.s.state === 'connecting') lastAct = Date.now();
+    var left = Math.max(0, IDLE_MS - (Date.now() - lastAct));
+    paintCd(left);
+    if (autoHide && left <= 0) minimize('auto');
+  }
+  setInterval(tickIdle, 220);
+
+  /* ══════════════════════════════════════════════════════════════════
+     영상 · 인물 전환
+     ══════════════════════════════════════════════════════════════════ */
+  function playVideos() {
+    if (VIDEO_OK === false) { showPoster(); return; }
+    ['#vm', '#vf'].forEach(function (sel) {
+      var v = $(sel); if (!v) return;
+      try { var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+    });
+  }
+  /* VP9 알파(투명) WebM 을 못 트는 브라우저(iOS 사파리 일부)는 누끼 PNG 로 대신 섭니다. */
+  var VIDEO_OK = null;
+  function detectVideo() {
+    try {
+      var v = document.createElement('video');
+      VIDEO_OK = !!(v.canPlayType && v.canPlayType('video/webm; codecs="vp9"') !== '');
+    } catch (e) { VIDEO_OK = false; }
+    if (VIDEO_OK === false) showPoster();
+    var vf = $('#vf');
+    if (vf) vf.addEventListener('error', function () { VIDEO_OK = false; showPoster(); });
+  }
+  function showPoster() {
+    var vm = $('#vm'), vf = $('#vf'), pf = $('#pf');
+    if (vm) vm.style.display = 'none';
+    if (vf) vf.style.display = 'none';
+    if (pf) { pf.src = whoInfo().poster; pf.style.display = 'block'; }
+  }
+  function setWho(k, opts) {
+    opts = opts || {};
+    if (!WHO[k] || k === cur) { if (k) markWho(k); return; }
+    cur = k;
+    var W = whoInfo();
+    markWho(k);
+    var nm = $('#bbName'), role = $('#bbRole'), face = $('#bbFace');
+    if (nm) nm.textContent = W.name;
+    if (role) role.textContent = W.sub;
+    if (face) face.src = W.face;
+    var vm = $('#vm'), vf = $('#vf'), pf = $('#pf');
+    if (pf) pf.src = W.poster;
+    if (vm && vf) {
+      if (VIDEO_OK === false) { showPoster(); }
+      else if (k === 'male') { vm.classList.add('on'); vf.classList.remove('on'); }
+      else { vf.classList.add('on'); vm.classList.remove('on'); }
+    }
+    playVideos();
+    if (AI.s.state === 'on') AI.s.restart = true;   /* 목소리·지시문이 바뀌므로 다음 질문에서 새 세션 */
+    touch();
+    if (!opts.silent) toast(W.name + ' 비서로 바뀌었습니다');
+  }
+  function markWho(k) {
+    $$('#whoSwitch button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-who') === k); });
+  }
+
+  /* ══════════════════════════════════════════════════════════════════
+     열기 / 숨기기 (요술 램프 줌)
+     ══════════════════════════════════════════════════════════════════ */
+  function isOpen() { return opened; }
+  function greetingText() { return whoInfo().greet; }
+
+  function greet() {
+    if (!opened) return;
+    setMode('greet');
+    cutOn();
+    chips(null); acts(null);
+    status('listen', '말씀을 기다리고 있어요');
+    var t = greetingText();
+    typeText(t);
+    try { if (window.ELTTS && window.ELTTS.stop) window.ELTTS.stop(); } catch (e) {}
+    VE.say(t, whoInfo().voice);
+  }
+
+  function openSecretary(opts) {
+    opts = opts || {};
+    if (opened) { touch(); return; }
+    opened = true;
+    var el = $('#vr'), orb = $('#orb');
+    var warp = el.querySelector('.warp');
+    try {
+      var r = orb ? orb.getBoundingClientRect() : { left: innerWidth - 80, top: innerHeight - 60, width: 60, height: 60 };
+      el.style.setProperty('--ox', ((r.left + r.width / 2) / window.innerWidth * 100) + '%');
+      el.style.setProperty('--oy', ((r.top + r.height / 2) / window.innerHeight * 100) + '%');
+    } catch (e) {}
+    el.classList.remove('cut-on', 'greet');
+    setMode('greet');
+    if (warp) {
+      try {
+        warp.style.transition = 'none';
+        warp.style.transform = 'scale(.06)';
+        warp.style.opacity = '0';
+        warp.style.filter = 'blur(3px)';
+      } catch (e) {}
+    }
+    void el.offsetWidth;
+    var unfold = function () {
+      try {
+        if (warp) { warp.style.transition = ''; warp.style.transform = ''; warp.style.opacity = ''; warp.style.filter = ''; }
+        wrap.classList.add('is-open');
+        el.classList.add('on'); el.setAttribute('aria-hidden', 'false');
+      } catch (e) {}
+    };
+    try {
+      if (window.requestAnimationFrame) requestAnimationFrame(function () { requestAnimationFrame(unfold); });
+      else setTimeout(unfold, 32);
+    } catch (e) { unfold(); }
+    playVideos();
+    touch();
+    var inp = $('#askInput'); if (inp) inp.value = '';
+    if (!opts.silentGreet) setTimeout(greet, 480);
+    /* 상담 음성이 살아 있으면 두 목소리가 겹치지 않게 잠시 멈춥니다 */
+    try {
+      if (typeof vxIsLive === 'function' && vxIsLive()) {
+        if (typeof vxStop === 'function') vxStop(false);
+        toast('AI 비서와 이야기하는 동안 상담 음성은 잠시 멈췄습니다');
+      }
+    } catch (e) {}
+  }
+
+  function minimize(reason) {
+    if (!opened) return;
+    opened = false;
+    var el = $('#vr');
+    el.classList.remove('on', 'cut-on', 'greet');
+    el.setAttribute('aria-hidden', 'true');
+    el.dataset.state = 'idle';
+    try { wrap.classList.remove('is-open'); } catch (e) {}
+    try { VE.stop(); } catch (e) {}
+    try { aiClose(); } catch (e) {}
+    try {
+      if (AI.s.cur && AI.s.cur.done) { var c = AI.s.cur; AI.s.cur = null; c.done('fail'); }
+      busy = false;
+    } catch (e) {}
+    var body = $('#bbTxt');
+    setTimeout(function () {
+      if (opened) return;
+      if (body) body.textContent = '';
+      chips(null); acts(null);
+      setMode('greet');
+    }, 520);
+    paintCd(IDLE_MS);
+    if (reason === 'auto') toast('20초 동안 입력이 없어 비서가 들어갔어요 · 부르시면 다시 나옵니다');
+  }
+
+  /* ══════════════════════════════════════════════════════════════════
+     바로가기
+     ══════════════════════════════════════════════════════════════════ */
+  function scrollToId(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var top = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - 84;
+    try { window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); }
+    catch (e) { window.scrollTo(0, Math.max(0, top)); }
+    var old = el.style.outline;
+    el.style.outline = '3px solid rgba(180,134,27,.55)';
+    el.style.outlineOffset = '6px';
+    setTimeout(function () { el.style.outline = old || ''; el.style.outlineOffset = ''; }, 2400);
+  }
+  function navTo(id, label) {
+    minimize('command');
+    setTimeout(function () {
+      scrollToId(id);
+      if (label && window.mysToast) { try { mysToast(label); } catch (e) {} }
+    }, 220);
+  }
+  function safe(fn) { try { if (typeof fn === 'function') return fn(); } catch (e) {} }
+
+  var ACTS = {
+    navProducts: function () { navTo('products', '상품과 가격으로 이동했어요'); },
+    navGuide: function () { navTo('guide', '이용안내로 이동했어요'); },
+    navTeachers: function () { navTo('m40', 'AI 선생님 10명으로 이동했어요'); },
+    navForm: function () { navTo('free-saju', '사주풀이로 이동했어요. 이름과 생년월일을 넣어 주세요'); },
+    navFortune: function () { navTo('fortune', '사주 결과표로 이동했어요'); },
+    openChat: function () {
+      minimize('command');
+      setTimeout(function () {
+        try {
+          if (window.M40L && typeof window.M40L.open === 'function') { window.M40L.open(0, false, true); return; }
+        } catch (e) {}
+        safe(window.coreGo ? function () { window.coreGo('ai'); } : null);
+      }, 220);
+    },
+    birth: function () {
+      minimize('command');
+      setTimeout(function () {
+        try {
+          if (typeof window.vxQuickOpen === 'function') { window.vxQuickOpen(); return; }
+        } catch (e) {}
+        navTo('free-saju', '이름과 생년월일을 넣어 주세요');
+      }, 220);
+    },
+    printSample: function () {
+      minimize('command');
+      setTimeout(function () {
+        try { if (typeof window.openA4SampleReport === 'function') { window.openA4SampleReport(); return; } } catch (e) {}
+        navTo('products', '17쪽 샘플은 상품 카드에서 보실 수 있어요');
+      }, 260);
+    },
+    book: function () {
+      minimize('command');
+      setTimeout(function () {
+        try { if (typeof window.openPay === 'function') { window.openPay('1:1 전문가 전화 상담', 15000, 'call'); return; } } catch (e) {}
+        navTo('products', '원장님 상담 예약은 상품 카드에서 하실 수 있어요');
+      }, 260);
+    },
+    payChat: function () {
+      minimize('command');
+      setTimeout(function () {
+        try { if (typeof window.openPay === 'function') { window.openPay('24시간 AI 채팅 상담 (9,900원)', 9900, 'chat'); return; } } catch (e) {}
+        navTo('products', 'AI 상담 신청은 상품 카드에서 하실 수 있어요');
+      }, 260);
+    },
+    payReport: function () {
+      minimize('command');
+      setTimeout(function () {
+        try { if (typeof window.openPay === 'function') { window.openPay('심층 사주 분석 리포트', 19000, 'report'); return; } } catch (e) {}
+        navTo('products', '리포트 신청은 상품 카드에서 하실 수 있어요');
+      }, 260);
+    },
+    share: function () { minimize('command'); setTimeout(function () { safe(window.shareSite); }, 240); }
+  };
+
+  /* ══════════════════════════════════════════════════════════════════
+     즉답 지식 (화면의 실제 값) — 상품·가격·예약·입금·바로가기
+     ══════════════════════════════════════════════════════════════════ */
+  var PRICE = '24시간 AI 상담 <b>9,900원</b> · 심층 리포트 A4 17쪽 <b>19,000원</b> · 1:1 전화 15분 <b>15,000원</b> / 40분 <b>35,000원</b> / 60분 <b>50,000원</b>';
+
+  function hasBirth() {
+    try { if (typeof state !== 'undefined' && state && state.last) return true; } catch (e) {}
+    try { if (localStorage.getItem('mys_birth_v1')) return true; } catch (e) {}
+    return false;
+  }
+
+  var KB = [
+    { k: 'hello', re: /^(안녕|하이|반가|헬로|hello|hi)\b/i, build: function () {
+        return {
+          say: '네, 안녕하세요. 명운사주 비서 ' + firstName() + '입니다. 사주 상품 안내부터 바로가기까지 도와드릴게요.',
+          html: '네, 안녕하세요. 명운사주 비서 <b>' + firstName() + '</b>입니다.<br>무엇이 궁금하신가요? 아래에서 바로 눌러 보셔도 됩니다.',
+          chips: ['가격 안내', 'AI 상담', '17쪽 리포트', '원장님 예약']
+        };
+      } },
+    { k: 'price', re: /가격|얼마|비용|요금|금액|단가|가격표|비싸|싸/, build: function () {
+        return {
+          say: '24시간 AI 상담은 9,900원, A4 17쪽 심층 리포트는 19,000원입니다. 1:1 전화 상담은 15분 15,000원, 40분 35,000원, 60분 50,000원이에요.',
+          html: PRICE + '<br><span style="font-size:11.5px;color:#8C7A5E">기본 사주풀이(원국·오행·6가지 해석)는 그냥 보실 수 있어요. 가족은 2인부터 1인당 30% 할인입니다.</span>',
+          acts: [{ label: '상품 자세히 보기', go: 1, run: ACTS.navProducts }, { label: 'AI 상담 신청', run: ACTS.payChat }],
+          chips: ['가족 할인', '리포트 구성']
+        };
+      } },
+    { k: 'sale', re: /할인|가족|2인|두\s*분|쿠폰|이벤트|특가|라노마켓/, build: function () {
+        return {
+          say: '가족은 두 분부터 한 분당 30퍼센트 할인돼서 AI 상담 6,900원, 리포트 13,000원입니다. 라노마켓에서 1~2만 원대 상품을 사면 이 사이트에 쓸 수 있는 50퍼센트 쿠폰도 드려요.',
+          html: '👨‍👩‍👧 <b>가족 2인~</b> — 1인당 30% 할인 (AI 상담 <b>6,900원</b> · A4 PDF <b>13,000원</b>)<br>🎟️ <b>라노마켓</b> 1~2만 원대 상품 구매 → 사주 <b>50% 1회용 쿠폰</b> + 라노 리포트 1건 증정',
+          acts: [{ label: '이용안내 보기', go: 1, run: ACTS.navGuide }],
+          chips: ['가격 안내', '쿠폰 사용법']
+        };
+      } },
+    { k: 'report', re: /리포트|pdf|17쪽|십칠|프린트|출력|자료|보고서/i, build: function () {
+        return {
+          say: '심층 리포트는 A4 17쪽이에요. 성격과 총론부터 연도별 운세, 직업과 재물, 지금 할 일까지 담겨 있습니다. 결제 전에 홍길동 예시 리포트로 전체를 그대로 보실 수 있어요.',
+          html: '🖨️ <b>심층 사주 분석 리포트 · A4 17쪽 · 19,000원</b><br>성격·총론 · 연도별 운세 · 직업·재물 · 지금 할 일까지 한 권으로 정리합니다.<br><span style="font-size:11.5px;color:#8C7A5E">결제 전에 <b>홍길동 예시 리포트(17쪽 전체)</b>를 그대로 확인하실 수 있어요.</span>',
+          acts: [{ label: '17쪽 샘플 보기', go: 1, run: ACTS.printSample }, { label: '리포트 신청', run: ACTS.payReport }],
+          chips: ['가격 안내']
+        };
+      } },
+    { k: 'call', re: /전화|통화|예약|원장님|원장|1:1|일대일|직접\s*상담/, build: function () {
+        return {
+          say: '원장님 직접 상담은 매일 열 시부터 여덟 시까지 예약받습니다. 15분 15,000원, 40분 35,000원, 60분 가족사주 50,000원이에요.',
+          html: '📞 <b>명운 원장님 1:1 상담</b> — 매일 <b>10:00~20:00</b><br>15분 <b>15,000원</b> · 40분 <b>35,000원</b> · 60분 가족사주 <b>50,000원</b><br><span style="font-size:11.5px;color:#8C7A5E">예약 화면에서 날짜와 시간을 고르면 그 시간이 잠깁니다.</span>',
+          acts: [{ label: '예약 신청하기', go: 1, run: ACTS.book }, { label: '이용안내', run: ACTS.navGuide }],
+          chips: ['가격 안내', 'AI 상담']
+        };
+      } },
+    { k: 'ai', re: /(ai|에이아이).*(상담|채팅|선생|수제자)|수제자|24시간|채팅\s*상담|선생님|상담사/i, build: function () {
+        return {
+          say: '24시간 AI 수제자는 원장님이 102시간 직강한 통변 비법을 그대로 배운 열 분의 선생님이에요. 생년월일만 넣으면 지금 바로 음성과 문자로 상담하실 수 있습니다.',
+          html: '🎙️ <b>명운 원장님이 비법을 전수한 AI 수제자 10인</b><br>연애·결혼·직장·돈·자녀·건강·시험·이사까지 고민에 맞는 선생님이 <b>24시간</b> 음성·문자로 답합니다.<br><span style="font-size:11.5px;color:#8C7A5E">생년월일 5초 입력 → 만세력·오행 계산 → 바로 상담.</span>',
+          acts: [{ label: 'AI 상담 시작', go: 1, run: ACTS.openChat }, { label: '선생님 10명 보기', run: ACTS.navTeachers }],
+          chips: ['생년월일 넣기', '가격 안내']
+        };
+      } },
+    { k: 'pay', re: /입금|계좌|무통장|결제|카카오뱅크|이체|입금자/, build: function () {
+        return {
+          say: '신청서를 접수하시면 그 자리에서 입금 계좌를 크게 안내해 드려요. 카카오뱅크 계좌이고, 입금자명이 접수한 이름과 같아야 자동으로 확인됩니다.',
+          html: '💳 <b>무통장 입금</b> — 신청을 마치면 <b>그 화면에서 바로</b> 계좌를 안내합니다. (카카오뱅크 · 예금주 임동호)<br><span style="font-size:11.5px;color:#8C7A5E">입금자명이 접수한 이름과 같아야 자동 승인됩니다. 다르면 문의 <b>llanodiscovery@naver.com</b></span>',
+          acts: [{ label: 'AI 상담 신청', go: 1, run: ACTS.payChat }, { label: '리포트 신청', run: ACTS.payReport }]
+        };
+      } },
+    { k: 'how', re: /이용\s*방법|어떻게|절차|순서|시작|방법|사용법/, build: function () {
+        return {
+          say: '이름과 생년월일, 태어난 시간을 넣고 사주풀이를 시작하시면 원국과 오행, 여섯 가지 해석이 바로 나옵니다. 그다음 궁금한 점은 AI 상담으로 이어서 물으시면 돼요.',
+          html: '<b>1</b> 이름·생년월일·태어난 시간 입력 → 사주풀이<br><b>2</b> 원국·오행과 6가지 해석(재물·직업·연애·올해·보완) 확인<br><b>3</b> 궁금한 점은 AI 상담, 더 깊게는 17쪽 리포트나 전화 상담',
+          acts: [{ label: '사주풀이 시작', go: 1, run: ACTS.navForm }, { label: 'AI 상담', run: ACTS.openChat }]
+        };
+      } },
+    { k: 'hours', re: /운영|몇\s*시|영업|언제|시간\s*되|24시/, build: function () {
+        return {
+          say: 'AI 상담은 24시간 언제든 되고, 원장님 전화 상담은 매일 열 시부터 여덟 시까지 예약받습니다.',
+          html: '⏰ <b>AI 상담</b> 24시간 · <b>원장님 전화 상담</b> 매일 10:00~20:00 (예약제)',
+          acts: [{ label: '예약 신청', go: 1, run: ACTS.book }]
+        };
+      } },
+    { k: 'refund', re: /환불|취소|변경|문의|고객센터/, build: function () {
+        return {
+          say: '결제 전 취소나 일정 변경은 문의 메일로 남겨 주시면 확인해 드릴게요. 전화 상담 일정은 예약 화면에서 다시 잡으실 수 있습니다.',
+          html: '✉️ 결제 전 취소·일정 변경은 <b>llanodiscovery@naver.com</b> 으로 알려 주시면 확인해 드립니다.<br>전화 상담 일정은 예약 화면에서 다시 고르실 수 있어요.',
+          acts: [{ label: '예약 신청', go: 1, run: ACTS.book }]
+        };
+      } },
+    { k: 'company', re: /사업자|회사|법인|이메일|메일|연락처|대표자/, build: function () {
+        return {
+          say: '명운사주는 신성플라워센터에서 운영하고, 사업자등록번호는 140-90-73568입니다. 문의는 llano discovery 네이버 메일로 주시면 됩니다.',
+          html: '<b>신성플라워센터</b> · 사업자등록번호 <b>140-90-73568</b> · 대표 임동호<br>문의 <b>llanodiscovery@naver.com</b>',
+          chips: ['이용안내']
+        };
+      } },
+    { k: 'birth', re: /생년월일|태어난|입력|사주\s*넣|만세력/, build: function () {
+        return {
+          say: '생년월일과 태어난 시간만 넣으면 됩니다. 다섯 초면 끝나요.',
+          html: '생년월일과 태어난 시간만 넣으면 <b>5초</b>면 끝납니다.<br>시간을 모르시면 ‘모름’을 골라 주세요.',
+          acts: [{ label: '생년월일 넣기', go: 1, run: ACTS.birth }]
+        };
+      } },
+    { k: 'nav', re: /어디|위치|바로가기|이동|메뉴|찾아|가고\s*싶/, build: function () {
+        return {
+          say: '어디로 안내해 드릴까요? 상품과 가격, AI 선생님 열 명, 프린트 자료, 원장님 예약, 이용안내로 바로 가실 수 있어요.',
+          html: '어디로 안내해 드릴까요?',
+          chips: ['상품·가격', 'AI 선생님 10명', '프린트 자료', '원장님 예약', '이용안내']
+        };
+      } },
+    { k: 'thanks', re: /고마|감사|땡큐|thank/i, build: function () {
+        return { say: '천천히 보시고, 또 궁금하시면 언제든 불러 주세요.', html: '천천히 보시고, 또 궁금하시면 언제든 불러 주세요 😊', chips: ['가격 안내', '원장님 예약'] };
+      } },
+    { k: 'bye', re: /잘\s*있|안녕히|그만|끝낼|나갈/, build: function () {
+        return { say: '네, 편히 계세요. 필요하실 때 다시 불러 주세요.', html: '네, 편히 계세요. 필요하실 때 다시 불러 주세요.', bye: true };
+      } }
+  ];
+  /* 칩 이름 → 같은 즉답으로 */
+  var CHIP_MAP = {
+    '상품·가격': '가격 안내', 'AI 선생님 10명': 'ai', '프린트 자료': '리포트',
+    '원장님 예약': '원장님 예약', '이용안내': '운영시간', '가족 할인': '가족 할인',
+    '리포트 구성': '리포트', '쿠폰 사용법': '쿠폰', '생년월일 넣기': '생년월일', 'AI 상담': 'ai'
+  };
+
+  function matchKB(text) {
+    var t = String(text || '').trim();
+    if (!t) return null;
+    if (/^상품·가격$/.test(t)) return KB[1];
+    if (/^프린트 자료$/.test(t)) return KB[3];
+    if (/^원장님 예약$/.test(t)) return KB[4];
+    if (/^이용안내$/.test(t)) return KB[8];
+    if (/^AI 선생님 10명$/.test(t)) return KB[5];
+    if (/^가족 할인$/.test(t)) return KB[2];
+    if (/^리포트 구성$/.test(t)) return KB[3];
+    if (/^쿠폰/.test(t)) return KB[2];
+    if (/^생년월일 넣기$/.test(t)) return KB[12];
+    if (/^가격 안내$/.test(t)) return KB[1];
+    if (/^AI 상담$/.test(t)) return KB[5];
+    for (var i = 0; i < KB.length; i++) { if (KB[i].re.test(t)) return KB[i]; }
+    return null;
+  }
+  /* 사주 자체를 묻는 말 — 즉답 대신 AI 선생님에게 */
+  function isSajuQuestion(t) {
+    return /사주|운세|궁합|재물|재회|연애|결혼|배우자|인연|직장|이직|취업|사업|창업|건강|올해|내년|대운|세운|자녀|아이|부모|시험|자격|이사|이혼|복|기운|오행|풀이|봐\s*줘|어때|어떨까|될까|궁금/.test(String(t || ''));
+  }
+
+  function reply(a) {
+    if (!a) return;
+    if (a.html) setHTML(a.html); else if (a.say) typeText(a.say);
+    chips(a.chips || null);
+    acts(a.acts || null);
+    status('speak', '말하고 있어요');
+    VE.say(a.say || '', whoInfo().voice, function () {
+      if (opened) status('listen', '말씀을 기다리고 있어요');
+    });
+    if (a.bye) setTimeout(function () { if (opened) minimize('command'); }, 2200);
+  }
+
+  function fallbackAnswer(text) {
+    var b = hasBirth();
+    return {
+      say: b
+        ? '그 부분은 지금 계산된 원국으로 선생님이 직접 읽어 드리는 게 정확해요. 아래 상담실로 들어오시면 이어서 봐 드릴게요.'
+        : '그건 생년월일이 있어야 정확히 봐 드릴 수 있어요. 다섯 초면 넣으실 수 있으니 지금 넣어 보시겠어요?',
+      html: b
+        ? '지금 계산된 원국으로는 <b>서연 선생님</b>이 직접 읽어 드리는 게 가장 정확해요.<br>상담실로 들어오시면 방금 보신 사주 그대로 이어서 봐 드립니다.'
+        : '사주 풀이는 <b>생년월일과 태어난 시간</b>이 있어야 정확히 봐 드릴 수 있어요.<br>5초면 넣으실 수 있습니다.',
+      acts: b
+        ? [{ label: '선생님과 이어서 상담', go: 1, run: ACTS.openChat }, { label: '17쪽 리포트', run: ACTS.navProducts }]
+        : [{ label: '생년월일 넣기', go: 1, run: ACTS.birth }, { label: '선생님 10명 보기', run: ACTS.navTeachers }]
+    };
+  }
+
+  /* ══════════════════════════════════════════════════════════════════
+     실시간 AI (텍스트 질문 → 자막 → 성우 목소리)
+     · OpenAI 음성 트랙은 재생 전에 disabled — 들리는 소리는 /ai/tts-el 하나뿐입니다.
+     ══════════════════════════════════════════════════════════════════ */
+  var AI = {
+    s: {
+      state: 'off', pc: null, dc: null, tok: '', model: '', turns: 0, limit: null,
+      lastErr: '', restart: false, gen: 0, started: false, cur: null, getNext: true
+    }
+  };
+  function aiReset() {
+    var s = AI.s;
+    try { if (s.dc) s.dc.close(); } catch (e) {}
+    try { if (s.pc) s.pc.close(); } catch (e) {}
+    s.pc = null; s.dc = null; s.state = 'off'; s.started = false; s.tok = '';
+  }
+  function aiClose() { aiReset(); try { VE.stop(); } catch (e) {} }
+
+  function aiPlan() {
+    try { if (typeof memberIsAdmin === 'function' && memberIsAdmin()) return 'admin'; } catch (e) {}
+    try { if (typeof MEMBER !== 'undefined' && MEMBER && MEMBER.user && MEMBER.user.plan === 'member') return 'member'; } catch (e) {}
+    return 'guest';
+  }
+  function aiName() {
+    try { var n = (typeof state !== 'undefined' && state && state.last && state.last.name) || ''; return (n && n !== '고객') ? n : ''; } catch (e) { return ''; }
+  }
+  function aiContext() {
+    var guide = [
+      '[이 화면 — 명운사주(myeongunsaju.com) 메인]',
+      '너는 이 사이트의 AI 비서다. 방문자의 사주 질문에 짧게 답하고, 상품·가격·바로가기는 아래 값만 말한다.',
+      '상품: 24시간 AI 사주 상담 9,900원(1회), 심층 사주 분석 리포트 A4 17쪽 19,000원, 1:1 전화 15분 15,000원·40분 35,000원·60분 50,000원.',
+      '가족은 2인부터 1인당 30% 할인(AI 6,900원·PDF 13,000원). 무통장 계좌는 신청 완료 직후 안내. 문의 llanodiscovery@naver.com.',
+      'AI 상담은 24시간, 원장님 전화 상담은 매일 10:00~20:00 예약제.',
+      '바로가기: AI 선생님 10명, 프린트 자료(17쪽), 원장님 예약, 이용안내, 사주풀이.',
+      '가격·계좌·일정은 위 값에서 벗어나 말하지 않는다.'
+    ].join('\n');
+    var ctx = '';
+    try { if (typeof vrtContext === 'function') ctx = String(vrtContext() || ''); } catch (e) { ctx = ''; }
+    return guide + (ctx ? ('\n\n[의뢰인 원국 — 이 값만 근거로 사주를 말한다]\n' + ctx)
+      : '\n\n[의뢰인 원국] 아직 생년월일을 넣지 않았다. 사주 질문이 오면 먼저 생년월일을 넣어 달라고 정중히 안내한다.');
+  }
+  function aiWaitIce(pc, ms) {
+    return new Promise(function (resolve) {
+      var done = false;
+      var fin = function () { if (done) return; done = true; try { pc.removeEventListener('icegatheringstatechange', chk); } catch (e) {} resolve(); };
+      var chk = function () { if (pc.iceGatheringState === 'complete') fin(); };
+      try { pc.addEventListener('icegatheringstatechange', chk); } catch (e) {}
+      setTimeout(fin, ms || 2200);
+    });
+  }
+  function aiSend(obj) {
+    try { if (AI.s.dc && AI.s.dc.readyState === 'open') { AI.s.dc.send(JSON.stringify(obj)); return true; } } catch (e) {}
+    return false;
+  }
+
+  async function aiConnect() {
+    if (AI.s.state === 'on' && !AI.s.restart) return true;
+    if (AI.s.state === 'connecting') return false;
+    aiReset();
+    AI.s.state = 'connecting';
+    try {
+      var W = whoInfo();
+      var body = {
+        site: 'saju', plan: aiPlan(), name: aiName(), contextText: aiContext(),
+        greeting: '', speed: 1.08,
+        counselor: { name: W.cname, gender: (W.gender === 'male' ? '남' : '여'), age: W.age, field: W.field, tone: W.tone }
+      };
+      var r = await fetch(apiBase() + '/ai/realtime-session', {
+        method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      var j = await r.json().catch(function () { return {}; });
+      if (!j || !j.ok || !j.clientSecret || !j.clientSecret.value) throw new Error((j && (j.error || j.message)) || 'session');
+      AI.s.tok = j.clientSecret.value;
+      AI.s.model = j.model || '';
+      AI.s.limit = j.limits || null;
+      AI.s.turns = 0;
+
+      var pc = new RTCPeerConnection({
+        iceServers: [
+          { urls: 'stun:stun.l.google.com:19302' },
+          { urls: 'stun:stun1.l.google.com:19302' },
+          { urls: 'stun:stun.cloudflare.com:3478' }
+        ]
+      });
+      AI.s.pc = pc;
+      pc.addTransceiver('audio', { direction: 'recvonly' });
+      pc.ontrack = function (e) { try { if (e.track) e.track.enabled = false; } catch (x) {} };  /* ① OpenAI 음성은 절대 재생하지 않음 */
+      var dc = pc.createDataChannel('oai-events');
+      AI.s.dc = dc;
+      dc.addEventListener('message', function (e) {
+        var ev = null;
+        try { ev = JSON.parse(e.data); } catch (x) { return; }
+        aiEvent(ev);
+      });
+      await pc.setLocalDescription(await pc.createOffer());
+      await aiWaitIce(pc, 2000);
+      var sdp = (pc.localDescription && pc.localDescription.sdp) || '';
+      if (!/a=candidate:/.test(sdp)) throw new Error('no-ice');
+      var res = null;
+      try {
+        res = await fetch('https://api.openai.com/v1/realtime/calls', {
+          method: 'POST', body: sdp,
+          headers: { Authorization: 'Bearer ' + AI.s.tok, 'Content-Type': 'application/sdp' }
+        });
+      } catch (x) { res = null; }
+      if (!res || !res.ok) {
+        res = await fetch(apiBase() + '/ai/realtime-sdp', {
+          method: 'POST', body: sdp,
+          headers: { 'Content-Type': 'application/sdp', 'X-RT-Token': AI.s.tok }
+        });
+      }
+      if (!res || !res.ok) throw new Error('sdp');
+      await pc.setRemoteDescription({ type: 'answer', sdp: await res.text() });
+      await new Promise(function (ok, bad) {
+        var t0 = Date.now();
+        (function tick() {
+          if (AI.s.dc && AI.s.dc.readyState === 'open') return ok();
+          if (Date.now() - t0 > 4200) return bad(new Error('dc'));
+          setTimeout(tick, 120);
+        })();
+      });
+      AI.s.state = 'on';
+      AI.s.restart = false;
+      return true;
+    } catch (e) {
+      AI.s.lastErr = String((e && e.message) || e);
+      aiReset();
+      return false;
+    }
+  }
+
+  function aiAskStream(text, h) {
+    return new Promise(function (resolve) {
+      if (!AI.s.dc || AI.s.dc.readyState !== 'open') { resolve('fail'); return; }
+      var q = ++AI.s.gen;
+      AI.s.cur = { q: q, h: h, done: resolve, t0: Date.now(), started: false, text: '' };
+      var ok = aiSend({ type: 'conversation.item.create', item: { type: 'message', role: 'user', content: [{ type: 'input_text', text: text }] } }) &&
+               aiSend({ type: 'response.create', response: { output_modalities: ['audio'] } });
+      if (!ok) { AI.s.cur = null; resolve('fail'); return; }
+      setTimeout(function () {
+        var c = AI.s.cur;
+        if (c && c.q === q && !c.started && !c.text) { AI.s.cur = null; resolve('fail'); }
+      }, 9000);
+      /* 안전장치 — 응답이 중간에 끊기면 30초 뒤 풀어 줍니다(다음 질문이 막히지 않게) */
+      setTimeout(function () {
+        var c = AI.s.cur;
+        if (c && c.q === q) { AI.s.cur = null; resolve('ok'); }
+      }, 30000);
+    });
+  }
+
+  function aiEvent(ev) {
+    var t = ev && ev.type, c = AI.s.cur;
+    if (!t) return;
+    if (t === 'error') { AI.s.lastErr = String((ev.error && (ev.error.message || ev.error.code)) || 'error'); return; }
+    if (t === 'response.created') {
+      if (!c) return;
+      c.started = true; AI.s.started = true;
+      c.text = '';
+      setHTML('<span class="cur"></span>');
+      var box = $('#bbTxt');
+      if (box) { box.innerHTML = '<span></span><i class="cur"></i>'; }
+      status('speak', '답하고 있어요');
+      VE.begin(whoInfo().voice);
+      return;
+    }
+    if (t === 'response.output_audio_transcript.delta' || t === 'response.audio_transcript.delta') {
+      if (!c) return;
+      var d = String(ev.delta || '');
+      c.text += d;
+      VE.push(d);
+      var box = $('#bbTxt');
+      if (box) {
+        var sp = box.querySelector('span');
+        if (sp) sp.textContent = c.text; else box.textContent = c.text;
+        box.scrollTop = box.scrollHeight;
+      }
+      return;
+    }
+    if (t === 'response.output_audio_transcript.done' || t === 'response.audio_transcript.done') {
+      if (c && ev.transcript) {
+        c.text = String(ev.transcript);
+        var box = $('#bbTxt');
+        if (box) { clearTimeout(typeTimer); box.textContent = c.text; }
+      }
+      VE.end();
+      return;
+    }
+    if (t === 'response.done') {
+      VE.end();
+      if (!c) return;
+      var cc = c; AI.s.cur = null;
+      var box = $('#bbTxt');
+      if (box) { var curEl = box.querySelector('.cur'); if (curEl) curEl.remove(); }
+      AI.s.turns += 1;
+      status('listen', '말씀을 기다리고 있어요');
+      /* 이어서 물어보실 수 있게 칩 */
+      chips(['가격 안내', '원장님 예약', '17쪽 리포트']);
+      if (cc.text && String(cc.text).trim()) {
+        acts([{ label: 'AI 상담실에서 더 깊이', go: 1, run: ACTS.openChat }, { label: '사주풀이 보기', run: ACTS.navFortune }]);
+      } else {
+        acts(null);
+      }
+      cc.done('ok');
+      if (AI.s.turns >= 4 && aiPlan() === 'guest') {
+        setTimeout(function () {
+          if (!opened) return;
+          VE.say('여기까지 비서가 안내해 드렸어요. 이어서는 선생님과 정식 상담으로 이어 가시면 더 깊게 봐 드립니다.', whoInfo().voice);
+          chips(['AI 상담 신청', '가격 안내']);
+        }, 1400);
+      }
+      return;
+    }
+  }
+
+  /* ══════════════════════════════════════════════════════════════════
+     질문 처리
+     ══════════════════════════════════════════════════════════════════ */
+  var busy = false;
+  function ask(text, fromChip) {
+    text = String(text || '').trim();
+    if (!text || busy) return;
+    touch();
+    var inp = $('#askInput'); if (inp) inp.value = '';
+    showEcho(text);
+    setMode('chat');
+
+    var hit = matchKB(text);
+    if (hit && !(hit.k === 'hello' && isSajuQuestion(text))) {
+      try { var a = hit.build(text); reply(a); } catch (e) {}
+      return;
+    }
+    /* 사주 질문인데 생년월일이 없으면 — AI 가 지어내지 않게 여기서 먼저 안내합니다. */
+    if (isSajuQuestion(text) && !hasBirth()) {
+      reply(fallbackAnswer(text));
+      return;
+    }
+    /* 사주 질문·모르는 질문 → 실시간 AI (없으면 안내 문구) */
+    busy = true;
+    status('think', '생각하고 있어요…');
+    typeText('잠깐만요, ' + (isSajuQuestion(text) ? '사주를 펴서 볼게요.' : '확인해 볼게요.'), { hold: 60 });
+    (async function () {
+      var ok = false;
+      try { ok = await aiConnect(); } catch (e) { ok = false; }
+      if (!ok) {
+        busy = false;
+        var fb = fallbackAnswer(text);
+        reply(fb);
+        return;
+      }
+      var res = await aiAskStream(text, {});
+      busy = false;
+      if (res !== 'ok') {
+        try { aiReset(); } catch (e) {}
+        var fb2 = fallbackAnswer(text);
+        reply(fb2);
+      }
+    })();
+  }
+
+  /* ══════════════════════════════════════════════════════════════════
+     마이크 (말로 묻기 — 브라우저 음성 인식으로 글자만 받습니다)
+     ══════════════════════════════════════════════════════════════════ */
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var rec = null, recOn = false;
+  function micToggle() {
+    if (!SR) { toast('이 브라우저에서는 말로 묻기가 안 됩니다 · 글로 적어 주세요'); return; }
+    if (recOn) { try { rec.stop(); } catch (e) {} return; }
+    try {
+      rec = new SR();
+      rec.lang = 'ko-KR';
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      rec.onresult = function (e) {
+        var txt = '';
+        try { txt = String(e.results[0][0].transcript || '').trim(); } catch (x) {}
+        if (txt) ask(txt);
+      };
+      rec.onerror = function () { toast('말소리를 듣지 못했어요 · 다시 눌러 주세요'); };
+      rec.onend = function () { recOn = false; var b = $('#micBtn'); if (b) b.classList.remove('rec'); };
+      recOn = true;
+      var b = $('#micBtn'); if (b) b.classList.add('rec');
+      rec.start();
+    } catch (e) { recOn = false; }
+  }
+
+  /* ══════════════════════════════════════════════════════════════════
+     이벤트
+     ══════════════════════════════════════════════════════════════════ */
+  $('#orb').addEventListener('click', function () {
+    try { VE.unlock(); } catch (e) {}
+    openSecretary();
+  });
+  $('#hideBtn').addEventListener('click', function () { minimize('button'); });
+  $('#send').addEventListener('click', function () { ask($('#askInput').value); });
+  $('#askInput').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); ask(this.value); }
+  });
+  $('#askInput').addEventListener('input', function () { touch(); });
+  $('#micBtn').addEventListener('click', micToggle);
+  $('#whoSwitch').addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('button[data-who]') : null;
+    if (!b) return;
+    var k = b.getAttribute('data-who');
+    setWho(k);
+    if (opened) {
+      setMode('greet');
+      var t = greetingText();
+      typeText(t);
+      VE.say(t, whoInfo().voice);
+      chips(['가격 안내', 'AI 상담', '원장님 예약']);
+    }
+  });
+  $('#bubble').addEventListener('click', function () { touch(); });
+  $('#bubble').addEventListener('touchstart', function () { touch(); }, { passive: true });
+  wrap.addEventListener('pointerdown', function () { touch(); }, true);
+  wrap.addEventListener('keydown', function () { touch(); }, true);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && opened) touch(); });
+
+  /* ══════════════════════════════════════════════════════════════════
+     접속 인사 — 한 번 열었다가 20초 뒤 들어갑니다 (?nogreet=1 로 끔)
+     ══════════════════════════════════════════════════════════════════ */
+  function pageModalOpen() {
+    try {
+      var sels = ['.modal-bg', '.m40c-bg', '#vxQuickBg', '#m40l'];
+      for (var i = 0; i < sels.length; i++) {
+        var list = document.querySelectorAll(sels[i]);
+        for (var j = 0; j < list.length; j++) {
+          var el = list[j];
+          var cs = getComputedStyle(el);
+          if (cs.display !== 'none' && cs.visibility !== 'hidden' && el.getBoundingClientRect().height > 40) return true;
+        }
+      }
+    } catch (e) {}
+    return false;
+  }
+  function autoGreet(tries) {
+    tries = tries || 0;
+    try { if (/[?&]nogreet=1/.test(location.search)) return; } catch (e) {}
+    try { if (sessionStorage.getItem('mys_sec_greeted') === '1') return; } catch (e) {}
+    /* 첫 방문 특가 팝업·입력 시트가 떠 있으면 비서는 조용히 기다립니다 (팝업을 가리지 않게) */
+    if (pageModalOpen()) {
+      if (tries < 10) setTimeout(function () { autoGreet(tries + 1); }, 2500);
+      return;
+    }
+    try { sessionStorage.setItem('mys_sec_greeted', '1'); } catch (e) {}
+    setTimeout(function () {
+      if (opened) return;
+      if (pageModalOpen()) return;
+      openSecretary();
+    }, 1200);
+  }
+  function boot() {
+    try { layout(); } catch (e) {}
+    try { detectVideo(); } catch (e) {}
+    markWho(cur);
+    paintCd(IDLE_MS);
+    if (document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(function () { autoGreet(0); }, 700);
+    else document.addEventListener('DOMContentLoaded', function () { autoGreet(0); });
+  }
+  boot();
+
+  /* 다른 화면·프로그램이 부를 수 있게 (라노 studio 와 같은 이름) */
+  window.MYS_SECRETARY = {
+    open: function (o) { try { openSecretary(o || {}); } catch (e) {} },
+    close: function () { try { minimize('api'); } catch (e) {} },
+    ask: function (t) { try { if (!opened) openSecretary({ silentGreet: true }); setTimeout(function () { ask(t); }, 420); } catch (e) {} },
+    who: function (k) { try { setWho(k, { silent: true }); } catch (e) {} },
+    debug: function () {
+      return { opened: opened, who: cur, voice: whoInfo().voice, ve: { busy: VE.busy(), usable: VE.usable() }, ai: { state: AI.s.state, turns: AI.s.turns, lastErr: AI.s.lastErr } };
+    }
+  };
+})();
