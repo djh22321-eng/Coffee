@@ -17,7 +17,7 @@
 
   var API = 'https://llano-api.djh22321.workers.dev';
   var BASE = 'shop/assistant/';
-  var CSS_HREF = BASE + 'assistant.css?v=20261211m3';
+  var CSS_HREF = BASE + 'assistant.css?v=20261211sec2';
   var IMG = BASE + 'img/';
   var IDLE_MS = 20000;
 
@@ -1328,6 +1328,20 @@
   function minimize(reason) {
     if (!opened) return;
     opened = false;
+    /* 2026-12-11 — 인물·말풍선·입력바가 한 몸으로 줌아웃한 뒤에 숨깁니다(뚝 끊기지 않게) */
+    try {
+      var _vr0 = $('#vr'), _orb0 = $('#orb');
+      if (_vr0) {
+        _vr0.classList.add('closing');
+        if (_orb0 && _orb0.getBoundingClientRect) {
+          var _r0 = _orb0.getBoundingClientRect();
+          _vr0.style.setProperty('--ox', ((_r0.left + _r0.width / 2) / Math.max(1, window.innerWidth) * 100).toFixed(2) + '%');
+          _vr0.style.setProperty('--oy', ((_r0.top + _r0.height / 2) / Math.max(1, window.innerHeight) * 100).toFixed(2) + '%');
+        }
+        clearTimeout(_vr0.__closeT);
+        _vr0.__closeT = setTimeout(function () { try { _vr0.classList.remove('closing'); } catch (e0) {} }, 520);
+      }
+    } catch (e) {}
     clearTimeout(greetTimer);
     rtStop();
     try { EL.stop(); } catch (e) {}

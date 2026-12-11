@@ -24,7 +24,7 @@
     } catch (e) {}
     return 'assets/';
   })();
-  var CSS_HREF = ROOT_URL + 'mys_secretary.css?v=20261211a';
+  var CSS_HREF = ROOT_URL + 'mys_secretary.css?v=20261211b';
   var IMG = ROOT_URL + 'sec/';
 
   /* ─────────── 비서 2인 ─────────── */
@@ -633,6 +633,20 @@
   function minimize(reason) {
     if (!opened) return;
     opened = false;
+    /* 2026-12-11 — 인물·말풍선·입력바가 한 몸으로 줌아웃한 뒤에 숨깁니다(뚝 끊기지 않게) */
+    try {
+      var _vr0 = $('#vr'), _orb0 = $('#orb');
+      if (_vr0) {
+        _vr0.classList.add('closing');
+        if (_orb0 && _orb0.getBoundingClientRect) {
+          var _r0 = _orb0.getBoundingClientRect();
+          _vr0.style.setProperty('--ox', ((_r0.left + _r0.width / 2) / Math.max(1, window.innerWidth) * 100).toFixed(2) + '%');
+          _vr0.style.setProperty('--oy', ((_r0.top + _r0.height / 2) / Math.max(1, window.innerHeight) * 100).toFixed(2) + '%');
+        }
+        clearTimeout(_vr0.__closeT);
+        _vr0.__closeT = setTimeout(function () { try { _vr0.classList.remove('closing'); } catch (e0) {} }, 520);
+      }
+    } catch (e) {}
     var el = $('#vr');
     el.classList.remove('on', 'cut-on', 'greet');
     el.setAttribute('aria-hidden', 'true');
