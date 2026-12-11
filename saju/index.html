@@ -2525,7 +2525,7 @@ html.mz-pinch, html.mz-pinch body{ touch-action: pan-x pan-y; }
    · PC·태블릿은 3칸, 좁은 화면(≤860px)은 세 줄. 어떤 폭에서도 넘침 0.
    ══════════════════════════════════════════════════════════════════ */
 .core3{position:relative;z-index:4;background:linear-gradient(180deg,#FFFCF5 0%,#FDF7EA 100%);padding:12px 0 6px;border-bottom:1px solid #F0E2C8;}
-.core3-head{display:flex;align-items:center;gap:7px;margin:0 0 9px;font-size:calc(12.4px*var(--fs));font-weight:800;color:#8C6B33;letter-spacing:.01em;}
+.core3-head{display:flex;align-items:center;gap:7px;margin:0 0 9px;font-size:calc(12.4px*var(--fs));font-weight:800;color:#8C6B33;letter-spacing:.01em;word-break:keep-all;}
 .core3-head .dot{width:6px;height:6px;border-radius:50%;background:#B8862D;box-shadow:0 0 0 3px rgba(184,134,45,.16);flex:0 0 6px;}
 .core3-head b{color:#5B3B1D;}
 .core3-in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;}
@@ -2539,8 +2539,8 @@ html.mz-pinch, html.mz-pinch body{ touch-action: pan-x pan-y; }
   font-size:calc(20px*var(--fs));background:#FFF7E6;border:1px solid #E9D6AE;box-shadow:inset 0 1px 0 #fff;}
 .c3 .c3-bd{min-width:0;flex:1 1 auto;}
 .c3 .c3-t{display:block;font-size:calc(15.2px*var(--fs)*var(--fx));font-weight:800;color:#2A1C0D;letter-spacing:-.03em;line-height:1.32;
-  word-break:keep-all;overflow-wrap:break-word;}
-.c3 .c3-s{display:block;margin-top:3px;font-size:calc(11.6px*var(--fs));font-weight:700;color:#8A6E45;line-height:1.45;word-break:keep-all;}
+  word-break:keep-all;overflow-wrap:break-word;text-wrap:balance;}
+.c3 .c3-s{display:block;margin-top:3px;font-size:calc(11.6px*var(--fs));font-weight:700;color:#8A6E45;line-height:1.45;word-break:keep-all;text-wrap:balance;}
 .c3 .c3-go{flex:0 0 auto;font-size:calc(16px*var(--fs));color:#B8862D;font-weight:800;}
 .c3.gold{background:linear-gradient(170deg,#7A5227,#5B3B1D);border-color:#5B3B1D;box-shadow:0 6px 18px rgba(91,59,29,.22);}
 .c3.gold:hover{background:linear-gradient(170deg,#8A5C2B,#67431F);border-color:#67431F;}
@@ -3385,8 +3385,7 @@ html.mz-pinch, html.mz-pinch body{ touch-action: pan-x pan-y; }
 <!-- ================= 최상단 3종 핵심 진입 (2026-12-11) ================= -->
 <section class="core3" id="core3" aria-label="명운사주 세 가지 상담 방법">
   <div class="wrap">
-    <p class="core3-head"><span class="dot" aria-hidden="true"></span><b>지금 바로 고르는 세 가지</b> — AI 수제자 · 프린트 자료 · 원장님 직접 상담</p>
-    <div class="core3-in">
+    <p class="core3-head"><span class="dot" aria-hidden="true"></span><b>지금 바로 고르는 세 가지</b> — AI 수제자 · 프린트 자료 · 원장님 직접 상담</p>    <div class="core3-in">
       <button type="button" class="c3 gold" onclick="coreGo('ai', event)"
               title="명운 원장님이 비법을 전수한 AI 수제자 — 102시간 직강·실전 통변 비법 전수, 24시간 음성·문자 상담">
         <span class="c3-ic" aria-hidden="true">🎙️</span>
@@ -13242,8 +13241,8 @@ function mysSpeedSet(v){
   if (tip){
     if (!tip.getAttribute('data-orig')) tip.setAttribute('data-orig', tip.textContent);
     tip.textContent = live && sent
-      ? '말 빠르기를 ' + mysSpeedName(v) + '(으)로 바꿨습니다 — 지금 바로 적용돼요.'
-      : '말 빠르기 ' + mysSpeedName(v) + '(으)로 저장했습니다 — 통화를 시작하면 이 빠르기로 말해요.';
+      ? '말 빠르기를 「' + mysSpeedName(v) + '」로 바꿨습니다 — 지금 바로 적용돼요.'
+      : '말 빠르기를 「' + mysSpeedName(v) + '」로 저장했습니다 — 통화를 시작하면 이 빠르기로 말해요.';
     clearTimeout(mysSpeedSet._t);
     mysSpeedSet._t = setTimeout(function (){
       var o = tip.getAttribute('data-orig');
