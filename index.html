@@ -2407,7 +2407,8 @@ img{display:block;max-width:100%}
       'transition:transform .12s}' +
       '.lz-btn:active{transform:scale(.94)}' +
       '.lz-btn .lz-ic{font-size:12px;line-height:1}' +
-      '@media print{.lz-btn{display:none!important}}'
+      '@media print{.lz-btn{display:none!important}}' +
+      '@media (hover:hover) and (pointer:fine){.lz-btn{display:none}}'
     ));
     (document.head || document.documentElement).appendChild(st);
 
