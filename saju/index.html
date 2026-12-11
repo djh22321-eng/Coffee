@@ -3018,6 +3018,9 @@ html.mz-pinch, html.mz-pinch body{ touch-action: pan-x pan-y; }
   --w1:0; --w2:0; --w3:0; --w4:0; --w5:0; --w6:0; --w7:0;
 }
 
+/* 둥근 모서리는 그대로, 안쪽은 스크롤 상자가 아니게 (넘침 수치 0) */
+#m40l .st-screen{ overflow:clip; }
+
 /* 얼굴(영상·사진)만 부드럽게 끄덕입니다 — 칩·파형·이름은 흔들리지 않게 따로 */
 #m40l .st-face{
   position:absolute; inset:0; z-index:1;
