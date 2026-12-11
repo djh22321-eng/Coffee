@@ -24,7 +24,7 @@
     } catch (e) {}
     return 'assets/';
   })();
-  var CSS_HREF = ROOT_URL + 'mys_secretary.css?v=20261211b';
+  var CSS_HREF = ROOT_URL + 'mys_secretary.css?v=20261211c';
   var IMG = ROOT_URL + 'sec/';
 
   /* ─────────── 비서 2인 ─────────── */
@@ -1340,18 +1340,18 @@
   function autoGreet(tries) {
     tries = tries || 0;
     try { if (/[?&]nogreet=1/.test(location.search)) return; } catch (e) {}
-    try { if (sessionStorage.getItem('mys_sec_greeted') === '1') return; } catch (e) {}
-    /* 첫 방문 특가 팝업·입력 시트가 떠 있으면 비서는 조용히 기다립니다 (팝업을 가리지 않게) */
+    /* 2026-12-11 — '탭 세션에 한 번만' 제한을 없앴습니다. 접속할 때마다 요술 램프 줌인으로 인사합니다.
+       (첫 방문 특가 팝업·입력 시트가 떠 있으면, 그 창이 닫힌 직후에 등장합니다) */
     if (pageModalOpen()) {
-      if (tries < 10) setTimeout(function () { autoGreet(tries + 1); }, 2500);
+      if (tries < 40) setTimeout(function () { autoGreet(tries + 1); }, 1200);
       return;
     }
-    try { sessionStorage.setItem('mys_sec_greeted', '1'); } catch (e) {}
+    if (opened) return;
     setTimeout(function () {
       if (opened) return;
-      if (pageModalOpen()) return;
+      if (pageModalOpen()) { autoGreet(tries + 1); return; }
       openSecretary();
-    }, 1200);
+    }, 900);
   }
   function boot() {
     try { layout(); } catch (e) {}
