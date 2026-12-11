@@ -3409,11 +3409,14 @@ h1.m40-h{ margin:0; }
   box-shadow:0 8px 18px -12px rgba(138,103,20,.9);white-space:nowrap;}
 .mkbar .mk-tip{flex:1 1 100%;font-size:calc(10.6px*var(--fs));font-weight:700;color:#9A7B45;}
 @media (max-width:520px){
-  .mkbar{padding:7px 8px;gap:5px;}
+  .mkbar{display:grid;grid-template-columns:1fr;gap:5px;padding:7px 9px;}
   .mkbar .mk-h{font-size:calc(11.6px*var(--fs));}
-  .mkbar input[type="number"]{width:54px;height:29px;}
-  .mkbar select{height:29px;}
-  .mkbar .mk-go{height:30px;padding:0 10px;font-size:calc(11.4px*var(--fs));}
+  .mkbar .mk-f{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;width:100%;}
+  .mkbar .mk-f input[type="number"]{width:auto;min-width:0;height:30px;grid-column:span 1;text-align:center;}
+  .mkbar .mk-f select{grid-column:span 2;width:100%;height:30px;}
+  .mkbar .mk-g{grid-column:span 2;grid-row:2;justify-self:start;}
+  .mkbar .mk-go{grid-column:3 / 6;grid-row:2;width:100%;height:30px;padding:0 8px;font-size:calc(11.2px*var(--fs));}
+  .mkbar .mk-tip{display:none;}
 }
 /* 만세력 조회 모달 입력줄 */
 .mkm-in{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 10px;border:1px solid #E6D3A9;
