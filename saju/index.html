@@ -2829,6 +2829,11 @@ html.mz-pinch, html.mz-pinch body{ touch-action: pan-x pan-y; }
   object-fit:cover; object-position:50% 34%;
 }
 #m40l .st-vid{ z-index:2; }
+/* 말하는 순간에만 겹쳐 오르는 두 번째 영상 — 두 영상을 미리 재생해 두어
+   전환 때 끊김이나 깜빡임이 없도록 opacity 만 부드럽게 바꿉니다 */
+#m40l .st-vid.talk{ z-index:3; opacity:0; transition:opacity .40s cubic-bezier(.4,0,.25,1); will-change:opacity; }
+#m40l.talk .st-vid.talk{ opacity:1; }
+@media (prefers-reduced-motion:reduce){ #m40l .st-vid.talk{ transition:opacity .22s linear; } }
 #m40l .st-img{ z-index:1; animation:stBreath 9s ease-in-out infinite alternate; transform-origin:50% 34%; }
 @keyframes stBreath{ from{ transform:scale(1.01) translateY(0) } to{ transform:scale(1.075) translateY(-4px) } }
 #m40l .st-screen.has-vid .st-img{ display:none; }
@@ -14833,7 +14838,8 @@ function adminPrefillLogin(){
 
       <div class="st-screen" id="m40lScreen">
         <span class="st-face" id="m40lFace" aria-hidden="true">
-          <video class="st-vid" id="m40lVid" muted autoplay loop playsinline preload="none" hidden></video>
+          <video class="st-vid idle" id="m40lVid" muted autoplay loop playsinline preload="none" hidden></video>
+          <video class="st-vid talk" id="m40lVidTalk" muted autoplay loop playsinline preload="none" hidden aria-hidden="true"></video>
           <img class="st-img" id="m40lImg" src="assets/counselors/c10.jpg" alt="" decoding="async" />
         </span>
         <span class="st-mouth" aria-hidden="true"></span>
@@ -15466,6 +15472,10 @@ function adminPrefillLogin(){
 
   /* 살아 움직이는 영상 루프가 있는 선생님 (나머지는 숨 쉬는 사진) */
   var VIDS = { c10: 'v10', c02: 'v02', c03: 'v03', c07: 'v07' };
+  /* 말할 때 입이 실제로 움직이는 영상 — 같은 선생님의 대기 영상 위에 겹쳐 보입니다 */
+  var VIDS_TALK = { c10: 'v10_talk', c02: 'v02_talk', c03: 'v03_talk', c07: 'v07_talk' };
+  var MEDIA_V = '20261211b';   /* 영상 교체 시 캐시를 비우는 표식 */
+  var TALK = { until: 0, failed: false, el: null };   /* 말하기 판정 (조용해져도 430ms 는 이어서) */
 
   /* ── 첫 인사 ──
      손님이 들어오면 급하게 몰아치지 않고, 안부와 궁금한 것을 묻는 한두 문장을
@@ -15815,38 +15825,73 @@ function adminPrefillLogin(){
   }
 
   /* ── 스테이지: 영상 루프가 있으면 영상, 없으면 숨 쉬는 사진 ── */
+  function playQuiet(v) {
+    if (!v) return;
+    try { var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+  }
   function setMedia(c) {
-    var img = $('m40lImg'), vid = $('m40lVid'), scr = $('m40lScreen');
+    var img = $('m40lImg'), vid = $('m40lVid'), tv = $('m40lVidTalk'), scr = $('m40lScreen');
     var key = c ? c.img : '';
     var useVid = !!(key && VIDS[key]);
+    var useTalk = !!(key && VIDS_TALK[key]);
     if (img) {
       img.src = useVid ? ('assets/counselors/p/' + key + '_169.jpg') : (key ? 'assets/counselors/' + key + '.jpg' : 'assets/logo_sharp.png');
       img.alt = c ? c.n + ' 선생님' : '명운사주';
     }
-    if (!vid) return;
-    if (useVid) {
-      if (vid.getAttribute('data-for') !== key) {
-        vid.setAttribute('data-for', key);
-        vid.src = 'assets/counselors/' + VIDS[key] + '.mp4';
+    /* 선생님을 바뀌면 말하기 상태를 처음으로 */
+    root.classList.remove('talk');
+    TALK.until = 0; TALK.failed = false;
+    if (vid) {
+      if (useVid) {
+        if (vid.getAttribute('data-for') !== key) {
+          vid.setAttribute('data-for', key);
+          vid.src = 'assets/counselors/' + VIDS[key] + '.mp4?v=' + MEDIA_V;
+          try { vid.load(); } catch (e) {}
+        }
+        vid.hidden = false;
+        if (scr) scr.classList.add('has-vid');
+        try {
+          var p = vid.play();
+          if (p && p.catch) p.catch(function () { vidFail(); });
+        } catch (e) { vidFail(); }
+      } else {
+        vid.hidden = true;
+        vid.removeAttribute('src');
         try { vid.load(); } catch (e) {}
+        if (scr) scr.classList.remove('has-vid');
       }
-      vid.hidden = false;
-      if (scr) scr.classList.add('has-vid');
-      try {
-        var p = vid.play();
-        if (p && p.catch) p.catch(function () { vidFail(); });
-      } catch (e) { vidFail(); }
-    } else {
-      vid.hidden = true;
-      vid.removeAttribute('src');
-      try { vid.load(); } catch (e) {}
-      if (scr) scr.classList.remove('has-vid');
     }
+    /* 말하는 영상 — 조용히 미리 재생해 두었다가 말할 때만 0.4초 크로스페이드로 겹칩니다 */
+    if (tv) {
+      if (!useTalk) {
+        tv.hidden = true;
+        tv.removeAttribute('src');
+        try { tv.load(); } catch (e) {}
+      } else {
+        if (tv.getAttribute('data-for') !== key) {
+          tv.setAttribute('data-for', key);
+          tv.src = 'assets/counselors/' + VIDS_TALK[key] + '.mp4?v=' + MEDIA_V;
+          try { tv.load(); } catch (e) {}
+        }
+        tv.hidden = false;
+        playQuiet(tv);
+      }
+    }
+    TALK.el = tv || null;
+  }
+  /* 말하기 상태 그리기 — 이미 말하는 중이면 그대로, 새로 시작할 때만 다시 재생 */
+  function paintTalk(on, now) {
+    var tv = TALK.el || $('m40lVidTalk');
+    if (!tv || TALK.failed || tv.hidden) { root.classList.remove('talk'); return; }
+    if (on && tv.readyState < 2) { root.classList.remove('talk'); return; }   /* 아직 첫 장면이 준비되지 않았으면 그대로 대기 */
+    if (on && tv.paused) playQuiet(tv);
+    if (root.classList.contains('talk') !== !!on) root.classList.toggle('talk', !!on);
   }
   function vidFail() {
     var vid = $('m40lVid'), scr = $('m40lScreen');
     if (vid) vid.hidden = true;
     if (scr) scr.classList.remove('has-vid');
+    root.classList.remove('talk');
   }
   function paintQuick(c) {
     var box = $('m40lQuick');
@@ -16622,6 +16667,9 @@ function adminPrefillLogin(){
       for (var i = 1; i <= 7; i++) root.style.setProperty('--w' + i, '0');
       var v = $('m40lVid');
       if (v) { try { v.playbackRate = 1; } catch (e) {} }
+      var tv0 = $('m40lVidTalk');
+      if (tv0) { try { tv0.pause(); } catch (e) {} }
+      TALK.until = 0;
     } catch (e) {}
   }
 
@@ -16685,6 +16733,9 @@ function adminPrefillLogin(){
     if (now - VM.painted >= 32) {
       VM.painted = now;
       var a = VM.amp, t = now / 1000;
+      /* 말하는 영상 — 목소리가 실제로 흐르는 동안만, 단어 사이 짧은 숨(약 430ms)은 이어서 */
+      if (a > (speaking ? 0.05 : 0.14)) TALK.until = now + 430;
+      paintTalk(now < TALK.until, now);
       if (a < 0.004 && VM.quiet) { VM.raf = window.requestAnimationFrame(vmFrame); return; }
       var nod = 0, bob = 0, pulse = 1, mouth = 0;
       if (!VM.reduced && a > 0.005) {
@@ -16730,10 +16781,19 @@ function adminPrefillLogin(){
     vidEl.addEventListener('playing', function () { var s = $('m40lScreen'); if (s) s.classList.add('has-vid'); });
     vidEl.addEventListener('emptied', function () { var s = $('m40lScreen'); if (s) s.classList.remove('has-vid'); });
   }
+  var tvEl = $('m40lVidTalk');
+  if (tvEl) {
+    TALK.el = tvEl;
+    /* 말하는 영상을 못 받아 오는 기기·네트워크에서는 대기 영상 그대로 둡니다(입가 온기는 살아 있음) */
+    tvEl.addEventListener('error', function () { TALK.failed = true; root.classList.remove('talk'); });
+  }
   document.addEventListener('visibilitychange', function () {
-    var v = $('m40lVid');
-    if (!v || !M.open || v.hidden) return;
-    try { if (document.hidden) v.pause(); else { var p = v.play(); if (p && p.catch) p.catch(function () {}); } } catch (e) {}
+    var v = $('m40lVid'), tv = $('m40lVidTalk');
+    if (!M.open || !v) return;
+    try {
+      if (document.hidden) { v.pause(); if (tv) tv.pause(); }
+      else { if (!v.hidden) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } if (tv && !tv.hidden) playQuiet(tv); }
+    } catch (e) {}
   });
 
   window.M40LReady = true;
