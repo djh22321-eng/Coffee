@@ -2436,7 +2436,7 @@ html.mz-pinch, html.mz-pinch body{ touch-action: pan-x pan-y; }
 
 /* ══════════ 🔍 확대/축소 (핀치 줌과 같은 값) ══════════ */
 .mz{
-  position:fixed; right:8px; bottom:calc(10px + env(safe-area-inset-bottom)); z-index:96;
+  position:fixed; left:auto; top:auto; right:8px; bottom:calc(10px + env(safe-area-inset-bottom)); z-index:96;
   display:flex; flex-direction:row; align-items:center; gap:3px;
   background:rgba(255,252,246,.95); border:1px solid #E8DBC4; border-radius:14px; padding:5px;
   box-shadow:0 8px 22px rgba(91,59,29,.20); backdrop-filter:blur(8px);
@@ -2662,14 +2662,6 @@ html.mz-pinch, html.mz-pinch body{ touch-action: pan-x pan-y; }
   <button class="m40c-go" type="button" id="m40cGo">이 선생님과 바로 상담</button>
   <button class="m40c-edit" type="button" id="m40cEdit">생년월일 수정하기</button>
   <p class="m40c-hint">처음 1분은 체험이에요. 입력 즉시 음성과 문자가 함께 시작됩니다.</p>
-</div>
-
-<!-- 🔍 확대/축소 — 두 손가락 핀치와 같은 값으로 움직입니다 -->
-<div class="mz" id="mz" role="group" aria-label="화면 확대·축소">
-  <button type="button" data-z="0.75" title="한 화면에 넓게 보기">🔍 75%</button>
-  <button type="button" data-z="1" class="on" title="보통 크기">100%</button>
-  <button type="button" data-z="1.25" title="글씨 크게">125%</button>
-  <span class="mz-v" id="mzV">100%</span>
 </div>
 
 
@@ -14212,6 +14204,14 @@ function adminPrefillLogin(){
   refresh();
 })();
 </script>
+<!-- 🔍 확대/축소 — 두 손가락 핀치와 같은 값으로 움직입니다 -->
+<div class="mz" id="mz" role="group" aria-label="화면 확대·축소">
+  <button type="button" data-z="0.75" title="한 화면에 넓게 보기">🔍 75%</button>
+  <button type="button" data-z="1" class="on" title="보통 크기">100%</button>
+  <button type="button" data-z="1.25" title="글씨 크게">125%</button>
+  <span class="mz-v" id="mzV">100%</span>
+</div>
+
 <script id="m40js">
 /* ══════════════════════════════════════════════════════════════════
    명운사주 — 2040 10인 AI 상담사 (2026-12-11 라이브)
@@ -14520,10 +14520,17 @@ function adminPrefillLogin(){
     } catch (e) {}
     setChatCounselor(c);
     if (scroll) {
-      setTimeout(function () {
+      /* 원국 계산 직후 사이트가 #fortune 으로 스크롤하므로, 그 뒤에 상담창이 맨 위로 오도록 두 번 잡아 줍니다. */
+      var toChat = function () {
         var card = q('chatCard');
-        if (card) card.scrollIntoView({ behavior:'smooth', block:'start' });
-      }, 160);
+        if (!card) return;
+        try {
+          var y = card.getBoundingClientRect().top + (window.pageYOffset || 0) - 88;
+          window.scrollTo({ top: Math.max(0, y), behavior:'smooth' });
+        } catch (e) {}
+      };
+      setTimeout(toChat, 260);
+      setTimeout(toChat, 950);
     }
     if (typeof addMsg === 'function') {
       addMsg('ai', '<p class="vx-lead">' + esc(c.n) + ' 선생님입니다. ' + esc(c.sp) + ' — ' + esc(c.q) + '</p>' +
@@ -14594,11 +14601,26 @@ function adminPrefillLogin(){
     if (valEl) valEl.textContent = Math.round(cur * 100) + '%';
     box.setAttribute('aria-label', '화면 확대·축소 · 현재 ' + Math.round(cur * 100) + '%');
   }
+  /* 확대해도 버튼이 화면 밖으로 나가지 않도록, 보이는 화면(visualViewport) 기준으로
+     위치를 직접 잡고 1/배율로 되돌려 크기를 일정하게 유지합니다. */
+  function place() {
+    var z = cur || 1;
+    var vw = (window.visualViewport && window.visualViewport.width) || window.innerWidth || 360;
+    var vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight || 640;
+    box.style.transformOrigin = 'top left';
+    box.style.transform = 'scale(' + (1 / z) + ')';
+    box.style.right = 'auto';
+    box.style.bottom = 'auto';
+    var w = box.offsetWidth || 150, h = box.offsetHeight || 38;
+    box.style.left = Math.max(0, (vw - w - 8) / z) + 'px';
+    box.style.top = Math.max(0, (vh - h - 12) / z) + 'px';
+  }
   function apply(z, save) {
     cur = clamp(z);
     document.documentElement.style.zoom = String(cur);
     if (save !== false) { try { localStorage.setItem(KEY, String(cur)); } catch (e) {} }
     paint();
+    place();
     return cur;
   }
   window.mzApply = apply;
@@ -14654,7 +14676,14 @@ function adminPrefillLogin(){
 
   var saved = parseFloat(localStorage.getItem(KEY) || '');
   if (isFinite(saved) && saved >= MIN && saved <= MAX) apply(saved, false);
-  else paint();
+  else { paint(); place(); }
+  window.addEventListener('resize', place);
+  window.addEventListener('orientationchange', function () { setTimeout(place, 200); });
+  if (window.visualViewport) {
+    try { window.visualViewport.addEventListener('resize', place); } catch (e) {}
+  }
+  setTimeout(place, 300);
+  setTimeout(place, 1400);
 })();
 
 </script>
