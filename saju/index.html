@@ -2525,8 +2525,8 @@ html.mz-pinch, html.mz-pinch body{ touch-action: pan-x pan-y; }
    · PC·태블릿은 3칸, 좁은 화면(≤860px)은 세 줄. 어떤 폭에서도 넘침 0.
    ══════════════════════════════════════════════════════════════════ */
 .core3{position:relative;z-index:4;background:linear-gradient(180deg,#FFFCF5 0%,#FDF7EA 100%);padding:12px 0 6px;border-bottom:1px solid #F0E2C8;}
-.core3-head{display:flex;align-items:center;gap:7px;margin:0 0 9px;font-size:calc(12.4px*var(--fs));font-weight:800;color:#8C6B33;letter-spacing:.01em;word-break:keep-all;}
-.core3-head .dot{width:6px;height:6px;border-radius:50%;background:#B8862D;box-shadow:0 0 0 3px rgba(184,134,45,.16);flex:0 0 6px;}
+.core3-head{display:block;position:relative;margin:0 0 9px;padding-left:14px;font-size:calc(12.4px*var(--fs));font-weight:800;color:#8C6B33;letter-spacing:.01em;word-break:keep-all;line-height:1.5;}
+.core3-head .dot{position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:#B8862D;box-shadow:0 0 0 3px rgba(184,134,45,.16);}
 .core3-head b{color:#5B3B1D;}
 .core3-in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;}
 .c3{display:flex;align-items:center;gap:11px;padding:12px 14px;border-radius:16px;border:1px solid #E6D3A9;
