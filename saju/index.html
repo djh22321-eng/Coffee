@@ -14460,7 +14460,7 @@ function adminPrefillLogin(){
     var b = readQuick();
     if (!b) return;
     saveBirth(b);
-    if (i >= 0) arm(i, false, false);
+    if (i >= 0) arm(i, true, false);   /* 목소리 지정 + 상담창으로 이동(시작은 기존 시트 스크립트가 420ms 뒤) */
   });
 
   /* ── 원국 계산: 본 사주풀이 폼을 그대로 채워 같은 계산 경로를 씁니다 ── */
