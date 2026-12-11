@@ -2746,6 +2746,25 @@ html.mz-pinch, html.mz-pinch body{ touch-action: pan-x pan-y; }
 .m40l-wait{ top:auto; bottom:8px; }
 #m40l .voice-bar #voiceBtn.on{ display:none; }
 
+/* ── 다듬기 ── */
+.m40l-st{ white-space:nowrap; overflow:hidden; }
+.m40l-st #m40lStTx, .m40l-st span{ overflow:hidden; text-overflow:ellipsis; }
+@media (max-width:430px){ .m40l-foot .tp{ display:none; } .m40l-foot{ padding-bottom:calc(6px + env(safe-area-inset-bottom)); } }
+.or-line{ font-size:calc(12.2px*var(--fs)); font-weight:700; color:#5B4426; line-height:1.7; }
+.or-line b{ color:#2A2013; }
+
+/* ── PC: 읽기 편한 폭으로 가운데 정렬 ── */
+@media (min-width:900px){
+  #m40l .chat-body{ padding-left:64px; padding-right:64px; }
+  #m40l .chat-body .bubble{ max-width:min(700px, calc(100% - 44px)); }
+  #m40l .m40l-quick{ padding-left:58px; padding-right:58px; }
+  #m40l .chat-input{ padding-left:58px; padding-right:58px; }
+  #m40l .voice-bar{ padding-left:58px; padding-right:58px; }
+  #m40l .m40l-foot{ padding-left:58px; padding-right:58px; }
+  #m40l .m40l-birth{ padding-left:16px; padding-right:16px; }
+  #m40l .m40l-ctrl{ padding-left:14px; padding-right:14px; }
+}
+
 </style>
 </head>
 <body>
@@ -15289,6 +15308,7 @@ function adminPrefillLogin(){
     try { if (typeof vxIsLive === 'function' && vxIsLive() && typeof vxStop === 'function') vxStop(false); } catch (e) {}
     closeSheets();
     stopTick();
+    clearInterval(M.poll); M.poll = null;
     M.open = false;
     root.classList.remove('on', 'speak', 'conn', 'ended');
     root.hidden = true;
@@ -15619,10 +15639,10 @@ function adminPrefillLogin(){
     box.innerHTML =
       '<div class="num">접수번호 ' + esc(r.receipt || '') + '</div>' +
       '<div class="big">' + Number(r.price || p.won).toLocaleString('ko-KR') + '원</div>' +
-      '<div class="row">' + esc(acc.bank || '카카오뱅크') + ' <b>' + esc(acc.number || '') + '</b> · 예금주 <b>' + esc(acc.holder || '임동호') + '</b></div>' +
-      '<div class="row">입금자명을 <b>' + esc(($('m40lOrdNm') || {}).value || '') + '</b>으로 넣어 주세요. 입금이 확인되면 이 창에 <b>' + p.min + '분</b>이 바로 붙어요.</div>' +
+      '<div class="or-line">' + esc(acc.bank || '카카오뱅크') + ' <b>' + esc(acc.number || '') + '</b> · 예금주 <b>' + esc(acc.holder || '임동호') + '</b></div>' +
+      '<div class="or-line">입금자명을 <b>' + esc(($('m40lOrdNm') || {}).value || '') + '</b>으로 넣어 주세요. 입금이 확인되면 이 창에 <b>' + p.min + '분</b>이 바로 붙어요.</div>' +
       '<div class="wait" id="m40lOrdWait">입금 확인을 기다리고 있어요… (보통 1분 안에 자동 확인)</div>' +
-      '<div class="row" style="margin-top:8px"><button type="button" class="ed" id="m40lOrdCheck" style="height:34px;padding:0 12px;border-radius:999px;border:1px solid #DCC79F;background:#fff;font-weight:800;color:#7A4C12;font-family:inherit">입금 확인하기</button></div>';
+      '<div class="or-line" style="margin-top:8px"><button type="button" class="ed" id="m40lOrdCheck" style="height:34px;padding:0 12px;border-radius:999px;border:1px solid #DCC79F;background:#fff;font-weight:800;color:#7A4C12;font-family:inherit">입금 확인하기</button></div>';
     var ck = $('m40lOrdCheck');
     if (ck) ck.addEventListener('click', function () { checkOrder(); });
   }
