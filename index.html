@@ -2291,6 +2291,7 @@ img{display:block;max-width:100%}
   function doSearch() {
     state.q = $('#q').value;
     state.cat = 'all';
+    if (state.q.trim()) state.tag = 'all';
     const g = GROUPS.find((x) => x.id === state.group);
     if (!g || g.deal) state.group = 'all';
     renderList();
