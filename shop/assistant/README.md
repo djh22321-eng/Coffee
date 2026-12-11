@@ -19,7 +19,7 @@
 ## 붙는 방법 (index.html)
 
 ```html
-<script src="shop/assistant/assistant.js?v=20261211m1" defer></script>
+<script src="shop/assistant/assistant.js?v=20261211m2" defer></script>
 ```
 
 이 한 줄뿐입니다. 위젯은 **shadow DOM** 안에서만 그리므로 라노마켓의 기존 화면·기능·CSS를

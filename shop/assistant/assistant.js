@@ -17,7 +17,7 @@
 
   var API = 'https://llano-api.djh22321.workers.dev';
   var BASE = 'shop/assistant/';
-  var CSS_HREF = BASE + 'assistant.css?v=20261211m1';
+  var CSS_HREF = BASE + 'assistant.css?v=20261211m2';
   var IMG = BASE + 'img/';
   var IDLE_MS = 20000;
   var BANK = { bank: '카카오뱅크', no: '3333-01-4424380', holder: '임동호', mail: 'llanodiscovery@naver.com' };
@@ -1316,8 +1316,13 @@
   function legacyChat() {
     try {
       var fab = document.querySelector('#aiFab');
-      if (fab) { fab.click(); return true; }
-    } catch (e) {}
+      if (fab) {
+        bypassFab = true;                 /* 새 비서가 가로채지 않고 기존 텍스트 상담창이 열리게 */
+        fab.click();
+        setTimeout(function () { bypassFab = false; }, 0);
+        return true;
+      }
+    } catch (e) { bypassFab = false; }
     return false;
   }
 
