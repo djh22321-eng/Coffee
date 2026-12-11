@@ -187,6 +187,13 @@
   .radio-pop-in{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 0;min-height:48px;}
   .radio-pop .rp-h{font-size:calc(12.4px*var(--fs)*var(--fx));font-weight:800;color:#5B3B1D;letter-spacing:-.01em;}
   .radio-pop .rp-list{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+  /* 2026-12-12 — 장르 음악 · 라디오를 묶음으로 (한눈에 고르게) */
+  .radio-pop .rp-groups{display:flex;flex-direction:column;gap:6px;flex:1 1 100%;order:3;}
+  .rp-grp{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+  .rp-glab{flex:0 0 auto;font-size:calc(11px*var(--fs)*var(--fx));font-weight:900;color:#8A5A0B;
+    background:#FBF0D6;border:1px solid #E7D3A6;border-radius:999px;padding:3px 9px;white-space:nowrap;}
+  .rp-grp .rp-btn{height:29px;}
+  .rp-grp .rp-btn.on{background:linear-gradient(180deg,#7A5227,#5B3B1D);border-color:#5B3B1D;color:#FFF3D8;}
   .rp-btn{display:inline-flex;align-items:center;height:30px;padding:0 11px;border-radius:999px;cursor:pointer;
     border:1px solid #E0C48A;background:#FFFDF6;color:#6B4E22;font-size:calc(11.8px*var(--fs)*var(--fx));font-weight:700;letter-spacing:-.01em;
     font-family:inherit;transition:background .16s,border-color .16s,color .16s,box-shadow .16s;}
@@ -198,6 +205,10 @@
     .radio-pop-in{gap:7px;padding:8px 0;}
     .radio-pop .rp-h{order:1;}
     .radio-pop .rp-list{gap:5px;order:4;width:100%;}
+    .radio-pop .rp-groups{gap:5px;}
+    .rp-grp{gap:5px;}
+    .rp-glab{font-size:calc(10.4px*var(--fs)*var(--fx));padding:2px 7px;}
+    .rp-grp .rp-btn{height:27px;padding:0 8px;font-size:calc(11px*var(--fs)*var(--fx));}
     .rp-btn{height:28px;padding:0 9px;font-size:calc(11.2px*var(--fs)*var(--fx));}
     .rp-status{margin-left:0;order:2;flex:1 1 auto;font-size:calc(11px*var(--fs)*var(--fx));text-align:right;}
     .radio-pop .rp-stop{order:3;flex:0 0 auto;}
@@ -1353,7 +1364,8 @@
   /* ================= A4 사주풀이 분석 자료 (인쇄·PDF) ================= */
   @page{ size:A4; margin:12mm; }
   #a4PrintRoot{display:none;}
-  #a4PrintRoot.open{display:block;position:fixed;inset:0;z-index:220;background:#2A2118;overflow:auto;padding:0 0 46px;-webkit-overflow-scrolling:touch;}
+  body.a4-open #mysSecretaryHost{display:none !important;}
+  #a4PrintRoot.open{display:block;position:fixed;inset:0;z-index:3000;background:#2A2118;overflow:auto;padding:0 0 46px;-webkit-overflow-scrolling:touch;}
   .a4-toolbar{position:sticky;top:0;z-index:5;display:flex;gap:9px;align-items:center;justify-content:center;flex-wrap:wrap;
     padding:11px 14px;background:rgba(36,27,18,.95);backdrop-filter:blur(8px);border-bottom:1px solid rgba(201,164,92,.3);}
   .a4-toolbar .tb-title{font-size:calc(12.5px*var(--fs)*var(--fx));font-weight:700;color:#E8D6B4;margin-right:4px;}
@@ -3328,20 +3340,98 @@ h1.m40-h{ margin:0; }
 .guide-h span{ font-size:calc(11px*var(--fs)); font-weight:900; color:#8C5E1A; background:#FBF1DC;
   border:1px solid #EBD9B2; border-radius:999px; padding:2px 8px; vertical-align:middle; margin-left:6px; }
 
-/* ── 상담실 만세력 카드 ── */
-.m40l-mk{ margin:8px 12px 0; border:1px solid #E7D9BE; border-radius:14px; overflow:hidden;
-  background:linear-gradient(180deg,#FFFDF7,#FBF3E1); box-shadow:0 4px 14px rgba(91,59,29,.07); }
+/* ── 상담실 만세력 카드 — 기본은 44~72px 한 줄 요약(펼치면 내부 스크롤) ── */
+.m40l-mk{ margin:6px 10px 0; border:1px solid #E7D9BE; border-radius:12px; overflow:hidden;
+  background:linear-gradient(180deg,#FFFDF7,#FBF3E1); box-shadow:0 3px 10px rgba(91,59,29,.06); flex:0 0 auto; }
 .m40l-mk[hidden]{ display:none; }
-.m40l-mk-h{ display:flex; align-items:center; gap:7px; width:100%; padding:9px 12px; border:none;
-  background:none; font-family:inherit; font-size:calc(12.6px*var(--fs)); font-weight:900; color:#5B3B1D; cursor:pointer; }
-.m40l-mk-h .ic{ font-size:14px; }
-.m40l-mk-h .mk8{ margin-left:auto; font-size:calc(11.4px*var(--fs)); font-weight:900; color:#A63428; letter-spacing:.04em; }
-.m40l-mk-h .ar{ color:#B8862D; font-size:12px; transition:transform .24s ease; }
+.m40l-mk-h{ display:flex; align-items:center; gap:6px; width:100%; padding:5px 9px; border:none;
+  background:none; font-family:inherit; text-align:left; cursor:pointer; }
+.m40l-mk-l{ display:flex; flex-direction:column; gap:2px; min-width:0; flex:1 1 auto; }
+.m40l-mk-t{ display:flex; align-items:center; gap:5px; min-width:0; }
+.m40l-mk-t .ic{ font-size:calc(13px*var(--fs)); line-height:1; }
+.m40l-mk-t b{ font-size:calc(12.2px*var(--fs)); font-weight:900; color:#5B3B1D; letter-spacing:-.03em; white-space:nowrap; }
+.m40l-mk-t i{ font-style:normal; font-size:calc(11.2px*var(--fs)); font-weight:900; color:#A63428;
+  letter-spacing:.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.m40l-mk-bd{ display:flex; align-items:center; gap:4px; flex-wrap:nowrap; overflow:hidden; }
+.m40l-mk-bg{ display:inline-flex; align-items:center; gap:3px; padding:1px 6px; border-radius:999px;
+  background:#FBF1DC; border:1px solid #EBD9B4; font-size:calc(10.2px*var(--fs)); font-weight:800;
+  color:#6B5230; white-space:nowrap; }
+.m40l-mk-bg i{ font-style:normal; color:#9A7B45; font-weight:900; }
+.m40l-mk-bg em{ font-style:normal; color:#A63428; font-weight:900; }
+.m40l-mk-bg.go{ background:#EEF4FE; border-color:#C9D8F0; color:#1D4ED8; }
+.m40l-mk-bg.go i{ color:#4B72C0; }
+.m40l-mk-bg.go em{ color:#1D4ED8; }
+.m40l-mk-cta{ flex:0 0 auto; font-size:calc(10.4px*var(--fs)); font-weight:900; color:#7A4C12;
+  background:#FFFDF6; border:1px solid #DCC79F; border-radius:999px; padding:3px 8px; white-space:nowrap; }
+.m40l-mk-h .ar{ flex:0 0 auto; color:#B8862D; font-size:11px; transition:transform .24s ease; }
 .m40l-mk.open .m40l-mk-h .ar{ transform:rotate(180deg); }
-.m40l-mk-b{ display:none; padding:0 11px 11px; max-height:40vh; overflow-y:auto; -webkit-overflow-scrolling:touch; }
-.m40l-mk.open .m40l-mk-b{ display:block; animation:mnIn .3s ease both; }
-.m40l-mk-b .rep-h3{ font-size:calc(12.4px*var(--fs)) !important; margin:8px 0 5px !important; }
-.m40l-mk-b table{ font-size:calc(11.5px*var(--fs)) !important; }
+.m40l-mk.open .m40l-mk-cta{ background:#F7E2B4; }
+.m40l-mk-b{ display:none; padding:0 7px 8px; max-height:34vh; overflow-y:auto; -webkit-overflow-scrolling:touch; }
+.m40l-mk.open .m40l-mk-b{ display:block; animation:mnIn .28s ease both; }
+.m40l-mk-b .mzw{ font-size:calc(11px*var(--fs)); }
+@media (max-width:430px){
+  .m40l-mk-b{ max-height:30vh; }
+  .m40l-mk-cta{ font-size:calc(9.6px*var(--fs)); padding:2px 6px; }
+  .m40l-mk-bg{ font-size:calc(9.4px*var(--fs)); padding:1px 5px; }
+}
+
+
+/* ══ 2026-12-12 — 최상단 3종 가격 · 하단 중복 상품 제거 · 만세력 바로 보기 바 ══ */
+.c3 .c3-p{display:inline-flex;align-items:center;gap:3px;margin-left:6px;padding:1px 7px;border-radius:999px;
+  background:#F6E7C6;border:1px solid #E7D3A8;color:#7A4C12;font-size:calc(11.4px*var(--fs));font-weight:900;
+  letter-spacing:-.02em;white-space:nowrap;vertical-align:2px;}
+.c3.gold .c3-p{background:rgba(255,247,230,.16);border-color:rgba(255,240,214,.38);color:#FFE7B8;}
+.c3 .c3-p b{font-weight:900;}
+.svc-slim{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;border-radius:12px;
+  border:1px solid #E6D3A9;background:linear-gradient(180deg,#FFFDF7,#FBF1DC);font-size:calc(12.2px*var(--fs));}
+.svc-slim .ss-h{font-weight:900;color:#5B3B1D;}
+.svc-slim .ss-i{font-weight:700;color:#4A3E2C;white-space:nowrap;}
+.svc-slim .ss-i b{color:#A63428;font-weight:900;}
+.svc-slim .ss-go{margin-left:auto;height:30px;padding:0 12px;border-radius:999px;border:1px solid #C9A45C;
+  background:linear-gradient(180deg,#7A5227,#5B3B1D);color:#FFF3D8;font-family:inherit;font-weight:900;font-size:calc(11.8px*var(--fs));}
+/* 내 만세력 바로 보기 — 10명 선생님 바로 아래 1줄 바 */
+.mkbar{margin:10px 0 4px;border:1px solid #E6D3A9;border-radius:14px;background:linear-gradient(180deg,#FFFDF7,#FBF1DC);
+  box-shadow:0 3px 12px rgba(150,105,40,.08);padding:8px 10px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+.mkbar .mk-h{display:flex;align-items:center;gap:6px;font-size:calc(12.6px*var(--fs));font-weight:900;color:#5B3B1D;white-space:nowrap;}
+.mkbar .mk-h i{font-style:normal;font-size:calc(15px*var(--fs));}
+.mkbar .mk-f{display:flex;align-items:center;gap:4px;flex:1 1 auto;flex-wrap:wrap;min-width:0;}
+.mkbar input[type="number"],.mkbar select{height:30px;border:1px solid #DCC79F;border-radius:8px;background:#FFFDF6;
+  color:#3A2C18;font-family:inherit;font-size:calc(11.8px*var(--fs));font-weight:700;padding:0 6px;min-width:0;}
+.mkbar input[type="number"]{width:62px;}
+.mkbar .mk-g{display:inline-flex;border:1px solid #DCC79F;border-radius:8px;overflow:hidden;background:#FFFDF6;}
+.mkbar .mk-g button{height:30px;padding:0 8px;border:none;background:none;font-family:inherit;font-size:calc(11.4px*var(--fs));
+  font-weight:800;color:#8A6E45;}
+.mkbar .mk-g button.on{background:linear-gradient(180deg,#7A5227,#5B3B1D);color:#FFF3D8;}
+.mkbar .mk-go{height:32px;padding:0 13px;border-radius:9px;border:0;font-family:inherit;font-weight:900;
+  font-size:calc(12.2px*var(--fs));color:#FFF9EC;background:linear-gradient(180deg,#C9971F,#8A6714);
+  box-shadow:0 8px 18px -12px rgba(138,103,20,.9);white-space:nowrap;}
+.mkbar .mk-tip{flex:1 1 100%;font-size:calc(10.6px*var(--fs));font-weight:700;color:#9A7B45;}
+@media (max-width:520px){
+  .mkbar{padding:7px 8px;gap:5px;}
+  .mkbar .mk-h{font-size:calc(11.6px*var(--fs));}
+  .mkbar input[type="number"]{width:54px;height:29px;}
+  .mkbar select{height:29px;}
+  .mkbar .mk-go{height:30px;padding:0 10px;font-size:calc(11.4px*var(--fs));}
+}
+/* 만세력 조회 모달 입력줄 */
+.mkm-in{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 10px;border:1px solid #E6D3A9;
+  border-radius:12px;background:#FFFDF7;margin:0 0 8px;}
+.mkm-in input[type="number"],.mkm-in select{height:32px;border:1px solid #DCC79F;border-radius:8px;background:#FFFEF9;
+  font-family:inherit;font-size:calc(12px*var(--fs));font-weight:700;padding:0 7px;color:#3A2C18;}
+.mkm-in input[type="number"]{width:70px;}
+.mkm-in .mk-go{height:34px;padding:0 14px;border-radius:9px;border:0;font-family:inherit;font-weight:900;
+  font-size:calc(12.4px*var(--fs));color:#FFF9EC;background:linear-gradient(180deg,#C9971F,#8A6714);}
+.mkm-out{margin-top:8px;}
+.mkm-sum{display:grid;gap:4px;margin:8px 0 0;padding:9px 11px;border:1px solid #E6D3A9;border-radius:11px;
+  background:linear-gradient(180deg,#FFFCF4,#FBF3E1);font-size:calc(12.2px*var(--fs));line-height:1.65;color:#3A2C18;font-weight:700;}
+.mkm-sum b{color:#8A4A12;}
+.mkm-cta{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px;}
+.mkm-cta button{flex:1 1 0;min-width:120px;height:38px;border-radius:10px;font-family:inherit;font-weight:900;
+  font-size:calc(12.4px*var(--fs));border:1px solid #DCC79F;background:#FFFDF6;color:#5B3B1D;}
+.mkm-cta button.p{background:linear-gradient(180deg,#7A5227,#5B3B1D);border-color:#5B3B1D;color:#FFF3D8;}
+/* 상담실 — 만세력을 펼쳐도 채팅 입력줄은 남겨 둡니다 */
+#m40l .m40l-mid{ min-height:96px; }
+@media (max-width:430px){ #m40l .m40l-mid{ min-height:84px; } }
 
 /* ── 모션 ── */
 @keyframes mnFade{ from{ opacity:0 } to{ opacity:1 } }
@@ -3365,7 +3455,6 @@ h1.m40-h{ margin:0; }
 @media (max-width:900px){
   .mnb-grid{ grid-template-columns:repeat(2,1fr); }
   .mnb:nth-child(5){ grid-column:1 / -1; }
-  .m40l-mk-b{ max-height:34vh; }
 }
 @media (max-width:520px){
   .mnb-tx b{ font-size:calc(12.4px*var(--fs)); }
@@ -3450,12 +3539,12 @@ h1.m40-h{ margin:0; }
       <button class="bt-pill bt-wx" id="btWx" type="button" aria-haspopup="dialog" aria-controls="wxPop" aria-expanded="false" title="날씨 지역 바꾸기"><span class="bt-tx">🌤️ 서울 날씨</span><span class="bt-caret" aria-hidden="true">▾</span></button>
       <div class="bt-music" id="btMusicBox">
         <button class="bt-state" id="btMusicState" type="button" aria-expanded="false" aria-controls="mysRadioPop"
-                title="지금 재생 상태 · 눌러서 채널 고르기">
+                title="🎵 음악 · 📻 라디오 — 눌러서 채널 고르기">
           <i class="dot" aria-hidden="true"></i>
-          <span class="bt-mstx" id="btMusicStateTx" role="status" aria-live="polite">정지됨</span>
+          <span class="bt-mstx" id="btMusicStateTx" role="status" aria-live="polite">🎵 음악 · 대기</span>
           <span class="caret" aria-hidden="true">▾</span>
         </button>
-        <button class="bt-pill bt-btn bt-play" id="btMusicPlay" type="button" aria-pressed="false" title="음악·라디오 재생">
+        <button class="bt-pill bt-btn bt-play" id="btMusicPlay" type="button" aria-pressed="false" title="🎵 음악·📻 라디오 재생">
           <span aria-hidden="true">▶</span><span class="bt-mbtn-tx">재생</span>
         </button>
         <button class="bt-pill bt-btn bt-stop" id="btMusicStop" type="button" title="음악·라디오 정지">
@@ -3468,18 +3557,11 @@ h1.m40-h{ margin:0; }
 
 <div class="radio-pop" id="mysRadioPop" hidden>
   <div class="wrap radio-pop-in">
-    <span class="rp-h">📻 바로 듣기</span>
-    <div class="rp-list">
-      <button class="rp-btn" type="button" data-mysst="kbs24">🎻 KBS 1FM 클래식</button>
-      <button class="rp-btn" type="button" data-mysst="kbs25">🎵 KBS 2FM 음악</button>
-      <button class="rp-btn" type="button" data-mysst="kbs21">📻 KBS 1라디오</button>
-      <button class="rp-btn" type="button" data-mysst="kbs22">📻 KBS 2라디오(해피FM)</button>
-      <button class="rp-btn" type="button" data-mysst="kbs23">📻 KBS 3라디오</button>
-      <button class="rp-btn" type="button" data-mysst="piano">🎹 잔잔한 피아노</button>
-    </div>
+    <span class="rp-h">🎵 음악 · 📻 라디오</span>
+    <div class="rp-groups" id="mysRadioGroups"><!-- JS 가 채널 목록을 그립니다 (2026-12-12 장르·방송국 확장) --></div>
     <div class="rp-ctl">
-      <span class="rp-status" id="mysRadioStatus">채널을 고르면 바로 재생됩니다</span>
-      <span class="rp-state" id="mysRadioState"><i class="dot" aria-hidden="true"></i><b id="mysRadioStateTx">정지됨</b></span>
+      <span class="rp-status" id="mysRadioStatus">🎵 음악(장르)이나 📻 라디오를 고르면 바로 재생됩니다</span>
+      <span class="rp-state" id="mysRadioState"><i class="dot" aria-hidden="true"></i><b id="mysRadioStateTx">🎵 음악 · 대기</b></span>
       <button class="rp-btn rp-play" type="button" id="mysRadioPlay">▶ 재생</button>
       <button class="rp-btn rp-stop" type="button" id="mysRadioStop">⏹️ 정지</button>
     </div>
@@ -3591,7 +3673,7 @@ h1.m40-h{ margin:0; }
               title="명운 원장님이 비법을 전수한 AI 수제자 — 102시간 직강·실전 통변 비법 전수, 24시간 음성·문자 상담">
         <span class="c3-ic" aria-hidden="true">🎙️</span>
         <span class="c3-bd">
-          <span class="c3-t">명운 원장님이 비법을 전수한 AI 수제자</span>
+          <span class="c3-t">명운 원장님이 비법을 전수한 AI 수제자 <span class="c3-p" id="c3pAi">9,900원</span></span>
           <span class="c3-s">102시간 직강 · 실전 통변 비법 전수 — 24시간 음성·문자 상담</span>
         </span>
         <span class="c3-go" aria-hidden="true">›</span>
@@ -3600,7 +3682,7 @@ h1.m40-h{ margin:0; }
               title="정밀 사주 프린트 자료 — A4 17쪽 심층 리포트 소장·출력(PDF)">
         <span class="c3-ic" aria-hidden="true">🖨️</span>
         <span class="c3-bd">
-          <span class="c3-t">정밀 사주 프린트 자료</span>
+          <span class="c3-t">정밀 사주 프린트 자료 <span class="c3-p" id="c3pPdf">19,000원</span></span>
           <span class="c3-s">A4 17쪽 심층 리포트 — 소장 · 출력(PDF)</span>
         </span>
         <span class="c3-go" aria-hidden="true">›</span>
@@ -3609,7 +3691,7 @@ h1.m40-h{ margin:0; }
               title="명운 원장님 직접 상담 예약 — 15분·40분·60분 1:1 전화·대면">
         <span class="c3-ic ph" aria-hidden="true"><img src="assets/profile.jpg" alt="" /><i>📞</i></span>
         <span class="c3-bd">
-          <span class="c3-t">명운 원장님 직접 상담 예약</span>
+          <span class="c3-t">명운 원장님 직접 상담 예약 <span class="c3-p" id="c3pCall">15,000원~</span></span>
           <span class="c3-s">15분 · 40분 · 60분 — 1:1 전화 · 대면</span>
         </span>
         <span class="c3-go" aria-hidden="true">›</span>
@@ -3659,6 +3741,30 @@ h1.m40-h{ margin:0; }
     <span>위 열 분은 모두 <b>사람이 아닌 24시간 명리 AI 상담사</b>입니다. 생년월일시로 만세력·오행을 계산해 풀이합니다. <b>1분 체험</b>으로 먼저 들어 보시고, 이어서 하실 때는 상담 화면의 이용권·정회원 안내를 따라 주세요.</span>
   </p>
 
+
+  <!-- 🀄 내 만세력 바로 보기 — 10명 선생님 바로 아래 (2026-12-12) -->
+  <div class="mkbar" id="mkBar" aria-label="내 만세력 바로 보기">
+    <span class="mk-h"><i aria-hidden="true">🀄</i>내 만세력 바로 보기</span>
+    <div class="mk-f">
+      <input type="number" id="mkY" inputmode="numeric" min="1900" max="2049" placeholder="년" aria-label="태어난 해" />
+      <input type="number" id="mkM" inputmode="numeric" min="1" max="12" placeholder="월" aria-label="태어난 달" />
+      <input type="number" id="mkD" inputmode="numeric" min="1" max="31" placeholder="일" aria-label="태어난 날" />
+      <select id="mkH" aria-label="태어난 시">
+        <option value="">시 모름</option>
+        <option value="0">자시 0시</option><option value="1">축시 1~2시</option><option value="3">인시 3~4시</option>
+        <option value="5">묘시 5~6시</option><option value="7">진시 7~8시</option><option value="9">사시 9~10시</option>
+        <option value="11">오시 11~12시</option><option value="13">미시 13~14시</option><option value="15">신시 15~16시</option>
+        <option value="17">유시 17~18시</option><option value="19">술시 19~20시</option><option value="21">해시 21~22시</option>
+        <option value="23">자시 23시</option>
+      </select>
+      <span class="mk-g" id="mkG" role="group" aria-label="성별">
+        <button type="button" data-v="남" class="on">남</button><button type="button" data-v="여">여</button>
+      </span>
+    </div>
+    <button type="button" class="mk-go" id="mkGo">만세력 바로 보기</button>
+    <span class="mk-tip">생년월일만 넣으면 정통 만세력 표(오행 색 · 지장간 · 12운성 · 대운 · 세운)와 핵심 요약 3~4줄을 바로 보여 드립니다.</span>
+  </div>
+
   <p class="m40-more">자료는 <b>메뉴판</b>에서 바로 여세요 — 이 화면 안에서 열립니다.</p>
 </div>
 <!-- /#m40 -->
@@ -3671,6 +3777,11 @@ h1.m40-h{ margin:0; }
       <span>눌러서 바로 보기 · 화면이 넘어가지 않고 여기서 열립니다</span>
     </div>
     <div class="mnb-grid">
+      <button type="button" class="mnb" data-mn="manse">
+        <span class="mnb-ic" aria-hidden="true">🀄</span>
+        <span class="mnb-tx"><b>내 만세력 바로 보기</b><i>정통 만세력 표 · 핵심 요약</i></span>
+        <span class="mnb-go" aria-hidden="true">›</span>
+      </button>
       <button type="button" class="mnb" data-mn="saju">
         <span class="mnb-ic" aria-hidden="true">🔮</span>
         <span class="mnb-tx"><b>예시 사주 풀이</b><i>원국 8자 · 오행 · 대운</i></span>
@@ -3934,12 +4045,15 @@ h1.m40-h{ margin:0; }
 <!-- ================= 상담 서비스 ================= -->
 <section class="services" id="products">
   <div class="wrap">
-    <div class="svc-head">
-      <h2><span class="rule"></span>다양한 사주 상담 서비스<span class="rule b"></span></h2>
-      <p>AI부터 전문가 상담까지, 당신에게 맞는 서비스를 선택하세요.</p>
+    <div class="svc-slim">
+      <span class="ss-h">상품·가격 한눈에</span>
+      <span class="ss-i">24시간 AI 상담 <b id="ssAi">9,900원</b></span>
+      <span class="ss-i">A4 17쪽 심층 리포트 <b id="ssPdf">19,000원</b></span>
+      <span class="ss-i">전화 상담 <b id="ssCall">15,000원~</b></span>
+      <button class="ss-go" type="button" onclick="MNV.open('intro')">자료실 메뉴판 열기 ›</button>
     </div>
 
-    <div class="svc-grid">
+    <div class="svc-grid" hidden>
       <article class="svc-card">
         <span class="ribbon">인기</span>
         <div class="svc-top">
@@ -4299,6 +4413,13 @@ h1.m40-h{ margin:0; }
     </div>
     <div class="modal-body">
       <div class="field"><label for="payOption">상품 · 상담 시간 선택</label><select id="payOption" onchange="syncPayOption()"></select></div>
+      <div class="field" id="payTeacherField">
+        <label for="payTeacher">담당 선생님 선택</label>
+        <select id="payTeacher" onchange="payTeacherSync()">
+          <option value="auto">✨ 내 고민에 맞는 추천 선생님 자동 연결 (추천)</option>
+        </select>
+        <p class="pb-tip" id="payTeacherTip" style="margin-top:4px;">고르지 않으시면 접수 내용의 고민에 가장 맞는 선생님으로 자동 연결합니다.</p>
+      </div>
       <div class="pay-fam">
         👨‍👩‍👧 <b>가족 2인~ 신청 시 추가 1인당 30% 할인</b> — AI 상담 <b id="payFamAi">6,900원</b> · A4 17쪽 PDF <b id="payFamPdf">13,000원</b>.
         신청서 <b>질문 메모</b>에 가족 추가 인원(예: 배우자 1명)을 적어 주시면 할인 금액으로 접수해 드립니다.
@@ -4685,6 +4806,7 @@ h1.m40-h{ margin:0; }
 <script src="assets/myeongun_plain.js?v=20261210a"></script>
 <script src="assets/myeongun_method.js?v=20261210f"></script>
 <script src="assets/myeongun_report.js?v=20261210b"></script>
+<script src="assets/mys_a4_book.js?v=20261212a"></script>
 <script src="assets/mys_ai_report.js?v=20261210a"></script>
 <script>
 /* =========================================================
@@ -7985,10 +8107,48 @@ function openPay(title, price, key){
   $id('modalTitle').textContent = key === 'call' ? '1:1 전화 상담 예약'
     : key === 'report' ? '심층 리포트 신청' : 'AI 상담 신청';
   syncPayOption();
+  if (typeof payTeacherInit === 'function') payTeacherInit(key);
   if (typeof memberShowPayAccount === 'function') memberShowPayAccount();
   if (typeof mysWhenInit === 'function') mysWhenInit();
   $id('payModal').classList.add('open');
   document.body.style.overflow = 'hidden';
+}
+/* ── 담당 선생님 선택 (2026-12-12) — AI 상담 신청 시 누가 볼지 고르게 ── */
+function payTeacherInit(key){
+  var sel = $id('payTeacher'), fld = $id('payTeacherField');
+  if (!sel) return;
+  var isAi = !key || key === 'chat' || key === 'report';
+  if (fld) fld.hidden = !isAi;
+  var C = window.M40_C || [];
+  var keep = sel.value || 'auto';
+  sel.innerHTML = '<option value="auto">✨ 내 고민에 맞는 추천 선생님 자동 연결 (추천)</option>' +
+    C.map(function(c, i){ return '<option value="' + i + '">' + (i + 1) + '. ' + c.n + ' 선생님 — ' + c.sp + '</option>'; }).join('');
+  sel.value = keep;
+  if (sel.value !== keep) sel.value = 'auto';
+  payTeacherSync();
+}
+function payTeacherSync(){
+  var sel = $id('payTeacher'), tip = $id('payTeacherTip');
+  if (!sel) return;
+  var C = window.M40_C || [];
+  var v = sel.value;
+  if (v === 'auto' || v === ''){
+    if (tip) tip.textContent = '고르지 않으시면 접수 내용의 고민에 가장 맞는 선생님으로 자동 연결합니다.';
+    try { localStorage.removeItem('mys_pay_teacher'); } catch(e){}
+    return;
+  }
+  var c = C[Number(v)];
+  if (!c) return;
+  if (tip) tip.textContent = '신청 후 상담실에서 ' + c.n + ' 선생님이 바로 이어 받습니다 · ' + c.sp;
+  try { localStorage.setItem('mys_pay_teacher', c.n); } catch(e){}
+  try { if (window.M40_PRESET) window.M40_PRESET(Number(v)); } catch(e){}
+}
+function payTeacherName(){
+  var sel = $id('payTeacher');
+  var C = window.M40_C || [];
+  if (!sel || sel.value === 'auto' || sel.value === '') return '추천 선생님 자동 연결';
+  var c = C[Number(sel.value)];
+  return c ? c.n + ' 선생님 (' + c.sp + ')' : '추천 선생님 자동 연결';
 }
 function currentPayOption(){
   const opts = PAY_OPTIONS[payKey] || [];
@@ -8226,6 +8386,7 @@ function bookingText(){
     '· 연락처 : ' + (v.phone || '-'),
     '· 생년월일시 : ' + birthLine,
     '· 상담 희망 시간 : ' + (v.when || '-'),
+    '· 담당 선생님 : ' + (typeof payTeacherName === 'function' ? payTeacherName() : '추천 선생님 자동 연결'),
     '· 집중 분석 : ' + (focusLine || '-'),
     (nowLine ? '· 집중 시기 : ' + nowLine : null),
     '· 질문 메모 : ' + (v.memo || '-'),
@@ -11668,6 +11829,10 @@ function a4Page10(d, docno, issued){
 
 /* ---------- 조립 ---------- */
 function buildA4Report(){
+  if (typeof buildMGReportBook === 'function'){
+    const book = buildMGReportBook();
+    if (book) return book;
+  }
   if (typeof buildMGReport === 'function'){
     const mg = buildMGReport();
     if (mg) return mg;
@@ -11696,6 +11861,13 @@ function buildA4Report(){
 }
 
 /* ---------- 열기 · 닫기 · 인쇄 ---------- */
+function a4SyncTitle(prefix){
+  const t = document.getElementById('a4Title');
+  const doc = document.getElementById('a4Doc');
+  if (!t) return;
+  const n = doc ? doc.querySelectorAll('.a4-page').length : 0;
+  t.textContent = prefix + (n ? ' · 전 ' + n + '쪽' : '');
+}
 function openA4Report(){
   if (!state || !state.last){
     if (typeof mysToast === 'function') mysToast('먼저 위에서 생년월일과 태어난 시간을 넣고 사주풀이를 시작해 주세요.');
@@ -11707,21 +11879,26 @@ function openA4Report(){
     memberNeedLock('A4 사주풀이 분석 자료는 정회원 전용입니다. 로그인 또는 정회원 신청 후 이용해 주세요.');
     return;
   }
+  if (typeof MNV === 'object' && MNV && MNV.close) { try { MNV.close(); } catch (e) {} }
+  try { if (window.MYS_SECRETARY && MYS_SECRETARY.close) MYS_SECRETARY.close(); } catch (e) {}
   const html = buildA4Report();
   const doc = document.getElementById('a4Doc');
   if (!doc) return;
   doc.innerHTML = html;
   const root = document.getElementById('a4PrintRoot');
   root.classList.add('open');
+  document.body.classList.add('a4-open');
   root.scrollTop = 0;
   document.body.style.overflow = 'hidden';
   state.a4open = true;
+  a4SyncTitle('명운사주 A4 사주풀이 분석 자료');
   if (typeof mysAiShowButton === 'function') mysAiShowButton();
 }
 function closeA4Report(){
   const root = document.getElementById('a4PrintRoot');
   if (!root) return;
   root.classList.remove('open', 'sample');
+  document.body.classList.remove('a4-open');
   document.body.style.overflow = '';
   state.a4open = false;
   state.a4sample = false;
@@ -11774,17 +11951,22 @@ function a4SampleHTML(){
 }
 
 function openA4SampleReport(){
+  try { if (window.MYS_SECRETARY && MYS_SECRETARY.close) MYS_SECRETARY.close(); } catch (e) {}
+  /* 메뉴판 뷰(#mnView)가 열려 있으면 먼저 닫아야 리포트가 가려지지 않습니다 (2026-12-12) */
+  if (typeof MNV === 'object' && MNV && MNV.close) { try { MNV.close(); } catch (e) {} }
   const doc = document.getElementById('a4Doc');
   const root = document.getElementById('a4PrintRoot');
   if (!doc || !root) return;
   doc.innerHTML = a4SampleHTML();
   root.classList.add('open', 'sample');
+  document.body.classList.add('a4-open');
   ['a4SampleNote', 'a4SampleCta', 'a4SampleTag'].forEach(function(id){
     const el = document.getElementById(id);
     if (el) el.hidden = false;
   });
   const t = document.getElementById('a4Title');
   if (t) t.textContent = '심층 사주 분석 리포트 — 예시 샘플 (전체) · 이하준';
+  a4SyncTitle('심층 사주 분석 리포트 — 예시 샘플 (전체) · 이하준');
   root.scrollTop = 0;
   document.body.style.overflow = 'hidden';
   state.a4open = true;
@@ -12148,24 +12330,36 @@ document.addEventListener('keydown', e => {
     }
   }
 
-  /* ---------- 라디오 · 음악 (라노와 같은 KBS 실시간 라디오 + 잔잔한 피아노) ----------
-     · 채널: KBS 1FM(클래식) · 2FM(음악) · 1·2·3라디오  (KBS 공식 API 에서 서명된 스트림 주소를 매번 새로 받음)
-     · 피아노: Web Audio 로 만드는 잔잔한 동양풍 앰비언트
+  /* ---------- 음악 · 라디오 (2026-12-12 확장 — 장르 음악 + 방송국) ----------
+     · 🎵 장르 음악: 내장 명상 피아노 + 인터넷 장르 방송(재즈·팝·클래식·카페·명상)
+     · 📻 라디오: KBS(Classic FM·2FM·1·2·3라디오) · CBS 음악FM·표준FM · 국악방송 · EBS · TBS · YTN
      · HLS(m3u8)는 iOS·안드로이드 크롬은 기본 재생, PC 크롬은 hls.js 를 그때만 불러와 재생합니다.
-     ---------------------------------------------------------------- */
-  const KBS_CH = {
-    kbs24: { name: 'KBS 1FM 클래식', code: 24 },
-    kbs25: { name: 'KBS 2FM 음악', code: 25 },
-    kbs21: { name: 'KBS 1라디오', code: 21 },
-    kbs22: { name: 'KBS 2라디오(해피FM)', code: 22 },
-    kbs23: { name: 'KBS 3라디오', code: 23 }
+     · 주소는 2026-12-12 실제 응답(HTTP 200·audio/mpeg·application/vnd.apple.mpegurl) 확인분만 넣었습니다. */
+  const MUS_CH = {
+    piano:   { g:'music', label:'명상 피아노', ic:'🎹', kind:'piano', note:'내장 · 잔잔한 동양풍' },
+    jazz:    { g:'music', label:'재즈', ic:'🎷', kind:'mp3', note:'카페 재즈', src:'https://ice1.somafm.com/sonicuniverse-128-mp3' },
+    pop:     { g:'music', label:'팝·인디', ic:'🎧', kind:'mp3', note:'가벼운 팝', src:'https://ice1.somafm.com/indiepop-128-mp3' },
+    classic: { g:'music', label:'클래식', ic:'🎻', kind:'mp3', note:'명곡 연주', src:'https://uk2.streamingpulse.com/ssl/vcr1' },
+    cafe:    { g:'music', label:'카페·집중', ic:'☕', kind:'mp3', note:'일할 때 듣기', src:'https://ice1.somafm.com/groovesalad-128-mp3' },
+    forest:  { g:'music', label:'명상·숲', ic:'🌿', kind:'mp3', note:'깊은 호흡', src:'https://ice1.somafm.com/dronezone-128-mp3' },
+
+    kbs24:   { g:'radio', label:'KBS Classic FM', ic:'🎼', kind:'kbs', code:24, note:'클래식 전문 (1FM)' },
+    kbs25:   { g:'radio', label:'KBS 2FM', ic:'🎵', kind:'kbs', code:25, note:'대중음악' },
+    kbs21:   { g:'radio', label:'KBS 1라디오', ic:'📻', kind:'kbs', code:21, note:'뉴스·시사' },
+    kbs22:   { g:'radio', label:'KBS 해피FM', ic:'📻', kind:'kbs', code:22, note:'2R 음악·오락' },
+    kbs23:   { g:'radio', label:'KBS 3라디오', ic:'📻', kind:'kbs', code:23, note:'이야기·복지' },
+    cbs939:  { g:'radio', label:'CBS 음악FM', ic:'🎶', kind:'hls', note:'노래 위주', src:'https://m-aac.cbs.co.kr/cbs939/_definst_/cbs939.stream/playlist.m3u8' },
+    cbs981:  { g:'radio', label:'CBS 표준FM', ic:'🗞️', kind:'hls', note:'뉴스·시사·음악', src:'https://m-aac.cbs.co.kr/mweb_cbs981/_definst_/cbs981.stream/playlist.m3u8' },
+    gugak:   { g:'radio', label:'국악방송', ic:'🥁', kind:'hls', note:'판소리·국악', src:'https://mgugaklive.nowcdn.co.kr/gugakradio/gugakradio.stream/playlist.m3u8' },
+    ebs:     { g:'radio', label:'EBS FM', ic:'📚', kind:'hls', note:'교육·이야기', src:'https://ebsonair.ebs.co.kr/fmradiofamilypc/familypc1m/playlist.m3u8' },
+    tbs:     { g:'radio', label:'TBS FM', ic:'🚗', kind:'hls', note:'수도권·교통', src:'https://cdnfm.tbs.seoul.kr/tbs/_definst_/tbs_fm_web_360.smil/chunklist.m3u8' },
+    ytn:     { g:'radio', label:'YTN 라디오', ic:'📰', kind:'hls', note:'24시간 뉴스', src:'https://radiolive.ytn.co.kr/radio/_definst_/20211118_fmlive/playlist.m3u8' }
   };
+  const KBS_CH = {};
+  Object.keys(MUS_CH).forEach(k => { if (MUS_CH[k].kind === 'kbs') KBS_CH[k] = { name: MUS_CH[k].label, code: MUS_CH[k].code }; });
   const MUSIC_CH_KEY = 'mys_music_ch_v1';
-  const MUSIC_CH_LABEL = {
-    piano: '피아노 연주',
-    kbs24: 'KBS 1FM', kbs25: 'KBS 2FM',
-    kbs21: 'KBS 1라디오', kbs22: 'KBS 2라디오', kbs23: 'KBS 3라디오'
-  };
+  const MUSIC_CH_LABEL = {};
+  Object.keys(MUS_CH).forEach(k => { MUSIC_CH_LABEL[k] = MUS_CH[k].label; });
 
   function initRadio(){
     const box = document.getElementById('btMusicBox');
@@ -12180,6 +12374,17 @@ document.addEventListener('keydown', e => {
     const popPlay = document.getElementById('mysRadioPlay');
     const status = document.getElementById('mysRadioStatus');
     const stopBtn = document.getElementById('mysRadioStop');
+    /* 채널 목록을 JS 로 그립니다 — 🎵 장르 음악 / 📻 실시간 라디오 두 묶음 */
+    const groupsEl = document.getElementById('mysRadioGroups');
+    if (groupsEl){
+      const GRP = [['music', '🎵 장르 음악'], ['radio', '📻 실시간 라디오']];
+      groupsEl.innerHTML = GRP.map(([g, gl]) =>
+        '<div class="rp-grp"><span class="rp-glab">' + gl + '</span>' +
+        Object.keys(MUS_CH).filter(k => MUS_CH[k].g === g).map(k =>
+          '<button class="rp-btn" type="button" data-mysst="' + k + '" title="' + MUS_CH[k].label +
+          (MUS_CH[k].note ? ' · ' + MUS_CH[k].note : '') + '">' + MUS_CH[k].ic + ' ' + MUS_CH[k].label + '</button>'
+        ).join('') + '</div>').join('');
+    }
     const chips = Array.prototype.slice.call(pop.querySelectorAll('[data-mysst]'));
     let lastCh = 'piano';
     try { lastCh = localStorage.getItem(MUSIC_CH_KEY) || 'piano'; } catch (e){}
@@ -12300,53 +12505,62 @@ document.addEventListener('keydown', e => {
     function nativeHls(){
       try { return !!audio.canPlayType('application/vnd.apple.mpegurl'); } catch (e){ return false; }
     }
-    async function playRadio(key){
-      const ch = KBS_CH[key];
+    async function attachHls(url){
+      if (!nativeHls()){
+        const H = await loadHls();
+        if (H && H.isSupported()){
+          if (hls){ try { hls.destroy(); } catch (e){} hls = null; }
+          hls = new H();
+          hls.loadSource(url);
+          hls.attachMedia(audio);
+          await new Promise((res, rej) => {
+            let done = false;
+            hls.on(H.Events.MANIFEST_PARSED, () => { if (!done){ done = true; res(); } });
+            hls.on(H.Events.ERROR, (ev, data) => { if (!done && data && data.fatal){ done = true; rej(new Error('hls error')); } });
+            setTimeout(() => { if (!done){ done = true; res(); } }, 6000);
+          });
+          return;
+        }
+        audio.src = url;
+        return;
+      }
+      audio.src = url;
+    }
+    /* 🎵 장르 음악 · 📻 라디오 — 한 곳에서 고르고 바로 재생 */
+    async function playChannel(key){
+      const ch = MUS_CH[key];
       if (!ch) return;
+      if (ch.kind === 'piano') return playPiano();
       stopAll();
       mode = 'radio';
       setChip(key);
-      setStatus(ch.name + ' 연결 중…');
+      setStatus(ch.ic + ' ' + ch.label + ' 연결 중…');
       paintState(true, key);
-      let url = '';
-      try { url = await kbsStreamUrl(ch.code); } catch (e){ url = ''; }
+      let url = ch.src || '';
+      if (ch.kind === 'kbs'){
+        try { url = await kbsStreamUrl(ch.code); } catch (e){ url = ''; }
+      }
       if (!url){
-        setStatus('방송 주소를 받지 못했습니다. 잔잔한 피아노로 바꿉니다.');
+        setStatus('방송 주소를 받지 못했습니다 · 잔잔한 피아노로 바꿉니다');
         return playPiano();
       }
       try {
-        if (!nativeHls()){
-          const H = await loadHls();
-          if (H && H.isSupported()){
-            if (hls){ try { hls.destroy(); } catch (e){} hls = null; }
-            hls = new H();
-            hls.loadSource(url);
-            hls.attachMedia(audio);
-            await new Promise((res, rej) => {
-              let done = false;
-              hls.on(H.Events.MANIFEST_PARSED, () => { if (!done){ done = true; res(); } });
-              hls.on(H.Events.ERROR, (ev, data) => { if (!done && data && data.fatal){ done = true; rej(new Error('hls error')); } });
-              setTimeout(() => { if (!done){ done = true; res(); } }, 6000);
-            });
-          } else {
-            audio.src = url;
-          }
-        } else {
-          audio.src = url;
-        }
+        await attachHls(url);
         await audio.play();
-        setStatus('📻 ' + ch.name + ' 생방송 재생 중');
+        setStatus((ch.g === 'radio' ? '📻 ' : '🎵 ') + ch.label + (ch.note ? ' · ' + ch.note : '') + ' 재생 중');
       } catch (e){
-        setStatus('방송을 열지 못했습니다. 잔잔한 피아노로 바꿉니다.');
+        setStatus('연결하지 못했습니다 · 잔잔한 피아노로 바꿉니다');
         playPiano();
       }
     }
+    /* 예전 이름 호환 */
+    function playRadio(key){ return playChannel(key); }
     function playPiano(){
       stopAll();
       mode = 'piano';
       setChip('piano');
       startPiano();
-      setStatus('🎹 잔잔한 피아노 연주 재생 중');
+      setStatus('🎹 명상 피아노 연주 재생 중');
       paintState(true, 'piano');
     }
     function stopAll(){
@@ -12359,22 +12573,22 @@ document.addEventListener('keydown', e => {
     }
     function stop(){
       stopAll();
-      setStatus('정지됨 · ▶ 재생을 누르면 바로 다시 켜집니다');
+      setStatus('🎵 음악을 멈췄습니다 · ▶ 재생을 누르면 ' + (MUSIC_CH_LABEL[lastCh] || '라디오') + '가 다시 켜집니다');
     }
     function setStatus(t){ if (status) status.textContent = t; }
     function setChip(key){
       chips.forEach(c => c.classList.toggle('on', !!key && c.getAttribute('data-mysst') === key));
     }
-    /* 상태 배지 · 버튼 색을 한 번에 맞춘다 (정지됨 / 채널명 재생 중) */
+    /* 상태 배지 · 버튼 색을 한 번에 맞춘다 (🎵 음악 · 대기 / 🎵 음악 재생중) */
     function paintState(on, key){
       const nm = MUSIC_CH_LABEL[key] || '';
       if (stateBtn){
         stateBtn.classList.toggle('playing', on);
-        stateBtn.title = on ? (nm + ' 재생 중 · 눌러서 채널 바꾸기') : '지금 정지됨 · 눌러서 채널 고르기';
+        stateBtn.title = on ? ('🎵 음악 재생중 · ' + nm + ' · 눌러서 채널 바꾸기') : '🎵 음악 · 📻 라디오 — 눌러서 채널 고르기';
       }
-      if (stateTx) stateTx.textContent = on ? (nm || '재생 중') : '정지됨';
+      if (stateTx) stateTx.textContent = on ? '🎵 음악 재생중' : '🎵 음악 · 대기';
       if (popState) popState.classList.toggle('on', on);
-      if (popStateTx) popStateTx.textContent = on ? (nm || '재생 중') : '정지됨';
+      if (popStateTx) popStateTx.textContent = on ? ('🎵 ' + (nm || '음악') + ' 재생중') : '🎵 음악 · 대기';
       if (playBtn){
         playBtn.classList.toggle('is-on', on);
         playBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -12389,13 +12603,13 @@ document.addEventListener('keydown', e => {
     /* 한 번 고른 채널을 기억해 두고 ▶ 재생으로 바로 켜고 ⏹️ 정지로 바로 끈다 */
     function playSelected(){
       if (mode) return;
-      if (lastCh === 'piano') playPiano(); else playRadio(lastCh);
+      playChannel(lastCh);
     }
     function selectChannel(k){
-      if (!MUSIC_CH_LABEL[k]) return;
+      if (!MUS_CH[k]) return;
       lastCh = k;
       try { localStorage.setItem(MUSIC_CH_KEY, k); } catch (e){}
-      if (k === 'piano') playPiano(); else playRadio(k);
+      playChannel(k);
     }
 
     if (stateBtn) stateBtn.addEventListener('click', e => { e.preventDefault(); togglePop(); });
@@ -12403,8 +12617,7 @@ document.addEventListener('keydown', e => {
       e.preventDefault();
       if (mode){ togglePop(true); setStatus('이미 재생 중입니다 · 다른 채널을 고르거나 ⏹️ 정지를 누르세요'); return; }
       playSelected();
-    });
-    if (stopBtnTop) stopBtnTop.addEventListener('click', e => { e.preventDefault(); stop(); });
+    });    if (stopBtnTop) stopBtnTop.addEventListener('click', e => { e.preventDefault(); stop(); });
     if (popPlay) popPlay.addEventListener('click', e => { e.preventDefault(); playSelected(); });
     chips.forEach(c => c.addEventListener('click', () => selectChannel(c.getAttribute('data-mysst'))));
     if (stopBtn) stopBtn.addEventListener('click', stop);
@@ -12415,7 +12628,7 @@ document.addEventListener('keydown', e => {
     });
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) togglePop(false); });
     paintState(false, lastCh);
-    setStatus('정지됨 · ▶ 재생을 누르면 ' + (MUSIC_CH_LABEL[lastCh] || '라디오') + '가 켜집니다');
+    setStatus('🎵 음악(장르)이나 📻 라디오를 고르면 바로 재생됩니다 · ▶ 재생은 ' + (MUSIC_CH_LABEL[lastCh] || '라디오') + '');
   }
 
   function boot(){
@@ -15199,6 +15412,9 @@ function adminApplySettings(){
   }
   const setHTML = (id, html) => { const el = adm$(id); if (el) el.innerHTML = html; };
   setHTML('prChat', admNum(s.ai) + '<small>원</small>');
+  setHTML('c3pAi', admWon(s.ai)); setHTML('c3pPdf', admWon(s.pdf));
+  setHTML('c3pCall', admWon(s.call15) + '~');
+  setHTML('ssAi', admWon(s.ai)); setHTML('ssPdf', admWon(s.pdf)); setHTML('ssCall', admWon(s.call15) + '~');
   setHTML('prReport', admNum(s.pdf) + '<small>원</small>');
   setHTML('prCall', admNum(s.call15) + '<small class="tilde">원~</small>');
   setHTML('prCall15', admNum(s.call15));
@@ -16052,12 +16268,14 @@ function adminPrefillLogin(){
         <button class="ed" id="m40lBirthEd" type="button">수정</button>
       </div>
 
-      <!-- 내 만세력 — 상담실 안에서 바로 펼쳐 보기 (2026-12-12) -->
+      <!-- 내 만세력 — 상담실 안에서 바로 펼쳐 보기 (2026-12-12) · 기본은 한 줄 요약(접힘) -->
       <div class="m40l-mk" id="m40lMk" hidden>
-        <button class="m40l-mk-h" id="m40lMkH" type="button" aria-expanded="true">
-          <span class="ic" aria-hidden="true">🀄</span>
-          <span>내 만세력</span>
-          <span class="mk8" id="m40lMk8"></span>
+        <button class="m40l-mk-h" id="m40lMkH" type="button" aria-expanded="false" aria-controls="m40lMkB">
+          <span class="m40l-mk-l">
+            <span class="m40l-mk-t"><span class="ic" aria-hidden="true">🀄</span><b>내 만세력</b><i id="m40lMk8">—</i></span>
+            <span class="m40l-mk-bd" id="m40lMkBd"></span>
+          </span>
+          <span class="m40l-mk-cta" id="m40lMkCta">만세력 표 보기</span>
           <span class="ar" aria-hidden="true">▾</span>
         </button>
         <div class="m40l-mk-b" id="m40lMkB"></div>
@@ -16197,6 +16415,17 @@ function adminPrefillLogin(){
   ];
 
   window.M40_C = C;
+  /* 결제 모달에서 고른 담당 선생님을 상담실 선택으로 넘깁니다 (2026-12-12) */
+  window.M40_PRESET = function (i) {
+    if (!(i >= 0 && i < C.length)) return false;
+    S.sel = i; S.pending = i;
+    try { markSel(i); } catch (e) {}
+    return true;
+  };
+  window.M40_INDEX_OF = function (name) {
+    for (var k = 0; k < C.length; k++) if (C[k].n === name) return k;
+    return -1;
+  };
 
   var MIC = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>';
   var LS = 'mys_birth_v1';
@@ -18035,7 +18264,418 @@ function adminPrefillLogin(){
 </script>
 
 <!-- ══ 실사 누끼 AI 비서 (요술 램프 · 2026-12-11) — shadow DOM 위젯 ══ -->
-<script src="assets/mys_secretary.js?v=20261212tts" defer></script>
+<script src="assets/mys_secretary.js?v=20261212a" defer></script>
+
+<style id="mzcss">
+/* ══════════════════════════════════════════════════════════════════
+   정통 만세력 표 (2026-12-12) — 오행 컬러 한자 박스 · 지장간 · 12운성 ·
+   납음 · 형충회합 · 12신살/귀인 · 대운 · 세운 · 월운
+   · 상담실(작게) · 예시 사주(보통) · A4 리포트(인쇄) 세 가지 밀도로 씁니다.
+   ══════════════════════════════════════════════════════════════════ */
+.mzw{ --mz-line:#E7D9BE; --mz-line2:#EFE2C8; color:#3A2C18; font-family:inherit; }
+.mzw *{ box-sizing:border-box; }
+.mzw .mz-scroll{ overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--mz-line);
+  border-radius:9px; background:#FFFDF7; }
+.mzw .mz-scroll::-webkit-scrollbar{ height:4px; }
+.mzw .mz-scroll::-webkit-scrollbar-thumb{ background:#DCC79F; border-radius:4px; }
+.mzw .mz-tbl{ border-collapse:collapse; width:100%; table-layout:fixed; }
+.mzw .mz-tbl th, .mzw .mz-tbl td{ border:1px solid var(--mz-line2); padding:2px 1px; text-align:center; vertical-align:middle; }
+.mzw .mz-tbl thead th{ background:linear-gradient(180deg,#FBF1DC,#F5E6C4); color:#5B3B1D; padding:3px 1px; }
+.mzw .mz-tbl thead th b{ display:block; font-size:calc(11.4px*var(--fs)); font-weight:900; letter-spacing:-.03em; }
+.mzw .mz-tbl thead th i{ display:block; margin-top:1px; font-style:normal; font-size:calc(9.6px*var(--fs));
+  font-weight:800; color:#9A7B45; letter-spacing:.02em; }
+.mzw .mz-tbl col.mz-cl{ width:calc(33px*var(--fs)); }
+.mzw .mz-tbl th.mz-lh{ background:#FBF3E1; color:#8A6A3E; font-size:calc(9.2px*var(--fs)); font-weight:800;
+  line-height:1.2; letter-spacing:-.03em; }
+/* 오행 컬러 한자 박스 */
+.mzw .mz-g{ display:inline-flex; align-items:center; justify-content:center;
+  width:calc(29px*var(--fs)); height:calc(29px*var(--fs)); border-radius:5px;
+  font-size:calc(20px*var(--fs)); font-weight:800; line-height:1; border:1px solid transparent;
+  font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif; letter-spacing:0; }
+.mzw .mz-e0{ color:#2E7D32; background:#EAF6EA; border-color:#A9D3A9; }   /* 목 */
+.mzw .mz-e1{ color:#C62828; background:#FDECEC; border-color:#EFB4B4; }   /* 화 */
+.mzw .mz-e2{ color:#B4720A; background:#FDF3D6; border-color:#E6C877; }   /* 토 */
+.mzw .mz-e3{ color:#4A4A4A; background:#F7F7F7; border-color:#B9B4AC; }   /* 금 */
+.mzw .mz-e4{ color:#FFFFFF; background:#1E293B; border-color:#1E293B; }   /* 수 */
+.mzw .mz-na{ color:#C0B49E; font-weight:800; font-size:calc(11px*var(--fs)); }
+.mzw .mz-r-hz td{ padding:2px 0; }
+.mzw .mz-r-ten th, .mzw .mz-r-ten td{ font-size:calc(10.4px*var(--fs)); font-weight:800; color:#6B5230; line-height:1.2; }
+.mzw .mz-r-ten td.mz-me{ color:#A63428; font-weight:900; background:#FFF4EC; }
+.mzw .mz-r-ten td small{ display:block; font-size:calc(8.8px*var(--fs)); font-weight:700; color:#A2907A; }
+.mzw .mz-r-hid td{ padding:2px 0; }
+.mzw .mz-hi{ display:flex; align-items:center; justify-content:center; gap:2px; line-height:1.15; }
+.mzw .mz-hi small{ font-size:calc(7.6px*var(--fs)); font-weight:800; color:#B0A08A; min-width:calc(9px*var(--fs)); text-align:left; }
+.mzw .mz-hi em{ font-style:normal; font-size:calc(12.4px*var(--fs)); font-weight:800; color:#4A3A25;
+  font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif; }
+.mzw .mz-hi b{ font-size:calc(9.2px*var(--fs)); font-weight:800; color:#7A5C33; }
+.mzw .mz-r-sal th, .mzw .mz-r-rel th{ background:#FBF3E1; }
+.mzw .mz-r-sal td, .mzw .mz-r-rel td{ padding:2px 1px; line-height:1.25; }
+.mzw .mz-s{ display:inline-block; margin:1px 1px 0; padding:0 4px; border-radius:999px;
+  font-size:calc(8.8px*var(--fs)); font-weight:800; letter-spacing:-.02em;
+  background:#F6ECDA; color:#6B5230; border:1px solid #E7D9BE; }
+.mzw .mz-s.gui{ background:#EAF4E6; color:#2C6B3A; border-color:#BFDCB6; }
+.mzw .mz-s.sl{ background:#FCEFEF; color:#A4441F; border-color:#EFC9BC; }
+.mzw .mz-s.d2{ background:#F1F4FB; color:#3A5580; border-color:#CBD7EC; }
+.mzw .mz-rl{ display:inline-block; margin:1px; padding:0 4px; border-radius:5px;
+  font-size:calc(9px*var(--fs)); font-weight:800; color:#8A4A20; background:#FDF1E6; border:1px solid #EED3BD; }
+.mzw .mz-tbl td b.mz-st-nm{ font-size:calc(10.6px*var(--fs)); font-weight:900; color:#4A3A25; }
+.mzw .mz-tbl td small.mz-st-h{ display:block; font-size:calc(8.2px*var(--fs)); font-weight:700; color:#A2907A; margin-top:-1px; }
+.mzw .mz-tbl td b.mz-np{ font-size:calc(10.2px*var(--fs)); font-weight:900; color:#4A3A25; }
+/* 요약 바 — 오행 분포 · 공망 · 천을귀인 · 월령 */
+.mzw .mz-bar{ display:flex; flex-wrap:wrap; align-items:center; gap:3px 9px; margin-top:5px;
+  padding:4px 8px; border:1px solid var(--mz-line); border-radius:8px;
+  background:linear-gradient(180deg,#FFFCF4,#FBF3E1); font-size:calc(10.4px*var(--fs)); font-weight:800; color:#6B5230; }
+.mzw .mz-bar .mz-oh{ display:inline-flex; align-items:center; gap:4px; }
+.mzw .mz-bar .mz-oh b{ font-weight:900; }
+.mzw .mz-ohc0{ color:#2E7D32; } .mzw .mz-ohc1{ color:#C62828; } .mzw .mz-ohc2{ color:#B4720A; }
+.mzw .mz-ohc3{ color:#6E6A63; } .mzw .mz-ohc4{ color:#1F3A5F; }
+.mzw .mz-bar .mz-kv{ color:#9A7B45; font-weight:800; }
+.mzw .mz-bar .mz-kv b{ color:#5B3B1D; font-weight:900; }
+/* 대운 · 세운 · 월운 가로 표 */
+.mzw .mz-sec{ margin-top:6px; }
+.mzw .mz-sec-h{ display:flex; align-items:center; gap:6px; margin:0 0 3px; }
+.mz-sec-h b{ font-size:calc(11px*var(--fs)); font-weight:900; color:#5B3B1D; letter-spacing:-.02em; }
+.mz-sec-h span{ font-size:calc(9.6px*var(--fs)); font-weight:800; color:#9A7B45; }
+.mzw .mz-st{ width:max-content; min-width:100%; }
+.mzw .mz-st col.mz-cl{ width:calc(30px*var(--fs)); }
+.mzw .mz-st th, .mzw .mz-st td{ min-width:calc(38px*var(--fs)); padding:2px 1px; }
+.mzw .mz-st .mz-sh td b{ display:block; font-size:calc(10px*var(--fs)); font-weight:900; color:#4A3A25; letter-spacing:-.03em; }
+.mzw .mz-st .mz-sh td small{ display:block; font-size:calc(8px*var(--fs)); font-weight:700; color:#A2907A; }
+.mzw .mz-st .mz-g2{ display:flex; flex-direction:column; align-items:center; gap:1px; }
+.mzw .mz-st .mz-g{ width:calc(22px*var(--fs)); height:calc(22px*var(--fs)); font-size:calc(15px*var(--fs)); border-radius:4px; }
+.mzw .mz-st td.cur{ background:#F2F7FF; box-shadow:inset 0 0 0 2px #2563EB; }
+.mzw .mzw .mz-st td.cur b{ color:#1D4ED8; }
+.mzw .mz-st th.mz-lh.cur{ background:#E8F0FF; color:#1D4ED8; }
+.mzw .mz-st .mz-sal td{ font-size:calc(8.6px*var(--fs)); color:#8A6A3E; font-weight:800; line-height:1.3; }
+/* 밀도: 예시 사주(보통) */
+.mzw.mz-big .mz-g{ width:calc(34px*var(--fs)); height:calc(34px*var(--fs)); font-size:calc(23px*var(--fs)); }
+.mzw.mz-big .mzw .mz-tbl thead th b{ font-size:calc(12.6px*var(--fs)); }
+.mzw.mz-big .mzw .mz-hi em{ font-size:calc(13.4px*var(--fs)); }
+.mzw.mz-big .mz-r-ten th, .mzw.mz-big .mz-r-ten td{ font-size:calc(11.4px*var(--fs)); }
+/* A4 인쇄용 */
+.mzw.mz-a4{ font-size:10.4px; }
+.mzw.mz-a4 .mz-g{ width:22px; height:22px; font-size:15px; }
+.mzw.mz-a4 .mzw .mz-tbl thead th b{ font-size:11px; }
+.mzw.mz-a4 .mz-tbl th, .mzw.mz-a4 .mz-tbl td{ padding:1px; }
+.mzw.mz-a4 .mz-r-ten th, .mzw.mz-a4 .mz-r-ten td{ font-size:8.6px; }
+.mzw.mz-a4 .mzw .mz-hi em{ font-size:10px; }
+.mzw.mz-a4 .mzw .mz-hi b{ font-size:7.6px; }
+.mzw.mz-a4 .mzw .mz-s{ font-size:7.4px; padding:0 3px; }
+.mzw.mz-a4 .mz-bar{ font-size:8.4px; padding:3px 6px; }
+.mzw.mz-a4 .mzw .mz-st .mz-g{ width:16px; height:16px; font-size:11px; }
+.mzw.mz-a4 .mz-st th, .mzw.mz-a4 .mz-st td{ min-width:26px; }
+.mzw.mz-a4 .mz-sec-h b{ font-size:9.4px; }
+.mzw.mz-a4 .mzw .mz-st .mz-sal td{ font-size:7px; }
+@media (max-width:380px){
+  .mzw .mz-g{ width:calc(26px*var(--fs)); height:calc(26px*var(--fs)); font-size:calc(18px*var(--fs)); }
+}
+@media print{
+  .mzw .mz-scroll{ overflow:visible; }
+  .mzw .mz-st{ width:100%; }
+  .mzw.mz-a4 .mzw .mz-st col.mz-cl{ width:20px; }
+}
+</style>
+<script id="mzmanse">
+/* ══════════════════════════════════════════════════════════════════
+   정통 만세력 엔진 (2026-12-12)
+   ----------------------------------------------------------------
+   기존 사주 엔진(computeSaju · analyse)이 만들지 않던 항목을
+   명리 표준표로 계산합니다. 모든 값은 아래 표에서만 나옵니다.
+     · 지장간(초·중·정 + 십신)  : BRANCH_HIDDEN(초기→정기)
+     · 12운성                   : 십이장생표(양간 순행·음간 역행)
+     · 납음오행                 : 60갑자 30쌍 표
+     · 공망                     : 旬(10갑자)에서 빠진 두 지지
+     · 천을귀인                 : 일간 기준 (甲戊庚丑未 · 乙己子申 · 丙丁亥酉 · 辛寅午 · 壬癸卯巳)
+     · 12신살                   : 년지·일지 삼합국 기준 (겁·재·천·지·도화·월·망신·장성·반안·역마·육해·화개)
+     · 대운 / 세운 / 월운       : 기존 대운 계산 + 절기 기준 세운·월운
+   ══════════════════════════════════════════════════════════════════ */
+const MZ_TWELVE   = ['장생','목욕','관대','건록','제왕','쇠','병','사','묘','절','태','양'];
+const MZ_TWELVE_H = ['長生','沐浴','冠帶','建祿','帝旺','衰','病','死','墓','絶','胎','養'];
+const MZ_12START  = [11, 6, 2, 9, 2, 9, 5, 0, 8, 3];      /* 갑을병정무기경신임계의 장생지 */
+const MZ_NAPYEOM  = ['해중금','노중화','대림목','노방토','검봉금','산두화','간하수','성두토','백랍금','양류목',
+                     '천중수','옥상토','벽력화','송백목','장류수','사중금','산하화','평지목','벽상토','금박금',
+                     '복등화','천하수','대역토','차전금','상자목','대계수','사중토','천상화','석류목','대해수'];
+const MZ_NAPYEOM_H= ['海中金','爐中火','大林木','路傍土','劍鋒金','山頭火','澗下水','城頭土','白蠟金','楊柳木',
+                     '泉中水','屋上土','霹靂火','松柏木','長流水','沙中金','山下火','平地木','壁上土','金箔金',
+                     '覆燈火','天河水','大驛土','釵釧金','桑柘木','大溪水','沙中土','天上火','石榴木','大海水'];
+const MZ_CHEONEUL = { 0:[1,7], 1:[0,8], 2:[11,9], 3:[11,9], 4:[1,7], 5:[0,8], 6:[1,7], 7:[2,6], 8:[3,5], 9:[3,5] };
+const MZ_NOK      = [2,3,5,6,5,6,8,9,11,0];              /* 건록지: 갑인·을묘·병사·정오·무사·기오·경신·신유·임해·계자 */
+const MZ_SAL12    = ['겁살','재살','천살','지살','도화','월살','망신','장성','반안','역마','육해','화개'];
+const MZ_SAL12_FULL = { 겁살:'겁살', 재살:'재살', 천살:'천살', 지살:'지살', 도화:'도화(년살)', 월살:'월살',
+                        망신:'망신살', 장성:'장성살', 반안:'반안살', 역마:'역마살', 육해:'육해살', 화개:'화개살' };
+const MZ_SAMHAP_BASE = { 8:8, 0:8, 4:8, 2:2, 6:2, 10:2, 5:5, 9:5, 1:5, 11:11, 3:11, 7:11 };
+const MZ_EL_CLS = ['e0','e1','e2','e3','e4'];
+
+function mzGanjiIndex(s, b){
+  if (s === null || s === undefined || b === null || b === undefined) return -1;
+  for (let i = 0; i < 60; i++) if (i % 10 === s && i % 12 === b) return i;
+  return -1;
+}
+function mzNapyeom(s, b){
+  const i = mzGanjiIndex(s, b);
+  if (i < 0) return null;
+  const k = i >> 1;
+  return { ko: MZ_NAPYEOM[k], han: MZ_NAPYEOM_H[k] };
+}
+function mzGongmang(s, b){
+  const i = mzGanjiIndex(s, b);
+  if (i < 0) return null;
+  const bs = (i - (i % 10)) % 12;          /* 旬首(갑…)의 지지 */
+  return [ (bs + 10) % 12, (bs + 11) % 12 ];
+}
+function mzCheoneul(dayStem){ return MZ_CHEONEUL[dayStem] || []; }
+function mzTwelveIdx(dS, br){
+  const st = MZ_12START[dS];
+  return (dS % 2 === 0) ? ((br - st + 12) % 12) : ((st - br + 12) % 12);
+}
+function mzStage(dS, br){
+  if (br === null || br === undefined) return null;
+  const i = mzTwelveIdx(dS, br);
+  return { name: MZ_TWELVE[i], hanja: MZ_TWELVE_H[i], i: i };
+}
+function mzSal12(baseBranch, br){
+  if (baseBranch === null || baseBranch === undefined || br === null || br === undefined) return '';
+  const base = MZ_SAMHAP_BASE[baseBranch];
+  return MZ_SAL12[(((br - base + 3) % 12) + 12) % 12];
+}
+function mzHiddenOf(branch){
+  const arr = (typeof BRANCH_HIDDEN !== 'undefined' && BRANCH_HIDDEN[branch]) || [];
+  const pos = arr.length === 3 ? ['초','중','정'] : arr.length === 2 ? ['초','정'] : ['정'];
+  return arr.map((s, i) => ({ stem: s, pos: pos[i] || '정' }));
+}
+/* ---- 원국 · 요약 데이터 ---- */
+function mzData(r, a){
+  const dS = r.dS;
+  const EXT_NAME = { goegang:'괴강', baekho:'백호', yangin:'양인', hongyeom:'홍염', hyeonchim:'현침',
+                     munchang:'문창귀인', cheondeok:'천덕귀인', woldeok:'월덕귀인' };
+  const extMap = { 년:[], 월:[], 일:[], 시:[] };
+  try {
+    const ext = (a && a.wg && a.wg.sinsalExt) || {};
+    Object.keys(ext).forEach(k => {
+      (ext[k] || []).forEach(h => {
+        const nm = EXT_NAME[k];
+        if (nm && extMap[h.pillar] && extMap[h.pillar].indexOf(nm) < 0) extMap[h.pillar].push(nm);
+      });
+    });
+  } catch (e) {}
+  const relMap = mzRelMap(r);
+  const yG = r.gods.year, mG = r.gods.month, dG = r.gods.day, hG = r.gods.hour;
+  const godB = [yG.branch, mG.branch, dG.branch, hG.branch];
+  const pillars = [3, 2, 1, 0].map(i => {
+    const s = r.stems[i], b = r.branches[i], k = PILLAR_KO[i];
+    const hidden = (b === null || b === undefined) ? [] :
+      mzHiddenOf(b).map(h => ({ stem: h.stem, pos: h.pos, god: tenGod(dS, h.stem) }));
+    const sal = [];
+    if (b !== null && b !== undefined){
+      const s1 = mzSal12(r.branches[0], b);
+      if (s1) sal.push({ t: s1, k: '12', full: MZ_SAL12_FULL[s1] || s1 });
+      const s2 = mzSal12(r.branches[2], b);
+      if (s2 && s2 !== s1) sal.push({ t: s2, k: 'd2', full: (MZ_SAL12_FULL[s2] || s2) + ' · 일지 기준' });
+      if (mzCheoneul(dS).indexOf(b) >= 0) sal.push({ t: '천을귀인', k: 'gui', full: '천을귀인(天乙貴人)' });
+      if (MZ_NOK[dS] === b) sal.push({ t: '건록', k: 'gui', full: '건록(建祿)' });
+    }
+    (extMap[k] || []).forEach(t => {
+      if (!sal.some(x => x.t === t)) sal.push({ t: t, k: (/귀인/.test(t) ? 'gui' : 'sl'), full: t });
+    });
+    return {
+      i: i, k: k, label: PILLAR_NAME[k],
+      stem: s, branch: b,
+      stemGod: (s === null || s === undefined) ? '—' : (i === 2 ? '일간(나)' : tenGod(dS, s)),
+      branchGod: godB[i] || '—',
+      hidden: hidden,
+      stage: mzStage(dS, b),
+      napyeom: mzNapyeom(s, b),
+      rels: relMap[k] || [],
+      sinsal: sal,
+      empty: (s === null || s === undefined) && (b === null || b === undefined)
+    };
+  });
+  return {
+    pillars: pillars,
+    summary: {
+      elements: (r.elements || [0,0,0,0,0]).slice(),
+      gongmangYear: mzGongmang(r.stems[0], r.branches[0]),
+      gongmangDay: mzGongmang(r.stems[2], r.branches[2]),
+      cheoneul: mzCheoneul(dS),
+      monthRyeong: BRANCH_MAIN[r.branches[1]],
+      monthBranch: r.branches[1],
+      sajuYear: r.sajuYear
+    },
+    daeun: mzDaeunData(a),
+    saewoon: mzSaewoonData(r),
+    monthly: mzMonthlyData(r)
+  };
+}
+/* 형충회합 — 각 기둥에 걸린 관계만 뽑습니다 */
+function mzRelMap(r){
+  const out = { 년:[], 월:[], 일:[], 시:[] };
+  if (typeof wongukRelations !== 'function') return out;
+  const items = PILLAR_KO.map((k, i) => ({ label: k, stem: r.stems[i], branch: r.branches[i] }))
+    .filter(x => x.stem !== null || x.branch !== null);
+  let rels = [];
+  try { rels = wongukRelations(items); } catch (e) { rels = []; }
+  rels.forEach(x => {
+    const parts = [x.a, x.b, x.c].filter(Boolean).map(s => String(s).replace(/(지|간)$/, ''));
+    parts.forEach(p => {
+      if (!out[p]) return;
+      const others = parts.filter(q => q !== p && out[q]);
+      const txt = x.type + (others.length ? '↔' + others.join('·') : '');
+      if (out[p].indexOf(txt) < 0) out[p].push(txt);
+    });
+  });
+  return out;
+}
+/* ---- 대운 ---- */
+function mzDaeunData(a){
+  const dn = a && a.wg && a.wg.daeun;
+  if (!dn) return null;
+  return {
+    forward: dn.forward, startYears: dn.startYears, startRem: dn.startRem, dirText: dn.dirText,
+    curK: dn.current ? dn.current.k : 0,
+    list: (dn.list || []).map(x => ({
+      k: x.k, top: x.fromAge + '~' + x.toAge, sub: x.fromYear + '~' + x.toYear,
+      stem: x.stem, branch: x.branch, godStem: x.godStem, godBranch: x.godBranch,
+      stage: x.stage, role: x.roleB, cur: !!(dn.current && dn.current.k === x.k)
+    }))
+  };
+}
+/* ---- 세운(10년) · 월운(12달) ---- */
+function mzPeriodData(s, b, dS, top, sub, cur, r){
+  const sal = [];
+  const s1 = mzSal12(r.branches[0], b); if (s1) sal.push(s1);
+  if (mzCheoneul(dS).indexOf(b) >= 0) sal.push('천을귀인');
+  if (MZ_NOK[dS] === b) sal.push('건록');
+  const st = mzStage(dS, b);
+  return { top: top, sub: sub, stem: s, branch: b,
+    godStem: tenGod(dS, s), godBranch: tenGod(dS, BRANCH_MAIN[b]),
+    stage: st ? st.name : '—', stageH: st ? st.hanja : '', sal: sal, cur: !!cur };
+}
+function mzSaewoonData(r){
+  const dS = r.dS, y0 = (new Date()).getFullYear(), list = [];
+  for (let y = y0 - 2; y <= y0 + 7; y++){
+    const c = computeSaju({ y: y, m: 6, d: 15, h: 12, mi: 0, hourUnknown: true, lateZi: false });
+    list.push(mzPeriodData(c.yS, c.yB, dS, String(y), STEM_KO[c.yS] + BRANCH_KO[c.yB], y === y0, r));
+  }
+  return { years: [y0 - 2, y0 + 7], list: list };
+}
+function mzMonthlyData(r){
+  const dS = r.dS, now = new Date(), Y = now.getFullYear(), M = now.getMonth() + 1, list = [];
+  for (let m = 1; m <= 12; m++){
+    const c = computeSaju({ y: Y, m: m, d: 15, h: 12, mi: 0, hourUnknown: true, lateZi: false });
+    const p = mzPeriodData(c.mS, c.mB, dS, m + '월', STEM_KO[c.mS] + BRANCH_KO[c.mB], m === M, r);
+    p.han = STEM_H[c.mS] + BRANCH_H[c.mB];
+    list.push(p);
+  }
+  return { year: Y, list: list };
+}
+/* ---- HTML ---- */
+function mzBoxHTML(el, ch){ return '<span class="mz-g mz-' + (MZ_EL_CLS[el] || 'e3') + '">' + ch + '</span>'; }
+function mzStripHTML(title, note, cells, headLabel, opt){
+  if (!cells || !cells.length) return '';
+  const cur = c => c.cur ? ' cur' : '';
+  let h = '<div class="mz-sec"><div class="mz-sec-h"><b>' + title + '</b>' + (note ? '<span>' + note + '</span>' : '') + '</div>';
+  h += '<div class="mz-scroll"><table class="mz-tbl mz-st"><colgroup><col class="mz-cl"/>' +
+       cells.map(() => '<col/>').join('') + '</colgroup><tbody>';
+  h += '<tr class="mz-sh"><th class="mz-lh">' + headLabel + '</th>' + cells.map(c =>
+        '<td class="' + cur(c) + '"><b>' + c.top + '</b>' + (c.sub ? '<small>' + c.sub + '</small>' : '') + '</td>').join('') + '</tr>';
+  h += '<tr class="mz-r-ten"><th>십신</th>' + cells.map(c =>
+        '<td class="' + cur(c) + '">' + c.godStem + '<small>' + c.godBranch + '</small></td>').join('') + '</tr>';
+  h += '<tr class="mz-r-hz"><th>간지</th>' + cells.map(c =>
+        '<td class="' + cur(c) + '"><span class="mz-g2">' + mzBoxHTML(STEM_EL[c.stem], STEM_H[c.stem]) +
+        mzBoxHTML(BRANCH_EL[c.branch], BRANCH_H[c.branch]) + '</span></td>').join('') + '</tr>';
+  h += '<tr><th>12<br/>운성</th>' + cells.map(c =>
+        '<td class="' + cur(c) + '" title="' + (c.stageH || '') + '">' + c.stage + '</td>').join('') + '</tr>';
+  h += '<tr class="mz-sal"><th>신살</th>' + cells.map(c =>
+        '<td class="' + cur(c) + '">' + (c.sal && c.sal.length ? c.sal.join('<br/>') : '—') + '</td>').join('') + '</tr>';
+  h += '</tbody></table></div></div>';
+  return h;
+}
+function mzSummaryHTML(d){
+  const s = d.summary, e = s.elements;
+  const oh = [0,1,2,3,4].map(i => '<b class="mz-ohc' + i + '">' + EL_HAN[i] + (e[i] || 0) + '</b>').join('');
+  const gm = (g, nm) => (g ? nm + ' <b>' + BRANCH_H[g[0]] + BRANCH_H[g[1]] + '</b>' : '');
+  const ce = s.cheoneul && s.cheoneul.length ? s.cheoneul.map(b => BRANCH_H[b]).join('') : '—';
+  return '<div class="mz-bar">' +
+    '<span class="mz-oh">' + oh + '</span>' +
+    '<span class="mz-kv">공망 ' + gm(s.gongmangYear, '년') + ' · ' + gm(s.gongmangDay, '일') + '</span>' +
+    '<span class="mz-kv">천을귀인 <b>' + ce + '</b></span>' +
+    '<span class="mz-kv">월령 <b>' + STEM_H[s.monthRyeong] + '</b></span>' +
+  '</div>';
+}
+/* opt: { mode:'compact'|'big'|'a4', strips:true, saewoon/montly } */
+function mzTableHTML(r, a, opt){
+  opt = opt || {};
+  if (!r) return '';
+  const d = mzData(r, a);
+  const cls = 'mzw' + (opt.mode === 'a4' ? ' mz-a4' : opt.mode === 'big' ? ' mz-big' : '');
+  const P = d.pillars;
+  let h = '<div class="' + cls + '" data-mz="1">';
+  h += '<div class="mz-scroll"><table class="mz-tbl"><colgroup><col class="mz-cl"/>' +
+       '<col/><col/><col/><col/></colgroup><thead><tr><th class="mz-lh">구분</th>' +
+       P.map(p => '<th><b>' + p.label + '</b><i>' + (p.empty ? '시간 미상' : STEM_KO[p.stem] + BRANCH_KO[p.branch]) + '</i></th>').join('') +
+       '</tr></thead><tbody>';
+  /* 천간 십신 */
+  h += '<tr class="mz-r-ten"><th>십신</th>' + P.map(p =>
+        '<td' + (p.i === 2 ? ' class="mz-me"' : '') + '>' + p.stemGod + '</td>').join('') + '</tr>';
+  /* 천간 */
+  h += '<tr class="mz-r-hz"><th>천간</th>' + P.map(p =>
+        '<td>' + (p.stem === null || p.stem === undefined ? '<span class="mz-na">—</span>' : mzBoxHTML(STEM_EL[p.stem], STEM_H[p.stem])) + '</td>').join('') + '</tr>';
+  /* 지지 */
+  h += '<tr class="mz-r-hz"><th>지지</th>' + P.map(p =>
+        '<td>' + (p.branch === null || p.branch === undefined ? '<span class="mz-na">—</span>' : mzBoxHTML(BRANCH_EL[p.branch], BRANCH_H[p.branch])) + '</td>').join('') + '</tr>';
+  /* 지지 십신 */
+  h += '<tr class="mz-r-ten"><th>지지<br/>십신</th>' + P.map(p => '<td>' + p.branchGod + '</td>').join('') + '</tr>';
+  /* 지장간 */
+  h += '<tr class="mz-r-hid"><th>지장간</th>' + P.map(p => {
+        if (!p.hidden.length) return '<td><span class="mz-na">—</span></td>';
+        return '<td>' + p.hidden.map(x => '<i class="mz-hi"><small>' + x.pos + '</small><em>' + STEM_H[x.stem] + '</em><b>' + x.god + '</b></i>').join('') + '</td>';
+      }).join('') + '</tr>';
+  /* 12운성 */
+  h += '<tr><th>12<br/>운성</th>' + P.map(p => '<td>' + (p.stage ?
+        '<b class="mz-st-nm">' + p.stage.name + '</b><small class="mz-st-h">' + p.stage.hanja + '</small>' : '<span class="mz-na">—</span>') + '</td>').join('') + '</tr>';
+  /* 납음 */
+  h += '<tr><th>납음</th>' + P.map(p => '<td>' + (p.napyeom ?
+        '<b class="mz-np">' + p.napyeom.ko + '</b><small class="mz-st-h">' + p.napyeom.han + '</small>' : '<span class="mz-na">—</span>') + '</td>').join('') + '</tr>';
+  /* 형충회합 */
+  h += '<tr class="mz-r-rel"><th>형충<br/>회합</th>' + P.map(p =>
+        '<td>' + (p.rels.length ? p.rels.map(x => '<span class="mz-rl">' + x + '</span>').join('') : '<span class="mz-na">—</span>') + '</td>').join('') + '</tr>';
+  /* 신살 */
+  h += '<tr class="mz-r-sal"><th>신살</th>' + P.map(p =>
+        '<td>' + (p.sinsal.length ? p.sinsal.map(x => '<span class="mz-s ' + (x.k === '12' ? '' : x.k) + '" title="' + (x.full || x.t) + '">' + x.t + '</span>').join('') : '<span class="mz-na">—</span>') + '</td>').join('') + '</tr>';
+  h += '</tbody></table></div>';
+  h += mzSummaryHTML(d);
+  if (opt.strips !== false){
+    if (d.daeun){
+      h += mzStripHTML('대운', '대운수 ' + d.daeun.startYears + '년 ' + d.daeun.startRem + '개월 · ' +
+        (d.daeun.forward ? '순행' : '역행'), d.daeun.list, '나이');
+    }
+    if (d.saewoon && opt.saewoon !== false){
+      h += mzStripHTML('세운', '올해는 파란 테두리', d.saewoon.list, '연도');
+    }
+    if (d.monthly && opt.monthly !== false){
+      h += mzStripHTML(d.monthly.year + '년 월운', '양력 1~12월 · 올해 달은 파란 테두리', d.monthly.list, '월');
+    }
+  }
+  h += '</div>';
+  return h;
+}
+/* 상담실 접힌 줄에 쓰는 한 줄 요약 (8자 · 현재 대운 · 올해 세운) */
+function mzBrief(r, a){
+  const dS = r.dS;
+  const gz = [3, 2, 1, 0].map(i => (r.stems[i] === null || r.stems[i] === undefined) ? '—' : STEM_H[r.stems[i]] + BRANCH_H[r.branches[i]]).join(' ');
+  const dn = a && a.wg && a.wg.daeun && a.wg.daeun.current;
+  const now = new Date();
+  const c = computeSaju({ y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate(), h: 12, mi: 0, hourUnknown: true, lateZi: false });
+  return {
+    gz: gz,
+    daeun: dn ? { name: dn.name, hanja: dn.hanja, fromAge: dn.fromAge, toAge: dn.toAge, god: dn.godStem, role: dn.roleB } : null,
+    saewoon: { year: now.getFullYear(), name: STEM_KO[c.yS] + BRANCH_KO[c.yB], hanja: STEM_H[c.yS] + BRANCH_H[c.yB],
+      god: tenGod(dS, c.yS) }
+  };
+}
+if (typeof window !== 'undefined') window.MZ = { data: mzData, table: mzTableHTML, brief: mzBrief,
+  napyeom: mzNapyeom, gongmang: mzGongmang, sal12: mzSal12, stage: mzStage, cheoneul: mzCheoneul };
+</script>
 
 <script id="mnviewjs">
 /* ══════════════════════════════════════════════════════════════════
@@ -18071,10 +18711,27 @@ function adminPrefillLogin(){
   }
   var secSaju = mkSec('mnSaju'); secSaju.innerHTML = '<div class="wrap" id="mnSajuBody"></div>';
   var secWorry = mkSec('mnWorry'); secWorry.innerHTML = '<div class="wrap" id="mnWorryBody"></div>';
+  /* 🀄 내 만세력 바로 보기 — 입력 즉시 정통 만세력 표 + 핵심 요약 (2026-12-12) */
+  var secManse = mkSec('mnManse');
+  secManse.innerHTML = '<div class="wrap" id="mnManseBody">' +
+    '<div class="mkm-in">' +
+      '<input type="number" id="mmY" inputmode="numeric" min="1900" max="2049" placeholder="년" aria-label="태어난 해" />' +
+      '<input type="number" id="mmM" inputmode="numeric" min="1" max="12" placeholder="월" aria-label="태어난 달" />' +
+      '<input type="number" id="mmD" inputmode="numeric" min="1" max="31" placeholder="일" aria-label="태어난 날" />' +
+      '<select id="mmH" aria-label="태어난 시"><option value="">시 모름</option>' +
+        ['자시 0시|0','축시 1~2시|1','인시 3~4시|3','묘시 5~6시|5','진시 7~8시|7','사시 9~10시|9','오시 11~12시|11',
+         '미시 13~14시|13','신시 15~16시|15','유시 17~18시|17','술시 19~20시|19','해시 21~22시|21','자시 23시|23']
+          .map(function(x){var a=x.split('|');return '<option value="'+a[1]+'">'+a[0]+'</option>';}).join('') +
+      '</select>' +
+      '<span class="mk-g" id="mmG" role="group" aria-label="성별"><button type="button" data-v="남" class="on">남</button><button type="button" data-v="여">여</button></span>' +
+      '<button type="button" class="mk-go" id="mmGo">만세력 보기</button>' +
+    '</div>' +
+    '<div class="mkm-out" id="mmOut"></div></div>';
 
   var VIEWS = {
     saju:  { t: '예시 사주 풀이 · 원국 8자 · 오행 · 대운', parts: ['mnSaju'] },
     a4:    { t: '17쪽 PDF 미리보기 — 받으실 리포트 그대로', parts: ['a4-preview'] },
+    manse: { t: '🀄 내 만세력 바로 보기 — 정통 만세력 표', parts: ['mnManse'] },
     worry: { t: '고민별 상담 예시 — 재물 · 관계 · 사업', parts: ['mnWorry'] },
     story: { t: '명운사주 스토리 영상', parts: ['promo'] },
     intro: { t: '명운사주 소개 · 이용 절차', parts: ['about', 'guide'] }
@@ -18166,13 +18823,14 @@ function adminPrefillLogin(){
     h += '<div class="mn-ex-gz">' + ['년', '월', '일', '시'].map(function (k, i) {
       return '<span>' + k + '주 ' + gz[i] + '</span>';
     }).join('') + '</div>';
-    if (typeof pillarTableHTML === 'function') h += '<h3>1. 사주팔자 (四柱八字)</h3>' + pillarTableHTML(r, false);
+    if (typeof mzTableHTML === 'function') h += '<h3>1. 정통 만세력 (四柱八字)</h3>' + mzTableHTML(r, a, { mode: 'big' });
+    else if (typeof pillarTableHTML === 'function') h += '<h3>1. 사주팔자 (四柱八字)</h3>' + pillarTableHTML(r, false);
     if (typeof tenChipsHTML === 'function') h += '<h3>2. 십신 · 육친</h3>' + tenChipsHTML(r);
     h += '<h3>3. 오행 분포</h3>' + ohBars(counts, true);
     h += '<p class="mnv-note">일간은 <b>' + EL_NAME[a.de] + '</b>(' + STEM_KO[r.stems[2]] + ') · ' +
       (a.level || '') + '한 사주로 계산되었습니다. 가장 얇은 기운은 <b>' + EL_NAME[a.weakEl] +
       '</b>, 약이 되는 기운은 <b>' + EL_NAME[a.yong] + '</b>입니다.</p>';
-    if (typeof daeunTableHTML === 'function') h += '<h3>4. 대운 흐름</h3>' + daeunTableHTML(a);
+    if (typeof daeunTableHTML === 'function') h += '<h3>4. 대운 흐름 (상세)</h3>' + daeunTableHTML(a);
     if (typeof mgWebHTML === 'function') h += '<h3>5. 17대 핵심 풀이</h3>' + mgWebHTML(a);
     if (typeof c17SummaryHTML === 'function') h += c17SummaryHTML(a);
     h += '<div class="mnv-cta">' +
@@ -18249,17 +18907,30 @@ function adminPrefillLogin(){
       if (!a) a = analyse(r, L.meta || {});
       var gz = gzKo(r);
       var q8 = $('m40lMk8'); if (q8) q8.textContent = gz.join(' ');
+      var bf = null;
+      try { if (typeof mzBrief === 'function') bf = mzBrief(r, a); } catch (e) { bf = null; }
+      var bd = $('m40lMkBd');
+      if (bd && bf){
+        var bh = '';
+        if (bf.daeun) bh += '<span class="m40l-mk-bg"><i>대운</i>' + bf.daeun.name + ' <em>' + bf.daeun.fromAge + '~' + bf.daeun.toAge + '세</em></span>';
+        bh += '<span class="m40l-mk-bg go"><i>' + bf.saewoon.year + '</i>' + bf.saewoon.name + ' <em>' + bf.saewoon.god + '</em></span>';
+        bd.innerHTML = bh;
+      }
       var box = $('m40lMkB');
       if (box) {
-        var counts = r.elements || [0, 0, 0, 0, 0], h = '';
-        if (typeof pillarTableHTML === 'function') h += pillarTableHTML(r, false);
-        if (typeof tenChipsHTML === 'function') h += tenChipsHTML(r);
-        h += ohBars(counts, true);
-        if (typeof daeunTableHTML === 'function') h += daeunTableHTML(a);
+        var h = '';
+        if (typeof mzTableHTML === 'function') h = mzTableHTML(r, a, { mode: 'compact' });
+        else {
+          var counts = r.elements || [0, 0, 0, 0, 0];
+          if (typeof pillarTableHTML === 'function') h += pillarTableHTML(r, false);
+          if (typeof tenChipsHTML === 'function') h += tenChipsHTML(r);
+          h += ohBars(counts, true);
+          if (typeof daeunTableHTML === 'function') h += daeunTableHTML(a);
+        }
         box.innerHTML = h;
       }
-      el.classList.add('open');
-      var btn = $('m40lMkH'); if (btn) btn.setAttribute('aria-expanded', 'true');
+      var btn = $('m40lMkH');
+      if (btn) btn.setAttribute('aria-expanded', el.classList.contains('open') ? 'true' : 'false');
     } catch (e) { /* 만세력이 막혀도 상담은 그대로 진행 */ }
   }
   var mkBtn = $('m40lMkH');
@@ -18267,6 +18938,8 @@ function adminPrefillLogin(){
     var el = $('m40lMk'); if (!el) return;
     var on = el.classList.toggle('open');
     mkBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
+    var cta = $('m40lMkCta');
+    if (cta) cta.textContent = on ? '만세력 접기' : '만세력 표 보기';
   });
   /* 상담실이 열려 있는 동안만 가볍게 확인합니다(생년월일을 넣으면 바로 펼쳐짐) */
   var room = $('m40l');
@@ -18276,6 +18949,117 @@ function adminPrefillLogin(){
     }, 800);
     room.addEventListener('click', function () { setTimeout(renderMk, 60); });
   }
+
+
+  /* ── 6) 🀄 내 만세력 바로 보기 — 첫 화면 바 · 메뉴판 뷰 (2026-12-12) ── */
+  function mkNum(id){ var el = document.getElementById(id); if (!el) return NaN; return parseInt(String(el.value || '').replace(/[^0-9]/g, ''), 10); }
+  function mkSex(id){ var g = document.getElementById(id); var b = g ? g.querySelector('button.on') : null; return b ? b.getAttribute('data-v') : '남'; }
+  function mkHour(id){ var el = document.getElementById(id); if (!el || el.value === '') return null; return parseInt(el.value, 10); }
+  function mkSetSex(id, v){
+    var g = document.getElementById(id); if (!g) return;
+    Array.prototype.forEach.call(g.querySelectorAll('button'), function (b) { b.classList.toggle('on', b.getAttribute('data-v') === v); });
+  }
+  function mkSaveBirth(y, m, d, hv, gender){
+    try {
+      var h = hv == null ? 12 : hv;
+      localStorage.setItem('mys_birth_v1', JSON.stringify({
+        y: y, m: m, d: d, cal: 'solar', gender: gender,
+        unk: hv == null, ampm: h >= 12 ? 'pm' : 'am', hour: String((h % 12) || 12)
+      }));
+    } catch (e) {}
+  }
+  function mkDraw(y, m, d, hv, gender, out){
+    if (!(y >= 1900 && y <= 2049) || !(m >= 1 && m <= 12) || !(d >= 1 && d <= 31)){
+      out.innerHTML = '<p class="mkm-sum">태어난 <b>해 · 달 · 날</b>을 숫자로 넣어 주세요. (예: 1992 / 11 / 7)<br />시간을 모르시면 비워 두셔도 됩니다 — 시주만 빠지고 나머지는 그대로 계산됩니다.</p>';
+      return false;
+    }
+    var input = { y: y, m: m, d: d, h: (hv == null ? 12 : hv), mi: 0, hourUnknown: (hv == null), lateZi: false, dst: false, regionMin: 0 };
+    var r = null, a = null;
+    try { r = computeSaju(input); } catch (e) { r = null; }
+    if (!r){ out.innerHTML = '<p class="mkm-sum">계산하지 못했습니다. 날짜를 다시 확인해 주세요.</p>'; return false; }
+    try { a = analyse(r, { name: '', gender: gender, hourUnknown: (hv == null) }); } catch (e) { a = null; }
+    var b = null;
+    try { b = mzBrief(r, a); } catch (e) { b = null; }
+    var grp = (a && a.grp) ? a.grp : {};
+    var top = Object.keys(grp).sort(function (x, y2) { return (grp[y2] || 0) - (grp[x] || 0); })[0] || '—';
+    var cnt = r.elements || [0, 0, 0, 0, 0];
+    var lines = [];
+    lines.push('<b>' + STEM_H[r.stems[2]] + BRANCH_H[r.branches[2]] + '</b> 일주 · ' +
+      String((STEM_KO[r.stems[2]] || '')) + ' 일간 — 받쳐 주는 힘 <b>' + Math.round((a && a.strength ? a.strength * 100 : 0)) + '%</b>(' + ((a && a.level) || '—') + ')');
+    lines.push('가장 두터운 힘은 <b>' + top + '</b>, 오행은 ' + [0, 1, 2, 3, 4].map(function (i) { return EL_HAN[i] + (cnt[i] || 0); }).join(' · '));
+    if (a) lines.push('필요한 기운 <b>' + EL_NAME[a.yong] + '</b> · 줄일 기운 <b>' + EL_NAME[a.avoid] + '</b> — ' + EL_HAN[a.yong] + ' 기운의 색·방위·습관을 곁에 두세요');
+    if (b) lines.push('지금은 <b>' + (b.daeun ? b.daeun.name + ' 대운(' + b.daeun.fromAge + '~' + b.daeun.toAge + '세)' : '첫 대운 전') +
+      '</b>, ' + b.saewoon.year + '년 <b>' + b.saewoon.name + '</b> 세운은 <b>' + b.saewoon.god + ' 기운</b>으로 들어옵니다');
+    var h = '';
+    try { h = mzTableHTML(r, a, { mode: 'big' }); } catch (e) { h = ''; }
+    out.innerHTML = h +
+      '<div class="mkm-sum">' + lines.map(function (t) { return '<div>· ' + t + '</div>'; }).join('') + '</div>' +
+      '<div class="mkm-sum" style="border-style:dashed;background:#FFFCF4">시간을 넣으시면 <b>시주(자녀·말년)</b>까지 계산되어 네 기둥이 모두 채워집니다. 지금은 ' +
+      (hv == null ? '시주를 비운 상태입니다.' : '시주까지 계산했습니다.') + '</div>' +
+      '<div class="mkm-cta"><button type="button" class="p" id="mkToTeachers">🎙️ 10명 AI 선생님 상담</button>' +
+      '<button type="button" id="mkToReport">📄 17쪽 심층 리포트 신청</button></div>';
+    var t1 = document.getElementById('mkToTeachers'), t2 = document.getElementById('mkToReport');
+    if (t1) t1.addEventListener('click', function () {
+      mkSaveBirth(y, m, d, hv, gender);
+      try { MNV.close(); } catch (e) {}
+      var sec = document.getElementById('m40');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      try { if (typeof mysToast === 'function') mysToast('방금 계산한 사주로 상담합니다. 선생님을 고르시면 바로 이어서 읽어 드립니다.'); } catch (e) {}
+    });
+    if (t2) t2.addEventListener('click', function () {
+      mkSaveBirth(y, m, d, hv, gender);
+      try { MNV.close(); } catch (e) {}
+      if (typeof openPay === 'function') openPay('심층 사주 분석 리포트 (A4 17쪽)', 19000, 'report');
+      else if (typeof openAuth === 'function') openAuth('intro');
+    });
+    return true;
+  }
+  /* 첫 화면 1줄 바 */
+  (function () {
+    var go = document.getElementById('mkGo');
+    var gbox = document.getElementById('mkG');
+    if (gbox) gbox.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button') : null; if (!b) return;
+      mkSetSex('mkG', b.getAttribute('data-v'));
+    });
+    if (go) go.addEventListener('click', function () {
+      var y = mkNum('mkY'), m = mkNum('mkM'), d = mkNum('mkD'), hv = mkHour('mkH'), g = mkSex('mkG');
+      var out = document.getElementById('mmOut');
+      /* 입력값을 뷰로 옮겨 채웁니다 */
+      if (document.getElementById('mmY')) document.getElementById('mmY').value = isNaN(y) ? '' : y;
+      if (document.getElementById('mmM')) document.getElementById('mmM').value = isNaN(m) ? '' : m;
+      if (document.getElementById('mmD')) document.getElementById('mmD').value = isNaN(d) ? '' : d;
+      if (document.getElementById('mmH')) document.getElementById('mmH').value = (hv == null ? '' : String(hv));
+      mkSetSex('mmG', g);
+      try { MNV.open('manse'); } catch (e) {}
+      if (out) { if (mkDraw(y, m, d, hv, g, out)) mkSaveBirth(y, m, d, hv, g); }
+      setTimeout(function () { try { out.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 120);
+    });
+  })();
+  /* 메뉴판 뷰 안 입력줄 */
+  (function () {
+    var gbox = document.getElementById('mmG');
+    if (gbox) gbox.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button') : null; if (!b) return;
+      mkSetSex('mmG', b.getAttribute('data-v'));
+    });
+    var go = document.getElementById('mmGo');
+    if (go) go.addEventListener('click', function () {
+      var out = document.getElementById('mmOut'); if (!out) return;
+      var y = mkNum('mmY'), m = mkNum('mmM'), d = mkNum('mmD'), hv = mkHour('mmH'), g = mkSex('mmG');
+      if (mkDraw(y, m, d, hv, g, out)) mkSaveBirth(y, m, d, hv, g);
+    });
+    /* 메뉴판에서 열면 이미 저장된 생년월일이 있으면 채워 둡니다 */
+    try {
+      var sb = JSON.parse(localStorage.getItem('mys_birth_v1') || 'null');
+      if (sb && sb.y){
+        if (document.getElementById('mmY')) document.getElementById('mmY').value = sb.y;
+        if (document.getElementById('mmM')) document.getElementById('mmM').value = sb.m;
+        if (document.getElementById('mmD')) document.getElementById('mmD').value = sb.d;
+        if (document.getElementById('mmG')) mkSetSex('mmG', sb.gender || '남');
+      }
+    } catch (e) {}
+  })();
 
   /* 부팅 시 한 번 */
   setTimeout(function () { try { renderMk(); } catch (e) {} }, 800);

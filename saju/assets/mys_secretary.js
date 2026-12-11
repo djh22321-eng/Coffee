@@ -1,9 +1,9 @@
 /* ══════════════════════════════════════════════════════════════════════════
-   명운사주 · 실사 누끼 AI 비서  (2026-12-11)
+   명운사주 · 누끼 명운 상담실장 (요술 램프)  (2026-12-12)
    · 라노(studio)의 '요술 램프' 누끼 비서를 명운사주 메인에 그대로 옮겼습니다.
      - 부르기 버튼 좌표에서 scale(.06)→1 로 0.55초 줌인, [비서 숨기기 ✕] 원클릭,
        20초 무입력 자동 수납, 접속 시 먼저 인사.
-     - 기본 여성 '서연'(미리 성우) · 상단에서 남성 '도경'(올드트리 성우)으로 전환.
+     - 표시 이름은 '명운 상담실장 (지윤)'(여) · '명운 상담실장 (도현)'(남) — 1번 상담사 서연과 구분 (2026-12-12).
    · 화면은 shadow DOM 안에서만 그립니다 — 명운사주의 기존 기능·CSS 는 건드리지 않습니다.
    · 말하는 소리는 llano-api `/ai/tts-el` 한 곳(미리·올드트리)에서만 나옵니다.
      · 첫 구절을 쉼표·구절(12~30자)에서 먼저 끊고, 다음 문장은 말하는 동안 미리 받아 둡니다.
@@ -24,22 +24,22 @@
     } catch (e) {}
     return 'assets/';
   })();
-  var CSS_HREF = ROOT_URL + 'mys_secretary.css?v=20261211c';
+  var CSS_HREF = ROOT_URL + 'mys_secretary.css?v=20261212a';
   var IMG = ROOT_URL + 'sec/';
 
   /* ─────────── 비서 2인 ─────────── */
   var WHO = {
     female: {
-      key: 'female', name: '서연', full: '서연 비서', sub: '사주 안내 · 24시간',
+      key: 'female', name: '지윤', title: '명운 상담실장', full: '명운 상담실장 (지윤)', sub: '명운 상담실장 · 사주 안내 24시간',
       face: IMG + 'face_seoyeon.jpg', video: IMG + 'seoyeon.webm', poster: IMG + 'seoyeon.png',
-      voice: 'female', cname: '서연', gender: 'female', age: '29', field: '연애·재회·속마음', tone: '짧게 공감하고 속마음부터',
-      greet: '안녕하세요, 명운사주 서연입니다. 무엇이 궁금하세요?'
+      voice: 'female', cname: '지윤', gender: 'female', age: '29', field: '상담 안내·상품·바로가기', tone: '짧게 공감하고 핵심부터',
+      greet: '안녕하세요, 명운사주 명운 상담실장 지윤입니다. 무엇이 궁금하세요?'
     },
     male: {
-      key: 'male', name: '도경', full: '도경 비서', sub: '사주 안내 · 24시간',
+      key: 'male', name: '도현', title: '명운 상담실장', full: '명운 상담실장 (도현)', sub: '명운 상담실장 · 사주 안내 24시간',
       face: IMG + 'face_dogyeong.jpg', video: IMG + 'dogyeong.webm', poster: IMG + 'dogyeong.png',
-      voice: 'male', cname: '도경', gender: 'male', age: '34', field: '돈·내 집·투자 타이밍', tone: '낮고 안정되게, 숫자 또렷이',
-      greet: '안녕하세요, 명운사주 도경입니다. 사주 볼 것인가요, 상담일까요?'
+      voice: 'male', cname: '도현', gender: 'male', age: '34', field: '상담 안내·상품·바로가기', tone: '낮고 안정되게, 숫자 또렷이',
+      greet: '안녕하세요, 명운사주 명운 상담실장 도현입니다. 사주 볼 것인가요, 상담일까요?'
     }
   };
   var cur = 'female';
@@ -54,7 +54,14 @@
     if (p.faceUrl) W.face = p.faceUrl;
     if (p.videoUrl) W.video = p.videoUrl;
     if (p.posterUrl) W.poster = p.posterUrl;
-    if (p.name) { W.name = p.name; if ('full' in W) W.full = p.name; if ('cname' in W) W.cname = p.name; }
+    /* 이름·직함은 사이트 표기('명운 상담실장 (지윤)')를 그대로 둡니다 —
+       관제실 페르소나 이름(예: 서지윤)이 화면에 덮어쓰이면 1번 상담사 서연과 헷갈립니다 (2026-12-12) */
+    if (p.name) {
+      var nm = String(p.name);
+      var nick = nm.indexOf('도현') >= 0 ? '도현' : nm.indexOf('지윤') >= 0 ? '지윤' : '';
+      if (nick && W.name !== nick) { W.name = nick; if ('cname' in W) W.cname = nick; }
+      if ('full' in W) W.full = '명운 상담실장 (' + (nick || W.name) + ')';
+    }
     PCFG_PERSONA.voiceId = String(p.voice || '');
 
     var vm = $('#vm'), vf = $('#vf'), pf = $('#pf');
@@ -62,7 +69,7 @@
     if (vf) { vf.src = WHO.female.video; vf.poster = WHO.female.poster; try { vf.load(); } catch (e0) {} }
     if (pf) pf.src = WHO[slot].poster;
     var face = $('#bbFace'); if (face) face.src = WHO[slot].face;
-    var nm = $('#bbName'); if (nm) nm.textContent = WHO[slot].name;
+    var nm = $('#bbName'); if (nm) nm.textContent = WHO[slot].full || WHO[slot].name;
     var role = $('#bbRole'); if (role) role.textContent = WHO[slot].sub;
     $$('#whoSwitch button').forEach(function (b) {
       var k = b.getAttribute('data-who'); var W2 = WHO[k]; if (!W2) return;
@@ -341,7 +348,7 @@
   /* ─────────── 마운트 ─────────── */
   var host = document.createElement('div');
   host.id = 'mysSecretaryHost';
-  host.setAttribute('aria-label', '명운사주 AI 비서');
+  host.setAttribute('aria-label', '명운사주 명운 상담실장');
   document.body.appendChild(host);
   var shadow = host.attachShadow({ mode: 'open' });
   var link = document.createElement('link');
@@ -352,9 +359,9 @@
   var wrap = document.createElement('div');
   wrap.className = 'ms-scale';
   wrap.innerHTML =
-    '<button id="orb" aria-label="AI 비서 부르기">' +
+    '<button id="orb" aria-label="명운 상담실장 부르기">' +
       '<span class="ico">🔮</span>' +
-      '<span class="tt"><b>AI 비서 부르기</b><small><i></i>서연 · 도경 24시간 안내</small></span>' +
+      '<span class="tt"><b>명운 상담실장</b><small><i></i>지윤 · 도현 24시간 안내</small></span>' +
     '</button>' +
     '<div id="vr" aria-hidden="true" data-state="idle">' +
       '<div class="veil" id="veil"></div>' +
@@ -370,8 +377,8 @@
         '</div>' +
         '<div class="bubble" id="bubble">' +
           '<div class="bb-head"><img id="bbFace" src="' + WHO.female.face + '" alt="">' +
-            '<div class="nm"><b id="bbName">서연</b><small id="bbRole">사주 안내 비서 · 24시간</small></div>' +
-            '<span class="live"><i></i>AI 비서</span></div>' +
+            '<div class="nm"><b id="bbName">명운 상담실장 (지윤)</b><small id="bbRole">명운 상담실장 · 사주 안내 24시간</small></div>' +
+            '<span class="live"><i></i>상담실장</span></div>' +
           '<p class="bb-txt" id="bbTxt"></p>' +
           '<div class="bb-chips" id="bbChips" hidden></div>' +
           '<div class="bb-acts" id="bbActs" hidden></div>' +
@@ -379,15 +386,15 @@
         '</div>' +
         '<div class="topbar" id="topbar">' +
           '<div class="who2" id="whoSwitch">' +
-            '<button type="button" data-who="female" class="on"><img src="' + WHO.female.face + '" alt=""><span>서연<small>여성</small></span></button>' +
-            '<button type="button" data-who="male"><img src="' + WHO.male.face + '" alt=""><span>도경<small>남성</small></span></button>' +
+            '<button type="button" data-who="female" class="on"><img src="' + WHO.female.face + '" alt=""><span>지윤<small>여성</small></span></button>' +
+            '<button type="button" data-who="male"><img src="' + WHO.male.face + '" alt=""><span>도현<small>남성</small></span></button>' +
           '</div>' +
-          '<button class="pillbtn" id="autoBox" type="button" title="20초 동안 입력이 없으면 비서가 들어갑니다">' +
+          '<button class="pillbtn" id="autoBox" type="button" title="20초 동안 입력이 없으면 상담실장이 들어갑니다">' +
             '<span class="cd"><svg viewBox="0 0 22 22"><circle class="bgc" cx="11" cy="11" r="9"></circle>' +
             '<circle class="fgc" id="cdRing" cx="11" cy="11" r="9"></circle></svg><b id="cdNum">20</b></span>' +
             '<span class="lbl">자동 수납</span>' +
           '</button>' +
-          '<button class="pillbtn hide" id="hideBtn" type="button" aria-label="비서 숨기기"><b>비서 숨기기</b> ✕</button>' +
+          '<button class="pillbtn hide" id="hideBtn" type="button" aria-label="명운 상담실장 숨기기"><b>상담실장 숨기기</b> ✕</button>' +
         '</div>' +
         '<div class="askecho" id="askEcho"><b>🎙️</b><span id="askEchoTxt"></span></div>' +
         '<div class="dock" id="dock">' +
@@ -804,7 +811,8 @@
     var W = whoInfo();
     markWho(k);
     var nm = $('#bbName'), role = $('#bbRole'), face = $('#bbFace');
-    if (nm) nm.textContent = W.name;
+    var fullName = function (X) { return X.full || (X.title ? X.title + ' (' + X.name + ')' : X.name); };
+    if (nm) nm.textContent = fullName(W);
     if (role) role.textContent = W.sub;
     if (face) face.src = W.face;
     var vm = $('#vm'), vf = $('#vf'), pf = $('#pf');
@@ -817,7 +825,7 @@
     playVideos();
     if (AI.s.state === 'on') AI.s.restart = true;   /* 목소리·지시문이 바뀌므로 다음 질문에서 새 세션 */
     touch();
-    if (!opts.silent) toast(W.name + ' 비서로 바뀌었습니다');
+    if (!opts.silent) toast('명운 상담실장 ' + W.name + '(으)로 바뀌었습니다');
   }
   function markWho(k) {
     $$('#whoSwitch button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-who') === k); });
@@ -886,7 +894,7 @@
     try {
       if (typeof vxIsLive === 'function' && vxIsLive()) {
         if (typeof vxStop === 'function') vxStop(false);
-        toast('AI 비서와 이야기하는 동안 상담 음성은 잠시 멈췄습니다');
+        toast('명운 상담실장과 이야기하는 동안 상담 음성은 잠시 멈췄습니다');
       }
     } catch (e) {}
   }
@@ -931,7 +939,7 @@
       setMode('greet');
     }, 520);
     paintCd(IDLE_MS);
-    if (reason === 'auto') toast('20초 동안 입력이 없어 비서가 들어갔어요 · 부르시면 다시 나옵니다');
+    if (reason === 'auto') toast('20초 동안 입력이 없어 상담실장이 들어갔어요 · 부르시면 다시 나옵니다');
   }
 
   /* ══════════════════════════════════════════════════════════════════
@@ -1042,8 +1050,8 @@
   var KB = [
     { k: 'hello', re: /^(안녕|하이|반가|헬로|hello|hi)\b/i, build: function () {
         return {
-          say: '네, 안녕하세요. 명운사주 비서 ' + firstName() + '입니다. 사주 상품 안내부터 바로가기까지 도와드릴게요.',
-          html: '네, 안녕하세요. 명운사주 비서 <b>' + firstName() + '</b>입니다.<br>무엇이 궁금하신가요? 아래에서 바로 눌러 보셔도 됩니다.',
+          say: '네, 안녕하세요. 명운사주 명운 상담실장 ' + firstName() + '입니다. 사주 상품 안내부터 바로가기까지 도와드릴게요.',
+          html: '네, 안녕하세요. 명운사주 <b>명운 상담실장 ' + firstName() + '</b>입니다.<br>무엇이 궁금하신가요? 아래에서 바로 눌러 보셔도 됩니다.',
           chips: ['가격 안내', 'AI 상담', '17쪽 리포트', '원장님 예약']
         };
       } },
@@ -1241,7 +1249,7 @@
   function aiContext() {
     var guide = [
       '[이 화면 — 명운사주(myeongunsaju.com) 메인]',
-      '너는 이 사이트의 AI 비서다. 방문자의 사주 질문에 짧게 답하고, 상품·가격·바로가기는 아래 값만 말한다.',
+      '너는 명운사주의 "명운 상담실장"이다(1번 상담사 서연과 다른 사람). 방문자의 사주 질문에 짧게 답하고, 상품·가격·바로가기는 아래 값만 말한다.',
       '상품: 24시간 AI 사주 상담 9,900원(1회), 심층 사주 분석 리포트 A4 17쪽 19,000원, 1:1 전화 15분 15,000원·40분 35,000원·60분 50,000원.',
       '가족은 2인부터 1인당 30% 할인(AI 6,900원·PDF 13,000원). 무통장 계좌는 신청 완료 직후 안내. 문의 llanodiscovery@naver.com.',
       'AI 상담은 24시간, 원장님 전화 상담은 매일 10:00~20:00 예약제.',
@@ -1467,7 +1475,7 @@
       if (AI.s.turns >= 4 && aiPlan() === 'guest') {
         setTimeout(function () {
           if (!opened) return;
-          VE.say('비서 안내는 여기까지입니다. 선생님 상담으로 이어 가실까요?', whoInfo().voice);
+          VE.say('상담실장 안내는 여기까지입니다. 선생님 상담으로 이어 가실까요?', whoInfo().voice);
           chips(['AI 상담 신청', '가격 안내']);
         }, 1400);
       }
