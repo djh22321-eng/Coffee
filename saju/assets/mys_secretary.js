@@ -1658,6 +1658,24 @@
   boot();
   setTimeout(function () { try { loadPersonaCfg(); } catch (e) {} }, 300);
 
+  /* ══ 2026-12-12 — 입력 시트·결제·상담실·자료 뷰가 열리면 상담실장은 비켜 줍니다.
+     (인물·말풍선이 그 화면의 버튼을 가리거나 클릭을 가로채지 않게) ══ */
+  function overlayBusy(){
+    var ids = ['vxQuick', 'payModal', 'm40l', 'mnView', 'authModal', 'a4PrintRoot'];
+    for (var i = 0; i < ids.length; i++){
+      var el = document.getElementById(ids[i]);
+      if (!el) continue;
+      var cs = getComputedStyle(el);
+      var r = el.getBoundingClientRect();
+      if (cs.display !== 'none' && cs.visibility !== 'hidden' && r.width > 120 && r.height > 120) return true;
+    }
+    return false;
+  }
+  setInterval(function () {
+    try { if (opened && overlayBusy()) minimize('overlay'); } catch (e) {}
+  }, 1100);
+
+
   /* 다른 화면·프로그램이 부를 수 있게 (라노 studio 와 같은 이름) */
   window.MYS_SECRETARY = {
     open: function (o) { try { openSecretary(o || {}); } catch (e) {} },
