@@ -133,24 +133,25 @@
     padding-right:13px;border-right:1px solid rgba(201,164,92,.45);
   }
   .fam-label .dot{width:6px;height:6px;border-radius:50%;background:#B8862D;box-shadow:0 0 0 3px rgba(184,134,45,.16);}
-  .fam-nav{display:flex;align-items:center;gap:9px;flex-wrap:wrap;min-width:0;}
+  /* 2026-12-11 : 상단 3사(명운사주·라노·라노마켓) — 한 가지 색·한 가지 규격으로 통일 */
+  .fam-nav{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;min-width:0;}
   .fam-item{
-    display:inline-flex;align-items:center;gap:9px;height:38px;padding:0 13px;border-radius:10px;
-    border:1px solid #E2CC9C;background:linear-gradient(170deg,#FFFDF6,#FBF1DA);
-    text-decoration:none;transition:border-color .16s,background .16s,box-shadow .16s,transform .12s;
-    box-shadow:0 1px 3px rgba(150,105,40,.08);
+    display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 13px;border-radius:999px;
+    border:1px solid #E2CC9C;background:linear-gradient(180deg,#FFFDF7,#FBF2DE);
+    text-decoration:none;white-space:nowrap;flex:0 0 auto;
+    transition:border-color .16s,background .16s,box-shadow .16s;
+    box-shadow:0 1px 2px rgba(150,105,40,.07);
   }
-  .fam-item .fam-ico{font-size:calc(15px*var(--fs)*var(--fx));line-height:1;}
-  .fam-ico-img{width:21px;height:21px;flex:0 0 21px;border-radius:50%;border:1px solid #E0C48A;background:#1A1108;object-fit:cover;}
-  .fam-item.on .fam-ico-img{border-color:#EACB8C;box-shadow:0 0 0 1px rgba(255,236,186,.24);}
-  .fam-ico-svg{width:19px;height:19px;flex:0 0 19px;stroke:#8C5E1A;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+  .fam-item .fam-ico{font-size:calc(13px*var(--fs)*var(--fx));line-height:1;}
+  .fam-ico-img{width:19px;height:19px;flex:0 0 19px;border-radius:50%;border:1px solid #D9BC82;background:#FBF2DE;object-fit:cover;}
+  .fam-item.on .fam-ico-img{border-color:#EACB8C;}
+  .fam-ico-svg{width:18px;height:18px;flex:0 0 18px;stroke:#8C5E1A;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
   .fam-item:hover .fam-ico-svg{stroke:#6E4823;}
-  .fam-item .fam-tx{display:flex;flex-direction:column;line-height:1.16;min-width:0;}
-  .fam-item .fam-tx b{font-size:calc(13.8px*var(--fs)*var(--fx));font-weight:800;color:#3B2A16;letter-spacing:-.02em;white-space:nowrap;}
-  .fam-item .fam-tx i{font-style:normal;font-size:calc(10.6px*var(--fs)*var(--fx));font-weight:600;color:#9A8360;white-space:nowrap;}
-  .fam-item .fam-go{font-size:calc(12px*var(--fs)*var(--fx));color:#B8862D;margin-left:2px;transition:transform .15s,color .15s;}
-  .fam-item:hover{border-color:#C9A45C;background:linear-gradient(170deg,#FFFAEC,#F5E4C0);box-shadow:0 3px 10px rgba(150,105,40,.16);}
-  .fam-item:hover .fam-go{color:#8A5A14;transform:translate(1px,-1px);}
+  .fam-item .fam-tx{display:flex;align-items:center;line-height:1;min-width:0;}
+  .fam-item .fam-tx b{font-size:calc(12.9px*var(--fs)*var(--fx));font-weight:800;color:#3B2A16;letter-spacing:-.02em;white-space:nowrap;}
+  .fam-item .fam-tx i{display:none;}
+  .fam-item .fam-go{display:none;}
+  .fam-item:hover{border-color:#C9A45C;background:linear-gradient(180deg,#FFFCF0,#F7E8C8);box-shadow:0 2px 6px rgba(160,115,45,.14);}
   .fam-item.on{
     border-color:#5B3B1D;background:linear-gradient(170deg,#7A5227,#5B3B1D);
     box-shadow:0 4px 12px rgba(91,59,29,.26),inset 0 1px 0 rgba(255,255,255,.16);cursor:default;
@@ -1485,9 +1486,8 @@
     .brand-ceo{width:34px;height:34px;}
     .llano-bar-in{min-height:46px;gap:8px;padding-top:5px;padding-bottom:5px;}
     .fam-label{display:none;}
-    .fam-item{height:34px;padding:0 11px;gap:7px;}
-    .fam-item .fam-tx b{font-size:calc(12.8px*var(--fs)*var(--fx));}
-    .fam-item .fam-tx i{font-size:calc(9.8px*var(--fs)*var(--fx));}
+    .fam-item{height:30px;padding:0 11px;gap:6px;}
+    .fam-item .fam-tx b{font-size:calc(12.4px*var(--fs)*var(--fx));}
     .hero{padding-top:22px;}
     .hero-top{min-height:0;padding-bottom:16px;position:relative;display:block;}
     .hero-copy{position:relative;z-index:2;max-width:86%;}
@@ -1584,8 +1584,7 @@
     .bar-tools{gap:4px;margin-left:0;}
     .bt-pill{height:28px;padding:0 8px;font-size:calc(10.8px*var(--fs)*var(--fx));}
     .bar-tools .bt-pill:last-child{padding:0 9px;}
-    .fam-item{flex:0 1 auto;justify-content:center;height:34px;padding:0 10px;gap:6px;}
-    .fam-item .fam-tx i{display:none;}
+    .fam-item{flex:0 0 auto;justify-content:center;height:30px;padding:0 10px;gap:6px;}
     .fam-item .fam-tx b{font-size:calc(12.2px*var(--fs)*var(--fx));}
     .fam-now{display:none;}
     .fam-item .fam-ico{font-size:calc(13.5px*var(--fs)*var(--fx));}
@@ -1597,25 +1596,23 @@
     .price{font-size:calc(22px*var(--fs)*var(--fx));}
     .field-row{grid-template-columns:1fr;gap:0;}
   }
-  /* 2026-12-10 : 패밀리 바 3개(명운사주·라노·라노마켓)가 좁은 화면에서도 한 줄에 */
+  /* 2026-12-11 : 패밀리 바 3개(명운사주·라노·라노마켓)가 좁은 화면에서도 한 줄에 */
   @media (max-width:420px){
     .llano-bar-in{gap:6px;padding:5px 0;min-height:42px;}
     .fam-nav{gap:5px;flex-wrap:nowrap;}
-    .fam-item{flex:0 1 auto;height:32px;padding:0 8px;gap:5px;min-width:0;}
-    .fam-item .fam-ico-img{width:19px;height:19px;flex:0 0 19px;}
+    .fam-item{flex:0 0 auto;height:30px;padding:0 9px;gap:6px;min-width:0;}
+    .fam-item .fam-ico-img{width:18px;height:18px;flex:0 0 18px;}
     .fam-ico-svg{width:17px;height:17px;flex:0 0 17px;}
-    .fam-item .fam-tx b{font-size:calc(11.6px*var(--fs)*var(--fx));}
-    .fam-item .fam-go{display:none;}
+    .fam-item .fam-tx b{font-size:calc(11.8px*var(--fs)*var(--fx));}
   }
   @media (max-width:360px){
     .brand strong{font-size:calc(18px*var(--fs)*var(--fx));letter-spacing:-.05em;}
     .brand{gap:7px;}
     .brand-mark{width:34px;height:34px;flex:0 0 34px;}
     .brand-ceo{width:27px;height:27px;}
-    .fam-item{height:32px;padding:0 8px;gap:5px;}
-    .fam-item .fam-tx b{font-size:calc(11.4px*var(--fs)*var(--fx));}
+    .fam-item{height:28px;padding:0 8px;gap:5px;}
+    .fam-item .fam-tx b{font-size:calc(11.2px*var(--fs)*var(--fx));}
     .fam-item .fam-ico{font-size:calc(12.5px*var(--fs)*var(--fx));}
-    .fam-item .fam-go{font-size:calc(10px*var(--fs)*var(--fx));}
   }
   @media (max-width:760px){
     .a4-doc{width:100%;}
@@ -1790,14 +1787,11 @@
     .head-right #authArea{gap:6px;}
   }
 
-  /* ===== 상단 명운사주 아이콘 링크 (다크 골드 아이콘) ===== */
-  .fam-item.fam-home{border-color:#C9A45C;background:linear-gradient(170deg,#FFF9E9,#F7E6C2);}
-  .fam-item.fam-home:hover{border-color:#B8862D;background:linear-gradient(170deg,#FFFDF4,#F2DCAE);}
-  .fam-item.fam-home .fam-ico-img{width:29px;height:29px;flex:0 0 29px;border-color:#D9B96F;
-    box-shadow:0 0 0 2px rgba(201,164,92,.28),0 1px 4px rgba(0,0,0,.35);filter:brightness(1.16) contrast(1.04);}
-  .fam-item.fam-home:hover .fam-ico-img{filter:brightness(1.3) contrast(1.06);}
-  .fam-item.fam-home .fam-go{font-size:calc(9.4px*var(--fs)*var(--fx));font-weight:800;letter-spacing:.02em;color:#8C5E1A;
-    background:#F4E2BC;border:1px solid #E0C48A;border-radius:999px;padding:1px 6px;margin-left:1px;}
+  /* ===== 상단 3사 링크 : 지금 보고 있는 곳(명운사주)만 은은하게 표시 ===== */
+  .fam-item.fam-home{border-color:#C9A45C;background:linear-gradient(180deg,#FFF7E4,#F7E3B8);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 3px rgba(160,115,45,.14);}
+  .fam-item.fam-home:hover{border-color:#B8862D;background:linear-gradient(180deg,#FFFAEC,#F3D9A2);}
+  .fam-item.fam-home .fam-tx b{color:#5B3B1D;}
 
   /* ===== 날씨 · 지역 선택 (2026-12-10) ===== */
   .bt-wx{cursor:pointer;font-family:inherit;padding-right:9px;-webkit-tap-highlight-color:transparent;transition:background .16s,border-color .16s,color .16s;}
@@ -3088,23 +3082,20 @@ html.mz-pinch, html.mz-pinch body{ touch-action: pan-x pan-y; }
   <div class="wrap llano-bar-in">
     <span class="fam-label"><span class="dot" aria-hidden="true"></span>패밀리 사이트</span>
     <nav class="fam-nav" aria-label="패밀리 사이트 바로가기">
-      <a class="fam-item fam-home" href="https://myeongunsaju.com"
+      <a class="fam-item fam-home" href="https://myeongunsaju.com" aria-current="page"
          title="명운사주 홈 — 정통 만세력 · 24시간 AI 사주" aria-label="명운사주 홈(myeongunsaju.com)으로 이동">
-        <img class="fam-ico-img" src="assets/myeongun_saju_icon_dark_mark.png" width="29" height="29" alt="명운사주 아이콘" />
-        <span class="fam-tx"><b>명운사주</b><i>정통 만세력 · 24시간 AI 사주</i></span>
-        <span class="fam-go" aria-hidden="true">홈</span>
+        <img class="fam-ico-img" src="assets/myeongun_saju_icon_dark_mark.png" width="19" height="19" alt="" />
+        <span class="fam-tx"><b>명운사주</b></span>
       </a>
       <a class="fam-item" href="https://llano.co.kr" target="_blank" rel="noopener"
          title="라노 LLANO — 경매·NPL 분석 포털 (새 창)" aria-label="라노 LLANO 경매·NPL 포털 바로가기 (새 창 열림)">
         <svg class="fam-ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 9.8 12 3.8l8.4 6"/><path d="M5.8 11v7.6h12.4V11"/><path d="M10 18.6v-4.4h4v4.4"/></svg>
-        <span class="fam-tx"><b>LLANO 라노</b><i>경매 · NPL 24시 포털</i></span>
-        <span class="fam-go" aria-hidden="true">↗</span>
+        <span class="fam-tx"><b>라노</b></span>
       </a>
       <a class="fam-item" href="https://llanomarket.com" target="_blank" rel="noopener"
          title="라노마켓 — 생활용품·아이디어 상품 쇼핑몰 (새 창)" aria-label="라노마켓 쇼핑몰 바로가기 (새 창 열림)">
         <svg class="fam-ico-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 8.4h14.8l-1.2 11.2H5.8z"/><path d="M9 8.4V6.8a3 3 0 0 1 6 0v1.6"/></svg>
-        <span class="fam-tx"><b>라노마켓</b><i>생활용품 · 아이디어 마켓</i></span>
-        <span class="fam-go" aria-hidden="true">↗</span>
+        <span class="fam-tx"><b>라노마켓</b></span>
       </a>
     </nav>
     <div class="bar-tools" aria-label="실시간 정보">
@@ -12729,6 +12720,19 @@ function vrtStopPlay(){
   VRT.playAt = 0;
 }
 
+/* 마이크 — 48kHz·모노를 먼저 요청하고, 기기가 그 제약을 거절하면 기본값으로 다시 엽니다(2026-12-11). */
+async function vrtMic(){
+  const basic = { echoCancellation: true, noiseSuppression: true, autoGainControl: true };
+  try {
+    return await navigator.mediaDevices.getUserMedia({
+      audio: Object.assign({ channelCount: 1, sampleRate: 48000, sampleSize: 16 }, basic)
+    });
+  } catch (e) {
+    if (!e || (e.name !== 'OverconstrainedError' && e.name !== 'NotSupportedError')) throw e;
+    return await navigator.mediaDevices.getUserMedia({ audio: basic });
+  }
+}
+
 function vrtSupported(){
   return !!(window.RTCPeerConnection || window.WebSocket);
 }
@@ -12781,6 +12785,7 @@ function vrtContext(){
   const r = a.r, wg = a.wg || {};
   const out = [];
   const nm = last.name && last.name !== '고객' ? last.name : '고객';
+  out.push('※ 아래는 화면이 계산한 내부 자료다. 항목 이름(원국·오행 분포·일간·용신·격국·대운·세운·월운·비견 등)과 한자는 소리 내어 읽지 않는다. 뜻만 골라 이 손님의 생활어로 풀어 말한다.');
   out.push('의뢰인: ' + nm + ' / ' + (a.gender || (last.meta && last.meta.gender) || '') +
     (last.input && last.input.birth ? ' / ' + last.input.birth + (last.input.time ? ' ' + last.input.time : '') : ''));
   try {
@@ -12826,14 +12831,129 @@ function vrtContext(){
     if (typeof c6Build === 'function'){
       const c6 = c6Build(a);
       if (c6 && c6.steps){
-        out.push('6단계 상담 요약(답할 때 이 순서와 문장을 살린다):');
+        out.push('6단계 상담 요약(참고용 — 순서대로 읊지 말고, 질문에 닿는 부분만 골라 이 사람 이야기로 말한다):');
         c6.steps.forEach(function (s){
           out.push(s.n + '. ' + s.title + ' — ' + vrtStrip(s.verdict) + ' / ' + vrtStrip(s.msg) + ' / 할 일: ' + vrtStrip(s.todo));
         });
       }
     }
   } catch (e){}
-  return out.join('\n').slice(0, 7200);
+  /* ── 이 손님 한 사람 이야기 · 오늘 흐름 · 지난 대화 (2026-12-11 보강) ── */
+  try {
+    const person = vrtPerson(a);
+    if (person){
+      out.push('');
+      out.push('이 손님 한 사람에 대해 화면이 이미 풀어 둔 해석(말할 때 이 사람 이야기로만 쓴다):');
+      out.push(person);
+    }
+  } catch (e){}
+  try {
+    const today = vrtTodayFacts(a);
+    if (today){
+      out.push('');
+      out.push('오늘 흐름(화면이 오늘 날짜로 계산한 값):');
+      out.push(today);
+    }
+  } catch (e){}
+  try {
+    const mem = vrtMemoryText();
+    if (mem){
+      out.push('');
+      out.push('최근 대화(어제·지난번에 이 손님과 나눈 이야기 — 같은 질문에 다른 답을 하지 말고 이어서 답한다):');
+      out.push(mem);
+    }
+  } catch (e){}
+  return out.join('\n').slice(0, 14000);
+}
+
+/* ---------- 이 손님 맞춤 해석 (MGMBuild · 이미 화면이 계산해 둔 쉬운 말) ---------- */
+function vrtPerson(a){
+  const out = [];
+  try {
+    if (!a || typeof window.MGMBuild !== 'function') return '';
+    const M = window.MGMBuild(a);
+    const topics = M && (M.topics || M);
+    if (!topics || !topics.length) return '';
+    const want = { talent:'성격·타고난 결', now:'지금 흐름', work:'일·직업', money:'돈 버는 방식', love:'인연·배우자', health:'건강', final:'평생 조심할 것' };
+    topics.forEach(function (t){
+      if (!t || !want[t.id]) return;
+      const ps = (t.points && t.points.length ? t.points : (t.story || [])).slice(0, 2)
+        .map(vrtStrip).filter(Boolean);
+      const one = ps.length ? ps.join(' ') : vrtStrip(t.lead || t.verdict || '');
+      if (one) out.push('- ' + want[t.id] + ': ' + vrtCut(one, 260));
+    });
+  } catch (e){ return ''; }
+  return out.join('\n');
+}
+
+/* ---------- 오늘 날짜·일진 — 화면 엔진이 계산한 값만 넘깁니다 ---------- */
+function vrtTodayFacts(a){
+  const out = [];
+  try {
+    const now = new Date(Date.now() + 9 * 3600000);
+    const y = now.getUTCFullYear(), m = now.getUTCMonth() + 1, d = now.getUTCDate();
+    const wd = ['일', '월', '화', '수', '목', '금', '토'][now.getUTCDay()];
+    const t = computeSaju({ y: y, m: m, d: d, h: 12, mi: 0 });
+    out.push('오늘 날짜: ' + y + '년 ' + m + '월 ' + d + '일 ' + wd + '요일 (한국 시간)');
+    out.push('오늘 일진: ' + STEM_KO[t.dS] + BRANCH_KO[t.dB] +
+      ' / 이번 달: ' + STEM_KO[t.mS] + BRANCH_KO[t.mB] +
+      ' / 올해: ' + STEM_KO[t.yS] + BRANCH_KO[t.yB]);
+    if (a && a.r){
+      const r = a.r;
+      out.push('오늘 이 손님에게 들어오는 것(속으로만 참고): ' + tenGod(r.dS, t.dS) + ' · ' + tenGod(r.dS, BRANCH_MAIN[t.dB]));
+      const fav = [], hard = [];
+      [STEM_EL[t.dS], BRANCH_EL[t.dB]].forEach(function (e){
+        if (e === a.yong || e === a.yong2) fav.push(1);
+        if (e === a.avoid) hard.push(1);
+      });
+      out.push('오늘 흐름 판정(속으로만 참고): ' + ((fav.length && !hard.length) ? '이 손님에게 힘을 실어 주는 날' :
+        ((hard.length && !fav.length) ? '이 손님을 지치게 하는 날 — 무리하지 않게' : '무난하게 흐르는 날')));
+      let rel = '';
+      try {
+        const M = relMaps();
+        const key = [BRANCH_KO[t.dB], BRANCH_KO[r.dB]].sort(function (x, y2){ return BRANCH_KO.indexOf(x) - BRANCH_KO.indexOf(y2); }).join('');
+        const nm = { chung:'서로 부딪힘', yukhap:'잘 맞물림', hyeong:'서로 거슬림', pa:'흔들림', hae:'어긋남', wonjin:'서운함' };
+        ['chung', 'yukhap', 'hyeong', 'pa', 'hae', 'wonjin'].forEach(function (k){
+          if (M && M[k] && M[k][key]) rel += (rel ? ' · ' : '') + nm[k];
+        });
+      } catch (e){}
+      if (rel) out.push('오늘과 이 손님의 중심 자리 관계(속으로만 참고): ' + rel);
+    }
+  } catch (e){}
+  return out.join('\n');
+}
+
+/* ---------- 최근 대화 기억 — 이 브라우저에만 저장, 다음 통화에 이어서 씀 ---------- */
+const VRT_MEM_KEY = 'mys_rt_mem_v1';
+function vrtMemRead(){
+  try {
+    const o = JSON.parse(localStorage.getItem(VRT_MEM_KEY) || '[]');
+    return Array.isArray(o) ? o.filter(function (x){ return x && x.text; }) : [];
+  } catch (e){ return []; }
+}
+function vrtMemSave(list){
+  try { localStorage.setItem(VRT_MEM_KEY, JSON.stringify(list.slice(-24))); } catch (e){}
+}
+function vrtMemAdd(role, text){
+  const t = vrtStrip(text || '');
+  if (!t) return;
+  const list = vrtMemRead();
+  const last = list[list.length - 1];
+  if (last && last.role === role && (Date.now() - (last.t || 0)) < 120000){
+    last.text = vrtCut(last.text + ' ' + t, 400); last.t = Date.now();
+  } else {
+    list.push({ role: role, text: vrtCut(t, 400), t: Date.now() });
+  }
+  vrtMemSave(list);
+}
+function vrtMemoryText(){
+  const list = vrtMemRead().filter(function (x){ return (Date.now() - (x.t || 0)) < 5 * 86400000; });
+  if (!list.length) return '';
+  return list.slice(-8).map(function (x){
+    const d = new Date((x.t || 0) + 9 * 3600000);
+    const md = (d.getUTCMonth() + 1) + '/' + d.getUTCDate();
+    return md + ' ' + (x.role === 'user' ? '손님' : '내 말') + ': ' + vrtCut(x.text, 180);
+  }).join('\n');
 }
 
 /* 비회원 맛보기 한도 — 새로고침해도 하루 2회까지만 */
@@ -12919,9 +13039,7 @@ async function vrtWebrtc(){
     if (s === 'failed' && VRT.mode === 'webrtc' && VRT.on) vrtFail('음성 연결이 끊어졌어요. 마이크를 다시 눌러 주세요.');
   };
   try {
-    VRT.mic = await navigator.mediaDevices.getUserMedia({
-      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
-    });
+    VRT.mic = await vrtMic();
     VRT.mic.getAudioTracks().forEach(function (t){
       try { t.contentHint = 'speech'; } catch (e){}
       VRT.pc.addTrack(t, VRT.mic);
@@ -12995,9 +13113,7 @@ async function vrtWs(){
   try { VRT.outCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e){ VRT.outCtx = null; }
   try {
     const AC = window.AudioContext || window.webkitAudioContext;
-    VRT.wsMic = await navigator.mediaDevices.getUserMedia({
-      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
-    });
+    VRT.wsMic = await vrtMic();
     VRT.wsCtx = new AC();
     const src = VRT.wsCtx.createMediaStreamSource(VRT.wsMic);
     const proc = VRT.wsCtx.createScriptProcessor(2048, 1, 1);
@@ -13136,6 +13252,7 @@ function vrtEvent(ev){
   }
   if (t === 'conversation.item.input_audio_transcription.completed') {
     const txt = String(ev.transcript || '').trim();
+    if (txt && typeof vrtMemAdd === 'function') vrtMemAdd('user', txt);
     if (txt && typeof addMsg === 'function') addMsg('user', txt.replace(/</g, '&lt;'), (typeof nowStamp === 'function' ? nowStamp() : ''));
     return;
   }
@@ -13156,6 +13273,7 @@ function vrtEvent(ev){
   }
   if (t === 'response.output_audio_transcript.done' || t === 'response.audio_transcript.done') {
     if (ev.transcript) VRT.asstText = String(ev.transcript);
+    if (VRT.asstText && typeof vrtMemAdd === 'function') vrtMemAdd('ai', VRT.asstText);
     vrtPaint(true);
     return;
   }
@@ -13196,6 +13314,7 @@ function vrtTrialEnd(){
 function vrtAskText(q){
   const t = String(q || '').trim();
   if (!t) return false;
+  try { if (typeof vrtMemAdd === 'function') vrtMemAdd('user', t); } catch (e){}
   let send = t;
   try {
     if (typeof yfParseQuery === 'function' && typeof yfVoiceNote === 'function'){
