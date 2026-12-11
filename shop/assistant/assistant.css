@@ -1,0 +1,287 @@
+/* ═══════════════════════════════════════════════════════════════════
+   라노마켓 · 실사 누끼 AI 쇼핑 비서 (요술 램프 줌인) 2026-12-11
+   · 네모 창 없음 — 사람만 떠 있고, 말풍선·입력창만 필요할 때 붙습니다.
+   · shadow DOM 안에서만 적용됩니다(:host 아래).
+   · 라노마켓은 width=device-width 이므로 화면 배율 보정 없이
+     실제 뷰포트 기준으로 배치합니다.
+   ═══════════════════════════════════════════════════════════════════ */
+:host{all:initial}
+:host{
+  --brand:#065F46; --brand2:#0F766E; --brand-soft:#EAF6F1; --brand-line:#CDE8DF;
+  --ink:#12263A; --ink2:#43566B; --muted:#7E90A3; --line:#E6ECF2;
+  --gold:#A97B24;
+  --shadow:0 24px 60px -28px rgba(11,34,57,.45);
+}
+*{box-sizing:border-box}
+button{font-family:inherit;cursor:pointer}
+@keyframes mkPulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,.45)}70%{box-shadow:0 0 0 9px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+@keyframes mkFadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes mkBlink{50%{opacity:0}}
+
+.mk{
+  position:fixed; inset:0; z-index:140; pointer-events:none;
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",sans-serif;
+  color:var(--ink); letter-spacing:-.012em; -webkit-font-smoothing:antialiased;
+  line-height:normal; text-align:left;
+}
+
+/* ══════════ 부르기 버튼 (요술 램프) ══════════ */
+#orb{
+  position:absolute; right:24px; bottom:24px; z-index:5; pointer-events:auto;
+  display:flex; align-items:center; gap:10px;
+  height:56px; padding:0 18px 0 8px; border:1px solid var(--brand-line); border-radius:999px;
+  background:#fff; color:var(--ink);
+  box-shadow:0 16px 38px -14px rgba(6,95,70,.42), 0 2px 8px rgba(11,34,57,.06);
+  transition:transform .18s ease, box-shadow .2s, opacity .3s, visibility .3s;
+}
+#orb:hover{transform:translateY(-2px); box-shadow:0 22px 46px -16px rgba(6,95,70,.5)}
+#orb .ava{position:relative; width:42px; height:42px; border-radius:50%; flex:0 0 auto;
+  background:var(--brand-soft); box-shadow:0 0 0 2px #fff, 0 0 0 3.5px var(--brand-line)}
+#orb .ava img{width:100%; height:100%; border-radius:50%; object-fit:cover; display:block}
+#orb .ava i{position:absolute; right:-1px; bottom:-1px; width:12px; height:12px; border-radius:50%;
+  background:#10B981; border:2px solid #fff; animation:mkPulse 2.2s infinite}
+#orb .tt{text-align:left; line-height:1.16}
+#orb .tt b{display:block; font-size:13.5px; font-weight:900; letter-spacing:-.03em; white-space:nowrap; color:var(--brand)}
+#orb .tt small{display:block; font-size:10.5px; font-weight:700; color:var(--muted); margin-top:3px; white-space:nowrap}
+.is-open #orb{opacity:0; visibility:hidden; pointer-events:none; transform:scale(.7)}
+
+/* ══════════ 누끼 레이어 ══════════ */
+#vr{
+  position:absolute; inset:0; z-index:4; visibility:hidden; pointer-events:none;
+  --ph:clamp(330px, 54vh, 620px);                     /* 인물 높이 */
+  --pr:clamp(6px, 3.4vw, 76px);                       /* 오른쪽 여백 */
+  --pb:6px;
+}
+#vr.on{visibility:visible}
+#vr.on .topbar,#vr.on .dock,#vr.on .bubble{pointer-events:auto}
+
+/* 뒤 화면을 아주 살짝만 가라앉혀 인물이 또렷하게 (쇼핑 화면은 그대로 보이게) */
+#vr .veil{position:absolute; inset:0; z-index:0; pointer-events:none; opacity:0;
+  background:radial-gradient(120% 90% at 78% 92%, rgba(234,246,241,.5), rgba(255,255,255,.1) 58%, rgba(255,255,255,0) 80%);
+  transition:opacity .5s ease}
+#vr.on .veil{opacity:1}
+
+/* ── 요술 램프 줌인/줌아웃 (부르기 버튼 좌표 기준) ── */
+#vr .warp{
+  position:absolute; inset:0; z-index:2; transform-origin:var(--ox,92%) var(--oy,94%);
+  transform:scale(.06); opacity:0; filter:blur(3px);
+  transition:transform .58s cubic-bezier(.45,0,.8,.25), opacity .4s ease, filter .45s ease;
+  will-change:transform,opacity;
+}
+#vr.on .warp{transform:scale(1); opacity:1; filter:blur(0);
+  transition:transform .55s cubic-bezier(.22,1,.36,1), opacity .34s ease, filter .5s ease}
+
+/* ══════════ 사람 (누끼 · 배경 없음) ══════════ */
+.figure{position:absolute; right:var(--pr); bottom:var(--pb); height:var(--ph); z-index:6; pointer-events:none}
+.figure .person{position:relative; height:100%}
+.figure .person video{height:100%; width:auto; display:block; position:absolute; right:0; bottom:0;
+  opacity:0; transition:opacity .5s ease; pointer-events:none}
+.figure .person video.on{opacity:1}
+.figure .person video.a{position:relative}
+.figure .glow{position:absolute; right:-6%; bottom:0; width:118%; height:72%; z-index:-2; pointer-events:none;
+  background:radial-gradient(closest-side, rgba(16,185,129,.16), rgba(15,118,110,.06) 58%, transparent 76%);
+  filter:blur(22px)}
+.figure .base{position:absolute; left:50%; bottom:-2px; width:92%; height:13%; transform:translateX(-50%) rotateX(68deg);
+  border-radius:50%; z-index:-1; pointer-events:none;
+  background:radial-gradient(ellipse at 50% 50%, rgba(6,95,70,.20), rgba(16,185,129,.10) 48%, transparent 76%)}
+.figure .base i{position:absolute; inset:0; border-radius:50%; border:1px solid rgba(6,95,70,.16)}
+
+/* ══════════ 말풍선 + 컨트롤 묶음 ══════════ */
+.balloon{
+  position:absolute; z-index:9;
+  right:calc(var(--pr) + var(--ph) * .80 + 30px);
+  bottom:calc(var(--pb) + var(--ph) * .16);
+  width:min(420px, calc(100vw * .34));
+  display:flex; flex-direction:column; align-items:flex-end; gap:8px;
+  pointer-events:none;
+}
+#vr.on .balloon .topbar,#vr.on .balloon .bubble{pointer-events:auto}
+.bubble{
+  position:relative; z-index:9;
+  width:100%; max-height:min(58vh, 520px);
+  display:flex; flex-direction:column;
+  overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin;
+  padding:14px 16px 12px; border-radius:18px;
+  background:rgba(255,255,255,.975);
+  border:1px solid var(--brand-line);
+  box-shadow:var(--shadow), 0 0 0 1px rgba(255,255,255,.7) inset;
+  backdrop-filter:blur(12px) saturate(1.08);
+  transform-origin:100% 100%; transform:translateY(10px) scale(.97); opacity:0;
+  transition:opacity .3s ease, transform .48s cubic-bezier(.2,1,.3,1), width .25s ease;
+  pointer-events:none;
+}
+#vr.cut-on .bubble{opacity:1; transform:none}
+.bubble::after{content:""; position:absolute; right:-8px; bottom:24px; width:16px; height:16px; transform:rotate(45deg);
+  background:#fff; border-right:1px solid var(--brand-line); border-bottom:1px solid var(--brand-line);
+  border-radius:0 0 4px 0}
+.bb-head{display:flex; align-items:center; gap:8px; margin-bottom:8px; flex:0 0 auto}
+.bb-head img{width:30px; height:30px; border-radius:50%; object-fit:cover; border:1.5px solid #fff;
+  box-shadow:0 0 0 1px var(--brand-line), 0 4px 12px -8px rgba(6,30,50,.5)}
+.bb-head .nm{line-height:1.2; min-width:0}
+.bb-head .nm b{display:block; font-size:12.5px; font-weight:900; color:var(--brand); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.bb-head .nm small{display:block; font-size:9.5px; font-weight:700; color:var(--muted); margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.bb-head .live{margin-left:auto; display:inline-flex; align-items:center; gap:4px; font-size:9px; font-weight:900;
+  color:#0B6E5A; background:#E9FBF3; border:1px solid #A7F3D0; border-radius:999px; padding:3px 7px; white-space:nowrap; flex:0 0 auto}
+.bb-head .live i{width:5px; height:5px; border-radius:50%; background:#10B981}
+.bb-txt{margin:0; font-size:13.5px; line-height:1.7; font-weight:700; color:var(--ink); letter-spacing:-.015em;
+  word-break:keep-all; overflow:visible; flex:0 0 auto; min-height:2.6em}
+.bb-txt:-webkit-scrollbar{width:5px}
+.bb-txt::-webkit-scrollbar-thumb{background:#D7E3EA; border-radius:3px}
+.bb-txt b{color:var(--brand)}
+.bb-txt .cur{display:inline-block; width:5px; height:13px; vertical-align:-2px; background:rgba(16,185,129,.8); border-radius:1px; animation:mkBlink 1s steps(2) infinite}
+
+/* 상품 카드 */
+.bb-prods{display:flex; flex-direction:column; gap:6px; margin-top:10px; flex:0 0 auto}
+.bb-prods[hidden]{display:none}
+.bb-prod{display:flex; align-items:center; gap:9px; padding:7px 8px; border:1px solid var(--line); border-radius:11px;
+  background:#FBFDFE; text-align:left; width:100%; transition:.14s}
+.bb-prod:hover{border-color:var(--brand); background:var(--brand-soft)}
+.bb-prod img{width:46px; height:46px; border-radius:8px; object-fit:cover; background:#F2F6F9; flex:0 0 auto}
+.bb-prod .tx{min-width:0; flex:1}
+.bb-prod .tx b{display:block; font-size:12px; font-weight:800; color:var(--ink); line-height:1.35;
+  overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical}
+.bb-prod .tx span{display:block; margin-top:2px; font-size:12.5px; font-weight:900; color:var(--brand); letter-spacing:-.03em}
+.bb-prod .tx em{font-style:normal; font-size:10px; font-weight:700; color:var(--muted); margin-left:4px}
+.bb-prod .go{flex:0 0 auto; font-size:10.5px; font-weight:900; color:var(--brand); border:1px solid var(--brand-line);
+  background:#fff; border-radius:8px; padding:5px 8px}
+
+.bb-chips{display:flex; gap:5px; flex-wrap:wrap; margin-top:10px; flex:0 0 auto}
+.bb-chips button{border:1px solid var(--brand-line); background:#fff; color:var(--brand); border-radius:999px;
+  font-size:10.5px; font-weight:800; padding:6px 10px; transition:.14s}
+.bb-chips button:hover{background:var(--brand); color:#fff; border-color:var(--brand)}
+.bb-status{display:flex; align-items:center; gap:6px; margin-top:9px; padding-top:7px; border-top:1px dashed var(--line);
+  font-size:9.5px; font-weight:800; color:var(--muted); flex:0 0 auto}
+.bb-status i{width:5px; height:5px; border-radius:50%; background:#10B981; box-shadow:0 0 6px rgba(16,185,129,.8)}
+.bb-status .chatlink{margin-left:auto; border:0; background:none; color:var(--muted); font-size:9.5px; font-weight:800; padding:0; text-decoration:underline}
+
+/* ══════════ 상단 컨트롤 ══════════ */
+.topbar{position:relative; z-index:14; display:flex; align-items:center; gap:7px; flex-wrap:nowrap}
+.who{display:flex; gap:3px; padding:3px; border-radius:13px; background:rgba(255,255,255,.94);
+  border:1px solid var(--brand-line); box-shadow:0 12px 28px -18px rgba(11,34,57,.4); backdrop-filter:blur(8px)}
+.who button{display:flex; align-items:center; gap:6px; border:0; background:transparent; color:var(--ink2);
+  border-radius:9px; padding:4px 9px 4px 4px; font-size:10.5px; font-weight:900; white-space:nowrap; transition:.15s}
+.who button img{width:24px; height:24px; border-radius:50%; object-fit:cover; border:1px solid var(--line);
+  filter:saturate(.72)}
+.who button small{display:block; font-size:8px; font-weight:800; color:var(--muted); margin-top:1px}
+.who button.on{background:linear-gradient(180deg,#0F766E,#065F46); color:#fff; box-shadow:0 8px 16px -12px rgba(6,95,70,.9)}
+.who button.on img{filter:none; border-color:rgba(255,255,255,.85)}
+.who button.on small{color:rgba(255,255,255,.72)}
+
+.count{display:inline-flex; align-items:center; gap:5px; height:34px; padding:0 10px; border-radius:10px;
+  background:rgba(255,255,255,.94); border:1px solid var(--brand-line); color:var(--ink2);
+  font-size:10px; font-weight:800; white-space:nowrap; box-shadow:0 12px 28px -18px rgba(11,34,57,.4)}
+.count b{font-size:10.5px; color:var(--brand); font-variant-numeric:tabular-nums}
+
+/* 한 번에 사라지는 버튼 — 가장 눈에 띄게 */
+#hideBtn{display:inline-flex; align-items:center; gap:7px; height:40px; padding:0 15px; border-radius:12px;
+  border:1px solid #065F46; background:linear-gradient(180deg,#0F766E,#065F46); color:#fff;
+  font-size:12.5px; font-weight:900; letter-spacing:-.02em; white-space:nowrap;
+  box-shadow:0 14px 28px -14px rgba(6,95,70,.85)}
+#hideBtn:hover{filter:brightness(1.06)}
+#hideBtn i{display:grid; place-items:center; width:18px; height:18px; border-radius:50%; background:rgba(255,255,255,.2);
+  font-style:normal; font-size:11px; line-height:1}
+
+/* ══════════ 하단 입력 도크 ══════════ */
+.dock{position:absolute; left:16px; bottom:22px; z-index:12;
+  display:flex; align-items:center; gap:6px; width:min(500px, calc(100vw * .42));
+  padding:5px 5px 5px 14px; border-radius:14px;
+  background:rgba(255,255,255,.97); border:1px solid var(--brand-line);
+  box-shadow:0 22px 46px -26px rgba(11,34,57,.4), 0 0 0 1px rgba(255,255,255,.6) inset; backdrop-filter:blur(10px)}
+.dock input{flex:1; min-width:0; border:0; outline:none; background:transparent; color:var(--ink);
+  font-family:inherit; font-size:13px; font-weight:700; padding:9px 0}
+.dock input::placeholder{color:var(--muted); font-weight:700}
+.dock .mic{flex:0 0 auto; width:38px; height:38px; border-radius:50%; border:1px solid var(--brand-line);
+  background:var(--brand-soft); color:var(--brand); display:grid; place-items:center; transition:.15s}
+.dock .mic svg{width:18px; height:18px; fill:currentColor}
+.dock .mic:hover{background:#DDF1E9}
+.dock .mic.muted{background:#EEF2F5; color:#94A3B8}
+.dock .mic.rec{background:var(--brand); color:#fff; box-shadow:0 0 0 4px rgba(6,95,70,.16)}
+.dock .go{flex:0 0 auto; height:38px; padding:0 16px; border-radius:10px; border:0; color:#fff;
+  font-size:12.5px; font-weight:900; background:linear-gradient(180deg,#0F766E,#065F46);
+  box-shadow:0 10px 20px -14px rgba(6,95,70,.95)}
+.dock .go:disabled{opacity:.5}
+
+/* 인사 중에는 컨트롤을 조용히 */
+#vr.greet .count{display:none}
+#vr.greet .balloon{width:auto; max-width:min(460px, calc(100vw * .4));
+  right:calc(var(--pr) + var(--ph) * .70 + 28px); bottom:calc(var(--pb) + var(--ph) * .60); align-items:stretch}
+#vr.greet .bubble{width:auto; max-width:none; max-height:none; padding:17px 21px 16px}
+#vr.greet .topbar{justify-content:flex-end}
+#vr.greet .bubble::after{bottom:34%; margin-bottom:-8px}
+#vr.greet .bb-head{display:none}
+#vr.greet .bb-txt{font-size:16px; line-height:1.62; font-weight:800; max-height:none; overflow:visible}
+#vr.greet .bb-txt::before{content:""; display:inline-block; width:7px; height:7px; border-radius:50%; background:#10B981;
+  margin-right:8px; vertical-align:2px}
+#vr.greet .bb-chips{margin-top:13px}
+#vr.greet .bb-status{display:none}
+#vr.greet .dock{left:50%; transform:translateX(-50%); width:min(480px, 56vw); bottom:24px}
+
+.mk-toast{position:absolute; left:50%; bottom:104px; transform:translateX(-50%) translateY(8px); text-align:center; z-index:20; background:var(--ink); color:#fff;
+  font-size:12px; font-weight:800; padding:10px 14px; border-radius:10px; opacity:0; pointer-events:none;
+  transform:translateY(8px); transition:.22s; max-width:min(70%, 420px); line-height:1.5}
+.mk-toast.on{opacity:1; transform:translateX(-50%)}
+
+/* ══════════ 반응형 ══════════ */
+@media (max-width:1180px){
+  #vr{--ph:clamp(300px, 48vh, 520px); --pr:clamp(4px, 2.6vw, 40px)}
+  .balloon{width:min(380px, 42vw); right:calc(var(--pr) + var(--ph) * .80 + 22px)}
+  .dock{width:min(430px, 48vw)}
+}
+@media (max-width:820px){
+  #vr{--ph:clamp(250px, 38vh, 360px); --pr:2px; --pb:100px}
+  .figure .glow{bottom:-4%}
+  .balloon{left:10px; right:10px; width:auto; bottom:calc(var(--pb) + var(--ph) + 10px); align-items:stretch; gap:6px}
+  .bubble{width:auto; max-height:40vh; border-radius:16px; padding:11px 13px 10px}
+  .bubble::after{right:34%; bottom:-7px; width:14px; height:14px; border-radius:0 0 4px 0}
+  .bb-head img{width:25px; height:25px}
+  .bb-head .nm b{font-size:11.5px}
+  .bb-head .nm small{font-size:9px}
+  .bb-head .live{font-size:8.5px; padding:2px 6px}
+  .bb-txt{font-size:12.5px; line-height:1.62}
+  .bb-prod img{width:42px; height:42px}
+  .bb-chips{margin-top:8px; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none}
+  .bb-chips::-webkit-scrollbar{display:none}
+  .bb-chips button{white-space:nowrap}
+  .bb-status{font-size:9px; margin-top:7px; padding-top:6px}
+  .topbar{position:fixed; top:calc(4px + env(safe-area-inset-top,0px)); right:8px; gap:5px;
+    justify-content:flex-end; padding:3px; border-radius:13px;
+    background:rgba(255,255,255,.93); border:1px solid var(--brand-line); backdrop-filter:blur(8px);
+    box-shadow:0 12px 26px -18px rgba(11,34,57,.45)}
+  .who{padding:2px; border-radius:11px}
+  .who button{padding:3px 7px 3px 3px; font-size:10px}
+  .who button img{width:21px; height:21px}
+  .who button small{display:none}
+  .count{display:none}
+  #hideBtn{height:38px; padding:0 12px; font-size:11.5px; border-radius:11px}
+  #hideBtn i{width:16px; height:16px; font-size:10px}
+  .dock{left:8px; right:8px; width:auto; bottom:calc(46px + env(safe-area-inset-bottom,0px)); padding:4px 4px 4px 12px}
+  .dock input{font-size:13px; padding:8px 0}
+  .dock .mic{width:36px; height:36px}
+  .dock .go{height:36px; padding:0 13px; font-size:11.5px}
+  #orb{right:10px; bottom:calc(10px + env(safe-area-inset-bottom,0px)); height:52px; padding:0 14px 0 6px; gap:8px}
+  #orb .ava{width:40px; height:40px}
+  #orb .tt b{font-size:12.5px}
+  #orb .tt small{font-size:9.5px}
+  #vr.greet{--ph:clamp(300px, 46vh, 420px); --pr:2px; --pb:100px}
+  #vr.greet .balloon{left:10px; right:10px; width:auto; max-width:none; bottom:calc(var(--pb) + var(--ph) + 12px); align-items:stretch}
+  #vr.greet .bubble{width:auto; max-width:none; max-height:none; padding:14px 16px}
+  #vr.greet .bubble::after{right:32%; bottom:-7px; margin-bottom:0}
+  #vr.greet .bb-txt{font-size:14.5px; line-height:1.6}
+  #vr.greet .dock{left:8px; right:8px; transform:none; width:auto; bottom:calc(46px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:390px){
+  .who button span{display:none}
+  #hideBtn{padding:0 10px}
+  .bb-txt{font-size:12px}
+}
+@media (max-height:520px){
+  #vr{--ph:clamp(190px, 40vh, 280px); --pb:56px}
+  .bubble{max-height:44vh}
+}
+/* 터치 기기에서는 왼쪽 아래 '🔍 크게/보통' 버튼을 가리지 않게 도크를 그 위로 */
+@media (hover:none) and (pointer:coarse){
+  .dock{bottom:calc(48px + env(safe-area-inset-bottom,0px))}
+}
+@media (prefers-reduced-motion:reduce){
+  #vr .warp{transition:none}
+}

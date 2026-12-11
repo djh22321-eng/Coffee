@@ -1,0 +1,1417 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   라노마켓 · 실사 누끼 AI 쇼핑 비서 '미리 · 올드트리'   (2026-12-11)
+   · 라노(llano.co.kr)의 요술 램프 누끼 실장과 같은 구조를 라노마켓에 붙입니다.
+     - 하단 부르기 버튼 → 첫 페인트 scale .06 → 0.55초 줌인
+     - 사람만 떠 있고(네모 창 없음), 말풍선·입력창만 필요할 때 붙습니다.
+     - [비서 숨기기 ✕] 버튼 하나로 즉시 줌아웃 수납. 20초 무입력이면 자동 수납.
+   · 목소리: 일레븐랩스 성우 미리(여성 기본) · 올드트리(남성) — llano-api /ai/tts-el
+     대화 엔진은 OpenAI gpt-realtime(/ai/realtime-session) 직결. OpenAI 음성은 3중 잠금
+     (muted + volume 0 + 수신 트랙 off)으로 막아 성우 목소리와 겹치지 않습니다.
+   · 상품·가격은 /shop/products 실제 목록에서만 답합니다(search_products 도구).
+   · shadow DOM 안에서만 그리므로 라노마켓의 기존 화면·기능·CSS를 건드리지 않습니다.
+   ══════════════════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+  if (window.__LLANO_MARKET_CLERK__) return;
+  window.__LLANO_MARKET_CLERK__ = true;
+
+  var API = 'https://llano-api.djh22321.workers.dev';
+  var BASE = 'shop/assistant/';
+  var CSS_HREF = BASE + 'assistant.css?v=20261211m1';
+  var IMG = BASE + 'img/';
+  var IDLE_MS = 20000;
+  var BANK = { bank: '카카오뱅크', no: '3333-01-4424380', holder: '임동호', mail: 'llanodiscovery@naver.com' };
+  var CATNAME = {
+    beans: '로스팅 원두', drip: '드립백·콜드브루', gear: '커피용품·기기', gift: '선물세트',
+    living: '생활·리빙', winter: '겨울 방한·온열', homecafe: '홈카페', desk: '문구·데스크',
+    beauty: '뷰티', inner: '이너뷰티'
+  };
+  var WHO = {
+    female: { key: 'female', name: '미리', role: '라노마켓 AI 쇼핑 비서', voice: 'female', gender: '여성', face: IMG + 'face_female.jpg', video: IMG + 'cut_female.webm' },
+    male: { key: 'male', name: '올드트리', role: '라노마켓 AI 쇼핑 비서', voice: 'male', gender: '남성', face: IMG + 'face_male.jpg', video: IMG + 'cut_male.webm' }
+  };
+
+  /* ── 호스트 · shadow DOM ───────────────────────────────────────────── */
+  var host = document.createElement('div');
+  host.id = 'llanoMarketClerkHost';
+  host.setAttribute('aria-label', '라노마켓 AI 쇼핑 비서');
+  host.style.cssText = 'all:initial;position:fixed;inset:0;z-index:140;pointer-events:none;display:block;';
+  document.documentElement.appendChild(host);
+  var shadow = host.attachShadow({ mode: 'open' });
+
+  var link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = CSS_HREF;
+  shadow.appendChild(link);
+
+  /* 기존 텍스트 비서 FAB 는 새 '사람 비서' 버튼이 그 자리를 이어받습니다.
+     (텍스트 상담창 자체는 그대로 살아 있고, 히어로 버튼·비서 안의 '채팅 창'으로 열립니다) */
+  try {
+    var hideFab = document.createElement('style');
+    hideFab.textContent = '#aiFab{display:none !important}';
+    document.head.appendChild(hideFab);
+  } catch (e) {}
+
+  var wrap = document.createElement('div');
+  wrap.className = 'mk';
+  wrap.innerHTML = ''
+    + '<button id="orb" aria-label="AI 쇼핑 비서 부르기">'
+    + '  <span class="ava"><img id="orbFace" src="' + WHO.female.face + '" alt=""><i></i></span>'
+    + '  <span class="tt"><b>AI 쇼핑 비서</b><small>미리 · 말로 물어보세요</small></span>'
+    + '</button>'
+    + '<div id="vr" aria-hidden="true" data-state="idle">'
+    + '  <div class="veil"></div>'
+    + '  <div class="warp">'
+    + '    <div class="figure" id="figure">'
+    + '      <span class="glow"></span>'
+    + '      <span class="base"><i></i></span>'
+    + '      <div class="person">'
+    + '        <video id="vm" src="' + WHO.male.video + '" poster="' + IMG + 'cut_male.png" muted loop playsinline preload="auto"></video>'
+    + '        <video id="vf" class="a on" src="' + WHO.female.video + '" poster="' + IMG + 'cut_female.png" muted loop playsinline preload="auto"></video>'
+    + '      </div>'
+    + '    </div>'
+    + '    <div class="balloon" id="balloon">'
+    + '    <div class="topbar" id="topbar">'
+    + '      <div class="who" id="whoSwitch">'
+    + '        <button data-who="female" class="on"><img src="' + WHO.female.face + '" alt=""><span>미리<small>여성 성우</small></span></button>'
+    + '        <button data-who="male"><img src="' + WHO.male.face + '" alt=""><span>올드트리<small>남성 성우</small></span></button>'
+    + '      </div>'
+    + '      <span class="count" title="20초 동안 대화가 없으면 자동으로 들어갑니다">자동 수납 <b id="cdNum">20</b>초</span>'
+    + '      <button id="hideBtn" aria-label="비서 숨기기"><span>비서 숨기기</span><i>✕</i></button>'
+    + '    </div>'
+    + '    <div class="bubble" id="bubble">'
+    + '      <div class="bb-head">'
+    + '        <img id="bbFace" src="' + WHO.female.face + '" alt="">'
+    + '        <div class="nm"><b id="bbName">미리</b><small id="bbRole">라노마켓 AI 쇼핑 비서</small></div>'
+    + '        <span class="live"><i></i>LIVE</span>'
+    + '      </div>'
+    + '      <p class="bb-txt" id="bbTxt"></p>'
+    + '      <div class="bb-prods" id="bbProds" hidden></div>'
+    + '      <div class="bb-chips" id="bbChips"></div>'
+    + '      <div class="bb-status"><i></i><span id="statusTxt">말씀을 기다리고 있어요</span>'
+    + '        <button class="chatlink" id="chatLink">채팅 창으로 크게 보기</button></div>'
+    + '    </div>'
+    + '    </div>'
+    + '    <div class="dock" id="dock">'
+    + '      <input id="askInput" type="text" autocomplete="off" placeholder="상품·가격·배송·주문 무엇이든 물어보세요">'
+    + '      <button class="mic" id="micBtn" aria-label="말로 묻기"><svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2Z"/></svg></button>'
+    + '      <button class="go" id="sendBtn" aria-label="보내기">↑</button>'
+    + '    </div>'
+    + '  </div>'
+    + '</div>'
+    + '<div class="mk-toast" id="mkToast"></div>';
+  shadow.appendChild(wrap);
+
+  var $ = function (s, r) { return (r || shadow).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || shadow).querySelectorAll(s)); };
+
+  /* 첫 페인트부터 '닫힌 점'으로 고정 — CSS가 늦게 와도 배율 1에서 시작하지 않게 */
+  try {
+    var w0 = $('.warp');
+    if (w0) { w0.style.transition = 'none'; w0.style.transform = 'scale(.06)'; w0.style.opacity = '0'; w0.style.filter = 'blur(3px)'; }
+  } catch (e) {}
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function won(n) { return (Number(n) || 0).toLocaleString('ko-KR') + '원'; }
+  function digits(s) { return String(s || '').replace(/[^0-9]/g, ''); }
+  var who = 'female';
+  function whoInfo() { return WHO[who] || WHO.female; }
+  function apiBase() {
+    try {
+      var v = (window.LLANO_API_BASE || (window.localStorage && localStorage.getItem('llanoApiBase')) || '').toString().trim();
+      return (v || API).replace(/\/+$/, '');
+    } catch (e) { return API; }
+  }
+
+  /* ══════════════════ 상품 데이터 (실제 /shop/products) ══════════════════ */
+  var PRODUCTS = [];
+  var STATS = { tools: 0, asks: 0, local: 0 };
+  var productPromise = null;
+  function imgUrl(p) {
+    var s = String((p && p.image) || '');
+    if (!s) return '';
+    if (/^https?:/i.test(s)) return s;
+    if (s.charAt(0) === '/') return apiBase() + s;
+    return s;
+  }
+  function normalize(p) {
+    return {
+      id: String(p.id || ''),
+      name: String(p.name || '상품'),
+      brand: String(p.brand || '라노마켓'),
+      cat: CATNAME[p.cat] ? p.cat : 'living',
+      price: Number(p.price) || 0,
+      listPrice: Number(p.listPrice) || 0,
+      options: Array.isArray(p.options) ? p.options : [],
+      image: String(p.image || ''),
+      short: String(p.short || ''),
+      desc: String(p.desc || ''),
+      badges: Array.isArray(p.badges) ? p.badges : [],
+      tags: Array.isArray(p.tags) ? p.tags : [],
+      soldout: !!p.soldout,
+      hidden: !!p.hidden
+    };
+  }
+  function loadProducts() {
+    if (productPromise) return productPromise;
+    var base = [];
+    productPromise = fetch(apiBase() + '/shop/products', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j && j.ok && Array.isArray(j.products)) base = j.products.map(normalize);
+        return base;
+      })
+      .catch(function () { return base; })
+      .then(function () {
+        /* 사이트와 똑같이 시즌 큐레이션(shop/catalog-winter.json)도 합칩니다 — 서버 상품이 같은 id면 우선 */
+        return fetch('shop/catalog-winter.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+      })
+      .then(function (j) {
+        var extra = [];
+        try {
+          var arr = Array.isArray(j) ? j : ((j && j.products) || []);
+          extra = arr.map(normalize);
+        } catch (e) { extra = []; }
+        var seen = {};
+        base.forEach(function (p) { seen[p.id] = 1; });
+        PRODUCTS = base.concat(extra.filter(function (p) { return !seen[p.id] && !p.hidden; }));
+        return PRODUCTS;
+      })
+      .catch(function () { PRODUCTS = base; return PRODUCTS; });
+    return productPromise;
+  }
+  function priceRange(p) {
+    var adds = [];
+    (p.options || []).forEach(function (g) { (g.values || []).forEach(function (v) { adds.push(Number(v.add) || 0); }); });
+    var min = p.price + (adds.length ? Math.min.apply(null, adds) : 0);
+    var max = p.price + (adds.length ? Math.max.apply(null, adds) : 0);
+    return { min: min, max: max, vary: max > min };
+  }
+  function optionsText(p) {
+    return (p.options || []).map(function (g) {
+      return g.name + ': ' + (g.values || []).map(function (v) { return v.label + (Number(v.add) ? '(+' + won(v.add) + ')' : ''); }).join(', ');
+    }).join(' / ');
+  }
+  function catalogLine() {
+    return PRODUCTS.filter(function (p) { return !p.soldout; }).slice(0, 40).map(function (p) {
+      return p.name + ' ' + won(p.price) + '(' + (CATNAME[p.cat] || '') + ')';
+    }).join(' · ');
+  }
+
+  var CAT_ALIAS = [
+    { k: ['선물', '답례', '기프트', '집들이', '개업', '명절'], cat: 'gift' },
+    { k: ['원두', '커피', '에스프레소', '라떼', '아메리카노', '산미', '디카페인'], cat: 'beans' },
+    { k: ['드립백', '콜드브루', '핸드드립', '캡슐'], cat: 'drip' },
+    { k: ['그라인더', '머신', '드리퍼', '저울', '용품', '홈카페'], cat: 'gear' },
+    { k: ['방한', '온열', '전기요', '전기매트', '방석', '찜질', '겨울'], cat: 'winter' },
+    { k: ['생활', '리빙', '가습기', '무드등', '베개', '족욕'], cat: 'living' }
+  ];
+  function searchProducts(q, max) {
+    var raw = String(q || '').toLowerCase();
+    var stop = ['추천', '상품', '뭐', '있나요', '있어요', '알려줘', '좀', '해줘', '주세요', '어떤', '제일', '가장', '보여줘', '싶어요', '구매', '원해요', '찾아', '있을까요', '뭐가', '좋아요', '좋을까요', '어때요', '얼마', '얼마예요', '가격'];
+    var toks = raw.replace(/[^0-9a-z가-힣 ]/g, ' ').split(/\s+/).filter(function (t) { return t.length > 1 && stop.indexOf(t) < 0; });
+    var cats = CAT_ALIAS.filter(function (a) { return a.k.some(function (k) { return raw.indexOf(k) >= 0; }); }).map(function (a) { return a.cat; });
+    var list = PRODUCTS.filter(function (p) { return !p.hidden; });
+    if (!toks.length && !cats.length) {
+      var best = list.filter(function (p) { return (p.badges || []).indexOf('BEST') >= 0; });
+      return (best.length ? best : list).slice(0, max || 4);
+    }
+    var scored = list.map(function (p) {
+      var s = 0;
+      var name = p.name.toLowerCase(), short = p.short.toLowerCase(), desc = p.desc.toLowerCase(), cat = CATNAME[p.cat] || '';
+      if (cats.indexOf(p.cat) >= 0) s += 8;
+      toks.forEach(function (t) {
+        if (name.indexOf(t) >= 0) s += 7;
+        if (short.indexOf(t) >= 0) s += 4;
+        if (cat.indexOf(t) >= 0) s += 3;
+        if (p.brand.toLowerCase().indexOf(t) >= 0) s += 2;
+        if (desc.indexOf(t) >= 0) s += 1;
+      });
+      return { p: p, s: s };
+    }).filter(function (x) { return x.s > 0; }).sort(function (a, b) { return b.s - a.s; });
+    return scored.slice(0, max || 4).map(function (x) { return x.p; });
+  }
+
+  /* ══════════════════ 말풍선 ══════════════════ */
+  var GREET = '안녕하세요, 라노마켓 AI 쇼핑 비서 미리입니다. 선물세트부터 커피·생활용품까지, 찾으시는 걸 편하게 말씀해 주세요.';
+  var CHIPS = ['선물세트 추천', '오늘 특가 상품', '커피·원두 추천', '배송·입금 안내', '라노 1건 무료 쿠폰'];
+  var statusEl = null, typeTimer = null;
+
+  function showStatus(t) { if (statusEl) statusEl.textContent = t; }
+  function clearBubble() {
+    var b = $('#bbTxt'); if (b) b.innerHTML = '';
+    var p = $('#bbProds'); if (p) { p.hidden = true; p.innerHTML = ''; }
+  }
+  function typeLine(text, instant) {
+    var box = $('#bbTxt'); if (!box) return;
+    clearInterval(typeTimer); typeTimer = null;
+    box.innerHTML = '';
+    var span = document.createElement('span');
+    box.appendChild(span);
+    var t = String(text || '');
+    if (instant || t.length > 220) { span.textContent = t; box.scrollTop = box.scrollHeight; return; }
+    var i = 0;
+    typeTimer = setInterval(function () {
+      i += 2;
+      span.textContent = t.slice(0, i);
+      if (box.scrollHeight > box.clientHeight + 4) box.scrollTop = box.scrollHeight;
+      if (i >= t.length) { clearInterval(typeTimer); typeTimer = null; }
+    }, 16);
+  }
+  function setChips(list) {
+    var el = $('#bbChips'); if (!el) return;
+    el.innerHTML = (list || []).map(function (c) { return '<button data-chip="' + esc(c) + '">' + esc(c) + '</button>'; }).join('');
+  }
+  function productCards(list) {
+    var box = $('#bbProds'); if (!box) return;
+    if (!list || !list.length) { box.hidden = true; box.innerHTML = ''; return; }
+    box.innerHTML = list.slice(0, 4).map(function (p) {
+      var pr = priceRange(p);
+      return '<button class="bb-prod" data-pid="' + esc(p.id) + '">'
+        + '<img src="' + esc(imgUrl(p)) + '" alt="" loading="lazy">'
+        + '<span class="tx"><b>' + esc(p.name) + '</b><span>' + won(pr.min) + (pr.vary ? '부터' : '')
+        + (p.soldout ? ' <em>품절</em>' : '') + '</span></span>'
+        + '<span class="go">보기</span></button>';
+    }).join('');
+    box.hidden = false;
+    var b = $('#bbTxt'); if (b) b.scrollTop = 0;
+  }
+  function openProduct(id) {
+    try {
+      var card = document.querySelector('.card[data-pid="' + id + '"], .deal-card[data-pid="' + id + '"]');
+      if (card) { card.click(); return true; }
+      var before = location.hash;
+      location.hash = '#p/' + id;
+      if (location.hash === before) window.dispatchEvent(new HashChangeEvent('hashchange'));
+      return true;
+    } catch (e) { return false; }
+  }
+  function toast(msg) {
+    var t = $('#mkToast'); if (!t) return;
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove('on'); }, 3000);
+  }
+
+  /* ══════════════════ 일레븐랩스 성우 목소리 (/ai/tts-el) ══════════════════
+     · 실시간 대화(OpenAI gpt-realtime)는 듣기·문맥·도구를 맡고,
+       들리는 목소리만 성우(미리·올드트리)로 재생합니다.
+     · 첫 구절을 12~28자에서 끊어 바로 보내고, 다음 문장은 말하는 동안 미리 받아 둡니다.
+     · OpenAI 음성은 3중 잠금(muted·volume 0·수신 트랙 off) — 두 소리가 겹치지 않습니다. */
+  var EL = (function () {
+    var s = {
+      on: true, gen: false, fails: 0, until: 0, buf: '', queue: [], pumping: false, tok: 0,
+      actx: null, an: null, cur: null, playRes: null, buf8: null, onFail: null, gender: 'female',
+      says: 0, plays: 0, lastErr: '', ahead: 2
+    };
+    function usable() { return !!s.on && Date.now() >= s.until; }
+    function gender() { var g = whoInfo().voice; return g === 'male' ? 'male' : 'female'; }
+    function ctx() {
+      if (s.actx) return s.actx;
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      try { s.actx = new AC(); } catch (e) { s.actx = null; }
+      return s.actx;
+    }
+    function unlock() {
+      var c = ctx(); if (!c) return false;
+      try { if (c.state === 'suspended') c.resume(); } catch (e) {}
+      return c.state === 'running';
+    }
+    try {
+      ['pointerdown', 'touchstart', 'click'].forEach(function (ev) {
+        document.addEventListener(ev, function () { try { unlock(); } catch (e) {} }, { passive: true, capture: true });
+      });
+    } catch (e) {}
+    function clean(t) {
+      return String(t == null ? '' : t).replace(/<[^>]*>/g, ' ').replace(/[*#_`>|~^]/g, '')
+        .replace(/\[[^\]]*\]/g, ' ').replace(/\(([^)]*)\)/g, ' ').replace(/[·•∙]/g, ', ')
+        .replace(/[“”"]/g, '').replace(/\s+/g, ' ').trim();
+    }
+    function softCut(str) {
+      for (var i = 12; i < str.length && i <= 30; i++) {
+        var c = str.charAt(i);
+        if (c === ',' || c === '，' || c === '、' || c === '·') {
+          var a = str.charAt(i - 1), b = str.charAt(i + 1);
+          if (/[0-9]/.test(a) && /[0-9]/.test(b)) continue;
+          return i + 1;
+        }
+        if (c === ' ' && i >= 15) return i + 1;
+      }
+      return -1;
+    }
+    function split(text, final) {
+      var out = [], rest = String(text || '');
+      while (rest.length) {
+        var cut = -1;
+        for (var i = 0; i < rest.length; i++) {
+          var c = rest.charAt(i);
+          if ('。！？!?…\n'.indexOf(c) >= 0) { cut = i + 1; break; }
+          if (c === '.' && !/\d/.test(rest.charAt(i + 1) || '')) { cut = i + 1; break; }
+        }
+        if (cut < 0 || cut > 28) {
+          var sc = softCut(rest);
+          if (sc > 0 && (cut < 0 || sc < cut)) cut = sc;
+        }
+        if (cut < 0) {
+          if (final) { if (rest.trim()) out.push(rest); rest = ''; break; }
+          if (rest.length >= 42) {
+            var sp = rest.lastIndexOf(' ', 42);
+            cut = (sp > 16 ? sp + 1 : 42);
+          } else break;
+        }
+        var piece = rest.slice(0, cut);
+        rest = rest.slice(cut);
+        if (piece.trim()) out.push(piece);
+      }
+      s.buf = rest;
+      return out;
+    }
+    function halt() {
+      s.tok++;
+      s.buf = ''; s.queue.length = 0; s.pumping = false; s.gen = false;
+      try { if (s.playRes) { var r = s.playRes; s.playRes = null; r('abort'); } } catch (e) {}
+      try { if (s.cur) { var c = s.cur; s.cur = null; c.onended = null; c.stop(); } } catch (e) {}
+    }
+    function fetchSay(text, g) {
+      s.says++;
+      return fetch(apiBase() + '/ai/tts-el', {
+        method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: text.slice(0, 600), gender: g, speed: 1.06 })
+      }).then(function (res) {
+        if (!res.ok) {
+          return res.json().catch(function () { return {}; }).then(function (j) {
+            s.lastErr = String((j && (j.error || j.message)) || ('HTTP ' + res.status));
+            if (j && j.error === 'BUDGET_EXCEEDED') s.until = Date.now() + 30 * 60 * 1000;
+            if (j && j.error === 'TTS_KEY_MISSING') s.on = false;
+            return null;
+          });
+        }
+        return res.arrayBuffer().then(function (ab) {
+          var c = ctx();
+          if (!c || !c.decodeAudioData) return null;
+          return c.decodeAudioData(ab).catch(function () { return null; });
+        });
+      }).catch(function (e) { s.lastErr = String((e && e.message) || e); return null; });
+    }
+    function ensure(item) {
+      if (!item.p) item.p = fetchSay(item.t, item.g).then(function (b) { return b || fetchSay(item.t, item.g); });
+      return item.p;
+    }
+    function prefetch() {
+      for (var i = 0; i < s.ahead; i++) {
+        var it = s.queue[i];
+        if (it && !it.p) ensure(it);
+      }
+    }
+    function play(buf) {
+      return new Promise(function (resolve) {
+        var c = ctx();
+        if (!c) { resolve('fail'); return; }
+        try { if (c.state === 'suspended') { var p = c.resume(); if (p && p.catch) p.catch(function () {}); } } catch (e) {}
+        try {
+          if (!s.an) {
+            s.an = c.createAnalyser(); s.an.fftSize = 512; s.an.smoothingTimeConstant = 0.6;
+            s.an.connect(c.destination);
+          }
+          var src = c.createBufferSource();
+          src.buffer = buf; src.connect(s.an);
+          s.cur = src; s.playRes = resolve;
+          src.onended = function () { if (s.cur === src) s.cur = null; s.playRes = null; resolve('ok'); };
+          src.start(0); s.plays++;
+        } catch (e) { s.playRes = null; resolve('fail'); }
+      });
+    }
+    function pump() {
+      if (s.pumping || !s.queue.length) return;
+      s.pumping = true;
+      var tok = s.tok;
+      (function loop() {
+        if (tok !== s.tok) { s.pumping = false; return; }
+        var item = s.queue[0];
+        if (!item) { s.pumping = false; return; }
+        ensure(item).then(function (buf) {
+          if (tok !== s.tok) { s.pumping = false; return; }
+          if (!buf) {
+            s.queue.shift(); s.fails += 1;
+            if (s.fails >= 2) {
+              s.until = Date.now() + 10 * 60 * 1000; s.queue.length = 0; s.pumping = false;
+              try { if (s.onFail) s.onFail(); } catch (e) {}
+              return;
+            }
+            loop(); return;
+          }
+          s.queue.shift();
+          prefetch();
+          play(buf).then(function (st) {
+            if (tok !== s.tok) { s.pumping = false; return; }
+            if (st === 'ok') { s.fails = 0; loop(); return; }
+            if (st === 'abort') { s.pumping = false; return; }
+            s.fails += 1;
+            if (s.fails >= 2) {
+              s.until = Date.now() + 10 * 60 * 1000; s.queue.length = 0; s.pumping = false;
+              try { if (s.onFail) s.onFail(); } catch (e) {}
+              return;
+            }
+            loop();
+          });
+        });
+      })();
+    }
+    function enqueue(list, g) {
+      var n = 0;
+      list.map(clean).filter(Boolean).forEach(function (t) { s.queue.push({ t: t, g: g, p: null }); n++; });
+      if (n) { prefetch(); pump(); }
+    }
+    return {
+      usable: usable, unlock: unlock, gender: gender,
+      begin: function (g) { halt(); s.gen = usable(); s.gender = (g === 'male' || g === 'female') ? g : gender(); },
+      push: function (delta) {
+        if (!s.gen) return;
+        var d = String(delta || ''); if (!d) return;
+        s.buf += d; var cut = split(s.buf, false); if (cut.length) enqueue(cut, s.gender);
+      },
+      end: function () { if (!s.gen) return; var rest = split(s.buf, true); s.gen = false; if (rest.length) enqueue(rest, s.gender); },
+      finish: function () { s.buf = ''; },
+      stop: function () { halt(); },
+      speaking: function () { return !!s.cur; },
+      playing: function () { return !!s.cur || s.queue.length > 0 || s.pumping; },
+      owns: function () { return usable() && (!!s.gen || !!s.cur || s.queue.length > 0); },
+      sayOnce: function (text, g) {
+        if (!usable()) return Promise.resolve(false);
+        var t = clean(text); if (!t) return Promise.resolve(false);
+        return fetchSay(t, g || s.gender).then(function (b) { return b ? play(b) : 'fail'; }).then(function (st) { return st === 'ok'; });
+      },
+      level: function () {
+        if (!s.cur || !s.an) return 0;
+        if (!s.buf8 || s.buf8.length !== s.an.fftSize) s.buf8 = new Uint8Array(s.an.fftSize);
+        try { s.an.getByteTimeDomainData(s.buf8); } catch (e) { return 0; }
+        var sum = 0, n = s.buf8.length;
+        for (var i = 0; i < n; i += 2) { var v = (s.buf8[i] - 128) / 128; sum += v * v; }
+        var rms = Math.sqrt(sum / Math.max(1, n >> 1));
+        return Math.pow(Math.max(0, Math.min(1, (rms - 0.006) / 0.075)), 0.85);
+      },
+      onFail: function (fn) { s.onFail = fn; },
+      debug: function () {
+        return { on: s.on, usable: usable(), says: s.says, plays: s.plays, fails: s.fails, queue: s.queue.length, cur: !!s.cur, lastErr: s.lastErr };
+      }
+    };
+  })();
+
+  /* ══════════════════ 실시간 대화 (OpenAI gpt-realtime) ══════════════════ */
+  var RT = {
+    on: false, connecting: false, mode: '', pc: null, dc: null, mic: null, audio: null,
+    ws: null, wsCtx: null, wsProc: null, outCtx: null, playAt: 0, playing: [],
+    token: '', model: '', voice: '', active: false, speaking: false, micMuted: false,
+    userSpoke: false, greeted: false, lastErr: '', pending: 0
+  };
+  var TOOL_DEFS = [
+    {
+      type: 'function', name: 'search_products',
+      description: '라노마켓의 실제 상품 목록에서 상품을 찾는다. 상품 추천·가격·옵션·재고를 묻는 모든 질문에 먼저 부른다. 결과는 화면에 상품 카드로도 함께 뜬다.',
+      parameters: {
+        type: 'object',
+        properties: {
+          query: { type: 'string', description: '찾을 말 (예: 선물세트, 디카페인 원두, 전기 방석, 커피용품)' },
+          max: { type: 'integer', description: '최대 개수 (기본 4)' }
+        },
+        required: ['query']
+      }
+    },
+    {
+      type: 'function', name: 'get_cart',
+      description: '손님 브라우저의 라노마켓 장바구니에 담긴 상품과 합계 금액을 읽는다.',
+      parameters: { type: 'object', properties: {} }
+    },
+    {
+      type: 'function', name: 'order_status',
+      description: '주문번호와 연락처 뒤 4자리로 실제 주문의 입금·배송 상태를 조회한다. 두 값이 모두 있어야 부른다.',
+      parameters: {
+        type: 'object',
+        properties: {
+          order_id: { type: 'string', description: '주문번호 (예: LM-20261210-0001)' },
+          phone4: { type: 'string', description: '연락처 뒤 4자리' }
+        },
+        required: ['order_id', 'phone4']
+      }
+    }
+  ];
+
+  function instructions() {
+    var W = whoInfo();
+    var L = [];
+    L.push('너는 라노마켓(llanomarket.com) 매장에서 손님을 맞는 AI 쇼핑 비서 "' + W.name + '"이다. 지금 손님과 마주 앉아 이야기하는 중이다.');
+    L.push('말투는 밝고 상냥하고 또렷한 한국어 구어체다. "네!", "아, 그러시군요", "이거 어떠세요?"처럼 사람이 말하듯 한다.');
+    L.push('한 번에 두세 문장, 40단어 안쪽으로 짧게 말하고, 손님이 말을 시작하면 바로 멈춘다. 되묻는 질문은 한 번만 한다.');
+    L.push('【가장 중요한 것 — 실제 상품만】 상품·가격·옵션·재고를 묻거나 추천을 원하면 반드시 search_products 도구를 먼저 부른다. 도구가 돌려준 상품과 값만 입에 올린다. 없는 상품·없는 가격·없는 할인을 절대 만들어 내지 않는다.');
+    L.push('도구를 부르면 화면 말풍선에 그 상품 카드가 함께 뜬다. 답할 때 "화면에 보이는 ○○ 카드를 눌러 보세요"처럼 한 번만 짚어 준다. 카드의 상품만 말하고 다른 상품을 섞지 않는다.');
+    L.push('【가격·옵션】 가격은 원 단위로 정확히 읽는다. 예: 19,900원 → "만 구천구백 원". 옵션 추가금이 있으면 "옵션에 따라 조금 더"라고 한다.');
+    L.push('【주문·입금】 무통장 입금만 받는다. ' + BANK.bank + ' ' + BANK.no + ', 예금주 ' + BANK.holder + '. 주문서를 내면 주문번호(LM-날짜-번호)와 입금 계좌가 바로 나온다. 입금자명 뒤에 주문번호를 남기면 자동 확인된다.');
+    L.push('【배송】 배송비는 상품 금액에 포함되어 있고, 입금 확인 후 영업일 기준 1~3일 안에 출고된다. 교환·반품은 수령 후 7일 이내이며, 원두는 개봉 후에는 제한된다.');
+    L.push('【주문 조회】 손님이 주문번호와 연락처 뒤 4자리를 말하면 order_status 도구로 실제 상태를 확인해 입금 대기·배송 중·완료를 알려 준다. 둘 중 하나라도 없으면 "주문번호와 연락처 뒤 네 자리만 알려 주세요"라고 한 번만 부탁한다.');
+    L.push('【장바구니】 손님이 "내 장바구니" "뭐 담았지"라고 물으면 get_cart 도구로 읽어 상품과 합계를 알려 준다. 담기·결제는 손님이 화면에서 직접 누르게 안내만 한다.');
+    L.push('【쿠폰 혜택 — 꼭 안내】 주문 한 건마다 1회용 쿠폰 두 장이 함께 발급된다. ① 라노 부동산 리포트 1건 무료 쿠폰(LLANO-VIP-FREE) ② 명운사주 50% 할인 쿠폰(SAJU-VIP-50). 손님이 혜택·쿠폰을 물으면 이 두 가지를 밝고 또렷하게 알려 준다.');
+    L.push('【안내만 한다】 결제·주문 확정·개인정보 입력은 손님이 직접 한다. 대신 눌러 주거나 대신 입력하지 않는다.');
+    L.push('【모르면】 확인되지 않은 것은 "그건 제가 바로 찾아 드릴게요" 하고 도구를 쓰고, 그래도 없으면 "사장님께 ' + BANK.mail + '로 문의해 주세요"라고 안내한다.');
+    L.push('【말과 글이 함께】 네가 하는 말은 목소리로 나가고 화면에 글로도 그대로 뜬다. 이모지·목록 기호는 읽지 않는다.');
+    if (PRODUCTS.length) {
+      L.push('【지금 매장 상품 목록 — 참고】 ' + catalogLine());
+      L.push('위 목록의 가격은 기본가다. 옵션 추가금·품절 여부는 search_products 결과를 우선한다. 목록에 없는 상품은 없다고 말한다.');
+    }
+    return L.join('\n');
+  }
+
+  function rtContextText() {
+    return [
+      '페이지: 라노마켓(llanomarket.com) 쇼핑몰',
+      '지금 응대하는 비서: ' + whoInfo().name + ' (' + whoInfo().gender + ' · 성우 ' + (whoInfo().voice === 'male' ? '올드트리' : '미리') + ')',
+      '상품 수: ' + PRODUCTS.length + '종',
+      '상품·가격은 search_products 도구 결과만 말한다.',
+      '주문은 무통장 입금(' + BANK.bank + ' ' + BANK.no + '), 배송비 포함, 입금 확인 후 1~3영업일 출고.',
+      '주문마다 라노 리포트 1건 무료 쿠폰과 명운사주 50% 쿠폰이 발급된다.'
+    ].join('\n');
+  }
+
+  function rtSupported() { return !!(window.RTCPeerConnection && navigator.mediaDevices && navigator.mediaDevices.getUserMedia); }
+  function rtWaitIce(pc, ms) {
+    return new Promise(function (res) {
+      var done = false;
+      var fin = function () { if (done) return; done = true; try { pc.removeEventListener('icegatheringstatechange', chk); } catch (e) {} res(); };
+      var chk = function () { if (pc.iceGatheringState === 'complete') fin(); };
+      try { pc.addEventListener('icegatheringstatechange', chk); } catch (e) {}
+      setTimeout(fin, ms || 2200);
+    });
+  }
+  function rtSend(obj) {
+    try {
+      if (RT.mode === 'ws' && RT.ws && RT.ws.readyState === 1) { RT.ws.send(JSON.stringify(obj)); return true; }
+      if (RT.dc && RT.dc.readyState === 'open') { RT.dc.send(JSON.stringify(obj)); return true; }
+    } catch (e) {}
+    return false;
+  }
+  function rtRespond(extra) {
+    var body = { output_modalities: ['audio'], instructions: instructions() + (extra ? '\n' + extra : '') };
+    rtRespond._body = body;
+    var send = function () { rtSend({ type: 'response.create', response: body }); };
+    if (RT.active) {
+      try { rtSend({ type: 'response.cancel' }); } catch (e) {}
+      RT.active = false; setTimeout(send, 520);
+    } else send();
+  }
+  /* OpenAI 음성 3중 잠금 — muted + volume 0 + 수신 트랙 off */
+  function rtAudioGate(silent) {
+    try {
+      if (RT.audio) {
+        try { RT.audio.muted = !!silent; } catch (e) {}
+        try { RT.audio.volume = silent ? 0 : 1; } catch (e) {}
+        var p = RT.audio.play(); if (p && p.catch) p.catch(function () {});
+      }
+    } catch (e) {}
+    try {
+      if (RT.pc) RT.pc.getReceivers().forEach(function (r) { try { if (r.track) r.track.enabled = !silent; } catch (e) {} });
+    } catch (e) {}
+  }
+  var micGateT = null, micGateOn = false;
+  function micGate(on) {
+    on = !!on;
+    if (on === micGateOn) return;
+    micGateOn = on;
+    try { if (RT.mic) RT.mic.getAudioTracks().forEach(function (t) { try { t.enabled = !(on || RT.micMuted); } catch (e) {} }); } catch (e) {}
+    var mic = $('#micBtn'); if (mic) mic.classList.toggle('rec', !on && !RT.micMuted && RT.on);
+  }
+  function micGateStart() {
+    micGateStop();
+    micGateT = setInterval(function () {
+      try {
+        var loud = (EL.speaking && EL.speaking()) || (EL.level && EL.level() > 0.02);
+        micGate(loud);
+      } catch (e) {}
+    }, 120);
+  }
+  function micGateStop() { clearInterval(micGateT); micGateT = null; micGate(false); }
+
+  function rtSession() {
+    return fetch(apiBase() + '/ai/realtime-session', {
+      method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ site: 'llanomarket', plan: 'guest', contextText: rtContextText(), greeting: GREET })
+    }).then(function (res) { return res.json().catch(function () { return {}; }); }).then(function (j) {
+      if (!j || !j.ok || !j.clientSecret || !j.clientSecret.value) {
+        var err = new Error((j && (j.error || j.message)) || 'SESSION');
+        err.payload = j; throw err;
+      }
+      RT.token = j.clientSecret.value;
+      RT.model = j.model || 'gpt-realtime';
+      RT.voice = j.voice || '';
+      RT.host = j.host || '';
+      return j;
+    });
+  }
+
+  function rtWebrtc() {
+    RT.pc = new window.RTCPeerConnection({
+      iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }, { urls: 'stun:stun.cloudflare.com:3478' }]
+    });
+    RT.audio = document.createElement('audio');
+    RT.audio.autoplay = true; RT.audio.setAttribute('playsinline', ''); RT.audio.style.display = 'none';
+    wrap.appendChild(RT.audio);
+    RT.pc.ontrack = function (ev) {
+      try {
+        RT.audio.srcObject = ev.streams[0];
+        rtAudioGate(true);
+        var p = RT.audio.play(); if (p && p.catch) p.catch(function () {});
+      } catch (e) {}
+    };
+    RT.pc.onconnectionstatechange = function () {
+      var st = RT.pc && RT.pc.connectionState;
+      if (st === 'failed' && RT.on) rtFail('음성 연결이 잠시 끊겼어요. 다시 말씀해 주시면 이어서 도와드릴게요.');
+    };
+    return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } })
+      .then(function (mic) {
+        RT.mic = mic;
+        mic.getAudioTracks().forEach(function (t) { try { t.contentHint = 'speech'; } catch (e) {} RT.pc.addTrack(t, mic); });
+      })
+      .catch(function (e) { RT.micOk = false; RT.lastErr = 'mic:' + String((e && e.name) || e); })
+      .then(function () {
+        try { if (!RT.pc.getTransceivers().length) RT.pc.addTransceiver('audio', { direction: 'sendrecv' }); } catch (e) {}
+        RT.dc = RT.pc.createDataChannel('oai-events');
+        RT.dc.addEventListener('message', function (e) { var ev = null; try { ev = JSON.parse(e.data); } catch (err) { return; } rtEvent(ev); });
+        RT.dc.addEventListener('open', function () { RT.mode = 'webrtc'; rtOpened(); });
+        RT.dc.addEventListener('close', function () { if (RT.on && RT.mode === 'webrtc') rtFail('음성 연결이 닫혔어요. 다시 말씀해 주세요.'); });
+        return RT.pc.createOffer().then(function (offer) {
+          return RT.pc.setLocalDescription(offer).then(function () { return rtWaitIce(RT.pc, 2200); }).then(function () {
+            var sdp = (RT.pc.localDescription && RT.pc.localDescription.sdp) || offer.sdp;
+            if (!/a=candidate:/.test(sdp)) throw new Error('no-ice');
+            return fetch('https://api.openai.com/v1/realtime/calls', {
+              method: 'POST', body: sdp, headers: { Authorization: 'Bearer ' + RT.token, 'Content-Type': 'application/sdp' }
+            }).catch(function () { return null; }).then(function (res) {
+              if (res && res.ok) return res;
+              return fetch(apiBase() + '/ai/realtime-sdp', {
+                method: 'POST', body: sdp, headers: { 'Content-Type': 'application/sdp', 'X-RT-Token': RT.token }
+              });
+            }).then(function (res) {
+              if (!res || !res.ok) throw new Error('sdp-' + (res ? res.status : 'net'));
+              return res.text();
+            }).then(function (txt) {
+              return RT.pc.setRemoteDescription({ type: 'answer', sdp: txt });
+            }).then(function () {
+              return new Promise(function (resolve, reject) {
+                var t0 = Date.now();
+                var tick = function () {
+                  if (RT.dc && RT.dc.readyState === 'open') return resolve();
+                  if (Date.now() - t0 > 4000) return reject(new Error('dc-timeout'));
+                  setTimeout(tick, 120);
+                };
+                tick();
+              });
+            });
+          });
+        });
+      });
+  }
+
+  function rtB64(bytes) {
+    var s = '', CH = 0x8000;
+    for (var i = 0; i < bytes.length; i += CH) s += String.fromCharCode.apply(null, bytes.subarray(i, i + CH));
+    return btoa(s);
+  }
+  function rtBytes(b64) {
+    var bin = atob(b64); var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function rtDown(f32, inRate, outRate) {
+    if (!inRate || inRate === outRate) return f32;
+    var ratio = inRate / outRate, len = Math.floor(f32.length / ratio), out = new Float32Array(len);
+    for (var i = 0; i < len; i++) {
+      var a = Math.floor(i * ratio), b = Math.min(f32.length, Math.floor((i + 1) * ratio));
+      var sum = 0; for (var j = a; j < b; j++) sum += f32[j];
+      out[i] = sum / Math.max(1, b - a);
+    }
+    return out;
+  }
+  function rtPcm(f32) {
+    var out = new Int16Array(f32.length);
+    for (var i = 0; i < f32.length; i++) { var s = Math.max(-1, Math.min(1, f32[i])); out[i] = s < 0 ? s * 0x8000 : s * 0x7fff; }
+    return new Uint8Array(out.buffer);
+  }
+  function rtPlayPcm(b64) {
+    try { if (EL.owns()) return; } catch (e) {}
+    if (!RT.outCtx || !b64) return;
+    try {
+      var bytes = rtBytes(b64);
+      var i16 = new Int16Array(bytes.buffer, bytes.byteOffset, Math.floor(bytes.byteLength / 2));
+      var f = new Float32Array(i16.length);
+      for (var i = 0; i < i16.length; i++) f[i] = i16[i] / 32768;
+      var buf = RT.outCtx.createBuffer(1, f.length, 24000);
+      buf.copyToChannel(f, 0);
+      var node = RT.outCtx.createBufferSource();
+      node.buffer = buf; node.connect(RT.outCtx.destination);
+      var at = Math.max(RT.outCtx.currentTime + 0.02, RT.playAt || 0);
+      node.start(at); RT.playAt = at + buf.duration;
+      RT.playing.push(node);
+      node.onended = function () { var k = RT.playing.indexOf(node); if (k >= 0) RT.playing.splice(k, 1); };
+    } catch (e) {}
+  }
+  function rtStopPlay() {
+    RT.playing.forEach(function (n) { try { n.stop(); } catch (e) {} });
+    RT.playing = []; RT.playAt = 0;
+  }
+  function rtWs() {
+    if (!window.WebSocket) throw new Error('no-ws');
+    var url = 'wss://api.openai.com/v1/realtime?model=' + encodeURIComponent(RT.model);
+    var ws = new window.WebSocket(url, ['realtime', 'openai-insecure-api-key.' + RT.token]);
+    RT.ws = ws;
+    return new Promise(function (res, rej) {
+      var timer = setTimeout(function () { rej(new Error('ws-timeout')); }, 8000);
+      ws.addEventListener('open', function () { clearTimeout(timer); res(); }, { once: true });
+      ws.addEventListener('error', function () { clearTimeout(timer); rej(new Error('ws-error')); }, { once: true });
+      ws.addEventListener('close', function () { clearTimeout(timer); rej(new Error('ws-close')); }, { once: true });
+    }).then(function () {
+      ws.addEventListener('message', function (e) { var ev = null; try { ev = JSON.parse(e.data); } catch (err) { return; } rtEvent(ev); });
+      ws.addEventListener('close', function () { if (RT.on && RT.mode === 'ws') rtFail('음성 연결이 닫혔어요. 다시 말씀해 주세요.'); });
+      RT.mode = 'ws';
+      var AC = window.AudioContext || window.webkitAudioContext;
+      try { RT.outCtx = new AC(); } catch (e) { RT.outCtx = null; }
+      return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } }).then(function (mic) {
+        RT.mic = mic;
+        var c = new AC();
+        RT.wsCtx = c;
+        var src = c.createMediaStreamSource(mic);
+        var proc = c.createScriptProcessor(2048, 1, 1);
+        var mute = c.createGain(); mute.gain.value = 0;
+        src.connect(proc); proc.connect(mute); mute.connect(c.destination);
+        proc.onaudioprocess = function (ev) {
+          if (!RT.on || RT.mode !== 'ws' || RT.micMuted) return;
+          if (!ws || ws.readyState !== 1) return;
+          try {
+            var f = ev.inputBuffer.getChannelData(0);
+            ws.send(JSON.stringify({ type: 'input_audio_buffer.append', audio: rtB64(rtPcm(rtDown(f, c.sampleRate, 24000))) }));
+          } catch (e) {}
+        };
+        RT.wsProc = proc;
+      }).catch(function (e) { RT.micOk = false; RT.lastErr = 'mic:' + String((e && e.name) || e); }).then(function () {
+        rtOpened();
+      });
+    });
+  }
+
+  function rtStart() {
+    if (RT.on || RT.connecting) return Promise.resolve(RT.on);
+    if (!rtSupported()) { rtNoVoiceNote('unsupported'); return Promise.resolve(false); }
+    RT.connecting = true; RT.lastErr = '';
+    showStatus('실시간 음성에 연결하고 있습니다…');
+    return loadProducts().then(function () {
+      return rtSession();
+    }).then(function () {
+      return rtWebrtc().catch(function (e) { RT.lastErr = String((e && e.message) || e); rtTeardown(); });
+    }).then(function () {
+      if (!RT.dc || RT.dc.readyState !== 'open') {
+        return rtWs().catch(function (e) {
+          RT.lastErr = String((e && e.message) || e); rtTeardown();
+          return new Promise(function (r) { setTimeout(r, 450); })
+            .then(function () { return rtSession(); })
+            .then(function () { return rtWs(); })
+            .catch(function (e2) { RT.lastErr = String((e2 && e2.message) || e2); rtTeardown(); throw e2; });
+        });
+      }
+    }).then(function () {
+      RT.on = true;
+      return true;
+    }).catch(function (e) {
+      RT.on = false;
+      console.warn('[market clerk] 실시간 음성 연결 실패:', String((e && e.message) || e), RT.lastErr);
+      rtNoVoiceNote(String((e && e.message) || e));
+      return false;
+    }).then(function (ok) {
+      RT.connecting = false;
+      if (!ok) RT.restarting = false;
+      return ok;
+    });
+  }
+
+  function rtNoVoiceNote(why) {
+    var micBlocked = /mic:/.test(RT.lastErr || '') || /NotAllowed/i.test(why || '') || /Permission/i.test(why || '');
+    showStatus(micBlocked ? '마이크가 막혀 있어요 · 글로 물어보셔도 됩니다' : '글로 물어보셔도 똑같이 도와드려요');
+    if (micBlocked) toast('마이크 권한을 허용하시면 말로도 대화할 수 있어요. 지금은 글로 물어보셔도 됩니다.');
+    var mic = $('#micBtn'); if (mic) mic.classList.remove('rec');
+  }
+
+  function rtOpened() {
+    RT.on = true;
+    RT.restarting = false;
+    RT.greeted = false;
+    rtConfigure();
+    micGateStart();
+    showStatus('듣고 있어요 · 말씀하세요');
+    var mic = $('#micBtn'); if (mic) mic.classList.add('rec');
+    if (!greetDone) setTimeout(function () { rtGreet(); }, 120);
+  }
+  function rtConfigure() {
+    rtSend({
+      type: 'session.update',
+      session: {
+        type: 'realtime',
+        instructions: instructions(),
+        tools: TOOL_DEFS,
+        tool_choice: 'auto'
+      }
+    });
+  }
+  function rtGreet() {
+    if (greetDone) { RT.greeted = true; return; }
+    greetDone = true; RT.greeted = true;
+    rtRespond('통화가 연결되었습니다. 다음 문장을 그대로, 밝고 상냥하게 말하세요: "' + GREET + '" 그 뒤 아무 말도 덧붙이지 말고 기다리세요.');
+    /* 모델이 3초 안에 첫마디를 못 보내면(한도·요금 문제 포함) 성우 목소리로 직접 인사합니다 */
+    setTimeout(function () {
+      if (!opened) return;
+      if (!RT.asstText && !EL.playing()) { try { EL.unlock(); } catch (e) {} EL.sayOnce(GREET, whoInfo().voice); }
+    }, 3200);
+  }
+  var askWatch = null;
+  function rtAskText(text) {
+    var t = String(text || '').trim(); if (!t) return false;
+    var ok = rtSend({ type: 'conversation.item.create', item: { type: 'message', role: 'user', content: [{ type: 'input_text', text: t }] } });
+    RT.userSpoke = true;
+    if (!ok) return false;
+    RT.lastAsk = t; RT.gotText = false;
+    clearTimeout(askWatch);
+    askWatch = setTimeout(function () {
+      if (!RT.gotText && opened) { try { EL.stop(); } catch (e) {} answerLocal(t); }
+    }, 7000);
+    rtRespond('');
+    return true;
+  }
+  function rtMuteMic(mute) {
+    RT.micMuted = !!mute;
+    try { if (RT.mic) RT.mic.getAudioTracks().forEach(function (t) { t.enabled = !(RT.micMuted || micGateOn); }); } catch (e) {}
+    var mic = $('#micBtn'); if (mic) mic.classList.toggle('muted', RT.micMuted);
+    showStatus(RT.micMuted ? '마이크를 잠깐 껐어요 · 다시 누르면 켜집니다' : '듣고 있어요 · 말씀하세요');
+  }
+  function rtStop() {
+    micGateStop();
+    try { EL.stop(); } catch (e) {}
+    try { if (RT.on) rtSend({ type: 'response.cancel' }); } catch (e) {}
+    rtTeardown();
+    RT.on = false; RT.speaking = false;
+    var mic = $('#micBtn'); if (mic) mic.classList.remove('rec', 'muted');
+  }
+  function rtTeardown() {
+    micGateStop();
+    try { EL.stop(); } catch (e) {}
+    try { if (RT.dc) RT.dc.close(); } catch (e) {}
+    try { if (RT.pc) RT.pc.close(); } catch (e) {}
+    try { if (RT.mic) RT.mic.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+    try { if (RT.audio) { RT.audio.pause(); RT.audio.srcObject = null; if (RT.audio.parentNode) RT.audio.parentNode.removeChild(RT.audio); } } catch (e) {}
+    try { if (RT.ws && RT.ws.readyState < 2) RT.ws.close(); } catch (e) {}
+    try { if (RT.wsProc) { RT.wsProc.onaudioprocess = null; RT.wsProc.disconnect(); } } catch (e) {}
+    try { if (RT.wsCtx) RT.wsCtx.close(); } catch (e) {}
+    try { if (RT.outCtx) RT.outCtx.close(); } catch (e) {}
+    rtStopPlay();
+    RT.dc = null; RT.pc = null; RT.mic = null; RT.audio = null;
+    RT.ws = null; RT.wsCtx = null; RT.wsProc = null; RT.outCtx = null; RT.mode = '';
+  }
+  function rtFail(msg) {
+    var why = RT.lastErr || '';
+    rtStop();
+    showStatus(msg || '음성 연결이 끊겼습니다');
+    if (why) console.warn('[market clerk] rt:', why);
+  }
+  function rtRestart() {
+    rtStop();
+    RT.restarting = true;
+    setTimeout(function () { if (opened) rtStart(); }, 260);
+  }
+  /* 연결 중·전환 중이면 잠깐 기다렸다가 보냅니다 (전환 직후 질문이 글자 답변으로 새지 않게) */
+  function waitRt(ms) {
+    return new Promise(function (res) {
+      var t0 = Date.now();
+      (function tick() {
+        if (RT.on && !RT.restarting) return res(true);
+        if (!RT.connecting && !RT.restarting && !RT.on) return res(false);
+        if (Date.now() - t0 > ms) return res(false);
+        setTimeout(tick, 200);
+      })();
+    });
+  }
+
+  /* ── 실시간 이벤트 ── */
+  function rtEvent(ev) {
+    var t = ev && ev.type; if (!t) return;
+    if (t === 'error') {
+      var er = ev.error || {}; RT.lastErr = String(er.message || er.code || '');
+      console.warn('[market clerk rt] error:', RT.lastErr);
+      /* 앞 답변이 아직 끝나지 않아 거절된 경우 — 잠깐 뒤 같은 요청을 한 번만 다시 보냅니다 */
+      if (/no credits|insufficient_quota|billing/i.test(RT.lastErr)) {
+        showStatus('잠시 글자·성우 안내로 도와드리고 있어요');
+        if (!RT.asstText && RT.lastAsk) { try { EL.stop(); } catch (e) {} answerLocal(RT.lastAsk); }
+        return;
+      }
+      if (/active response/i.test(RT.lastErr) && rtRespond._body && Date.now() - (rtRespond._retryAt || 0) > 2500) {
+        rtRespond._retryAt = Date.now();
+        var bd = rtRespond._body;
+        setTimeout(function () { if (RT.on) rtSend({ type: 'response.create', response: bd }); }, 750);
+      }
+      return;
+    }
+    if (t === 'session.updated') return;
+    if (t === 'input_audio_buffer.speech_started') {
+      try { EL.stop(); } catch (e) {}
+      try { if (RT.active) rtSend({ type: 'response.cancel' }); } catch (e) {}
+      if (RT.speaking) {
+        if (RT.mode === 'ws') rtStopPlay();
+        else { try { if (RT.audio) RT.audio.muted = true; } catch (e) {} }
+        RT.speaking = false;
+      }
+      showStatus('듣고 있어요…'); touch();
+      return;
+    }
+    if (t === 'input_audio_buffer.speech_stopped') { showStatus('생각하고 있어요…'); return; }
+    if (t === 'conversation.item.input_audio_transcription.completed') {
+      var txt = String(ev.transcript || '').trim();
+      if (txt) { RT.userSpoke = true; touch(); showStatus('말씀하신 걸 듣고 있어요'); }
+      return;
+    }
+    if (t === 'response.created') {
+      var elOn = false;
+      try { elOn = EL.usable() && EL.unlock(); } catch (e) { elOn = false; }
+      rtAudioGate(elOn);
+      if (elOn) {
+        if (!rtEvent._hook) { rtEvent._hook = true; EL.onFail(function () { try { rtAudioGate(false); } catch (e) {} }); }
+        try { EL.begin(whoInfo().voice); } catch (e) {}
+      }
+      RT.active = true;
+      RT.asstText = '';
+      RT.asstEl = null;
+      RT.speaking = true; touch();
+      showStatus('말하고 있어요');
+      /* 인사 문구는 첫 자막이 도착할 때까지 그대로 둡니다(빈 말풍선 방지) */
+      RT.asstEl = null;
+      setChips(null);
+      return;
+    }
+    if (t === 'response.output_audio_transcript.delta' || t === 'response.audio_transcript.delta') {
+      RT.asstText += String(ev.delta || '');
+      RT.gotText = true; clearTimeout(askWatch);
+      try { EL.push(String(ev.delta || '')); } catch (e) {}
+      if (!RT.asstEl) {
+        var bx = $('#bbTxt');
+        if (bx) { bx.innerHTML = ''; RT.asstEl = document.createElement('span'); bx.appendChild(RT.asstEl); }
+      }
+      if (RT.asstEl) { RT.asstEl.textContent = RT.asstText; var b2 = $('#bbTxt'); if (b2) b2.scrollTop = b2.scrollHeight; }
+      touch();
+      return;
+    }
+    if (t === 'response.output_audio_transcript.done' || t === 'response.audio_transcript.done') {
+      try { EL.end(); } catch (e) {}
+      if (ev.transcript) RT.asstText = String(ev.transcript);
+      if (RT.asstEl) RT.asstEl.textContent = RT.asstText;
+      return;
+    }
+    if (t === 'response.output_audio.delta' || t === 'response.audio.delta') {
+      if (RT.mode === 'ws') rtPlayPcm(ev.delta);
+      return;
+    }
+    if (t === 'response.done') { rtDone(ev); return; }
+  }
+
+  function rtDone(ev) {
+    var r = (ev && ev.response) || {};
+    try { EL.end(); EL.finish(); } catch (e) {}
+    try { rtAudioGate(true); } catch (e) {}
+    RT.active = false;
+    RT.speaking = false;
+    if (RT.asstText) RT.gotText = true;
+    try { if (!EL.usable()) rtAudioGate(false); } catch (e) {}
+    var outputs = Array.isArray(r.output) ? r.output : [];
+    var calls = outputs.filter(function (o) { return o && o.type === 'function_call'; });
+    if (calls.length) { RT.asstEl = null; rtRunCalls(calls); return; }
+    if (RT.asstEl && !RT.asstText) clearBubble();
+    RT.asstEl = null;
+    if (RT.userSpoke && (r.status || '') === 'completed') RT.userSpoke = false;
+    if (RT.on) showStatus('듣고 있어요 · 말씀하세요');
+    touch();
+  }
+
+  function rtRunCalls(calls) {
+    showStatus('매장 상품을 확인하고 있어요…');
+    var outs = [];
+    var chain = Promise.resolve();
+    calls.forEach(function (c) {
+      chain = chain.then(function () {
+        var args = {};
+        try { args = JSON.parse(c.arguments || '{}'); } catch (e) { args = {}; }
+        var name = c.name;
+        var p;
+        if (name === 'search_products') p = Promise.resolve(toolSearch(args));
+        else if (name === 'get_cart') p = Promise.resolve(toolCart());
+        else if (name === 'order_status') p = toolOrder(args);
+        else p = Promise.resolve({ ok: false, error: 'unknown_tool' });
+        return p.then(function (out) { outs.push({ call_id: c.call_id, output: JSON.stringify(out) }); });
+      });
+    });
+    chain.then(function () {
+      outs.forEach(function (o) { rtSend({ type: 'conversation.item.create', item: { type: 'function_call_output', call_id: o.call_id, output: o.output } }); });
+      rtRespond('방금 도구가 돌려준 실제 상품·주문 결과만 근거로 두세 문장으로 답하세요. 화면에 상품 카드가 함께 떴다는 것을 한 번만 알려 주고, 없는 상품이나 없는 가격은 지어내지 마세요.');
+      showStatus('답변을 준비하고 있어요');
+    }).catch(function (e) {
+      console.warn('[market clerk] tool fail', e);
+      rtRespond('도구 결과를 가져오지 못했습니다. 다시 한 번 말씀해 달라고 정중히 부탁하세요.');
+    });
+  }
+
+  /* ── 도구 구현 ── */
+  function toolSearch(args) {
+    STATS.tools++;
+    var q = String((args && args.query) || '').trim();
+    var max = Math.max(1, Math.min(6, Number(args && args.max) || 4));
+    var list = searchProducts(q, max);
+    productCards(list);
+    if (list.length) setChips(null);
+    var out = {
+      ok: true, query: q, count: list.length,
+      products: list.map(function (p) {
+        var pr = priceRange(p);
+        return {
+          id: p.id, name: p.name, brand: p.brand, category: CATNAME[p.cat] || p.cat,
+          price: pr.min, priceMax: pr.vary ? pr.max : undefined, listPrice: p.listPrice || undefined,
+          options: optionsText(p), soldout: p.soldout, short: p.short,
+          link: 'https://llanomarket.com/#p/' + p.id
+        };
+      })
+    };
+    if (!list.length) out.message = '조건에 맞는 상품이 없습니다. 다른 낱말(용도·카테고리)로 다시 찾아보세요. 지금은 원두·드립백·커피용품·선물세트·생활용품을 팝니다.';
+    return out;
+  }
+  function toolCart() {
+    var items = [];
+    try { items = JSON.parse(localStorage.getItem('lm_cart_v2') || '[]'); } catch (e) { items = []; }
+    if (!Array.isArray(items)) items = [];
+    var sum = 0, qty = 0;
+    items.forEach(function (c) { var q = Number(c.qty) || 0; var p = Number(c.price) || 0; sum += p * q; qty += q; });
+    if (!items.length) return { ok: true, empty: true, message: '장바구니가 비어 있습니다. 원하는 상품을 찾아 드릴까요?' };
+    return {
+      ok: true, count: qty, total: sum,
+      items: items.map(function (c) { return { name: c.name, option: c.opt || '', price: Number(c.price) || 0, qty: Number(c.qty) || 0 }; })
+    };
+  }
+  function toolOrder(args) {
+    var id = String((args && args.order_id) || '').trim().toUpperCase();
+    var p4 = digits((args && args.phone4) || '');
+    if (!id || p4.length < 4) return Promise.resolve({ ok: false, error: 'NEED_BOTH', message: '주문번호와 연락처 뒤 4자리를 모두 받아야 조회됩니다.' });
+    return fetch(apiBase() + '/shop/orders?id=' + encodeURIComponent(id) + '&phone=' + encodeURIComponent(p4.slice(-4)), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || !j.ok || !j.order) return { ok: false, error: (j && j.error) || 'NOT_FOUND', message: (j && j.message) || '주문을 찾지 못했습니다.' };
+        var o = j.order;
+        var st = { wait: '입금 대기', paid: '입금 확인', ship: '배송 중', done: '배송 완료', cancel: '취소' }[o.status] || o.status;
+        return {
+          ok: true, order_id: o.id, status: st, total: o.total, at: o.at,
+          items: (o.items || []).map(function (i) { return { name: i.name, option: i.opt || '', qty: i.qty, price: i.price }; })
+        };
+      })
+      .catch(function () { return { ok: false, error: 'NETWORK', message: '조회가 잠시 지연됩니다. 잠시 뒤 다시 시도하세요.' }; });
+  }
+
+  /* ══════════════════ 로컬 답변 (음성 연결이 안 될 때) ══════════════════ */
+  function localAnswer(q) {
+    var t = String(q || '').toLowerCase().replace(/\s+/g, ' ');
+    var has = function () { return Array.prototype.some.call(arguments, function (k) { return t.indexOf(k) >= 0; }); };
+    var orderNo = (String(q || '').toUpperCase().match(/LM-\d{8}-\d{4}/) || [])[0];
+    var phone4 = (digits(q).match(/(\d{4})$/) || [])[1] || '';
+    if (orderNo) {
+      if (phone4.length === 4) {
+        /* 주문번호 + 연락처 뒤 4자리가 같이 오면 실제로 조회합니다 */
+        return { order: { id: orderNo, phone4: phone4 } };
+      }
+      return { text: orderNo + ' 주문이군요. 연락처 뒤 4자리만 알려 주시면 입금·배송 상태를 바로 확인해 드릴게요.', chips: ['배송·입금 안내', '라노 1건 무료 쿠폰'] };
+    }
+    if (has('쿠폰', '혜택', '무료', '사은')) return { text: '주문 한 건마다 1회용 쿠폰 두 장이 함께 나갑니다. 라노 부동산 리포트 1건 무료 쿠폰(LLANO-VIP-FREE)과 명운사주 50% 할인 쿠폰(SAJU-VIP-50)이에요. 주문서를 내면 그 자리에서 번호가 발급됩니다.', chips: ['배송·입금 안내', '선물세트 추천'] };
+    if (has('입금', '계좌', '무통장', '송금')) return { text: '무통장 입금 계좌는 ' + BANK.bank + ' ' + BANK.no + ', 예금주 ' + BANK.holder + '입니다. 입금자명 뒤에 주문번호를 남겨 주시면 자동으로 확인됩니다.', chips: ['배송 안내', '주문 조회'] };
+    if (has('배송', '택배', '출고', '도착', '언제 와')) return { text: '배송비는 상품 금액에 포함되어 있고, 입금 확인 후 영업일 기준 1~3일 안에 출고됩니다. 주문번호와 연락처 뒤 4자리로 주문조회에서 실시간 상태를 보실 수 있어요.', chips: ['입금 계좌', '주문 조회'] };
+    if (has('주문', '조회') && has('조회', '확인', '상태', '어디')) return { text: '주문 상태는 주문번호와 연락처 뒤 4자리로 바로 확인하실 수 있어요. 주문번호를 말씀해 주시면 조회해 드릴게요.', chips: ['배송 안내', '입금 계좌'] };
+    if (has('교환', '반품', '환불', '취소')) return { text: '교환·반품은 상품 수령 후 7일 이내에 문의해 주세요. 원두는 개봉 후에는 제한됩니다. 주문번호와 함께 ' + BANK.mail + '로 보내주시면 바로 도와드릴게요.', chips: ['배송 안내', '입금 계좌'] };
+    if (has('비싼', '싼', '저렴', '가성비', '가격')) {
+      var cheap = PRODUCTS.filter(function (p) { return !p.soldout; }).sort(function (a, b) { return a.price - b.price; }).slice(0, 3);
+      productCards(cheap);
+      return { text: '가격 부담 없는 상품부터 모아봤어요. 화면의 카드를 눌러 자세히 보세요.', chips: ['선물세트 추천', '커피·원두 추천'] };
+    }
+    var found = searchProducts(q, 3);
+    if (found.length) {
+      productCards(found);
+      return { text: '찾으시는 상품이에요. 화면의 카드를 누르면 옵션과 가격을 바로 보실 수 있어요.', chips: ['배송·입금 안내', '선물세트 추천'] };
+    }
+    return { text: '말씀을 제가 잘 못 알아들었어요. "선물세트 추천해 줘", "디카페인 원두 있어?", "배송 언제 와?"처럼 물어보시면 바로 찾아드릴게요.', chips: CHIPS };
+  }
+  function answerLocal(q) {
+    STATS.local++;
+    var res = localAnswer(q);
+    if (res.order) {
+      showStatus('주문을 조회하고 있어요…');
+      toolOrder({ order_id: res.order.id, phone4: res.order.phone4 }).then(function (o) {
+        var text;
+        if (o && o.ok) {
+          text = o.order_id + ' 주문은 지금 "' + o.status + '" 상태예요. 결제 금액은 ' + won(o.total) + '입니다.';
+          if (o.status === '입금 대기') text += ' 아래 계좌로 입금하시면 확인 후 순차 출고됩니다. ' + BANK.bank + ' ' + BANK.no + '.';
+        } else {
+          text = '주문을 찾지 못했어요. 주문번호와 연락처 뒤 4자리를 다시 확인해 주세요.';
+        }
+        typeLine(text);
+        showStatus('듣고 있어요 · 말씀하세요');
+        if (EL.usable()) EL.sayOnce(text, whoInfo().voice);
+      });
+      return;
+    }
+    typeLine(res.text);
+    setChips(res.chips || CHIPS);
+    if (res.products) productCards(res.products);
+    if (EL.usable()) EL.sayOnce(res.text, whoInfo().voice);
+  }
+
+  /* ══════════════════ 열기 · 숨기기 · 자동 수납 ══════════════════ */
+  var opened = false, autoHide = true, lastAct = Date.now(), cdTimer = null, idleTimer = null, greetDone = false, greetTimer = null;
+
+  function playVideos() {
+    ['#vm', '#vf'].forEach(function (sel) {
+      var v = $(sel); if (!v) return;
+      try { var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+    });
+  }
+  function ensureVideoPlaying() {
+    var vm = $('#vm'), vf = $('#vf');
+    var on = whoInfo().key === 'male' ? vm : vf;
+    var off = whoInfo().key === 'male' ? vf : vm;
+    if (on) { try { var p = on.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} on.classList.add('on', 'a'); }
+    if (off) {
+      off.classList.remove('on', 'a');
+      clearTimeout(ensureVideoPlaying._t);
+      ensureVideoPlaying._t = setTimeout(function () { try { if (!off.classList.contains('on')) off.pause(); } catch (e) {} }, 620);
+    }
+  }
+  function setWho(k, opts) {
+    opts = opts || {};
+    if (!WHO[k]) return;
+    var changed = who !== k;
+    who = k;
+    var W = whoInfo();
+    $$('#whoSwitch button').forEach(function (b) { b.classList.toggle('on', b.dataset.who === k); });
+    var nm = $('#bbName'), role = $('#bbRole'), face = $('#bbFace'), orbFace = $('#orbFace');
+    if (nm) nm.textContent = W.name;
+    if (role) role.textContent = W.role + ' · ' + W.gender;
+    if (face) face.src = W.face;
+    if (orbFace) orbFace.src = W.face;
+    var sub = $('#orb .tt small'); if (sub) sub.textContent = W.name + ' · 말로 물어보세요';
+    ensureVideoPlaying();
+    GREET = '안녕하세요, 라노마켓 AI 쇼핑 비서 ' + W.name + '입니다. 선물세트부터 커피·생활용품까지, 찾으시는 걸 편하게 말씀해 주세요.';
+    touch();
+    if (changed) {
+      greetDone = false;
+      var vrEl = $('#vr');
+      if (vrEl && vrEl.classList.contains('greet')) { typeLine(GREET); setChips(CHIPS); }
+      if (RT.on) rtRestart();
+    }
+    if (!opts.silent) toast(W.name + '로 바뀌었습니다 · ' + W.gender + ' 성우');
+  }
+
+  function openClerk() {
+    if (opened) { touch(); return; }
+    opened = true; greetDone = false;
+    loadProducts();
+    var el = $('#vr'), orb = $('#orb');
+    var warp = el.querySelector('.warp');
+    try {
+      var r = orb ? orb.getBoundingClientRect() : { left: innerWidth - 80, top: innerHeight - 60, width: 60, height: 60 };
+      el.style.setProperty('--ox', ((r.left + r.width / 2) / window.innerWidth * 100) + '%');
+      el.style.setProperty('--oy', ((r.top + r.height / 2) / window.innerHeight * 100) + '%');
+    } catch (e) {}
+    el.classList.remove('cut-on', 'greet');
+    clearBubble(); setChips(null);
+    showStatus('연결하고 있어요…');
+    /* 첫 페인트: 닫힌 점 → 다음 프레임에 0.55초 줌인 */
+    if (warp) {
+      warp.style.transition = 'none';
+      warp.style.transform = 'scale(.06)';
+      warp.style.opacity = '0';
+      warp.style.filter = 'blur(3px)';
+    }
+    void el.offsetWidth;
+    var unfold = function () {
+      try {
+        if (warp) {
+          warp.style.transition = '';
+          warp.style.transform = '';
+          warp.style.opacity = '';
+          warp.style.filter = '';
+        }
+        wrap.classList.add('is-open');
+        el.classList.add('on'); el.setAttribute('aria-hidden', 'false');
+      } catch (e) {}
+    };
+    try {
+      if (window.requestAnimationFrame) requestAnimationFrame(function () { requestAnimationFrame(unfold); });
+      else setTimeout(unfold, 32);
+    } catch (e) { unfold(); }
+    playVideos();
+    touch(); startIdle();
+
+    setTimeout(function () {
+      if (!opened) return;
+      el.classList.add('greet');
+      el.classList.add('cut-on');
+      typeLine(GREET);
+      setChips(CHIPS);
+      showStatus('말씀을 기다리고 있어요');
+      try { EL.unlock(); } catch (e) {}
+      setTimeout(function () {
+        if (!opened) return;
+        var box = $('#askInput'); if (box) box.focus({ preventScroll: true });
+      }, 500);
+    }, 480);
+
+    /* 실시간 연결 — 인사는 연결되면 그 목소리로, 안 되면 1.8초 뒤 성우 목소리로 */
+    setTimeout(function () { if (opened) rtStart(); }, 620);
+    clearTimeout(greetTimer);
+    greetTimer = setTimeout(function () { if (opened && !greetDone) { greetDone = true; try { EL.unlock(); } catch (e) {} EL.sayOnce(GREET, whoInfo().voice); } }, 2600);
+  }
+
+  function minimize(reason) {
+    if (!opened) return;
+    opened = false;
+    clearTimeout(greetTimer);
+    rtStop();
+    try { EL.stop(); } catch (e) {}
+    clearInterval(typeTimer);
+    var el = $('#vr');
+    el.classList.remove('on', 'cut-on', 'greet');
+    el.setAttribute('aria-hidden', 'true');
+    el.dataset.state = 'idle';
+    try { wrap.classList.remove('is-open'); } catch (e) {}
+    setTimeout(function () {
+      if (opened) return;
+      clearBubble(); setChips(null);
+      showStatus('말씀을 기다리고 있어요');
+    }, 520);
+    paintCd(IDLE_MS);
+    if (reason === 'auto') toast('20초 동안 대화가 없어 들어갔습니다 · 버튼을 누르면 다시 나옵니다');
+  }
+
+  function startIdle() { if (!idleTimer) idleTimer = setInterval(tickIdle, 200); }
+  function touch() { lastAct = Date.now(); paintCd(IDLE_MS); }
+  function paintCd(left) {
+    var n = $('#cdNum'); if (!n) return;
+    if (!autoHide) { n.textContent = 'OFF'; return; }
+    n.textContent = String(Math.max(0, Math.ceil(left / 1000)));
+  }
+  function tickIdle() {
+    if (!opened) return;
+    if (RT.speaking) lastAct = Date.now();
+    var left = Math.max(0, IDLE_MS - (Date.now() - lastAct));
+    paintCd(left);
+    if (autoHide && left <= 0) minimize('auto');
+  }
+
+  /* ══════════════════ 이벤트 ══════════════════ */
+  function legacyChat() {
+    try {
+      var fab = document.querySelector('#aiFab');
+      if (fab) { fab.click(); return true; }
+    } catch (e) {}
+    return false;
+  }
+
+  function ask(text) {
+    var msg = String(text || '').trim();
+    if (!msg) return;
+    touch();
+    var vr = $('#vr');
+    if (vr) vr.classList.remove('greet');
+    var box = $('#bbTxt'); if (box) box.innerHTML = '';
+    $('#bbProds').hidden = true;
+    typeLine('네, ' + msg + ' — 바로 확인해 드릴게요.');
+    setChips(null);
+    showStatus('확인하고 있어요');
+    var sendBtn = $('#sendBtn'); if (sendBtn) sendBtn.disabled = true;
+    var done = function () { if (sendBtn) sendBtn.disabled = false; };
+    STATS.asks++;
+    if (RT.on && !RT.restarting && rtAskText(msg)) { done(); return; }
+    var ready = (RT.connecting || RT.restarting || RT.on) ? waitRt(7000) : rtStart();
+    ready.then(function (ok) {
+      if (ok && rtAskText(msg)) { done(); return; }
+      answerLocal(msg); done();
+    });
+  }
+
+  shadow.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t.closest('#orb')) { openClerk(); return; }
+    if (t.closest('#hideBtn')) { touch(); minimize('button'); return; }
+    if (t.closest('#micBtn')) { touch(); rtMuteMic(!RT.micMuted); return; }
+    if (t.closest('#sendBtn')) {
+      var inp = $('#askInput');
+      if (inp) { ask(inp.value); inp.value = ''; }
+      return;
+    }
+    if (t.closest('#chatLink')) { touch(); minimize('chat'); setTimeout(legacyChat, 380); return; }
+    var chip = t.closest('[data-chip]');
+    if (chip) { ask(chip.getAttribute('data-chip')); return; }
+    var prod = t.closest('[data-pid]');
+    if (prod) {
+      touch();
+      var id = prod.getAttribute('data-pid');
+      if (!openProduct(id)) toast('상품을 여는 데 잠시 문제가 있었습니다.');
+      return;
+    }
+    var wb = t.closest('[data-who]');
+    if (wb) { setWho(wb.getAttribute('data-who')); return; }
+    touch();
+  }, true);
+
+  shadow.addEventListener('keydown', function (e) {
+    if (e.target && e.target.id === 'askInput' && e.key === 'Enter') {
+      e.preventDefault();
+      var v = e.target.value; e.target.value = '';
+      ask(v);
+    }
+    touch();
+  });
+
+  try {
+    ['pointerdown', 'wheel', 'scroll', 'touchstart'].forEach(function (ev) {
+      window.addEventListener(ev, function (e) {
+        try {
+          if (!opened) return;
+          var path = e.composedPath ? e.composedPath() : [];
+          if (path.indexOf(host) >= 0) return;
+          touch();
+        } catch (err) {}
+      }, { passive: true });
+    });
+  } catch (e) {}
+
+  /* 기존 텍스트 비서 FAB 을 누르면 새 사람 비서가 나옵니다 (텍스트 창은 히어로 버튼·'채팅 창'으로). */
+  var bypassFab = false;
+  document.addEventListener('click', function (e) {
+    var f = e.target && e.target.closest && e.target.closest('#aiFab');
+    if (!f || bypassFab) return;
+    e.preventDefault(); e.stopPropagation();
+    openClerk();
+  }, true);
+
+  /* 접속 후 2.5초 — 라노처럼 먼저 인사하며 등장 (?nogreet=1 로 끔) */
+  try {
+    var qs = new URLSearchParams(location.search);
+    if (qs.get('nogreet') !== '1') setTimeout(function () { if (!opened) openClerk(); }, 2500);
+  } catch (e) {}
+
+  /* 바깥에서 열 수 있게 */
+  window.LLANO_MARKET_CLERK = {
+    open: openClerk,
+    hide: minimize,
+    who: setWho,
+    ask: ask,
+    products: function () { return PRODUCTS; },
+    debug: function () { return { on: RT.on, mode: RT.mode, lastErr: RT.lastErr, voice: RT.voice, el: EL.debug(), products: PRODUCTS.length, gender: whoInfo().voice, opened: opened, stats: STATS }; }
+  };
+})();
