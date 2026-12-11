@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=0.3, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
 <title>명운사주 — 사주풀이 · 24시간 AI 상담 · 1:1 전화 상담</title>
 <meta name="description" content="입춘·24절기 기준 정밀 만세력으로 사주팔자를 풀고, 24시간 AI 사주 상담과 심층 리포트, 대표 1:1 전화 사주 상담까지 한곳에서." />
 <meta name="theme-color" content="#FCF8F0" />
@@ -2237,6 +2237,242 @@
     .op-title{font-size:calc(21px*var(--fs));}
   }
 </style>
+<style id="m40css">
+/* ══════════════════════════════════════════════════════════════════
+   명운사주 — 2040 10인 AI 상담사 · 선생님 먼저 고르기 · 5초 입력
+   (2026-12-11 라이브 반영)
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── 핀치 줌 기반: 두 손가락 확대·축소 허용 ── */
+html, body{ touch-action: pan-x pan-y pinch-zoom; }
+html.mz-pinch, html.mz-pinch body{ touch-action: pan-x pan-y; }
+
+.m40{ position:relative; margin:0 0 16px; }
+.m40 *{ -webkit-tap-highlight-color:transparent; }
+
+/* ── 상단 안내 ── */
+.m40-eyebrow{
+  display:inline-flex; align-items:center; gap:7px; height:30px; padding:0 12px;
+  border-radius:999px; background:#FBF3E1; border:1px solid #EADFC2;
+  font-size:calc(12px*var(--fs)); font-weight:800; color:#8C6B33; letter-spacing:.01em;
+}
+.m40-eyebrow .dot{ width:7px; height:7px; border-radius:50%; background:#34A169; box-shadow:0 0 0 3px rgba(52,161,105,.16); }
+.m40-sec{ display:flex; align-items:flex-end; justify-content:space-between; gap:10px 16px; flex-wrap:wrap; margin:10px 0 9px; }
+.m40-h{ font-size:calc(24px*var(--fs)*var(--fx)); font-weight:800; letter-spacing:-.045em; color:#221A11; line-height:1.3; }
+.m40-h .cnt{ font-size:calc(13px*var(--fs)); font-weight:800; color:#A63428; margin-left:5px; letter-spacing:0; }
+.m40-side{ font-size:calc(12.4px*var(--fs)); font-weight:700; color:#8C7A5E; }
+.m40-side b{ color:#6B4420; }
+
+/* ── 고민 칩 ── */
+.m40-chips{ display:flex; flex-wrap:wrap; gap:7px; margin:0 0 10px; }
+.m40-chip{
+  display:inline-flex; align-items:center; gap:5px; height:36px; padding:0 13px;
+  border-radius:999px; background:#FFFDF8; border:1px solid #E8DBC4;
+  font-family:inherit; font-size:calc(12.8px*var(--fs)); font-weight:800; color:#5D4B33;
+  transition:background .15s,border-color .15s,color .15s,box-shadow .15s;
+}
+.m40-chip:hover{ border-color:#D8BF8C; background:#FFF9EC; }
+.m40-chip.on{ background:linear-gradient(180deg,#7A5227,#5B3B1D); border-color:#5B3B1D; color:#FFF8EA; box-shadow:0 4px 12px rgba(91,59,29,.22); }
+.m40-chip .e{ font-size:calc(13px*var(--fs)); line-height:1; }
+
+/* ── 안내 한 줄 (카드 목록 바로 위) ── */
+.m40-guide{
+  display:flex; align-items:center; gap:9px; margin:0 0 12px; padding:11px 15px;
+  border-radius:12px; background:linear-gradient(90deg,#FFF7E4,#FFFCF3);
+  border:1px solid #EADFC2; border-left:4px solid #B8862D;
+  font-size:calc(14px*var(--fs)); font-weight:800; color:#5B3B1D; line-height:1.5;
+}
+.m40-guide .ic{ font-size:calc(17px*var(--fs)); line-height:1; }
+.m40-guide b{ color:#A63428; font-weight:900; }
+
+/* ── 10인 카드 ── */
+.m40-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.m40-card{
+  position:relative; display:flex; flex-direction:column; width:100%; text-align:left;
+  background:#FFFDF8; border:1px solid #E8DBC4; border-radius:16px; overflow:hidden;
+  box-shadow:0 6px 18px rgba(91,59,29,.06); cursor:pointer;
+  transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+}
+.m40-card:hover, .m40-card:focus-visible{ transform:translateY(-3px); box-shadow:0 14px 30px rgba(91,59,29,.16); border-color:#D8BF8C; outline:none; }
+.m40-card[aria-selected="true"]{ border-color:#B8862D; box-shadow:0 0 0 3px rgba(184,134,45,.18),0 12px 26px rgba(91,59,29,.14); }
+.m40-card.m40-hide{ display:none; }
+.m40-ph{ display:block; position:relative; aspect-ratio:1.26/1; overflow:hidden; background:#F4EAD8; }
+.m40-ph img{ width:100%; height:100%; object-fit:cover; object-position:50% 20%; transition:transform .5s ease; }
+.m40-card:hover .m40-ph img{ transform:scale(1.04); }
+.m40-ph::after{ content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(36,29,20,0) 62%,rgba(36,29,20,.16) 100%); }
+.m40-no{
+  position:absolute; left:7px; top:7px; z-index:2; min-width:22px; height:22px; padding:0 6px;
+  border-radius:999px; display:flex; align-items:center; justify-content:center;
+  background:rgba(255,252,246,.96); border:1px solid rgba(184,134,45,.45);
+  color:#7A5227; font-size:12px; font-weight:900; box-shadow:0 2px 6px rgba(36,29,20,.14);
+}
+.m40-ai{
+  position:absolute; right:7px; top:7px; z-index:2; height:20px; padding:0 7px; border-radius:999px;
+  display:inline-flex; align-items:center; background:rgba(36,29,20,.80); color:#FFF1E2;
+  font-size:10px; font-weight:800; letter-spacing:.01em;
+}
+.m40-cb{ display:flex; padding:9px 10px 10px; flex-direction:column; flex:1; min-width:0; }
+.m40-nm{ font-size:18px; font-weight:800; letter-spacing:-.04em; color:#221A11; line-height:1.2; }
+.m40-nm small{ font-size:11px; font-weight:700; color:#9C8B72; margin-left:4px; letter-spacing:0; }
+.m40-sp{ font-size:12.4px; font-weight:800; color:#A63428; letter-spacing:-.02em; line-height:1.3; margin-top:2px; }
+.m40-qq{
+  margin:7px 0 8px; padding:7px 9px; border-radius:9px; background:#FBF3E1; border:1px solid #EFE3C8;
+  font-size:11.8px; font-weight:600; color:#6B5640; line-height:1.42; min-height:48px;
+  display:flex; align-items:center;
+}
+.m40-go{
+  display:flex; align-items:center; justify-content:center; gap:5px; width:100%; height:38px;
+  border-radius:10px; margin-top:auto; border:none;
+  background:linear-gradient(180deg,#7A5227,#5B3B1D); color:#FFF8EA;
+  font-family:inherit; font-size:13px; font-weight:800; letter-spacing:-.02em;
+  box-shadow:0 5px 12px rgba(91,59,29,.20);
+}
+.m40-go svg{ width:14px; height:14px; stroke:#FFE9D2; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; flex:0 0 14px; }
+.m40-go .go-s{ display:none; }
+
+/* ── 카드 아래 고지 ── */
+.m40-note{
+  display:flex; align-items:flex-start; gap:8px; margin:12px 0 0; padding:10px 13px;
+  border-radius:11px; background:#FFFAF0; border:1px solid #EFE3C8;
+  font-size:calc(11.8px*var(--fs)); font-weight:600; color:#7B6C57; line-height:1.6;
+}
+.m40-note b{ color:#5B3B1D; font-weight:800; }
+.m40-note .ic{ flex:0 0 16px; width:16px; height:16px; stroke:#B8862D; fill:none; stroke-width:1.8; margin-top:1px; }
+
+/* ── 이미 입력한 생년월일 ── */
+.m40-known[hidden]{ display:none !important; }
+.chat-cs[hidden]{ display:none !important; }
+.m40-known{
+  display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:0 0 10px; padding:8px 12px;
+  border-radius:10px; background:#F3F8F4; border:1px solid #D5E6DA;
+  font-size:calc(12.4px*var(--fs)); font-weight:700; color:#3F6B4F;
+}
+.m40-known b{ font-weight:900; color:#245A38; }
+.m40-known button{
+  margin-left:auto; height:28px; padding:0 10px; border-radius:8px; font-family:inherit;
+  background:#FFF; border:1px solid #CBDECF; font-size:calc(11.6px*var(--fs)); font-weight:800; color:#3F6B4F;
+}
+
+/* ── PC: 10명 한눈에 (가로형 컴팩트) ── */
+@media (min-width:640px){
+  .m40-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+  .m40-nm{ font-size:18.5px; }
+  .m40-sp{ font-size:13px; }
+  .m40-qq{ font-size:12.4px; min-height:52px; }
+}
+@media (min-width:900px){
+  .m40-grid{ grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
+@media (min-width:1000px){
+  .m40{ margin-bottom:18px; }
+  .m40-grid{ grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; }
+  .m40-card{ flex-direction:row; align-items:center; padding:8px; gap:9px; border-radius:14px; }
+  .m40-ph{ width:62px; height:82px; flex:0 0 62px; aspect-ratio:auto; border-radius:10px; }
+  .m40-ph img{ object-position:50% 16%; }
+  .m40-no{ left:4px; top:4px; min-width:18px; height:18px; font-size:10.5px; padding:0 4px; }
+  .m40-ai{ display:none; }
+  .m40-cb{ padding:0; justify-content:center; }
+  .m40-nm{ font-size:15.5px; line-height:1.2; white-space:nowrap; }
+  .m40-nm small{ font-size:10px; margin-left:3px; }
+  .m40-sp{ font-size:11.2px; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .m40-qq{ background:none; border:none; padding:0; margin:4px 0 6px; min-height:0; font-size:10.8px; line-height:1.32; color:#8C7A5E; display:block; }
+  .m40-go{ height:27px; font-size:11px; border-radius:8px; box-shadow:none; gap:4px; }
+  .m40-go svg{ display:none; }
+  .m40-go .go-l{ display:none; }
+  .m40-go .go-s{ display:inline; }
+  .m40-sec{ margin:8px 0 7px; }
+}
+
+/* ── 폰: 칩은 한 줄로 넘겨 보기(세로 길이 절약) ── */
+@media (max-width:759px){
+  .m40-chips{ flex-wrap:nowrap; overflow-x:auto; overflow-y:hidden; gap:6px; padding:0 1px 4px; margin-bottom:12px;
+    scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+  .m40-chips::-webkit-scrollbar{ display:none; }
+  .m40-chip{ flex:0 0 auto; height:34px; padding:0 12px; }
+  .m40-ph{ aspect-ratio:1.45/1; }
+  .m40-qq{ min-height:44px; }
+}
+
+/* ── 좁은 폰 ── */
+@media (max-width:360px){
+  .m40-grid{ gap:8px; }
+  .m40-nm{ font-size:17px; }
+  .m40-sp{ font-size:11.8px; }
+  .m40-qq{ font-size:11.2px; }
+  .m40-go{ font-size:12px; }
+  .m40-guide{ font-size:calc(13px*var(--fs)); padding:10px 12px; }
+}
+
+/* ══════════ 5초 입력 확인 시트(이미 입력한 방문자) ══════════ */
+.m40c-bg{ position:fixed; inset:0; z-index:1200; background:rgba(30,20,12,.52); backdrop-filter:blur(3px); display:none; }
+.m40c-bg.on{ display:block; }
+.m40c{
+  position:fixed; z-index:1201; left:50%; bottom:0; transform:translateX(-50%);
+  width:min(460px,100vw); max-height:92vh; overflow:auto; display:none;
+  background:#FFFDF8; border:1px solid #E7D9BE; border-radius:22px 22px 0 0;
+  box-shadow:0 -10px 40px rgba(60,40,20,.22);
+  padding:20px 20px calc(20px + env(safe-area-inset-bottom)); font-family:inherit;
+}
+.m40c.on{ display:block; animation:m40up .22s ease-out; }
+@keyframes m40up{ from{ transform:translateX(-50%) translateY(34px); opacity:.6 } to{ transform:translateX(-50%) translateY(0); opacity:1 } }
+@media (min-width:760px){
+  .m40c{ bottom:auto; top:50%; transform:translate(-50%,-50%); border-radius:22px; width:min(480px,92vw); }
+  @keyframes m40up{ from{ transform:translate(-50%,-46%); opacity:.6 } to{ transform:translate(-50%,-50%); opacity:1 } }
+}
+.m40c-x{ position:absolute; right:13px; top:13px; width:38px; height:38px; border-radius:50%; background:#F4EBD9; border:1px solid #E7D9BE; font-size:18px; color:#6B5A44; font-weight:800; font-family:inherit; }
+.m40c-top{ display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+.m40c-top img{ width:58px; height:58px; border-radius:50%; object-fit:cover; object-position:50% 18%; border:2px solid #EFE3C8; flex:0 0 58px; }
+.m40c-nm{ font-size:19px; font-weight:800; letter-spacing:-.04em; color:#221A11; }
+.m40c-sp{ font-size:12.6px; font-weight:800; color:#A63428; }
+.m40c-lab{ font-size:11.6px; font-weight:800; color:#9C8B72; letter-spacing:.02em; margin:14px 0 5px; }
+.m40c-sum{ background:#FBF3E1; border:1px solid #EFE3C8; border-radius:11px; padding:11px 13px; font-size:15px; font-weight:800; color:#4A3B24; line-height:1.6; }
+.m40c-sum .k{ display:inline-block; min-width:52px; font-size:11.6px; font-weight:800; color:#9C8B72; }
+.m40c-hint{ font-size:12px; font-weight:700; color:#8C7A5E; line-height:1.6; margin-top:9px; text-align:center; }
+.m40c-go{ width:100%; height:56px; margin-top:14px; border-radius:14px; border:none; font-family:inherit;
+  background:linear-gradient(180deg,#7A5227,#5B3B1D); color:#FFF8EA; font-size:18px; font-weight:800;
+  letter-spacing:-.03em; box-shadow:0 8px 20px rgba(91,59,29,.26); }
+.m40c-edit{ width:100%; height:44px; margin-top:8px; border-radius:12px; background:#FFF; border:1px solid #E7D9BE;
+  font-family:inherit; font-size:14px; font-weight:800; color:#6B5A44; }
+
+/* ══════════ 🔍 확대/축소 (핀치 줌과 같은 값) ══════════ */
+.mz{
+  position:fixed; right:8px; bottom:calc(10px + env(safe-area-inset-bottom)); z-index:96;
+  display:flex; flex-direction:row; align-items:center; gap:3px;
+  background:rgba(255,252,246,.95); border:1px solid #E8DBC4; border-radius:14px; padding:5px;
+  box-shadow:0 8px 22px rgba(91,59,29,.20); backdrop-filter:blur(8px);
+}
+.mz button{
+  width:48px; height:30px; border-radius:9px; border:1px solid #EFE3C8; background:#FFF;
+  font-family:inherit; font-size:11px; font-weight:800; color:#6B5640; letter-spacing:-.02em;
+  display:flex; align-items:center; justify-content:center; gap:2px;
+}
+.mz button:hover{ background:#FFF9EC; }
+.mz button.on{ background:linear-gradient(180deg,#7A5227,#5B3B1D); border-color:#5B3B1D; color:#FFF8EA; }
+.mz{ transition:opacity .18s ease, transform .18s ease; }
+.mz.mz-off{ opacity:0; pointer-events:none; transform:translateY(8px); }
+.mz .mz-v{ display:none; font-size:9.5px; font-weight:800; color:#8C7A5E; letter-spacing:0; margin-left:2px; }
+@media (min-width:1000px){
+  .mz{ right:16px; bottom:18px; flex-direction:column; }
+  .mz button{ width:74px; height:30px; font-size:11.5px; }
+  .mz .mz-v{ display:block; }
+}
+
+/* ── 채팅창의 담당 선생님 배지 ── */
+.chat-cs{
+  display:inline-flex; align-items:center; gap:7px; height:34px; padding:0 11px 0 4px;
+  border-radius:999px; background:#FBF3E1; border:1px solid #EADFC2; margin-left:auto;
+  font-size:calc(12px*var(--fs)); font-weight:800; color:#5B3B1D; white-space:nowrap;
+}
+.chat-cs img{ width:26px; height:26px; border-radius:50%; object-fit:cover; object-position:50% 18%; border:1px solid #E3CFA2; }
+.chat-cs i{ font-style:normal; font-weight:700; color:#8C6B33; }
+#chatCard{ scroll-margin-top:96px; }
+@media (max-width:700px){
+  .chat-head.has-cs .live-pill{ display:none; }
+  .chat-cs{ margin-left:0; max-width:100%; height:30px; font-size:calc(11.2px*var(--fs)); }
+  .chat-cs b{ display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:250px; }
+}
+
+</style>
 </head>
 <body>
 
@@ -2373,6 +2609,69 @@
   <span class="hero-mist m1" aria-hidden="true"></span>
   <span class="hero-mist m2" aria-hidden="true"></span>
   <div class="wrap">
+
+<!-- ================= 2040 10인 AI 상담사 · 선생님 먼저 고르기 (2026-12-11) ================= -->
+<div class="m40" id="m40">
+  <span class="m40-eyebrow"><span class="dot" aria-hidden="true"></span>24시간 명리 AI 상담 · 선생님 10명</span>
+
+  <div class="m40-sec">
+    <h2 class="m40-h">지금 고민에 맞는 선생님<span class="cnt" id="m40Cnt">10명</span></h2>
+    <span class="m40-side">음성으로 듣고 · <b>문자로도 확인</b></span>
+  </div>
+
+  <p class="m40-guide"><span class="ic" aria-hidden="true">👆</span><span>선생님을 선택하시면 <b>생년월일 5초 입력창</b>이 바로 열립니다.</span></p>
+
+  <div class="m40-chips" id="m40Chips" role="group" aria-label="고민 분야로 선생님 찾기">
+    <button type="button" class="m40-chip on" data-k="all">전체</button>
+    <button type="button" class="m40-chip" data-k="love"><span class="e" aria-hidden="true">♥</span>연애·재회</button>
+    <button type="button" class="m40-chip" data-k="marry"><span class="e" aria-hidden="true">✦</span>결혼·궁합</button>
+    <button type="button" class="m40-chip" data-k="job"><span class="e" aria-hidden="true">💼</span>직장·이직</button>
+    <button type="button" class="m40-chip" data-k="money"><span class="e" aria-hidden="true">🏠</span>돈·내 집</button>
+    <button type="button" class="m40-chip" data-k="family"><span class="e" aria-hidden="true">👶</span>자녀·가족</button>
+    <button type="button" class="m40-chip" data-k="health"><span class="e" aria-hidden="true">🩺</span>건강</button>
+    <button type="button" class="m40-chip" data-k="study"><span class="e" aria-hidden="true">🎓</span>시험·자격</button>
+    <button type="button" class="m40-chip" data-k="move"><span class="e" aria-hidden="true">🧭</span>이사·해외</button>
+  </div>
+
+  <div class="m40-known" id="m40Known" hidden>
+    <span>내 사주 <b id="m40KnownTx"></b></span>
+    <button type="button" id="m40KnownEdit">수정</button>
+  </div>
+
+  <div class="m40-grid" id="m40Grid" role="list"></div>
+
+  <p class="m40-note">
+    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8.2v.2M12 11.2v4.6"/></svg>
+    <span>위 열 분은 모두 <b>사람이 아닌 24시간 명리 AI 상담사</b>입니다. 생년월일시로 만세력·오행을 계산해 풀이합니다. 1분 체험으로 먼저 들어 보시고, 이어서 AI 음성 이용권(5분 4,900원 · 10분 9,900원 · 15분 15,000원)을 고르시면 됩니다.</span>
+  </p>
+</div>
+
+<!-- 이미 입력한 방문자용 확인 시트 -->
+<div class="m40c-bg" id="m40cBg"></div>
+<div class="m40c" id="m40c" role="dialog" aria-modal="true" aria-labelledby="m40cNm">
+  <button class="m40c-x" type="button" id="m40cX" aria-label="닫기">✕</button>
+  <div class="m40c-top">
+    <img id="m40cImg" src="assets/counselors/c10.jpg" alt="" />
+    <div>
+      <div class="m40c-nm" id="m40cNm">서연 선생님</div>
+      <div class="m40c-sp" id="m40cSp">연애 · 재회 · 속마음</div>
+    </div>
+  </div>
+  <div class="m40c-lab">이미 입력해 두신 사주</div>
+  <div class="m40c-sum" id="m40cSum"></div>
+  <button class="m40c-go" type="button" id="m40cGo">이 선생님과 바로 상담</button>
+  <button class="m40c-edit" type="button" id="m40cEdit">생년월일 수정하기</button>
+  <p class="m40c-hint">처음 1분은 체험이에요. 입력 즉시 음성과 문자가 함께 시작됩니다.</p>
+</div>
+
+<!-- 🔍 확대/축소 — 두 손가락 핀치와 같은 값으로 움직입니다 -->
+<div class="mz" id="mz" role="group" aria-label="화면 확대·축소">
+  <button type="button" data-z="0.75" title="한 화면에 넓게 보기">🔍 75%</button>
+  <button type="button" data-z="1" class="on" title="보통 크기">100%</button>
+  <button type="button" data-z="1.25" title="글씨 크게">125%</button>
+  <span class="mz-v" id="mzV">100%</span>
+</div>
+
 
     <!-- 최상단 AI 음성 상담 — 들어오자마자 바로 눌러 통화처럼 대화 (2026-12-09) -->
     <div class="voice-top" id="voiceTop">
@@ -2809,13 +3108,14 @@
       </div>
 
       <!-- 24시간 AI 상담 -->
-      <div class="panel-card">
+      <div class="panel-card" id="chatCard">
         <div class="panel-head chat-head">
           <span class="ico"><svg viewBox="0 0 24 24"><rect x="4.4" y="7.4" width="15.2" height="11.4" rx="3.4"/><path d="M12 4v3.4"/><circle cx="9.4" cy="12.6" r="1.05" fill="currentColor" stroke="none"/><circle cx="14.6" cy="12.6" r="1.05" fill="currentColor" stroke="none"/><path d="M10 15.6h4"/></svg></span>
           <div>
             <h2>24시간 AI 사주 상담</h2>
             <span class="sub">AI 사주 상담사가 언제든지 답변해드려요!</span>
           </div>
+          <span class="chat-cs" id="chatCs" hidden><img id="chatCsImg" src="assets/counselors/c10.jpg" alt="" /><b id="chatCsNm"></b></span>
           <span class="live-pill"><i></i>24시간 상담 가능</span>
         </div>
 
@@ -11763,6 +12063,7 @@ const VRT = {
   token: '', model: 'gpt-realtime-mini', voice: '', sessionId: '',
   asstEl: null, asstText: '', turns: 0, timer: null, startedAt: 0,
   limits: { maxSeconds: 150, maxTurns: 3, trial: true }, trialEnded: false, lastError: '', micOk: true,
+  persona: null,
   test: null
 };
 
@@ -11967,7 +12268,15 @@ async function vrtSession(){
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     cache: 'no-store',
-    body: JSON.stringify({ site: 'saju', plan: vrtPlan(), name: vrtName(), contextText: vrtContext() })
+    body: JSON.stringify({
+      site: 'saju', plan: vrtPlan(), name: vrtName(), contextText: vrtContext(),
+      voice: (VRT.persona && VRT.persona.voice) || '',
+      speed: (VRT.persona && VRT.persona.speed) || 1,
+      counselor: VRT.persona ? {
+        name: VRT.persona.name, gender: VRT.persona.gender, age: VRT.persona.age,
+        field: VRT.persona.field, tone: VRT.persona.tone
+      } : null
+    })
   });
   const j = await res.json().catch(function (){ return {}; });
   if (!j.ok || !j.clientSecret || !j.clientSecret.value) throw new Error(j.error || 'session');
@@ -12180,7 +12489,9 @@ function vrtGreet(){
     type: 'response.create',
     response: {
       output_modalities: ['audio'],
-      instructions: '통화가 연결되었습니다. 사주 선생님으로서 인사말을 따뜻하게 한두 문장으로 건네고, 가장 궁금한 것이 무엇인지 부드럽게 물어보세요. 같은 말을 반복하지 마세요.'
+      instructions: (VRT.persona
+        ? '통화가 연결되었습니다. 화면에 이미 "' + VRT.persona.name + ' 선생님"으로 인사가 나갔습니다. 인사말을 다시 길게 하지 말고, "네, 들어볼게요" 정도로 짧게 받아 준 뒤 가장 궁금한 것을 부드럽게 물어보세요.'
+        : '통화가 연결되었습니다. 사주 선생님으로서 인사말을 따뜻하게 한두 문장으로 건네고, 가장 궁금한 것이 무엇인지 부드럽게 물어보세요. 같은 말을 반복하지 마세요.')
     }
   });
 }
@@ -13900,6 +14211,452 @@ function adminPrefillLogin(){
   });
   refresh();
 })();
+</script>
+<script id="m40js">
+/* ══════════════════════════════════════════════════════════════════
+   명운사주 — 2040 10인 AI 상담사 (2026-12-11 라이브)
+   · 선생님(고민) 먼저 고르기 → 그 자리에서 생년월일 5초 입력 시트
+   · 입력 완료 즉시 만세력 원국 계산 → 선택한 선생님과 음성+문자 동시 상담
+   · 한 번 입력한 방문자는 1줄 확인만 하고 바로 시작(수정 가능)
+   ══════════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  var q = function (id) { return document.getElementById(id); };
+  var grid = q('m40Grid');
+  if (!grid) return;
+
+  /* ── 10인 라인업 (2040 여성 고민 우선 순서) ── */
+  var C = [
+    { n:'서연', img:'c10', age:'29', g:'여', sp:'연애 · 재회 · 속마음', q:'그 사람 속마음, 다시 연락 올까요?', voice:'coral',   speed:1.00, tone:'짧게 공감하고 속마음부터', k:'love' },
+    { n:'하윤', img:'c07', age:'36', g:'여', sp:'결혼 · 궁합 · 인연 시기', q:'올해 결혼운, 좋은 인연 언제 들어오나요?', voice:'shimmer', speed:0.98, tone:'차분하게 시기와 조건을 짚음', k:'marry' },
+    { n:'지안', img:'c02', age:'41', g:'여', sp:'직장 · 이직 · 커리어', q:'지금 회사 버틸까요, 이직할까요?', voice:'sage', speed:1.00, tone:'또렷하게 결론부터', k:'job' },
+    { n:'도경', img:'c03', age:'34', g:'남', sp:'돈 · 내 집 · 투자 타이밍', q:'내 집 마련, 올해가 맞을까요?', voice:'ash', speed:0.98, tone:'낮고 안정되게, 숫자 또렷이', k:'money' },
+    { n:'유진', img:'c05', age:'55', g:'여', sp:'자녀 · 가족 · 부모', q:'아이 문제·가족 사이, 어떻게 풀까요?', voice:'marin', speed:0.95, tone:'따뜻하고 천천히', k:'family' },
+    { n:'세라', img:'c08', age:'57', g:'여', sp:'건강 · 몸 · 생활 습관', q:'요즘 몸이 안 좋은데, 어디를 봐야 할까요?', voice:'coral', speed:0.93, tone:'부드럽게, 생활 습관 중심', k:'health' },
+    { n:'문호', img:'c01', age:'57', g:'남', sp:'인생총운 · 70세 이후', q:'내 인생 큰 흐름, 어디로 가고 있나요?', voice:'verse', speed:0.92, tone:'원로의 느린 호흡, 한 문장씩', k:'life' },
+    { n:'태오', img:'c04', age:'64', g:'남', sp:'소송 · 관재 · 계약', q:'지금 소송·계약, 진행해도 될까요?', voice:'echo', speed:0.98, tone:'단호하고 정확하게', k:'law' },
+    { n:'진우', img:'c09', age:'65', g:'남', sp:'학업 · 시험 · 자격', q:'올해 시험·자격, 붙을 수 있을까요?', voice:'ballad', speed:1.00, tone:'밝고 가볍게, 격려 없이 사실만', k:'study' },
+    { n:'재훈', img:'c06', age:'50', g:'남', sp:'이사 · 해외 · 역마', q:'이사 방향과 시기, 언제가 좋을까요?', voice:'ash', speed:0.96, tone:'담백하게, 방향과 시기 중심', k:'move' }
+  ];
+
+  var MIC = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>';
+  var LS = 'mys_birth_v1';
+  var S = { birth:null, pending:-1, sel:-1, filter:'all' };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
+    });
+  }
+  function imgOf(c) { return 'assets/counselors/' + c.img + '.jpg'; }
+
+  /* ── 생년월일 저장/읽기 ── */
+  function cleanBirth(o) {
+    if (!o) return null;
+    var y = parseInt(o.y, 10), m = parseInt(o.m, 10), d = parseInt(o.d, 10);
+    if (!(y >= 1900 && y <= 2049 && m >= 1 && m <= 12 && d >= 1 && d <= 31)) return null;
+    if (o.gender !== '여' && o.gender !== '남') return null;
+    return {
+      y:y, m:m, d:d,
+      cal: o.cal === 'lunar' ? 'lunar' : 'solar',
+      gender: o.gender,
+      unk: !!o.unk,
+      ampm: o.ampm === 'pm' ? 'pm' : 'am',
+      hour: String(parseInt(o.hour, 10) || 12)
+    };
+  }
+  function loadBirth() {
+    try { return cleanBirth(JSON.parse(localStorage.getItem(LS) || 'null')); } catch (e) { return null; }
+  }
+  function saveBirth(b) {
+    S.birth = b;
+    try { localStorage.setItem(LS, JSON.stringify(b)); } catch (e) {}
+    paintKnown();
+  }
+  /* 본 사주풀이 폼에 이미 계산된 사주가 있으면 그 값을 그대로 씁니다. */
+  function fromState() {
+    try {
+      if (typeof state === 'undefined' || !state || !state.last) return null;
+      var inp = state.last.input, meta = state.last.meta || {};
+      if (!inp || !inp.y) return null;
+      var h = Number(inp.h);
+      return cleanBirth({
+        y: inp.y, m: inp.m, d: inp.d, cal: 'solar',
+        gender: meta.gender || state.gender || '',
+        unk: !!inp.hourUnknown,
+        ampm: h >= 12 ? 'pm' : 'am',
+        hour: (h % 12) || 12
+      });
+    } catch (e) { return null; }
+  }
+  function label(b) {
+    return b.y + '년 ' + b.m + '월 ' + b.d + '일 (' + (b.cal === 'lunar' ? '음력' : '양력') + ') · ' + b.gender +
+      ('' + (b.unk ? ' · 시간 모름' : ' · ' + (b.ampm === 'pm' ? '오후 ' : '오전 ') + b.hour + '시'));
+  }
+  function paintKnown() {
+    var box = q('m40Known'), tx = q('m40KnownTx');
+    if (!box || !tx) return;
+    if (S.birth) { tx.textContent = label(S.birth); box.hidden = false; }
+    else { box.hidden = true; }
+  }
+
+  /* ── 카드 렌더 ── */
+  grid.innerHTML = C.map(function (c, i) {
+    return '<button class="m40-card" type="button" role="listitem" data-i="' + i + '" data-k="' + c.k + '"' +
+      ' aria-label="' + esc(c.n) + ' 선생님 — ' + esc(c.sp) + '">' +
+      '<span class="m40-ph"><img src="' + imgOf(c) + '" alt="' + esc(c.n) + ' 선생님" width="720" height="720" loading="' + (i < 5 ? 'eager' : 'lazy') + '" decoding="async" />' +
+      '<span class="m40-no">' + (i + 1) + '</span><span class="m40-ai">AI 상담사</span></span>' +
+      '<span class="m40-cb">' +
+      '<span class="m40-nm">' + esc(c.n) + ' <small>' + c.g + ' · ' + c.age + '</small></span>' +
+      '<span class="m40-sp">' + esc(c.sp) + '</span>' +
+      '<span class="m40-qq">' + esc(c.q) + '</span>' +
+      '<span class="m40-go">' + MIC + '<span class="go-l">이 선생님과 상담</span><span class="go-s">상담 시작</span></span>' +
+      '</span></button>';
+  }).join('');
+
+  function markSel(i) {
+    S.sel = i;
+    Array.prototype.forEach.call(grid.children, function (el) {
+      if (Number(el.getAttribute('data-i')) === i) el.setAttribute('aria-selected', 'true');
+      else el.removeAttribute('aria-selected');
+    });
+  }
+
+  /* ── 고민 칩 필터 ── */
+  var chips = q('m40Chips');
+  if (chips) {
+    chips.addEventListener('click', function (e) {
+      var b = e.target.closest('.m40-chip');
+      if (!b) return;
+      S.filter = b.getAttribute('data-k') || 'all';
+      Array.prototype.forEach.call(chips.children, function (x) { x.classList.toggle('on', x === b); });
+      var shown = 0;
+      Array.prototype.forEach.call(grid.children, function (el) {
+        var on = S.filter === 'all' || el.getAttribute('data-k') === S.filter;
+        el.classList.toggle('m40-hide', !on);
+        if (on) shown++;
+      });
+      var cnt = q('m40Cnt');
+      if (cnt) cnt.textContent = shown + '명';
+    });
+  }
+
+  /* ── 5초 입력 시트(기존 #vxQuick) 문구 제어 ── */
+  function resetQuickText() {
+    var t = q('vqTitle'), sub = document.querySelector('#vxQuick .vq-sub'), go = q('vqGo');
+    if (t) t.textContent = '생년월일만 넣으면 바로 시작';
+    if (sub) sub.innerHTML = '네 가지만 고르면 끝납니다. 입력한 사주로 선생님이 바로 읽어 드려요.';
+    if (go) go.textContent = '바로 상담 시작';
+  }
+  if (typeof window.vxQuickOpen === 'function') {
+    var openOrig = window.vxQuickOpen;
+    window.vxQuickOpen = function () {
+      if (S.pending < 0) resetQuickText();
+      return openOrig.apply(this, arguments);
+    };
+  }
+  function prefillQuick(b) {
+    if (!b) return;
+    var y = q('vqY'); if (y) y.value = String(b.y);
+    var m = q('vqM'); if (m) m.value = String(b.m);
+    var d = q('vqD'); if (d) d.value = String(b.d);
+    /* 기존 시트 스크립트의 내부 상태(QS)는 '클릭'으로만 바뀌므로 실제 클릭을 보냅니다. */
+    var cb = document.querySelector('#vqCal button[data-v="' + b.cal + '"]');
+    if (cb) cb.click();
+    var gb = document.querySelector('#vqGender button[data-v="' + b.gender + '"]');
+    if (gb) gb.click();
+    var unk = q('vqUnknown');
+    if (unk) {
+      var wantUnk = !!b.unk;
+      if (unk.classList.contains('on') !== wantUnk) unk.click();
+      var am = q('vqAmpm'), hr = q('vqHour');
+      if (am) am.value = b.ampm;
+      if (hr) hr.value = b.hour;
+    }
+  }
+  function readQuick() {
+    var y = parseInt((q('vqY') || {}).value, 10);
+    var m = parseInt((q('vqM') || {}).value, 10);
+    var d = parseInt((q('vqD') || {}).value, 10);
+    if (!(y >= 1900 && y <= 2049)) return null;
+    var onCal = document.querySelector('#vqCal button.on');
+    var onG = document.querySelector('#vqGender button.on');
+    var unkEl = q('vqUnknown');
+    return cleanBirth({
+      y:y, m:m, d:d,
+      cal: onCal ? onCal.getAttribute('data-v') : 'solar',
+      gender: onG ? onG.getAttribute('data-v') : '',
+      unk: unkEl ? unkEl.classList.contains('on') : true,
+      ampm: (q('vqAmpm') || {}).value || 'am',
+      hour: (q('vqHour') || {}).value || '12'
+    });
+  }
+
+  /* ── 확인 시트(이미 입력한 방문자) ── */
+  var conf = q('m40c'), confBg = q('m40cBg');
+  function openConf(i) {
+    var c = C[i];
+    var im = q('m40cImg'); if (im) im.src = imgOf(c);
+    var nm = q('m40cNm'); if (nm) nm.textContent = c.n + ' 선생님';
+    var sp = q('m40cSp'); if (sp) sp.textContent = c.sp;
+    var sum = q('m40cSum');
+    if (sum && S.birth) {
+      sum.innerHTML = '<div><span class="k">생년월일</span>' + esc(S.birth.y + '년 ' + S.birth.m + '월 ' + S.birth.d + '일 (' + (S.birth.cal === 'lunar' ? '음력' : '양력') + ')') + '</div>' +
+        '<div><span class="k">성별·시간</span>' + esc(S.birth.gender) + (S.birth.unk ? ' · 시간 모름' : ' · ' + (S.birth.ampm === 'pm' ? '오후 ' : '오전 ') + S.birth.hour + '시') + '</div>';
+    }
+    var go = q('m40cGo'); if (go) go.textContent = c.n + ' 선생님과 바로 상담';
+    if (conf) conf.classList.add('on');
+    if (confBg) confBg.classList.add('on');
+  }
+  function closeConf() {
+    if (conf) conf.classList.remove('on');
+    if (confBg) confBg.classList.remove('on');
+  }
+  if (q('m40cX')) q('m40cX').addEventListener('click', closeConf);
+  if (confBg) confBg.addEventListener('click', closeConf);
+  if (q('m40cEdit')) q('m40cEdit').addEventListener('click', function () {
+    var i = S.pending >= 0 ? S.pending : 0; closeConf(); openQuick(i);
+  });
+  if (q('m40cGo')) q('m40cGo').addEventListener('click', function () {
+    var i = S.pending; if (i < 0) return;
+    var b = S.birth; if (!b) { closeConf(); openQuick(i); return; }
+    startNow(i, b);
+  });
+  if (q('m40KnownEdit')) q('m40KnownEdit').addEventListener('click', function () {
+    var i = S.sel >= 0 ? S.sel : 0; S.pending = i; openQuick(i);
+  });
+
+  /* ── 카드 클릭 ── */
+  grid.addEventListener('click', function (e) {
+    var card = e.target.closest('.m40-card');
+    if (!card) return;
+    pick(Number(card.getAttribute('data-i')));
+  });
+
+  function pick(i) {
+    if (!(i >= 0 && i < C.length)) return;
+    S.pending = i;
+    markSel(i);
+    var b = S.birth || fromState();
+    if (b) { saveBirth(b); openConf(i); }
+    else openQuick(i);
+  }
+
+  function openQuick(i) {
+    var c = C[i >= 0 ? i : 0];
+    var t = q('vqTitle'), sub = document.querySelector('#vxQuick .vq-sub'), go = q('vqGo');
+    if (t) t.textContent = c.n + ' 선생님과 상담 시작';
+    if (sub) sub.innerHTML = '생년월일 네 가지만 넣으면 <b>' + esc(c.n) + ' 선생님</b>이 바로 읽어 드려요.';
+    if (go) go.textContent = c.n + ' 선생님과 상담 시작';
+    prefillQuick(S.birth);
+    if (typeof window.vxQuickOpen === 'function') window.vxQuickOpen();
+  }
+
+  /* ── 기존 5초 시트의 '상담 시작': 입력값 저장 + 그 선생님으로 연결 ──
+     (기존 시트 스크립트가 420ms 뒤 vxStart()를 부르므로 목소리·인사만 먼저 정해 둡니다) */
+  if (q('vqGo')) q('vqGo').addEventListener('click', function () {
+    var i = S.pending;
+    var b = readQuick();
+    if (!b) return;
+    saveBirth(b);
+    if (i >= 0) arm(i, false, false);
+  });
+
+  /* ── 원국 계산: 본 사주풀이 폼을 그대로 채워 같은 계산 경로를 씁니다 ── */
+  function fillForm(b) {
+    var g = document.querySelectorAll('#genderSeg button');
+    Array.prototype.forEach.call(g, function (x) {
+      var on = x.getAttribute('data-g') === b.gender;
+      x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var c = document.querySelectorAll('#calSeg button');
+    Array.prototype.forEach.call(c, function (x) { x.classList.toggle('on', x.getAttribute('data-cal') === b.cal); });
+    try { state.cal = b.cal; state.gender = b.gender; } catch (e) {}
+    var iy = q('inYear'), im = q('inMonth'), id = q('inDay');
+    if (iy) { iy.value = String(b.y); iy.dispatchEvent(new Event('change', { bubbles:true })); }
+    if (im) { im.value = String(b.m); im.dispatchEvent(new Event('change', { bubbles:true })); }
+    if (id) id.value = String(b.d);
+    if (q('inLeap')) q('inLeap').checked = false;
+    if (q('inHourUnknown')) q('inHourUnknown').checked = !!(b.unk);
+    if (!b.unk) {
+      if (q('inAmpm')) q('inAmpm').value = b.ampm;
+      if (q('inHour12')) q('inHour12').value = b.hour;
+      if (q('inMin')) q('inMin').value = '0';
+    }
+  }
+  function submitForm() {
+    var f = q('sajuForm'); if (!f) return false;
+    try {
+      if (f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event('submit', { cancelable:true }));
+    } catch (e) {
+      try { f.dispatchEvent(new Event('submit', { cancelable:true })); } catch (e2) { return false; }
+    }
+    return true;
+  }
+  function startNow(i, b) {
+    closeConf();
+    fillForm(b);
+    var ok = submitForm();
+    var has = false;
+    try { has = !!(typeof state !== 'undefined' && state.last); } catch (e) { has = false; }
+    if (!ok || !has) {
+      if (typeof mysToast === 'function') mysToast('생년월일을 확인해 주세요. 5초 입력으로 다시 넣으시면 바로 시작합니다.');
+      openQuick(i);
+      return;
+    }
+    saveBirth(b);
+    arm(i, true, true);
+  }
+
+  /* ── 선택한 선생님으로 음성+문자 상담 시작 ── */
+  function arm(i, scroll, doStart) {
+    var c = C[i]; if (!c) return;
+    S.sel = i;
+    try {
+      if (typeof VRT !== 'undefined') {
+        VRT.persona = { name:c.n, gender:c.g, age:c.age, field:c.sp, tone:c.tone, voice:c.voice, speed:c.speed };
+      }
+    } catch (e) {}
+    setChatCounselor(c);
+    if (scroll) {
+      setTimeout(function () {
+        var card = q('chatCard');
+        if (card) card.scrollIntoView({ behavior:'smooth', block:'start' });
+      }, 160);
+    }
+    if (typeof addMsg === 'function') {
+      addMsg('ai', '<p class="vx-lead">' + esc(c.n) + ' 선생님입니다. ' + esc(c.sp) + ' — ' + esc(c.q) + '</p>' +
+        '<p class="vx-more">말로 물어보셔도 되고, 글로 적어 주셔도 같은 목소리로 답해 드려요.</p>');
+    }
+    /* 이미 다른 상담이 떠 있으면 끊고, 이 선생님 목소리로 새로 연결합니다. */
+    try {
+      if (typeof VRT !== 'undefined' && (VRT.on || VRT.connecting) && typeof vrtStop === 'function') vrtStop();
+    } catch (e) {}
+    if (doStart === false) return;
+    var t0 = Date.now();
+    (function go() {
+      var has = false;
+      try { has = !!(typeof state !== 'undefined' && state.last); } catch (e) { has = false; }
+      if (has) {
+        if (typeof vxStart === 'function') vxStart();
+      } else if (Date.now() - t0 < 3000) {
+        setTimeout(go, 120);
+      }
+    })();
+  }
+
+  function setChatCounselor(c) {
+    var box = q('chatCs');
+    if (!box) return;
+    var im = q('chatCsImg'), nm = q('chatCsNm');
+    if (im) im.src = imgOf(c);
+    if (nm) nm.textContent = c.n + ' · ' + c.sp;
+    box.hidden = false;
+    var head = box.closest ? box.closest('.chat-head') : null;
+    if (head) head.classList.add('has-cs');
+  }
+
+  /* ── 시작 ── */
+  S.birth = loadBirth();
+  if (!S.birth) {
+    var st = fromState();
+    if (st) { S.birth = st; try { localStorage.setItem(LS, JSON.stringify(st)); } catch (e) {} }
+  }
+  paintKnown();
+  resetQuickText();
+})();
+
+/* ══════════════════════════════════════════════════════════════════
+   🔍 확대·축소 — 두 손가락 핀치와 버튼이 같은 값(documentElement.style.zoom)
+   · 인앱 브라우저(안드로이드 WebView)·삼성 인터넷(수동 확대/축소 꺼짐)·PWA 에서도
+     브라우저가 핀치를 막기 때문에, 터치 이벤트로 직접 확대·축소합니다.
+   · 한 손가락 스크롤은 건드리지 않고 그대로 통과시킵니다.
+   ══════════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+  var KEY = 'mys_zoom_v1', MIN = 0.55, MAX = 2.2, STEP = 0.05;
+  var box = document.getElementById('mz');
+  if (!box) return;
+  var btns = box.querySelectorAll('button');
+  var valEl = document.getElementById('mzV');
+  var cur = 1;
+
+  function clamp(z) {
+    z = Math.round(z * 100) / 100;
+    return Math.max(MIN, Math.min(MAX, z));
+  }
+  function paint() {
+    Array.prototype.forEach.call(btns, function (b) {
+      var z = parseFloat(b.getAttribute('data-z'));
+      b.classList.toggle('on', Math.abs(z - cur) < 0.015);
+    });
+    if (valEl) valEl.textContent = Math.round(cur * 100) + '%';
+    box.setAttribute('aria-label', '화면 확대·축소 · 현재 ' + Math.round(cur * 100) + '%');
+  }
+  function apply(z, save) {
+    cur = clamp(z);
+    document.documentElement.style.zoom = String(cur);
+    if (save !== false) { try { localStorage.setItem(KEY, String(cur)); } catch (e) {} }
+    paint();
+    return cur;
+  }
+  window.mzApply = apply;
+  window.mzGet = function () { return cur; };
+
+  Array.prototype.forEach.call(btns, function (b) {
+    b.addEventListener('click', function () { apply(parseFloat(b.getAttribute('data-z'))); });
+  });
+
+  /* 두 손가락 거리 비율로 실시간 확대·축소 */
+  var pin = null;
+  function dist(t) {
+    var dx = t[0].clientX - t[1].clientX, dy = t[0].clientY - t[1].clientY;
+    return Math.sqrt(dx * dx + dy * dy) || 1;
+  }
+  document.addEventListener('touchstart', function (e) {
+    if (e.touches && e.touches.length === 2) {
+      pin = { d: dist(e.touches), z: cur };
+      document.documentElement.classList.add('mz-pinch');
+      if (e.cancelable) e.preventDefault();
+    }
+  }, { passive:false, capture:true });
+
+  document.addEventListener('touchmove', function (e) {
+    if (!pin || !e.touches || e.touches.length !== 2) return;
+    if (e.cancelable) e.preventDefault();
+    apply(pin.z * (dist(e.touches) / pin.d), false);
+  }, { passive:false, capture:true });
+
+  function endTouch(e) {
+    if (!e.touches || e.touches.length < 2) {
+      if (pin) { try { localStorage.setItem(KEY, String(cur)); } catch (err) {} }
+      pin = null;
+      document.documentElement.classList.remove('mz-pinch');
+    }
+  }
+  document.addEventListener('touchend', endTouch, { passive:true, capture:true });
+  document.addEventListener('touchcancel', endTouch, { passive:true, capture:true });
+
+  /* PC: Ctrl + 마우스휠 */
+  window.addEventListener('wheel', function (e) {
+    if (!e.ctrlKey) return;
+    e.preventDefault();
+    apply(cur + (e.deltaY > 0 ? -STEP : STEP));
+  }, { passive:false });
+
+  /* 입력창에 커서가 가면 확대 버튼이 가리지 않도록 잠시 숨깁니다. */
+  document.addEventListener('focusin', function (e) {
+    var t = e.target;
+    if (t && t.matches && t.matches('input, textarea, select, [contenteditable="true"]')) box.classList.add('mz-off');
+  });
+  document.addEventListener('focusout', function () { box.classList.remove('mz-off'); });
+
+  var saved = parseFloat(localStorage.getItem(KEY) || '');
+  if (isFinite(saved) && saved >= MIN && saved <= MAX) apply(saved, false);
+  else paint();
+})();
+
 </script>
 </body>
 </html>
