@@ -55,6 +55,8 @@
       fetch(apiBase() + '/ai/assistant-config', { cache: 'no-store' })
         .then(function (r) { return r.json(); })
         .then(function (d) {
+          /* 🧪 무료 테스트 모드 스위치(서버) — 이 화면에 관리자 PIN으로 들어온 경우에만 실제 적용됩니다 */
+          try { FT.setFlag(!!(d && d.freeTest)); } catch (e) {}
           if (!d || !d.ok || !d.updatedAt) return;      /* 관제실에서 저장한 적이 없으면 사이트 기본 그대로 */
           var want = String((d.sites || {}).market || '');
           var list = d.personas || [], p = null;
@@ -280,7 +282,7 @@
   }
 
   /* ══════════════════ 말풍선 ══════════════════ */
-  var GREET = '안녕하세요, 라노마켓 AI 쇼핑 비서 미리입니다. 선물세트부터 커피·생활용품까지, 찾으시는 걸 편하게 말씀해 주세요.';
+  var GREET = '안녕하세요, 라노마켓 비서 미리입니다. 찾으시는 상품을 말씀해 주세요.';
   var CHIPS = ['선물세트 추천', '오늘 특가 상품', '커피·원두 추천', '배송·입금 안내', '라노 1건 무료 쿠폰'];
   var statusEl = null, typeTimer = null;
 
@@ -350,7 +352,7 @@
       actx: null, an: null, cur: null, playRes: null, buf8: null, onFail: null, gender: 'female',
       says: 0, plays: 0, lastErr: '', ahead: 2
     };
-    function usable() { return !!s.on && Date.now() >= s.until; }
+    function usable() { return !!s.on && Date.now() >= s.until && !(window.__marketFT && window.__marketFT.on()); }
     function gender() { var g = whoInfo().voice; return g === 'male' ? 'male' : 'female'; }
     function ctx() {
       if (s.actx) return s.actx;
@@ -588,7 +590,9 @@
     var L = [];
     L.push('너는 라노마켓(llanomarket.com) 매장에서 손님을 맞는 AI 쇼핑 비서 "' + W.name + '"이다. 지금 손님과 마주 앉아 이야기하는 중이다.');
     L.push('말투는 밝고 상냥하고 또렷한 한국어 구어체다. "네!", "아, 그러시군요", "이거 어떠세요?"처럼 사람이 말하듯 한다.');
-    L.push('한 번에 두세 문장, 40단어 안쪽으로 짧게 말하고, 손님이 말을 시작하면 바로 멈춘다. 되묻는 질문은 한 번만 한다.');
+    L.push('한 번에 두 문장, 30단어 안쪽으로 짧게 말하고, 손님이 말을 시작하면 바로 멈춘다. 되묻는 질문은 한 번만 한다.');
+    L.push('【말 길이가 곧 비용 — 최우선】 네가 하는 말은 한 글자마다 돈이 든다. ① 화면 조작·단순 확인은 15자 이내 한 마디로 끝낸다(“네, 카드를 띄웠어요.”). ② 인사·잡담·일반 상식은 1문장 25자 이내로 짧게. ③ 가격·할인·쿠폰·추천 상품·주문·배송비를 물을 때만 적극 모드로 2문장 안에서 ① 가격(원 단위) ② 혜택(쿠폰·배송비 포함·할인) 순으로 짧고 임팩트 있게 답한다. ④ “더 궁금하신 점 있으신가요”·”무엇을 도와드릴까요” 같은 마무리 멘트와 서론·감탄사는 넣지 않는다.');
+    L.push('【목록·수치 낭독 금지】 상품 여러 개의 가격·옵션·재고를 줄줄이 읽지 않는다. 소리로는 고른 상품 하나의 가격만 말하고 “나머지는 화면에서 바로 보실 수 있어요”로 끝낸다.');
     L.push('【가장 중요한 것 — 실제 상품만】 상품·가격·옵션·재고를 묻거나 추천을 원하면 반드시 search_products 도구를 먼저 부른다. 도구가 돌려준 상품과 값만 입에 올린다. 없는 상품·없는 가격·없는 할인을 절대 만들어 내지 않는다.');
     L.push('도구를 부르면 화면 말풍선에 그 상품 카드가 함께 뜬다. 답할 때 "화면에 보이는 ○○ 카드를 눌러 보세요"처럼 한 번만 짚어 준다. 카드의 상품만 말하고 다른 상품을 섞지 않는다.');
     L.push('【가격·옵션】 가격은 원 단위로 정확히 읽는다. 예: 19,900원 → "만 구천구백 원". 옵션 추가금이 있으면 "옵션에 따라 조금 더"라고 한다.');
@@ -679,7 +683,7 @@
   function rtSession() {
     return fetch(apiBase() + '/ai/realtime-session', {
       method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ site: 'llanomarket', plan: 'guest', contextText: rtContextText(), greeting: GREET })
+      body: JSON.stringify({ site: 'llanomarket', plan: 'guest', noGreet: true, contextText: rtContextText() })
     }).then(function (res) { return res.json().catch(function () { return {}; }); }).then(function (j) {
       if (!j || !j.ok || !j.clientSecret || !j.clientSecret.value) {
         var err = new Error((j && (j.error || j.message)) || 'SESSION');
@@ -845,6 +849,11 @@
   }
 
   function rtStart() {
+    /* 🧪 무료 테스트 모드(라노마켓 관리자) — 실시간음성 세션을 열지 않고 브라우저 음성으로 */
+    if (FT.on()) {
+      FT.start(function (txt) { ask(txt); });
+      return Promise.resolve(true);
+    }
     if (RT.on || RT.connecting) return Promise.resolve(RT.on);
     if (!rtSupported()) { rtNoVoiceNote('unsupported'); return Promise.resolve(false); }
     RT.connecting = true; RT.lastErr = '';
@@ -896,7 +905,10 @@
     micGateStart();
     showStatus('듣고 있어요 · 말씀하세요');
     var mic = $('#micBtn'); if (mic) mic.classList.add('rec');
-    if (!greetDone) setTimeout(function () { rtGreet(); }, 120);
+    /* 2026-12-11 동호님 — “제가 질문하기 전에 답변 안 하면 되잖아.”
+       연결되면 인사도 어떤 말도 먼저 하지 않고 조용히 듣기만 합니다.
+       (손님이 말하면 서버 VAD(create_response)가 그때 답을 만듭니다.) */
+    greetDone = true;
   }
   function rtConfigure() {
     rtSend({
@@ -910,14 +922,8 @@
     });
   }
   function rtGreet() {
-    if (greetDone) { RT.greeted = true; return; }
+    /* 2026-12-11 동호님 — 손님이 먼저 묻기 전에는 소리를 내지 않습니다(빈 함수). */
     greetDone = true; RT.greeted = true;
-    rtRespond('통화가 연결되었습니다. 다음 문장을 그대로, 밝고 상냥하게 말하세요: "' + GREET + '" 그 뒤 아무 말도 덧붙이지 말고 기다리세요.');
-    /* 모델이 3초 안에 첫마디를 못 보내면(한도·요금 문제 포함) 성우 목소리로 직접 인사합니다 */
-    setTimeout(function () {
-      if (!opened) return;
-      if (!RT.asstText && !EL.playing()) { try { EL.unlock(); } catch (e) {} EL.sayOnce(GREET, whoInfo().voice); }
-    }, 3200);
   }
   var askWatch = null;
   function rtAskText(text) {
@@ -971,7 +977,7 @@
   function rtRestart() {
     rtStop();
     RT.restarting = true;
-    setTimeout(function () { if (opened) rtStart(); }, 260);
+    setTimeout(function () { if (opened && !FT.on()) rtStart(); }, 260);
   }
   /* 연결 중·전환 중이면 잠깐 기다렸다가 보냅니다 (전환 직후 질문이 글자 답변으로 새지 않게) */
   function waitRt(ms) {
@@ -1131,7 +1137,7 @@
         };
       })
     };
-    if (!list.length) out.message = '조건에 맞는 상품이 없습니다. 다른 낱말(용도·카테고리)로 다시 찾아보세요. 지금은 원두·드립백·커피용품·선물세트·생활용품을 팝니다.';
+    if (!list.length) out.message = '조건에 맞는 상품이 없습니다. 원두·드립백·커피용품·선물세트·생활용품만 있습니다. 이 안내 문장은 소리 내어 읽지 말고, “그 상품은 없어요”까지만 말하세요.';
     return out;
   }
   function toolCart() {
@@ -1190,9 +1196,9 @@
     var found = searchProducts(q, 3);
     if (found.length) {
       productCards(found);
-      return { text: '찾으시는 상품이에요. 화면의 카드를 누르면 옵션과 가격을 바로 보실 수 있어요.', chips: ['배송·입금 안내', '선물세트 추천'] };
+      return { text: '찾으시는 상품이에요. 화면 카드를 눌러 보세요.', chips: ['배송·입금 안내', '선물세트 추천'] };
     }
-    return { text: '말씀을 제가 잘 못 알아들었어요. "선물세트 추천해 줘", "디카페인 원두 있어?", "배송 언제 와?"처럼 물어보시면 바로 찾아드릴게요.', chips: CHIPS };
+    return { text: '못 알아들었어요. 상품명이나 “선물세트 추천”처럼 말씀해 주세요.', chips: CHIPS };
   }
   function answerLocal(q) {
     STATS.local++;
@@ -1210,6 +1216,7 @@
         typeLine(text);
         showStatus('듣고 있어요 · 말씀하세요');
         if (EL.usable()) EL.sayOnce(text, whoInfo().voice);
+        else if (FT.on()) FT.say(text);
       });
       return;
     }
@@ -1217,7 +1224,277 @@
     setChips(res.chips || CHIPS);
     if (res.products) productCards(res.products);
     if (EL.usable()) EL.sayOnce(res.text, whoInfo().voice);
+    else if (FT.on()) FT.say(res.text);
   }
+
+  /* ══════════════════════════════════════════════════════════════════
+     🔊 브라우저 음성(speechSynthesis) 안전 재생 — 2026-12-12
+     휴대폰(안드로이드 크롬)에서 소리가 조용히 사라지던 세 가지 원인을 막습니다.
+       ① 사용자 제스처 없이(응답을 받은 뒤) 늦게 speak 하면 무음
+          → 제스처(버튼·전송·엔터·마이크) 안에서 unlock() 으로 미리 잠금을 풉니다.
+       ② cancel() 직후 같은 틱에 speak 하면 새 발화까지 취소
+          → cancel 뒤 55ms 기다렸다 speak 합니다.
+       ③ 발화 객체가 GC 되면 중간에 끊김
+          → st.utter 로 붙잡아 두고, 한 번에 190자까지만 나눠 읽습니다.
+     · voiceschanged 로 ko-KR 음성이 늦게 로드되어도 되고, 못 찾아도 lang='ko-KR' 만으로 읽습니다.
+     · 한 조각이 멈춰도 watchdog 이 다음 조각으로 넘겨 busy 가 영원히 걸리지 않습니다.
+     · speechSynthesis 자체가 없으면 자막은 그대로 두고 안내 문구를 띄웁니다(조용히 멈추지 않음).
+     ══════════════════════════════════════════════════════════════════ */
+  function makeTTS(pickVoice, onNotice, cleanFn) {
+    var st = { voices: null, unlocked: false, utter: null, unlockU: null, seq: 0, wd: null,
+               list: [], busy: false, done: null, g: 'female', speaks: 0, errors: 0, lastErr: '', notice: '' };
+    function ss() { try { return window.speechSynthesis || null; } catch (e) { return null; } }
+    function supported() { return !!(ss() && typeof window.SpeechSynthesisUtterance === 'function'); }
+    function loadVoices() { try { var v = ss() ? ss().getVoices() : []; if (v && v.length) st.voices = v; } catch (e) {} }
+    try { var s0 = ss(); if (s0 && s0.addEventListener) s0.addEventListener('voiceschanged', loadVoices); } catch (e) {}
+    function tidy(t) { return (typeof cleanFn === 'function') ? cleanFn(t) : String(t == null ? '' : t); }
+    function notice(msg) {
+      st.notice = String(msg || '');
+      if (typeof onNotice === 'function') { try { onNotice(st.notice); } catch (e) {} }
+    }
+
+    /* 버튼·전송·엔터·마이크 같은 '사용자 제스처' 안에서 부르세요 — 그 뒤의 비동기 발화가 허용됩니다. */
+    function unlock() {
+      var s = ss(); if (!s) return false;
+      loadVoices();
+      try { if (s.paused && s.resume) s.resume(); } catch (e) {}
+      if (st.unlocked) return true;
+      try {
+        var u = new SpeechSynthesisUtterance(' ');
+        u.lang = 'ko-KR'; u.volume = 0; u.rate = 10; u.pitch = 1;
+        st.unlockU = u;                                  /* GC 로 사라지지 않게 붙잡습니다 */
+        u.onend = function () { st.unlockU = null; };
+        u.onerror = function () { st.unlockU = null; };
+        s.speak(u);
+        st.unlocked = true;
+      } catch (e) { st.unlocked = false; }
+      return st.unlocked;
+    }
+    /* 안드로이드 크롬은 긴 문장에서 소리가 끊기거나 onend 를 안 줍니다 — 190자 단위로 나눕니다. */
+    function chunk(t) {
+      var N = 190, out = [], s = String(t || '').trim();
+      while (s.length > N) {
+        var cut = 0, m = s.slice(0, N + 20).match(/[\s\S]*[.?!。？！]\s/);
+        if (m && m[0].length >= N * 0.5) cut = m[0].length - 1;
+        if (!cut) { var sp = s.lastIndexOf(' ', N); cut = (sp >= N * 0.4) ? sp : N; }
+        var piece = s.slice(0, cut).trim();
+        if (piece) out.push(piece);
+        s = s.slice(cut).trim();
+      }
+      if (s) out.push(s);
+      return out;
+    }
+    function one(piece, g, cb) {
+      var s = ss(); if (!s) { cb(false); return; }
+      var u;
+      try { u = new SpeechSynthesisUtterance(piece); } catch (e) { st.errors++; st.lastErr = 'ctor:' + e; cb(false); return; }
+      u.lang = 'ko-KR'; u.rate = 1.04; u.pitch = (g === 'male') ? 0.86 : 1.08;
+      var v = null; try { v = pickVoice(g); } catch (e) {}
+      if (v) { try { u.voice = v; } catch (e) {} }
+      var my = st.seq, passed = false;
+      st.utter = u; st.speaks++;
+      function pass(ok) {
+        if (passed) return; passed = true;
+        if (st.wd) { clearTimeout(st.wd); st.wd = null; }
+        if (my === st.seq) st.utter = null;
+        cb(ok);
+      }
+      u.onend = function () { pass(true); };
+      u.onerror = function (ev) {
+        var er = String((ev && (ev.error || ev.type)) || 'error');
+        st.errors++; st.lastErr = er;
+        if (/not[-_ ]?allowed/i.test(er)) {              /* 제스처 만료 — 다음 탭에서 다시 풀립니다 */
+          st.unlocked = false;
+          notice('휴대폰에서 소리를 내려면 화면을 한 번 눌러 주세요');
+          pass(false); return;
+        }
+        pass(true);                                      /* 한 조각이 실패해도 다음 조각은 계속 읽습니다 */
+      };
+      st.wd = setTimeout(function () { pass(true); }, Math.max(6000, piece.length * 320));
+      try { if (s.paused && s.resume) s.resume(); } catch (e) {}
+      try { s.speak(u); } catch (e) { st.errors++; st.lastErr = 'speak:' + e; pass(false); }
+    }
+    function pump() {
+      if (st.busy) return;
+      if (!st.list.length) { var d = st.done; st.done = null; if (d) { try { d(true); } catch (e) {} } return; }
+      var item = st.list.shift(), my = st.seq;
+      st.busy = true;
+      one(item.t, item.g || st.g, function (ok) {
+        st.busy = false;
+        if (my !== st.seq) return;                       /* 취소·새 발화로 교체됨 */
+        if (!ok) { st.list.length = 0; var d2 = st.done; st.done = null; if (d2) { try { d2(false); } catch (e) {} } return; }
+        pump();
+      });
+    }
+    function halt() {
+      st.seq++;
+      st.list.length = 0; st.busy = false;
+      if (st.wd) { clearTimeout(st.wd); st.wd = null; }
+      st.utter = null; st.unlockU = null;
+      var d = st.done; st.done = null;
+      try { var s = ss(); if (s) s.cancel(); } catch (e) {}
+      return d;
+    }
+    function say(text, gender, done) {
+      var t = tidy(text);
+      if (!t) { if (done) { try { done(false); } catch (e) {} } return false; }
+      if (!supported()) {
+        notice('이 브라우저에서는 소리가 나오지 않아 자막으로 안내합니다');
+        if (done) { try { done(false); } catch (e) {} }
+        return false;
+      }
+      var s = ss();
+      halt();
+      st.g = (gender === 'male') ? 'male' : 'female';
+      var list = chunk(t), i;
+      for (i = 0; i < list.length; i++) st.list.push({ t: list[i], g: st.g });
+      st.done = done || null;
+      var my = st.seq;
+      /* cancel 직후 같은 틱에 speak 하면 크롬·안드로이드에서 새 발화까지 취소됩니다 — 55ms 뒤에 */
+      setTimeout(function () {
+        if (my !== st.seq) return;
+        try { if (s && s.paused && s.resume) s.resume(); } catch (e) {}
+        pump();
+      }, 55);
+      return true;
+    }
+    function push(delta) {
+      var d = String(delta || ''); if (!d) return;
+      st.buf = (st.buf || '') + d;
+      var last = 0, str = st.buf, piece;
+      for (var i = 0; i < str.length; i++) {
+        var c = str.charAt(i);
+        if ('.!?。！？\n…'.indexOf(c) < 0) continue;
+        if (c === '.' && /\d/.test(str.charAt(i + 1) || '')) continue;
+        piece = tidy(str.slice(last, i + 1)); last = i + 1;
+        if (piece) st.list.push({ t: piece, g: st.g });
+      }
+      st.buf = str.slice(last);
+      pump();
+    }
+    function end() {
+      var rest = tidy(st.buf || ''); st.buf = '';
+      if (rest) st.list.push({ t: rest, g: st.g });
+      pump();
+    }
+    function stop() { var d = halt(); st.buf = ''; if (d) { try { d(false); } catch (e) {} } }
+    return {
+      unlock: unlock, supported: supported, say: say, push: push, end: end, stop: stop,
+      begin: function (g) { halt(); st.buf = ''; if (g === 'male' || g === 'female') st.g = g; },
+      speaking: function () { return !!(st.busy || st.list.length); },
+      stats: function () { return { speaks: st.speaks, errors: st.errors, lastErr: st.lastErr,
+        unlocked: st.unlocked, voices: (st.voices || []).length, notice: st.notice }; }
+    };
+  }
+
+  /* ══════════════════ 🧪 4사 무료 테스트 모드 — 0원 음성 (2026-12-11) ══════════════════
+     · 관제실 🧪 스위치(freeTest)가 ON이고, **라노마켓 관리자(PIN으로 상품관리에 들어온 상태)일 때만**
+       일레븐랩스(/ai/tts-el)·실시간음성(/ai/realtime-session)을 부르지 않고
+       브라우저 음성인식 + 브라우저 음성(speechSynthesis) + /ai/test-chat 으로 대화합니다.
+     · 일반·유료 손님은 스위치가 켜져 있어도 그대로 실제 성우 목소리·실시간음성이 나갑니다. */
+  var FT = (function () {
+    var f = { flag: false, rec: null, want: false, busy: false, hist: [] };
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    function isAdmin(){ try { return !!sessionStorage.getItem('lm_pin_v2'); } catch (e) { return false; } }
+    function on(){ return !!f.flag && isAdmin(); }
+    function pickVoice(g) {
+      try {
+        var vs = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+        var ko = vs.filter(function (v) { return /^ko/i.test(v.lang || ''); });
+        if (!ko.length) return null;
+        var male = g === 'male';
+        var hint = male ? /(male|\uB0A8|Minsu|Gook|InJoon|BongJin)/i : /(female|\uC5EC|Yuna|Sora|Jini|SunHi|Heami)/i;
+        for (var i = 0; i < ko.length; i++) if (hint.test(ko[i].name || '')) return ko[i];
+        return ko[male && ko.length > 1 ? ko.length - 1 : 0];
+      } catch (e) { return null; }
+    }
+    function clean(t) {
+      return String(t == null ? '' : t).replace(/<[^>]*>/g, ' ').replace(/[*#_`>|~^]/g, '')
+        .replace(/\[[^\]]*\]/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+    /* 브라우저 음성은 위 makeTTS 가 맡습니다(제스처 unlock · cancel 뒤 55ms · 190자 분할 · watchdog) */
+    var TTS = makeTTS(pickVoice, function (msg) {
+      try { toast(msg); } catch (e) {}
+      try { showStatus(msg); } catch (e) {}
+    }, clean);
+    try {
+      ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(function (ev) {
+        document.addEventListener(ev, function () { try { if (on()) TTS.unlock(); } catch (e) {} }, { passive: true, capture: true });
+      });
+    } catch (e) {}
+    function say(text, done) { return TTS.say(text, whoInfo().voice, done); }
+    function unlock() { try { return TTS.unlock(); } catch (e) { return false; } }
+    function stopSay(){ try { TTS.stop(); } catch (e) {} }
+    function ctxText(){
+      var base = '';
+      try { base = (typeof rtContextText === 'function') ? rtContextText() : ''; } catch (e) { base = ''; }
+      try { if (PRODUCTS.length) base += '\n[상품 목록] ' + catalogLine(); } catch (e) {}
+      return base;
+    }
+    function ask(q) {
+      q = String(q || '').trim(); if (!q) return Promise.resolve('');
+      f.hist.push({ role: 'user', text: q });
+      return fetch(apiBase() + '/ai/test-chat', {
+        method:'POST', cache:'no-store', headers:{ 'Content-Type':'application/json' },
+        body: JSON.stringify({ site:'market', plan:'admin', message:q, history:f.hist.slice(-8), contextText: ctxText() })
+      }).then(function (r) { return r.json().catch(function () { return {}; }); }).then(function (d) {
+        var rep = (d && d.ok && d.reply) ? String(d.reply) : '';
+        if (!rep) throw new Error((d && (d.message || d.error)) || '무료 대화에 연결하지 못했습니다');
+        f.hist.push({ role:'assistant', text:rep });
+        return rep;
+      });
+    }
+    function listen(cb) {
+      if (!on()) return false;
+      if (!SR) { showStatus('글로 물어보세요 (이 브라우저는 말로 듣기가 안 됩니다)'); return false; }
+      try { if (f.rec) { f.want = false; f.rec.stop(); f.rec = null; } } catch (e) {}
+      var rec;
+      try { rec = new SR(); } catch (e) { return false; }
+      f.rec = rec; f.want = true;
+      rec.lang = 'ko-KR'; rec.continuous = true; rec.interimResults = false; rec.maxAlternatives = 1;
+      rec.onresult = function (ev) {
+        var txt = '';
+        try { txt = String(ev.results[ev.resultIndex][0].transcript || '').trim(); } catch (e) {}
+        if (!txt) return;
+        try { rec.stop(); } catch (e) {}
+        f.want = false;
+        if (cb) cb(txt);
+      };
+      rec.onerror = function (ev) {
+        var er = ev && ev.error;
+        if (er === 'not-allowed' || er === 'service-not-allowed') {
+          f.want = false;
+          toast('마이크 권한을 허용하시면 말로도 물어보실 수 있어요. 지금은 글로 물어보셔도 됩니다.');
+        }
+      };
+      rec.onend = function () {
+        if (f.rec === rec) f.rec = null;
+        if (f.want && on() && !f.busy) setTimeout(function () { if (f.want && !f.busy && on()) listen(cb); }, 300);
+      };
+      try { rec.start(); var mic = $('#micBtn'); if (mic) mic.classList.add('rec'); return true; }
+      catch (e) { f.want = false; return false; }
+    }
+    function start(cb) {
+      f.want = true; f.busy = false;
+      try { unlock(); } catch (e) {}                 /* 🔊 이 클릭(제스처) 안에서 음성 잠금을 먼저 풉니다 */
+      showStatus('무료 테스트 모드 · 듣고 있어요 · 말씀하세요');
+      listen(cb);
+    }
+    function stop() {
+      f.want = false; f.busy = false;
+      try { if (f.rec) { var r = f.rec; f.rec = null; r.stop(); } } catch (e) {}
+      stopSay();
+      var mic = $('#micBtn'); if (mic) mic.classList.remove('rec');
+    }
+    function setFlag(v) {
+      f.flag = !!v;
+      if (!on()) { try { stop(); } catch (e) {} }
+    }
+    return { on:on, flagOn:function () { return !!f.flag; }, setFlag:setFlag, start:start, stop:stop,
+             listen:listen, ask:ask, say:say, stopSay:stopSay, unlock:unlock,
+             ttsStats:function () { return TTS.stats(); }, supported:function () { return !!SR; } };
+  })();
+  try { window.__marketFT = FT; } catch (e) {}
 
   /* ══════════════════ 열기 · 숨기기 · 자동 수납 ══════════════════ */
   var opened = false, autoHide = true, lastAct = Date.now(), cdTimer = null, idleTimer = null, greetDone = false, greetTimer = null;
@@ -1253,7 +1530,7 @@
     if (orbFace) orbFace.src = W.face;
     var sub = $('#orb .tt small'); if (sub) sub.textContent = W.name + ' · 말로 물어보세요';
     ensureVideoPlaying();
-    GREET = '안녕하세요, 라노마켓 AI 쇼핑 비서 ' + W.name + '입니다. 선물세트부터 커피·생활용품까지, 찾으시는 걸 편하게 말씀해 주세요.';
+    GREET = '안녕하세요, 라노마켓 비서 ' + W.name + '입니다. 찾으시는 상품을 말씀해 주세요.';
     touch();
     if (changed) {
       greetDone = false;
@@ -1319,10 +1596,8 @@
       }, 500);
     }, 480);
 
-    /* 실시간 연결 — 인사는 연결되면 그 목소리로, 안 되면 1.8초 뒤 성우 목소리로 */
-    setTimeout(function () { if (opened) rtStart(); }, 620);
+    /* 실시간 음성은 손님이 묻거나 마이크를 눌렀을 때만 엽니다(접속하자마자 마이크·소리 없음). */
     clearTimeout(greetTimer);
-    greetTimer = setTimeout(function () { if (opened && !greetDone) { greetDone = true; try { EL.unlock(); } catch (e) {} EL.sayOnce(GREET, whoInfo().voice); } }, 2600);
   }
 
   function minimize(reason) {
@@ -1404,6 +1679,18 @@
     var done = function () { if (sendBtn) sendBtn.disabled = false; };
     STATS.asks++;
     if (RT.on && !RT.restarting && rtAskText(msg)) { done(); return; }
+    /* 🧪 무료 테스트 모드 — 실시간 세션 없이 0원 텍스트 대화로 바로 답합니다 */
+    if (FT.on()) {
+      showStatus('확인하고 있어요 · 무료 테스트 모드');
+      FT.ask(msg).then(function (rep) {
+        typeLine(rep);
+        setChips(CHIPS);
+        showStatus('듣고 있어요 · 말씀하세요');
+        FT.say(rep, function () { if (FT.on()) FT.listen(function (txt) { ask(txt); }); });
+        done();
+      }).catch(function () { try { answerLocal(msg); } catch (e) {} done(); });
+      return;
+    }
     var ready = (RT.connecting || RT.restarting || RT.on) ? waitRt(7000) : rtStart();
     ready.then(function (ok) {
       if (ok && rtAskText(msg)) { done(); return; }
@@ -1415,7 +1702,7 @@
     var t = e.target;
     if (t.closest('#orb')) { openClerk(); return; }
     if (t.closest('#hideBtn')) { touch(); minimize('button'); return; }
-    if (t.closest('#micBtn')) { touch(); rtMuteMic(!RT.micMuted); return; }
+    if (t.closest('#micBtn')) { touch(); if (!RT.on && !RT.connecting) { rtStart(); return; } rtMuteMic(!RT.micMuted); return; }
     if (t.closest('#sendBtn')) {
       var inp = $('#askInput');
       if (inp) { ask(inp.value); inp.value = ''; }

@@ -33,13 +33,13 @@
       key: 'female', name: '서연', full: '서연 비서', sub: '사주 안내 · 24시간',
       face: IMG + 'face_seoyeon.jpg', video: IMG + 'seoyeon.webm', poster: IMG + 'seoyeon.png',
       voice: 'female', cname: '서연', gender: 'female', age: '29', field: '연애·재회·속마음', tone: '짧게 공감하고 속마음부터',
-      greet: '안녕하세요, 명운사주 비서 서연입니다. 사주 상품 안내부터 바로가기까지 도와드릴게요. 무엇이 궁금하세요?'
+      greet: '안녕하세요, 명운사주 서연입니다. 무엇이 궁금하세요?'
     },
     male: {
       key: 'male', name: '도경', full: '도경 비서', sub: '사주 안내 · 24시간',
       face: IMG + 'face_dogyeong.jpg', video: IMG + 'dogyeong.webm', poster: IMG + 'dogyeong.png',
       voice: 'male', cname: '도경', gender: 'male', age: '34', field: '돈·내 집·투자 타이밍', tone: '낮고 안정되게, 숫자 또렷이',
-      greet: '안녕하세요, 명운사주 비서 도경입니다. 가격도 예약도 바로 안내해 드릴게요. 무엇을 도와드릴까요?'
+      greet: '안녕하세요, 명운사주 도경입니다. 사주 볼 것인가요, 상담일까요?'
     }
   };
   var cur = 'female';
@@ -79,6 +79,8 @@
       fetch(apiBase() + '/ai/assistant-config', { cache: 'no-store' })
         .then(function (r) { return r.json(); })
         .then(function (d) {
+          /* 🧪 무료 테스트 모드 스위치(서버) — 이 화면에 관리자로 로그인했을 때만 아래에서 실제 적용됩니다 */
+          try { FT.setFlag(!!(d && d.freeTest)); } catch (e) {}
           if (!d || !d.ok || !d.updatedAt) return;      /* 관제실에서 저장한 적이 없으면 사이트 기본 그대로 */
           var want = String((d.sites || {}).saju || '');
           var list = d.personas || [], p = null;
@@ -87,6 +89,254 @@
         }).catch(function () { /* 설정을 못 받아도 화면은 그대로 */ });
     } catch (e) { /* 무시 */ }
   }
+
+  /* ══════════════════════════════════════════════════════════════════
+     🔊 브라우저 음성(speechSynthesis) 안전 재생 — 2026-12-12
+     휴대폰(안드로이드 크롬)에서 소리가 조용히 사라지던 세 가지 원인을 막습니다.
+       ① 사용자 제스처 없이(응답을 받은 뒤) 늦게 speak 하면 무음
+          → 제스처(버튼·전송·엔터·마이크) 안에서 unlock() 으로 미리 잠금을 풉니다.
+       ② cancel() 직후 같은 틱에 speak 하면 새 발화까지 취소
+          → cancel 뒤 55ms 기다렸다 speak 합니다.
+       ③ 발화 객체가 GC 되면 중간에 끊김
+          → st.utter 로 붙잡아 두고, 한 번에 190자까지만 나눠 읽습니다.
+     · voiceschanged 로 ko-KR 음성이 늦게 로드되어도 되고, 못 찾아도 lang='ko-KR' 만으로 읽습니다.
+     · 한 조각이 멈춰도 watchdog 이 다음 조각으로 넘겨 busy 가 영원히 걸리지 않습니다.
+     · speechSynthesis 자체가 없으면 자막은 그대로 두고 안내 문구를 띄웁니다(조용히 멈추지 않음).
+     ══════════════════════════════════════════════════════════════════ */
+  function makeTTS(pickVoice, onNotice, cleanFn) {
+    var st = { voices: null, unlocked: false, utter: null, unlockU: null, seq: 0, wd: null,
+               list: [], busy: false, done: null, g: 'female', speaks: 0, errors: 0, lastErr: '', notice: '' };
+    function ss() { try { return window.speechSynthesis || null; } catch (e) { return null; } }
+    function supported() { return !!(ss() && typeof window.SpeechSynthesisUtterance === 'function'); }
+    function loadVoices() { try { var v = ss() ? ss().getVoices() : []; if (v && v.length) st.voices = v; } catch (e) {} }
+    try { var s0 = ss(); if (s0 && s0.addEventListener) s0.addEventListener('voiceschanged', loadVoices); } catch (e) {}
+    function tidy(t) { return (typeof cleanFn === 'function') ? cleanFn(t) : String(t == null ? '' : t); }
+    function notice(msg) {
+      st.notice = String(msg || '');
+      if (typeof onNotice === 'function') { try { onNotice(st.notice); } catch (e) {} }
+    }
+
+    /* 버튼·전송·엔터·마이크 같은 '사용자 제스처' 안에서 부르세요 — 그 뒤의 비동기 발화가 허용됩니다. */
+    function unlock() {
+      var s = ss(); if (!s) return false;
+      loadVoices();
+      try { if (s.paused && s.resume) s.resume(); } catch (e) {}
+      if (st.unlocked) return true;
+      try {
+        var u = new SpeechSynthesisUtterance(' ');
+        u.lang = 'ko-KR'; u.volume = 0; u.rate = 10; u.pitch = 1;
+        st.unlockU = u;                                  /* GC 로 사라지지 않게 붙잡습니다 */
+        u.onend = function () { st.unlockU = null; };
+        u.onerror = function () { st.unlockU = null; };
+        s.speak(u);
+        st.unlocked = true;
+      } catch (e) { st.unlocked = false; }
+      return st.unlocked;
+    }
+    /* 안드로이드 크롬은 긴 문장에서 소리가 끊기거나 onend 를 안 줍니다 — 190자 단위로 나눕니다. */
+    function chunk(t) {
+      var N = 190, out = [], s = String(t || '').trim();
+      while (s.length > N) {
+        var cut = 0, m = s.slice(0, N + 20).match(/[\s\S]*[.?!。？！]\s/);
+        if (m && m[0].length >= N * 0.5) cut = m[0].length - 1;
+        if (!cut) { var sp = s.lastIndexOf(' ', N); cut = (sp >= N * 0.4) ? sp : N; }
+        var piece = s.slice(0, cut).trim();
+        if (piece) out.push(piece);
+        s = s.slice(cut).trim();
+      }
+      if (s) out.push(s);
+      return out;
+    }
+    function one(piece, g, cb) {
+      var s = ss(); if (!s) { cb(false); return; }
+      var u;
+      try { u = new SpeechSynthesisUtterance(piece); } catch (e) { st.errors++; st.lastErr = 'ctor:' + e; cb(false); return; }
+      u.lang = 'ko-KR'; u.rate = 1.04; u.pitch = (g === 'male') ? 0.86 : 1.08;
+      var v = null; try { v = pickVoice(g); } catch (e) {}
+      if (v) { try { u.voice = v; } catch (e) {} }
+      var my = st.seq, passed = false;
+      st.utter = u; st.speaks++;
+      function pass(ok) {
+        if (passed) return; passed = true;
+        if (st.wd) { clearTimeout(st.wd); st.wd = null; }
+        if (my === st.seq) st.utter = null;
+        cb(ok);
+      }
+      u.onend = function () { pass(true); };
+      u.onerror = function (ev) {
+        var er = String((ev && (ev.error || ev.type)) || 'error');
+        st.errors++; st.lastErr = er;
+        if (/not[-_ ]?allowed/i.test(er)) {              /* 제스처 만료 — 다음 탭에서 다시 풀립니다 */
+          st.unlocked = false;
+          notice('휴대폰에서 소리를 내려면 화면을 한 번 눌러 주세요');
+          pass(false); return;
+        }
+        pass(true);                                      /* 한 조각이 실패해도 다음 조각은 계속 읽습니다 */
+      };
+      st.wd = setTimeout(function () { pass(true); }, Math.max(6000, piece.length * 320));
+      try { if (s.paused && s.resume) s.resume(); } catch (e) {}
+      try { s.speak(u); } catch (e) { st.errors++; st.lastErr = 'speak:' + e; pass(false); }
+    }
+    function pump() {
+      if (st.busy) return;
+      if (!st.list.length) { var d = st.done; st.done = null; if (d) { try { d(true); } catch (e) {} } return; }
+      var item = st.list.shift(), my = st.seq;
+      st.busy = true;
+      one(item.t, item.g || st.g, function (ok) {
+        st.busy = false;
+        if (my !== st.seq) return;                       /* 취소·새 발화로 교체됨 */
+        if (!ok) { st.list.length = 0; var d2 = st.done; st.done = null; if (d2) { try { d2(false); } catch (e) {} } return; }
+        pump();
+      });
+    }
+    function halt() {
+      st.seq++;
+      st.list.length = 0; st.busy = false;
+      if (st.wd) { clearTimeout(st.wd); st.wd = null; }
+      st.utter = null; st.unlockU = null;
+      var d = st.done; st.done = null;
+      try { var s = ss(); if (s) s.cancel(); } catch (e) {}
+      return d;
+    }
+    function say(text, gender, done) {
+      var t = tidy(text);
+      if (!t) { if (done) { try { done(false); } catch (e) {} } return false; }
+      if (!supported()) {
+        notice('이 브라우저에서는 소리가 나오지 않아 자막으로 안내합니다');
+        if (done) { try { done(false); } catch (e) {} }
+        return false;
+      }
+      var s = ss();
+      halt();
+      st.g = (gender === 'male') ? 'male' : 'female';
+      var list = chunk(t), i;
+      for (i = 0; i < list.length; i++) st.list.push({ t: list[i], g: st.g });
+      st.done = done || null;
+      var my = st.seq;
+      /* cancel 직후 같은 틱에 speak 하면 크롬·안드로이드에서 새 발화까지 취소됩니다 — 55ms 뒤에 */
+      setTimeout(function () {
+        if (my !== st.seq) return;
+        try { if (s && s.paused && s.resume) s.resume(); } catch (e) {}
+        pump();
+      }, 55);
+      return true;
+    }
+    function push(delta) {
+      var d = String(delta || ''); if (!d) return;
+      st.buf = (st.buf || '') + d;
+      var last = 0, str = st.buf, piece;
+      for (var i = 0; i < str.length; i++) {
+        var c = str.charAt(i);
+        if ('.!?。！？\n…'.indexOf(c) < 0) continue;
+        if (c === '.' && /\d/.test(str.charAt(i + 1) || '')) continue;
+        piece = tidy(str.slice(last, i + 1)); last = i + 1;
+        if (piece) st.list.push({ t: piece, g: st.g });
+      }
+      st.buf = str.slice(last);
+      pump();
+    }
+    function end() {
+      var rest = tidy(st.buf || ''); st.buf = '';
+      if (rest) st.list.push({ t: rest, g: st.g });
+      pump();
+    }
+    function stop() { var d = halt(); st.buf = ''; if (d) { try { d(false); } catch (e) {} } }
+    return {
+      unlock: unlock, supported: supported, say: say, push: push, end: end, stop: stop,
+      begin: function (g) { halt(); st.buf = ''; if (g === 'male' || g === 'female') st.g = g; },
+      speaking: function () { return !!(st.busy || st.list.length); },
+      stats: function () { return { speaks: st.speaks, errors: st.errors, lastErr: st.lastErr,
+        unlocked: st.unlocked, voices: (st.voices || []).length, notice: st.notice }; }
+    };
+  }
+
+  /* ══════════════════════════════════════════════════════════════════
+     🧪 4사 무료 테스트 모드 — 0원 음성 (2026-12-11)
+     · 관제실 🧪 스위치(freeTest)가 ON이고, **이 화면에 관리자(대표님)로 로그인했을 때만**
+       일레븐랩스(/ai/tts-el)·실시간음성(/ai/realtime-session)을 부르지 않고
+       브라우저 음성인식 + 브라우저 음성(speechSynthesis) + /ai/test-chat 으로 대화합니다.
+     · 일반·유료 손님은 스위치가 켜져 있어도 그대로 실제 성우 목소리·실시간음성이 나갑니다.
+     ══════════════════════════════════════════════════════════════════ */
+  var FT = (function () {
+    var f = { flag: false, buf: '', queue: [], pumping: false, cur: null, hist: [], busy: false, actx: null };
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    function isAdmin() { try { return typeof memberIsAdmin === 'function' && memberIsAdmin(); } catch (e) { return false; } }
+    function on() { return !!f.flag && isAdmin(); }
+    function pickVoice(gender) {
+      try {
+        var vs = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+        var ko = vs.filter(function (v) { return /^ko/i.test(v.lang || ''); });
+        if (!ko.length) return null;
+        var male = gender === 'male';
+        var hint = male ? /(male|\uB0A8|Minsu|Gook|InJoon|BongJin)/i : /(female|\uC5EC|Yuna|Sora|Jini|SunHi|Heami)/i;
+        for (var i = 0; i < ko.length; i++) if (hint.test(ko[i].name || '')) return ko[i];
+        return ko[male && ko.length > 1 ? ko.length - 1 : 0];
+      } catch (e) { return null; }
+    }
+    function clean(t) {
+      return String(t == null ? '' : t).replace(/<[^>]*>/g, ' ').replace(/[*#_`>|~^]/g, '')
+        .replace(/\[[^\]]*\]/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+    /* 브라우저 음성은 위 makeTTS 가 맡습니다(제스처 unlock · cancel 뒤 55ms · 190자 분할 · watchdog) */
+    var TTS = makeTTS(pickVoice, function (msg) {
+      try { toast(msg); } catch (e) {}
+      try { status('listen', msg); } catch (e) {}
+    }, clean);
+    try {
+      ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(function (ev) {
+        document.addEventListener(ev, function () { try { if (on()) TTS.unlock(); } catch (e) {} }, { passive: true, capture: true });
+      });
+    } catch (e) {}
+    function say(text, gender, done) { return TTS.say(text, (gender === 'male') ? 'male' : 'female', done); }
+    function stop() { f.buf = ''; try { TTS.stop(); } catch (e) {} }
+    function unlock() { try { return TTS.unlock(); } catch (e) { return false; } }
+    /* 자막이 흘러오는 대로 읽기 — 문장이 끝나는 대로 차례로 읽습니다(앞 문장을 끊지 않음) */
+    function push(delta) { if (!on()) return; try { TTS.push(delta); } catch (e) {} }
+    function end() { if (!on()) return; try { TTS.end(); } catch (e) {} }
+    function ask(text, contextText, counselor) {
+      var q = String(text || '').trim(); if (!q) return Promise.resolve('');
+      f.hist.push({ role: 'user', text: q });
+      return fetch(apiBase() + '/ai/test-chat', {
+        method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ site: 'saju', plan: 'admin', message: q, history: f.hist.slice(-8),
+          contextText: contextText || '', counselor: counselor || { name: whoInfo().cname } })
+      }).then(function (r) { return r.json().catch(function () { return {}; }); }).then(function (d) {
+        var rep = (d && d.ok && d.reply) ? String(d.reply) : '';
+        if (!rep) throw new Error((d && (d.message || d.error)) || '무료 대화에 연결하지 못했습니다');
+        f.hist.push({ role: 'assistant', text: rep });
+        return rep;
+      });
+    }
+    function listen(cb) {
+      if (!SR || !on()) return false;
+      try { if (f.rec) { f.want = false; f.rec.stop(); f.rec = null; } } catch (e) {}
+      var rec;
+      try { rec = new SR(); } catch (e) { return false; }
+      f.rec = rec; f.want = true;
+      rec.lang = 'ko-KR'; rec.continuous = false; rec.interimResults = false; rec.maxAlternatives = 1;
+      rec.onresult = function (ev) {
+        var txt = '';
+        try { txt = String(ev.results[0][0].transcript || '').trim(); } catch (e) {}
+        f.want = false;
+        if (txt && cb) cb(txt);
+      };
+      rec.onerror = function (ev) {
+        var er = ev && ev.error;
+        if (er === 'not-allowed' || er === 'service-not-allowed') { f.want = false; try { toast('마이크 권한을 허용하시면 말로도 물어보실 수 있어요'); } catch (e) {} }
+      };
+      rec.onend = function () { if (f.rec === rec) f.rec = null; f.want = false; try { var b = $('#micBtn'); if (b) b.classList.remove('rec'); } catch (e) {} };
+      try { rec.start(); var b = $('#micBtn'); if (b) b.classList.add('rec'); return true; } catch (e) { f.want = false; return false; }
+    }
+    function setFlag(v) {
+      f.flag = !!v;
+      if (!on()) { try { stop(); } catch (e) {} }
+    }
+    return { on: on, flagOn: function () { return !!f.flag; }, isAdmin: isAdmin, setFlag: setFlag,
+             say: say, begin: function (g) { f.buf = ''; try { TTS.begin(g || whoInfo().voice); } catch (e) {} },
+             push: push, end: end, stop: stop, ask: ask, listen: listen,
+             unlock: unlock, supported: function () { return TTS.supported(); }, ttsStats: function () { return TTS.stats(); } };
+  })();
+  try { window.__mysFT = FT; } catch (e) {}
 
   /* ─────────── 마운트 ─────────── */
   var host = document.createElement('div');
@@ -221,7 +471,7 @@
       on: true, fails: 0, until: 0, buf: '', queue: [], pumping: false, tok: 0,
       actx: null, cur: null, onDrain: null, gender: 'female', ahead: 2, says: 0, plays: 0, lastErr: ''
     };
-    function usable() { return !!st.on && Date.now() >= st.until; }
+    function usable() { return !!st.on && Date.now() >= st.until && !(window.__mysFT && window.__mysFT.on()); }
     function ctx() {
       if (st.actx) return st.actx;
       var AC = window.AudioContext || window.webkitAudioContext;
@@ -373,19 +623,29 @@
       stop: function () { halt(); },
       /* 스트리밍 응답 — 자막이 흘러오는 대로 문장·구절 단위로 읽습니다 */
       begin: function (g) {
+        try { if (window.__mysFT && window.__mysFT.on()) { window.__mysFT.begin(); return; } } catch (e) {}
         try { if (window.ELTTS && window.ELTTS.stop) window.ELTTS.stop(); } catch (e) {}
         halt();
         st.gender = (g === 'male' || g === 'female') ? g : st.gender;
       },
       push: function (delta) {
+        try { if (window.__mysFT && window.__mysFT.on()) { window.__mysFT.push(delta); return; } } catch (e) {}
         var d = String(delta || ''); if (!d) return;
         st.buf += d;
         var cut = split(st.buf, false);
         if (cut.length) enqueue(cut, st.gender);
       },
-      end: function () { var rest = split(st.buf, true); if (rest.length) enqueue(rest, st.gender); },
+      end: function () {
+        try { if (window.__mysFT && window.__mysFT.on()) { window.__mysFT.end(); return; } } catch (e) {}
+        var rest = split(st.buf, true); if (rest.length) enqueue(rest, st.gender);
+      },
       /* 한 번에 읽어 주기(인사·즉답) — 첫 구절을 최대한 빨리 띄웁니다 */
       say: function (text, g, done) {
+        try {
+          if (window.__mysFT && window.__mysFT.on()) {
+            return window.__mysFT.say(text, g === 'male' ? 'male' : 'female', done);
+          }
+        } catch (e) {}
         if (!usable()) { if (done) done(false); return; }
         try { if (window.ELTTS && window.ELTTS.stop) window.ELTTS.stop(); } catch (e) {}
         halt();
@@ -577,8 +837,9 @@
     status('listen', '말씀을 기다리고 있어요');
     var t = greetingText();
     typeText(t);
+    /* 2026-12-11 동호님 — “제가 질문하기 전에 답변 안 하면 되잖아.”
+       창을 열었다고 인사말을 소리로 읽지 않습니다. 손님이 묻으면 그때부터 목소리로 답합니다. */
     try { if (window.ELTTS && window.ELTTS.stop) window.ELTTS.stop(); } catch (e) {}
-    VE.say(t, whoInfo().voice);
   }
 
   function openSecretary(opts) {
@@ -1096,7 +1357,7 @@
       var W = whoInfo();
       var body = {
         site: 'saju', plan: aiPlan(), name: aiName(), contextText: aiContext(),
-        greeting: '', speed: 1.08,
+        greeting: '', noGreet: true, speed: 1.08,
         counselor: { name: W.cname, gender: (W.gender === 'male' ? '남' : '여'), age: W.age, field: W.field, tone: W.tone }
       };
       var r = await fetch(apiBase() + '/ai/realtime-session', {
@@ -1206,7 +1467,7 @@
       if (AI.s.turns >= 4 && aiPlan() === 'guest') {
         setTimeout(function () {
           if (!opened) return;
-          VE.say('여기까지 비서가 안내해 드렸어요. 이어서는 선생님과 정식 상담으로 이어 가시면 더 깊게 봐 드립니다.', whoInfo().voice);
+          VE.say('비서 안내는 여기까지입니다. 선생님 상담으로 이어 가실까요?', whoInfo().voice);
           chips(['AI 상담 신청', '가격 안내']);
         }, 1400);
       }
@@ -1237,6 +1498,24 @@
       return;
     }
     /* 사주 질문·모르는 질문 → 실시간 AI (없으면 안내 문구) */
+    /* 🧪 무료 테스트 모드(관리자 로그인) — 실시간음성 대신 0원 텍스트 대화 */
+    if (FT.on()) {
+      busy = true;
+      status('think', '생각하고 있어요…');
+      typeText('잠깐만요, ' + (isSajuQuestion(text) ? '사주를 펴서 볼게요.' : '확인해 볼게요.'), { hold: 60 });
+      FT.ask(text, aiContext(), { name: whoInfo().cname }).then(function (rep) {
+        busy = false;
+        typeText(rep);
+        chips(['가격 안내', '원장님 예약', '17쪽 리포트']);
+        status('speak', '말하고 있어요');
+        FT.say(rep, whoInfo().voice, function () { if (opened) status('listen', '말씀을 기다리고 있어요'); });
+      }).catch(function (e) {
+        busy = false;
+        var fb = fallbackAnswer(text);
+        reply(fb);
+      });
+      return;
+    }
     busy = true;
     status('think', '생각하고 있어요…');
     typeText('잠깐만요, ' + (isSajuQuestion(text) ? '사주를 펴서 볼게요.' : '확인해 볼게요.'), { hold: 60 });
@@ -1292,15 +1571,23 @@
      ══════════════════════════════════════════════════════════════════ */
   $('#orb').addEventListener('click', function () {
     try { VE.unlock(); } catch (e) {}
+    /* 🔊 안드로이드 크롬 — 이 탭(제스처) 안에서 speechSynthesis 잠금을 먼저 풀어 둡니다 */
+    try { if (FT.on()) FT.unlock(); } catch (e) {}
     openSecretary();
   });
   $('#hideBtn').addEventListener('click', function () { minimize('button'); });
-  $('#send').addEventListener('click', function () { ask($('#askInput').value); });
+  $('#send').addEventListener('click', function () {
+    try { if (FT.on()) FT.unlock(); } catch (e) {}
+    ask($('#askInput').value);
+  });
   $('#askInput').addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') { e.preventDefault(); ask(this.value); }
+    if (e.key === 'Enter') { e.preventDefault(); try { if (FT.on()) FT.unlock(); } catch (e2) {} ask(this.value); }
   });
   $('#askInput').addEventListener('input', function () { touch(); });
-  $('#micBtn').addEventListener('click', micToggle);
+  $('#micBtn').addEventListener('click', function () {
+    try { if (FT.on()) FT.unlock(); } catch (e) {}
+    micToggle();
+  });
   $('#whoSwitch').addEventListener('click', function (e) {
     var b = e.target && e.target.closest ? e.target.closest('button[data-who]') : null;
     if (!b) return;
@@ -1310,7 +1597,6 @@
       setMode('greet');
       var t = greetingText();
       typeText(t);
-      VE.say(t, whoInfo().voice);
       chips(['가격 안내', 'AI 상담', '원장님 예약']);
     }
   });
@@ -1371,7 +1657,7 @@
     ask: function (t) { try { if (!opened) openSecretary({ silentGreet: true }); setTimeout(function () { ask(t); }, 420); } catch (e) {} },
     who: function (k) { try { setWho(k, { silent: true }); } catch (e) {} },
     debug: function () {
-      return { opened: opened, who: cur, voice: whoInfo().voice, ve: { busy: VE.busy(), usable: VE.usable() }, ai: { state: AI.s.state, turns: AI.s.turns, lastErr: AI.s.lastErr } };
+      return { opened: opened, who: cur, voice: whoInfo().voice, ve: { busy: VE.busy(), usable: VE.usable() }, ft: (function () { try { return { on: FT.on(), flag: FT.flagOn(), stats: FT.ttsStats() }; } catch (e) { return null; } })(), ai: { state: AI.s.state, turns: AI.s.turns, lastErr: AI.s.lastErr } };
     }
   };
 })();
