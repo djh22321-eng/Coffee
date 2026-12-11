@@ -15341,7 +15341,7 @@ function adminPrefillLogin(){
 #vxQuick .vq-go:disabled{opacity:.45;box-shadow:none}
 #vxQuick .vq-hint{font-size:13px;font-weight:700;color:#8B7A62;text-align:center;margin-top:10px;line-height:1.6}
 </style>
-<script src="mys_coupon.js?v=20261210b"></script>
+<script src="mys_coupon.js?v=20261211sec1"></script>
 
 <!-- 5초 입력 시트 -->
 <div id="vxQuickBg"></div>
@@ -16851,7 +16851,7 @@ function adminPrefillLogin(){
     var h = $('m40lOrdH'); if (h) h.textContent = p.label + ' 신청';
     var pr = $('m40lOrdP');
     if (pr) {
-      var cut = couponFree() ? 0 : ((M.couponInfo && M.couponInfo.half) ? Math.round(p.won / 2) : p.won);
+      var cut = (window.MYS_COUPON && window.MYS_COUPON.isFree && window.MYS_COUPON.isFree()) ? 0 : ((M.couponInfo && M.couponInfo.half) ? Math.round(p.won / 2) : p.won);
       pr.innerHTML = (cut !== p.won ? '<s style="color:#A99C86;font-weight:700;font-size:.8em">' + p.won.toLocaleString('ko-KR') + '원</s> ' : '') +
         cut.toLocaleString('ko-KR') + '원';
     }
@@ -16947,6 +16947,7 @@ function adminPrefillLogin(){
       device: devId()
     };
     if (M.couponInfo && M.couponInfo.code) body.coupon = M.couponInfo.code;
+    try { if (window.MYS_COUPON && window.MYS_COUPON.isFree && window.MYS_COUPON.isFree()) body.free = 1; } catch (eF) { /* 무시 */ }
     api('/saju/order', body).then(function (r) {
       if (btn) { btn.disabled = false; btn.textContent = '이 쿠폰으로 접수하기'; }
       if (!r || !r.ok) {
