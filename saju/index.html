@@ -15477,8 +15477,15 @@ function adminPrefillLogin(){
     return b.y + '년 ' + b.m + '월 ' + b.d + '일 (' + (b.cal === 'lunar' ? '음력' : '양력') + ') · ' + b.gender +
       (b.unk ? ' · 시간 모름' : ' · ' + (b.ampm === 'pm' ? '오후 ' : '오전 ') + b.hour + '시');
   }
+  /* 화면 한 줄용 — 좁은 폭에서도 잘리지 않게 짧게 */
+  function birthShort() {
+    var b = birth();
+    if (!b || !b.y) return '';
+    return b.y + '.' + b.m + '.' + b.d + (b.cal === 'lunar' ? '(음)' : '(양)') + ' · ' + b.gender +
+      (b.unk ? ' · 시간 모름' : ' · ' + (b.ampm === 'pm' ? '오후 ' : '오전 ') + b.hour + '시');
+  }
   function paintBirth() {
-    var t = birthText();
+    var t = birthShort() || birthText();
     var el = $('m40lBirthTx');
     if (el) el.textContent = t || '생년월일을 아직 넣지 않았어요';
   }
