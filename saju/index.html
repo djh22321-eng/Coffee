@@ -2766,6 +2766,248 @@ html.mz-pinch, html.mz-pinch body{ touch-action: pan-x pan-y; }
 }
 
 </style>
+<style id="m40stagecss">
+/* ══════════════════════════════════════════════════════════════════
+   명운사주 — 대면 상담실 스테이지 (2026-12-11)
+   ----------------------------------------------------------------
+   · 따뜻한 한옥 상담실(원목 책상·찻상·은은한 조명·아웃포커싱) 위에
+     선생님이 살아 움직이는 영상(v10·v02·v03·v07) 또는 숨 쉬는 사진으로 앉아 있습니다.
+   · 말할 때 빛 파동·음성 파형이 살아 움직입니다.
+   · 모바일: 스테이지 220px + 대화 한 화면 / PC: 좌측 대면 스테이지 + 우측 대화 2단
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── 스테이지 틀 ── */
+#m40l .m40l-stage{
+  position:relative; flex:0 0 auto; height:226px; overflow:hidden;
+  background:#20160C;
+}
+
+/* ── 한옥 상담실 배경(생성 이미지) ── */
+#m40l .st-room{ position:absolute; inset:0; overflow:hidden; }
+#m40l .st-room .st-bg{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 60%;
+  filter:brightness(1.02) saturate(1.08) contrast(1.02); transform:scale(1.06);
+  transition:opacity .5s;
+}
+#m40l .st-room::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(120% 90% at 50% 120%, rgba(28,16,6,.55), rgba(28,16,6,0) 62%),
+    linear-gradient(180deg, rgba(26,15,6,.22) 0%, rgba(26,15,6,0) 30%);
+}
+#m40l .st-lampglow{
+  position:absolute; left:-10%; top:2%; width:48%; height:80%;
+  background:radial-gradient(closest-side, rgba(255,190,104,.52), rgba(255,190,104,0) 72%);
+  filter:blur(12px); animation:stLamp 6.8s ease-in-out infinite;
+}
+@keyframes stLamp{ 0%,100%{ opacity:.5; transform:scale(.98) } 50%{ opacity:.92; transform:scale(1.04) } }
+
+/* 뜨는 먼지 — 깊이감 */
+#m40l .st-dust{
+  position:absolute; width:3px; height:3px; border-radius:50%;
+  background:rgba(255,226,176,.75); box-shadow:0 0 6px rgba(255,210,150,.7); opacity:0;
+}
+#m40l .st-dust[data-n="1"]{ left:18%; bottom:18%; animation:stDust 13s linear infinite 0s; }
+#m40l .st-dust[data-n="2"]{ left:64%; bottom:12%; animation:stDust 17s linear infinite 3s; }
+#m40l .st-dust[data-n="3"]{ left:82%; bottom:22%; animation:stDust 15s linear infinite 7s; }
+@keyframes stDust{
+  0%{ opacity:0; transform:translate3d(0,0,0) scale(.7) }
+  18%{ opacity:.85 }
+  70%{ opacity:.5 }
+  100%{ opacity:0; transform:translate3d(14px,-120px,0) scale(1.1) }
+}
+
+/* ── 선생님 영상 창 ── */
+#m40l .st-screen{
+  position:absolute; left:50%; top:9px; transform:translateX(-50%);
+  width:min(80%, 352px); aspect-ratio:16/9; border-radius:15px; overflow:hidden;
+  background:#180F07; isolation:isolate;
+  box-shadow:0 14px 30px rgba(14,8,2,.5), 0 0 0 1px rgba(255,232,190,.30), 0 0 0 5px rgba(255,236,200,.06);
+}
+#m40l .st-vid, #m40l .st-img{
+  position:absolute; inset:0; width:100%; height:100%;
+  object-fit:cover; object-position:50% 34%;
+}
+#m40l .st-vid{ z-index:2; }
+#m40l .st-img{ z-index:1; animation:stBreath 9s ease-in-out infinite alternate; transform-origin:50% 34%; }
+@keyframes stBreath{ from{ transform:scale(1.01) translateY(0) } to{ transform:scale(1.075) translateY(-4px) } }
+#m40l .st-screen.has-vid .st-img{ display:none; }
+#m40l.speak .st-img{ animation-duration:5.6s; }
+
+/* 따뜻한 빛 번짐 — 말할 때 살아남 */
+#m40l .st-warm{
+  position:absolute; inset:0; z-index:3; pointer-events:none; mix-blend-mode:screen;
+  background:radial-gradient(58% 50% at 50% 30%, rgba(255,214,152,.30), rgba(255,214,152,0) 72%);
+  opacity:.45; animation:stWarm 6.5s ease-in-out infinite;
+}
+#m40l.speak .st-warm{ animation-duration:2.1s; opacity:.8; }
+#m40l.conn .st-warm{ animation-duration:3.4s; }
+@keyframes stWarm{ 0%,100%{ opacity:.34 } 50%{ opacity:.72 } }
+
+/* 말할 때 퍼지는 빛 고리 */
+#m40l .st-ring{
+  position:absolute; z-index:4; left:50%; top:36%; width:92px; height:92px; margin:-46px 0 0 -46px;
+  border-radius:50%; border:2px solid rgba(255,214,150,.6); opacity:0; pointer-events:none;
+}
+#m40l.speak .st-ring{ animation:stRing 2.3s ease-out infinite; }
+@keyframes stRing{ 0%{ transform:scale(.55); opacity:.75 } 100%{ transform:scale(1.95); opacity:0 } }
+
+/* LIVE 칩 */
+#m40l .st-live{
+  position:absolute; z-index:5; left:8px; top:8px; display:inline-flex; align-items:center; gap:5px;
+  height:22px; padding:0 9px; border-radius:999px;
+  background:rgba(28,16,8,.52); border:1px solid rgba(255,226,178,.34);
+  color:#FFEBC9; font-size:calc(10.4px*var(--fs)); font-weight:800; letter-spacing:.01em;
+  backdrop-filter:blur(6px);
+}
+#m40l .st-live i{ width:6px; height:6px; border-radius:50%; background:#FF8A5B; box-shadow:0 0 7px #FF8A5B;
+  animation:stLiveDot 1.9s ease-in-out infinite; }
+@keyframes stLiveDot{ 0%,100%{ opacity:1 } 50%{ opacity:.25 } }
+
+/* 음성 파형 */
+#m40l .st-wave{
+  position:absolute; z-index:5; right:9px; bottom:8px; display:flex; align-items:flex-end; gap:3px;
+  height:20px; opacity:.35; transition:opacity .3s;
+}
+#m40l.speak .st-wave, #m40l.conn .st-wave{ opacity:1; }
+#m40l .st-wave i{
+  display:block; width:3px; height:5px; border-radius:3px;
+  background:linear-gradient(180deg,#FFE9C2,#F2B966); box-shadow:0 0 7px rgba(255,200,120,.65);
+}
+#m40l.speak .st-wave i{ animation:stWave .82s ease-in-out infinite; }
+#m40l.conn .st-wave i{ animation:stWave 1.7s ease-in-out infinite; }
+#m40l .st-wave i:nth-child(1){ animation-delay:0s }
+#m40l .st-wave i:nth-child(2){ animation-delay:.1s }
+#m40l .st-wave i:nth-child(3){ animation-delay:.2s }
+#m40l .st-wave i:nth-child(4){ animation-delay:.3s }
+#m40l .st-wave i:nth-child(5){ animation-delay:.4s }
+#m40l .st-wave i:nth-child(6){ animation-delay:.5s }
+#m40l .st-wave i:nth-child(7){ animation-delay:.6s }
+@keyframes stWave{ 0%,100%{ height:4px; opacity:.6 } 50%{ height:18px; opacity:1 } }
+
+/* ── 이름 · 상태 · 시간 · 버튼 ── */
+#m40l .st-meta{
+  position:absolute; left:0; right:0; bottom:0; z-index:6;
+  display:flex; align-items:flex-end; gap:8px; padding:24px 12px 10px;
+  background:linear-gradient(0deg, rgba(20,11,4,.74) 0%, rgba(20,11,4,.36) 54%, rgba(20,11,4,0) 100%);
+}
+#m40l .st-meta .who{ min-width:0; flex:1 1 auto; }
+#m40l .st-meta .m40l-nm{
+  color:#FFF7E9; font-size:calc(16.5px*var(--fs)); font-weight:800; letter-spacing:-.035em;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-shadow:0 1px 8px rgba(0,0,0,.45);
+}
+#m40l .st-meta .m40l-st{
+  display:flex; align-items:center; gap:5px; margin-top:2px;
+  font-size:calc(11.8px*var(--fs)); font-weight:700; color:#FFE2B4;
+  white-space:nowrap; overflow:hidden; text-shadow:0 1px 6px rgba(0,0,0,.5);
+}
+#m40l .st-meta .m40l-st .d{ width:6px; height:6px; border-radius:50%; background:#FFC46B; flex:0 0 6px;
+  animation:m40pulse 1.5s ease-in-out infinite; }
+#m40l .st-meta .m40l-st.conn{ color:#FFDFA6; } #m40l .st-meta .m40l-st.conn .d{ background:#F0B23F; }
+#m40l .st-meta .m40l-st.speak{ color:#FFD9A8; } #m40l .st-meta .m40l-st.speak .d{ background:#FF9C4A; }
+#m40l .st-meta .m40l-st.ended{ color:#CDBFA6; } #m40l .st-meta .m40l-st.ended .d{ background:#9C8C72; animation:none; }
+#m40l .st-meta .m40l-st #m40lStTx{ overflow:hidden; text-overflow:ellipsis; }
+
+#m40l .st-tools{ display:flex; align-items:center; gap:6px; flex:0 0 auto; }
+#m40l .st-tools .m40l-tm{
+  font-variant-numeric:tabular-nums; font-size:calc(12.4px*var(--fs)); font-weight:800;
+  color:#FFF2D8; background:rgba(30,18,8,.42); border:1px solid rgba(255,226,178,.32);
+  border-radius:999px; padding:4px 9px; white-space:nowrap; backdrop-filter:blur(6px);
+}
+#m40l .st-tools .m40l-ic{
+  width:30px; height:30px; flex:0 0 30px; border-radius:50%;
+  background:rgba(30,18,8,.42); border:1px solid rgba(255,226,178,.32);
+  display:flex; align-items:center; justify-content:center; color:#FFF2D8;
+  font-size:calc(13px*var(--fs)); line-height:1; font-family:inherit; backdrop-filter:blur(6px);
+  transition:.15s;
+}
+#m40l .st-tools .m40l-ic:hover{ background:rgba(60,38,18,.6); }
+#m40l .st-tools .m40l-ic:active{ transform:scale(.93); }
+#m40l .st-tools .m40l-ic.x{ color:#FFEFD6; }
+
+/* 모바일에서는 이름·상태를 영상 아래 띠에 두고, 영상은 위쪽에 크게 */
+@media (max-width:899px){
+  #m40l .st-screen{ top:9px; }
+}
+
+/* 방 안쪽에 놓이는 한 줄 — PC에서만 */
+#m40l .st-quote{ display:none; }
+
+/* ── 대화 열 ── */
+#m40l .m40l-side{ display:flex; flex-direction:column; flex:1 1 auto; min-height:0; min-width:0; }
+
+/* ══════════════ PC: 좌측 대면 스테이지 + 우측 대화 2단 ══════════════ */
+@media (min-width:900px){
+  #m40l .m40l-card{
+    display:grid; grid-template-columns:352px minmax(0,1fr); grid-template-rows:minmax(0,1fr);
+    overflow:hidden;
+  }
+  #m40l .m40l-stage{
+    height:auto; min-height:0; border-bottom:none; border-right:1px solid rgba(120,80,40,.30);
+    display:flex; flex-direction:column;
+  }
+  #m40l .st-room .st-bg{ object-position:50% 64%; filter:brightness(.88) saturate(1.06); }
+  #m40l .st-screen{
+    position:relative; left:auto; top:auto; transform:none; flex:0 0 auto;
+    width:calc(100% - 32px); margin:16px 16px 0; aspect-ratio:16/9; border-radius:16px;
+  }
+  #m40l .st-meta{
+    position:relative; left:auto; right:auto; bottom:auto; z-index:3;
+    display:flex; align-items:center; gap:10px;
+    margin:-26px 16px 0; padding:9px 11px 9px 14px; border-radius:14px;
+    background:linear-gradient(180deg, rgba(30,18,8,.88), rgba(18,10,4,.94));
+    border:1px solid rgba(255,226,178,.22); backdrop-filter:blur(8px);
+    box-shadow:0 12px 30px rgba(10,6,2,.5);
+  }
+  #m40l .st-meta .who{ flex:1 1 auto; min-width:0; }
+  #m40l .st-meta .m40l-nm{ font-size:calc(18px*var(--fs)); }
+  #m40l .st-meta .m40l-st{ margin-top:3px; font-size:calc(12.2px*var(--fs)); }
+  #m40l .st-tools{ margin-top:0; gap:6px; }
+  #m40l .st-tools .m40l-tm{ font-size:calc(12.4px*var(--fs)); padding:5px 10px; }
+  #m40l .st-tools .m40l-ic{ width:32px; height:32px; flex:0 0 32px; font-size:calc(13px*var(--fs)); }
+  #m40l .st-wave{ right:16px; bottom:14px; height:26px; }
+  #m40l .st-wave i{ width:4px; }
+  #m40l .st-live{ left:12px; top:12px; height:24px; font-size:calc(11px*var(--fs)); }
+
+  /* 방 안쪽에 놓인 한 줄 */
+  #m40l .st-quote{
+    display:block; position:relative; z-index:2; margin:auto 18px 18px; padding-top:14px;
+    border-top:1px solid rgba(255,226,178,.22);
+    color:#F3E3C7; font-size:calc(12.2px*var(--fs)); font-weight:700; line-height:1.7;
+    text-shadow:0 1px 10px rgba(0,0,0,.7), 0 0 18px rgba(0,0,0,.5);
+  }
+  #m40l .st-quote b{ display:block; color:#FFD9A0; font-size:calc(11.4px*var(--fs));
+    letter-spacing:.16em; font-weight:800; margin-bottom:4px; }
+
+  /* 대화 열은 좌측 스테이지에 맞춰 여백을 줄입니다 */
+  #m40l .chat-body{ padding-left:24px; padding-right:24px; }
+  #m40l .chat-body .bubble{ max-width:min(660px, calc(100% - 44px)); }
+  #m40l .m40l-quick{ padding-left:20px; padding-right:20px; }
+  #m40l .chat-input{ padding-left:20px; padding-right:20px; }
+  #m40l .voice-bar{ padding-left:20px; padding-right:20px; }
+  #m40l .m40l-foot{ padding-left:20px; padding-right:20px; }
+  #m40l .m40l-birth{ padding-left:20px; padding-right:20px; }
+  #m40l .m40l-ctrl{ padding-left:18px; padding-right:18px; }
+}
+
+/* 맑은 움직임 선호 설정에서는 조용하게 */
+@media (prefers-reduced-motion:reduce){
+  #m40l .st-img, #m40l .st-lampglow, #m40l .st-dust, #m40l .st-warm,
+  #m40l .st-wave i, #m40l.speak .st-ring, #m40l .st-live i{ animation:none !important; }
+  #m40l .st-dust{ opacity:0 !important; }
+}
+
+/* 인사말이 천천히 차오르는 결 */
+#m40l .chat-body .bubble.ai.hello{ animation:helloIn .6s ease-out both; }
+@keyframes helloIn{ from{ opacity:0; transform:translateY(6px) } to{ opacity:1; transform:none } }
+#m40l .hello-tx{ white-space:pre-wrap; }
+#m40l .hello-caret{ display:inline-block; width:.5em; color:#C6822F; animation:helloCaret 1.05s steps(1,end) infinite; }
+@keyframes helloCaret{ 0%,55%{ opacity:1 } 56%,100%{ opacity:0 } }
+
+/* 연결 중 안내는 스테이지 상태문장과 같은 말이라 겹치지 않게 감춥니다 */
+#m40l .m40l-wait{ display:none !important; }
+
+</style>
 </head>
 <body>
 
@@ -12233,7 +12475,9 @@ function vxLegacyStart(){
   vxSetBtn(true);
   vxSetState('사주 선생님이 인사하고 있어요…', 'thinking');
   if (typeof addMsg === 'function'){
-    const hello = `안녕하세요, 명운사주입니다. ${vxName()}의 원국을 제가 직접 읽어 드릴게요. 어떤 점이 가장 궁금하신가요?`;
+    const hello = (typeof window.M40LGreetText === 'function')
+      ? window.M40LGreetText()
+      : `안녕하세요, 명운사주입니다. ${vxName()}의 원국을 제가 직접 읽어 드릴게요. 어떤 점이 가장 궁금하신가요?`;
     addMsg('ai', `<p class="vx-lead">${hello}</p><p class="vx-more">말로 편하게 물어보세요. “그만”이라고 하시면 끝납니다.</p>`);
     if (VX.tts) vxSpeakChunks([hello], () => { setTimeout(() => { if (VX.on) vxListen(); }, 450); });
     else vxListen();
@@ -12555,6 +12799,7 @@ async function vrtSession(){
     cache: 'no-store',
     body: JSON.stringify({
       site: 'saju', plan: vrtPlan(), name: vrtName(), contextText: vrtContext(),
+      greeting: (typeof window.M40LGreetText === 'function') ? window.M40LGreetText() : '',
       voice: (VRT.persona && VRT.persona.voice) || '',
       speed: (VRT.persona && VRT.persona.speed) || 1,
       counselor: VRT.persona ? {
@@ -14497,54 +14742,82 @@ function adminPrefillLogin(){
   refresh();
 })();
 </script>
-<!-- ══ 전용 풀스크린 상담창 (2026-12-11) ══════════════════════════════════════
+<!-- ══ 전용 풀스크린 상담창 (2026-12-11 · 대면 상담실 스테이지) ══════════════════
      선생님을 고르고 생년월일을 넣으면, 페이지 중간으로 스크롤되지 않고
      이 상담창이 화면 전체(모바일) / 중앙 큰 창(PC)으로 바로 뜹니다.
      · 실제 WebRTC 음성·문자 엔진(#chatBody · .voice-bar · .chat-input)을 그대로 옮겨 씁니다.
+     · 위에는 따뜻한 한옥 상담실(원목 책상·찻상·은은한 조명) 위에 선생님이 살아 움직이는 스테이지.
      · 마이크/소리/선생님 변경/나가기/사주 수정/시간 추가를 모두 이 안에서 제어합니다.
      · ✕ 나가기를 누르기 전에는 오류·체험 종료·네트워크 지연에도 닫히지 않습니다.
      ═══════════════════════════════════════════════════════════════════════ -->
 <div class="m40l" id="m40l" role="dialog" aria-modal="true" aria-labelledby="m40lNm" hidden>
   <div class="m40l-card" id="m40lCard">
 
-    <div class="m40l-top">
-      <span class="m40l-avw" id="m40lAvw"><img class="m40l-av" id="m40lImg" src="assets/counselors/c10.jpg" alt="" /></span>
-      <div class="m40l-who">
-        <div class="m40l-nm" id="m40lNm">서연 선생님</div>
-        <div class="m40l-st conn" id="m40lSt"><span class="d" aria-hidden="true"></span><span id="m40lStTx">사주를 읽고 있어요</span><span class="wave" id="m40lWave" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+    <!-- ── 대면 상담실 스테이지 ── -->
+    <section class="m40l-stage" id="m40lStage" aria-label="대면 상담실">
+      <div class="st-room" aria-hidden="true">
+        <img class="st-bg" id="m40lBg" src="assets/room_stage.jpg" alt="" decoding="async" />
+        <span class="st-lampglow"></span>
+        <span class="st-dust" data-n="1"></span>
+        <span class="st-dust" data-n="2"></span>
+        <span class="st-dust" data-n="3"></span>
       </div>
-      <span class="m40l-tm" id="m40lTm" title="상담 시간">00:00</span>
-      <button class="m40l-ic add" id="m40lAdd" type="button" aria-label="시간 추가 · 쿠폰"><span aria-hidden="true">⏱️</span></button>
-      <button class="m40l-ic x" id="m40lX" type="button" aria-label="상담 나가기"><span aria-hidden="true">✕</span></button>
-    </div>
 
-    <div class="m40l-birth" id="m40lBirth">
-      <span class="k">내 사주</span>
-      <span class="v" id="m40lBirthTx">생년월일을 확인하고 있어요</span>
-      <button class="ed" id="m40lBirthEd" type="button">수정</button>
-    </div>
-
-    <div class="m40l-ctrl">
-      <button class="cb on" id="m40lMic" type="button" aria-pressed="true" aria-label="마이크 켜기/끄기"><span class="e" aria-hidden="true">🎙️</span><b>마이크 켜짐</b></button>
-      <button class="cb on" id="m40lSnd" type="button" aria-pressed="true" aria-label="소리 켜기/끄기"><span class="e" aria-hidden="true">🔊</span><b>소리 켜짐</b></button>
-      <button class="cb" id="m40lSwap" type="button" aria-label="다른 선생님으로 바꾸기"><span class="e" aria-hidden="true">👩‍🏫</span><b>선생님</b></button>
-      <button class="cb" id="m40lRep" type="button" aria-label="내 사주 결과표 보기"><span class="e" aria-hidden="true">📄</span><b>결과표</b></button>
-    </div>
-
-    <div class="m40l-mid" id="m40lMid">
-      <div class="m40l-wait" id="m40lWait">
-        <i class="ring" aria-hidden="true"></i>
-        <span>선생님이 사주를 펴고 있어요 · 연결 중</span>
+      <div class="st-screen" id="m40lScreen">
+        <video class="st-vid" id="m40lVid" muted autoplay loop playsinline preload="none" hidden></video>
+        <img class="st-img" id="m40lImg" src="assets/counselors/c10.jpg" alt="" decoding="async" />
+        <span class="st-warm" aria-hidden="true"></span>
+        <span class="st-ring" aria-hidden="true"></span>
+        <span class="st-live" id="m40lLive"><i aria-hidden="true"></i>대면 상담</span>
+        <div class="st-wave" id="m40lWave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
-    </div>
 
-    <div class="m40l-quick" id="m40lQuick" aria-label="고민별 빠른 질문"></div>
-    <div class="m40l-voice" id="m40lVoice"></div>
-    <div class="m40l-inbar" id="m40lInbar"></div>
+      <div class="st-meta">
+        <div class="who">
+          <div class="m40l-nm" id="m40lNm">서연 선생님</div>
+          <div class="m40l-st conn" id="m40lSt"><span class="d" aria-hidden="true"></span><span id="m40lStTx">사주를 읽고 있어요</span></div>
+        </div>
+        <div class="st-tools">
+          <span class="m40l-tm" id="m40lTm" title="상담 시간">00:00</span>
+          <button class="m40l-ic add" id="m40lAdd" type="button" aria-label="시간 추가 · 쿠폰"><span aria-hidden="true">⏱️</span></button>
+          <button class="m40l-ic x" id="m40lX" type="button" aria-label="상담 나가기"><span aria-hidden="true">✕</span></button>
+        </div>
+      </div>
 
-    <div class="m40l-foot">
-      <button type="button" class="lk" id="m40lTicket">🎫 이용권 · 1:1 예약</button>
-      <span class="tp" id="m40lTip">말로 하면 목소리로, 글로 하면 같은 목소리로 답해 드려요.</span>
+      <div class="st-quote"><b>대면 상담실</b>사주는 급하게 보지 않습니다.<br />한 가지씩, 천천히 짚어 드릴게요.</div>
+    </section>
+
+    <!-- ── 대화 열 ── -->
+    <div class="m40l-side" id="m40lSide">
+
+      <div class="m40l-birth" id="m40lBirth">
+        <span class="k">내 사주</span>
+        <span class="v" id="m40lBirthTx">생년월일을 확인하고 있어요</span>
+        <button class="ed" id="m40lBirthEd" type="button">수정</button>
+      </div>
+
+      <div class="m40l-ctrl">
+        <button class="cb on" id="m40lMic" type="button" aria-pressed="true" aria-label="마이크 켜기/끄기"><span class="e" aria-hidden="true">🎙️</span><b>마이크 켜짐</b></button>
+        <button class="cb on" id="m40lSnd" type="button" aria-pressed="true" aria-label="소리 켜기/끄기"><span class="e" aria-hidden="true">🔊</span><b>소리 켜짐</b></button>
+        <button class="cb" id="m40lSwap" type="button" aria-label="다른 선생님으로 바꾸기"><span class="e" aria-hidden="true">👩‍🏫</span><b>선생님</b></button>
+        <button class="cb" id="m40lRep" type="button" aria-label="내 사주 결과표 보기"><span class="e" aria-hidden="true">📄</span><b>결과표</b></button>
+      </div>
+
+      <div class="m40l-mid" id="m40lMid">
+        <div class="m40l-wait" id="m40lWait">
+          <i class="ring" aria-hidden="true"></i>
+          <span>선생님이 사주를 펴고 있어요 · 연결 중</span>
+        </div>
+      </div>
+
+      <div class="m40l-quick" id="m40lQuick" aria-label="고민별 빠른 질문"></div>
+      <div class="m40l-voice" id="m40lVoice"></div>
+      <div class="m40l-inbar" id="m40lInbar"></div>
+
+      <div class="m40l-foot">
+        <button type="button" class="lk" id="m40lTicket">🎫 이용권 · 1:1 예약</button>
+        <span class="tp" id="m40lTip">말로 하면 목소리로, 글로 하면 같은 목소리로 답해 드려요.</span>
+      </div>
     </div>
 
     <!-- ── 시간 추가 · 쿠폰 시트(상담창을 닫지 않고 이 안에서 열립니다) ── -->
@@ -14935,7 +15208,7 @@ function adminPrefillLogin(){
     setChatCounselor(c);
     /* 페이지 중간으로 스크롤하지 않고, 이 선생님 전용 상담창을 화면 전체로 띄웁니다. */
     try { if (window.M40L) window.M40L.open(i, false, true); } catch (e) {}
-    if (typeof addMsg === 'function') {
+    if (typeof addMsg === 'function' && !(window.M40LGreeted && window.M40LGreeted())) {
       addMsg('ai', '<p class="vx-lead">' + esc(c.n) + ' 선생님입니다. ' + esc(c.sp) + ' — ' + esc(c.q) + '</p>' +
         '<p class="vx-more">말로 물어보셔도 되고, 글로 적어 주셔도 같은 목소리로 답해 드려요.</p>');
     }
@@ -15118,6 +15391,35 @@ function adminPrefillLogin(){
   var LS_PASS = 'mys_pass_v1';
   var LS_DEV = 'mys_dev_v1';
   var LS_INFO = 'mys_order_info_v1';
+  var LS_HELLO = 'mys_hello_v1';
+
+  /* 살아 움직이는 영상 루프가 있는 선생님 (나머지는 숨 쉬는 사진) */
+  var VIDS = { c10: 'v10', c02: 'v02', c03: 'v03', c07: 'v07' };
+
+  /* ── 첫 인사 ──
+     손님이 들어오면 급하게 몰아치지 않고, 안부와 궁금한 것을 묻는 한두 문장을
+     차분히 먼저 건넵니다. 상담 회차마다 순환하므로 같은 인사가 되풀이되지 않습니다. */
+  var GREET = [
+    '안녕하세요, {n} 선생님입니다. 오늘 하루는 어떻게 지내셨어요? 마음에 가장 걸리는 것부터 천천히 말씀해 주세요.',
+    '어서 오세요, {n}입니다. 기다리고 있었어요. 급하게 하지 않으셔도 되니, 요즘 가장 궁금하신 것부터 편하게 꺼내 주세요.',
+    '반갑습니다, {n} 선생님입니다. 사주는 마음이 편할 때 가장 잘 읽혀요. 오늘은 어떤 점이 궁금해서 오셨는지 천천히 들려주세요.',
+    '안녕하세요, {n}입니다. 차 한 잔 두고 이야기하듯 편하게 하시면 돼요. 요즘 가장 답답하신 부분부터 말씀해 주세요.',
+    '오셨네요, 반가워요. {n} 선생님입니다. 서두르지 않으셔도 됩니다. 올해 가장 알고 싶으신 한 가지부터 천천히 말씀해 주세요.',
+    '안녕하세요, {n} 선생님입니다. 여기까지 오시느라 마음이 무거우셨을 것 같아요. 어떤 일이 가장 궁금하신지부터 여쭤볼게요.',
+    '네, 어서 오세요. {n}입니다. 사주는 천천히 봐야 제대로 보여요. 지금 가장 궁금하신 것 한 가지부터 말씀해 주세요.',
+    '반갑습니다, {n} 선생님입니다. 오늘 하루는 어떠셨어요? 궁금하신 점을 하나씩, 천천히 풀어 드릴게요.',
+    '안녕하세요, {n} 선생님입니다. 먼저 마음을 가다듬고 시작할게요. 오늘은 어떤 이야기를 나누고 싶으신지 천천히 말씀해 주세요.'
+  ];
+
+  function helloIdx() {
+    try { var v = parseInt(localStorage.getItem(LS_HELLO) || '0', 10); return isFinite(v) ? Math.abs(v) : 0; }
+    catch (e) { return 0; }
+  }
+  function greetText(c) {
+    var nm = (c && c.n) ? c.n : '명운';
+    var i = helloIdx() % GREET.length;
+    return GREET[i].replace('{n}', nm);
+  }
 
   /* 쿠폰 묶음 — 5분 1장이 기준, 많이 담을수록 장당 싸집니다. */
   var PLANS = {
@@ -15129,7 +15431,8 @@ function adminPrefillLogin(){
   var M = {
     open: false, i: -1, mic: true, snd: true, opening: false,
     t0: 0, tick: null, left: 0, tickets: 0, granted: [],
-    poll: null, order: null, scrollY: 0, moved: [], picked: '', waitT: null
+    poll: null, order: null, scrollY: 0, moved: [], picked: '', waitT: null,
+    greeted: false, helloText: '', helloBub: null, helloAdopted: false, helloAt: 0
   };
 
   function esc(s) {
@@ -15179,6 +15482,49 @@ function adminPrefillLogin(){
     var el = $('m40lBirthTx');
     if (el) el.textContent = t || '생년월일을 아직 넣지 않았어요';
   }
+
+  /* ── 첫 인사 — 안부 + 궁금한 것을 묻는 멘트, 회차마다 다르게, 차분히 ── */
+  function paintHello(c, force) {
+    if (!force && M.greeted) return;
+    var body = $('chatBody');
+    if (!body) return;
+    if (!force && body.children.length) return;      /* 이미 대화가 오갔으면 다시 인사하지 않음 */
+    M.greeted = true;
+    var text = greetText(c);
+    M.helloText = text;
+    M.helloAt = Date.now();
+    try { localStorage.setItem(LS_HELLO, String(helloIdx() + 1)); } catch (e) {}
+    if (typeof addMsg !== 'function') return;
+    var who = (c && c.n) ? c.n : '';
+    addMsg('ai', '<p class="vx-lead"><span class="hello-tx"></span><span class="hello-caret" aria-hidden="true">▍</span></p>' +
+      (who ? '<p class="vx-more">' + esc(who) + ' 선생님 · ' + esc(c.sp || '') + '</p>' : ''));
+    var rows = body.querySelectorAll('.row.ai');
+    var bub = rows.length ? rows[rows.length - 1].querySelector('.bubble.ai') : null;
+    if (!bub) return;
+    bub.classList.add('hello');
+    M.helloBub = bub;
+    var tx = bub.querySelector('.hello-tx');
+    var caret = bub.querySelector('.hello-caret');
+    if (!tx) return;
+    /* 차분한 속도: 한 글자씩 28ms — 80자 남짓을 2.3초에 걸쳐 건넵니다. */
+    var n = 0, step = 1;
+    var timer = setInterval(function () {
+      if (!document.body.contains(bub)) { clearInterval(timer); return; }
+      n += step;
+      tx.textContent = text.slice(0, n);
+      body.scrollTop = body.scrollHeight;
+      if (n >= text.length) {
+        clearInterval(timer);
+        tx.textContent = text;
+        if (caret) caret.style.display = 'none';
+      }
+    }, 28);
+    M.helloTimer = timer;
+  }
+  window.M40LGreetText = function () {
+    var c = (M.i >= 0 && DATA[M.i]) ? DATA[M.i] : null;
+    return M.helloText || greetText(c);
+  };
 
   function fmt(sec) {
     sec = Math.max(0, Math.round(sec));
@@ -15239,20 +15585,54 @@ function adminPrefillLogin(){
   /* ── 선생님 ── */
   function setCounselor(i) {
     var c = (i >= 0 && DATA[i]) ? DATA[i] : null;
-    var img = $('m40lImg'), nm = $('m40lNm');
+    var nm = $('m40lNm');
     if (c) {
-      if (img) { img.src = 'assets/counselors/' + c.img + '.jpg'; img.alt = c.n + ' 선생님'; }
       if (nm) nm.textContent = c.n + ' 선생님';
       root.style.setProperty('--m40av', 'url("assets/counselors/' + c.img + '.jpg")');
     } else {
-      if (img) { img.src = 'assets/logo_sharp.png'; img.alt = '명운사주'; }
       if (nm) nm.textContent = '명운사주 선생님';
       root.style.setProperty('--m40av', 'url("assets/logo_sharp.png")');
     }
+    setMedia(c);
     paintQuick(c);
     paintPick(i);
     var ci = $('chatInput');
     if (ci) ci.placeholder = c ? c.n + ' 선생님께 글로 물어보기' : '궁금한 것을 글로 적어 주세요';
+  }
+
+  /* ── 스테이지: 영상 루프가 있으면 영상, 없으면 숨 쉬는 사진 ── */
+  function setMedia(c) {
+    var img = $('m40lImg'), vid = $('m40lVid'), scr = $('m40lScreen');
+    var key = c ? c.img : '';
+    var useVid = !!(key && VIDS[key]);
+    if (img) {
+      img.src = useVid ? ('assets/counselors/p/' + key + '_169.jpg') : (key ? 'assets/counselors/' + key + '.jpg' : 'assets/logo_sharp.png');
+      img.alt = c ? c.n + ' 선생님' : '명운사주';
+    }
+    if (!vid) return;
+    if (useVid) {
+      if (vid.getAttribute('data-for') !== key) {
+        vid.setAttribute('data-for', key);
+        vid.src = 'assets/counselors/' + VIDS[key] + '.mp4';
+        try { vid.load(); } catch (e) {}
+      }
+      vid.hidden = false;
+      if (scr) scr.classList.add('has-vid');
+      try {
+        var p = vid.play();
+        if (p && p.catch) p.catch(function () { vidFail(); });
+      } catch (e) { vidFail(); }
+    } else {
+      vid.hidden = true;
+      vid.removeAttribute('src');
+      try { vid.load(); } catch (e) {}
+      if (scr) scr.classList.remove('has-vid');
+    }
+  }
+  function vidFail() {
+    var vid = $('m40lVid'), scr = $('m40lScreen');
+    if (vid) vid.hidden = true;
+    if (scr) scr.classList.remove('has-vid');
   }
   function paintQuick(c) {
     var box = $('m40lQuick');
@@ -15280,6 +15660,7 @@ function adminPrefillLogin(){
     if (fresh) {
       var cb0 = $('chatBody');
       if (cb0) cb0.innerHTML = '';
+      M.greeted = false; M.helloText = ''; M.helloBub = null; M.helloAdopted = false;
     }
     if (!M.open) {
       M.scrollY = window.pageYOffset || 0;
@@ -15297,6 +15678,7 @@ function adminPrefillLogin(){
     paintMic(); paintSnd(); paintTkNow();
     startTick();
     if (!quiet) paintStatus('conn');
+    paintHello(DATA[M.i]);
     clearTimeout(M.waitT);
     M.waitT = setTimeout(function () { var w = $('m40lWait'); if (w && !(typeof VRT !== 'undefined' && VRT.on)) w.classList.remove('on'); }, 15000);
     var body = $('chatBody');
@@ -15324,6 +15706,7 @@ function adminPrefillLogin(){
     isOpen: function () { return M.open; },
     counselor: function () { return M.i; }
   };
+  window.M40LGreeted = function () { return !!M.greeted; };
 
   /* ── 타이머 · 남은 시간 ── */
   function startTick() {
@@ -15690,9 +16073,9 @@ function adminPrefillLogin(){
           tone: DATA[i].tone, voice: DATA[i].voice, speed: DATA[i].speed };
       }
     } catch (e) {}
-    if (typeof addMsg === 'function') {
-      addMsg('ai', '<p class="vx-lead">' + esc(DATA[i].n) + ' 선생님으로 바뀌었습니다. ' + esc(DATA[i].sp) + '을 이어서 봐 드릴게요.</p>');
-    }
+    /* 새 선생님은 새 인사로 — 회차마다 다른 멘트 */
+    M.helloBub = null; M.helloAdopted = false; M.helloText = '';
+    paintHello(DATA[i], true);
     paintStatus('conn');
     try { if (typeof vxIsLive === 'function' && vxIsLive()) vxStop(false); } catch (e) {}
     setTimeout(function () { try { vxStart(); } catch (e) {} }, 300);
@@ -15758,6 +16141,31 @@ function adminPrefillLogin(){
     ask(v);
   }, true);
 
+  /* ── 첫 인사가 화면에 이미 나갔으면, 선생님 목소리도 같은 인사로 시작합니다 ── */
+  function finishHello() {
+    if (M.helloTimer) { try { clearInterval(M.helloTimer); } catch (e) {} M.helloTimer = null; }
+    if (!M.helloBub) return;
+    var tx = M.helloBub.querySelector('.hello-tx');
+    var caret = M.helloBub.querySelector('.hello-caret');
+    if (tx && M.helloText) tx.textContent = M.helloText;
+    if (caret) caret.style.display = 'none';
+  }
+  function adoptHello() {
+    if (M.helloAdopted || !M.helloBub || !document.body.contains(M.helloBub)) return;
+    M.helloAdopted = true;
+    finishHello();
+    /* base 핸들러가 방금 만든 빈 말풍선을 지우고, 인사 말풍선을 그대로 둡니다.
+       (목소리가 같은 문장을 말하므로 자막을 또 띄우지 않습니다.) */
+    var body = $('chatBody');
+    var rows = body ? body.querySelectorAll('.row.ai') : [];
+    var last = rows.length ? rows[rows.length - 1] : null;
+    var lastBub = last ? last.querySelector('.bubble.ai') : null;
+    if (lastBub && lastBub !== M.helloBub) { try { last.parentNode.removeChild(last); } catch (e) {} }
+    try {
+      if (typeof VRT !== 'undefined') { VRT.asstText = M.helloText || ''; VRT.asstEl = null; }
+    } catch (e) {}
+  }
+
   /* ── 엔진 함수 감싸기 ── */
   try {
     var _vxStatus = window.vxStatus;
@@ -15772,8 +16180,23 @@ function adminPrefillLogin(){
       window.vrtEvent = function (ev) {
         try { _vrtEvent.apply(this, arguments); } catch (e) {}
         if (!M.snd) applySnd();
-        if (ev && ev.type === 'response.created' && M.mic) applyMic();
+        if (ev && ev.type === 'response.created') { adoptHello(); if (M.mic) applyMic(); }
         if (ev && ev.type === 'response.done') applyMic();
+      };
+    }
+    /* 첫 인사 — 화면에 나간 그 문장을 그대로, 천천히 말하게 합니다. */
+    var _vrtGreet = window.vrtGreet;
+    if (typeof _vrtGreet === 'function') {
+      window.vrtGreet = function () {
+        if (!M.helloText) return _vrtGreet.apply(this, arguments);
+        var ins = '통화가 연결되었습니다. 화면에 이미 같은 인사가 글로 나가 있습니다. ' +
+          '아래 인사말을 그대로, 아주 천천히 다정하게 말하세요: "' + M.helloText + '" ' +
+          '인사 뒤에는 손님이 말을 시작할 때까지 조용히 기다립니다.';
+        var ok = false;
+        try {
+          ok = vrtSend({ type: 'response.create', response: { output_modalities: ['audio'], instructions: ins } });
+        } catch (e) { ok = false; }
+        if (!ok) return _vrtGreet.apply(this, arguments);
       };
     }
     var _vxStart = window.vxStart;
@@ -15830,6 +16253,18 @@ function adminPrefillLogin(){
   } catch (e) {}
 
   /* 바깥(다른 경로)에서 상담이 시작되면 이 창을 띄웁니다. */
+  var vidEl = $('m40lVid');
+  if (vidEl) {
+    vidEl.addEventListener('error', vidFail);
+    vidEl.addEventListener('playing', function () { var s = $('m40lScreen'); if (s) s.classList.add('has-vid'); });
+    vidEl.addEventListener('emptied', function () { var s = $('m40lScreen'); if (s) s.classList.remove('has-vid'); });
+  }
+  document.addEventListener('visibilitychange', function () {
+    var v = $('m40lVid');
+    if (!v || !M.open || v.hidden) return;
+    try { if (document.hidden) v.pause(); else { var p = v.play(); if (p && p.catch) p.catch(function () {}); } } catch (e) {}
+  });
+
   window.M40LReady = true;
   paintMic(); paintSnd();
 })();
