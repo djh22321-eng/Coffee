@@ -47,6 +47,7 @@
     + '.bk-seal{position:absolute;right:14mm;bottom:24mm;width:26mm;height:26mm;border:1.4mm solid rgba(164,48,42,.62);border-radius:50%;'
     + 'display:flex;align-items:center;justify-content:center;transform:rotate(-13deg);color:rgba(164,48,42,.72);font-weight:900;font-size:10pt;letter-spacing:.06em;text-align:center;line-height:1.25}'
     + '.a4-page.bk>.bk-seal{position:absolute!important;right:9mm;bottom:15mm;z-index:2}'
+    + '.a4-page.bk>img.bk-seal-img{position:absolute!important;right:12mm;bottom:20mm;width:25mm;height:auto;z-index:3;opacity:.9;transform:rotate(-1.5deg);mix-blend-mode:multiply}'
     + '.bk-sign{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:6mm;border-top:1px solid var(--bk-line);padding-top:3mm;font-size:8.2pt;color:#8A7350;font-weight:700}'
     + '.bk-sign .sg{text-align:center;min-width:46mm}'
     + '.bk-sign .sg i{display:block;font-style:normal;font-size:8pt;color:#5B4A2E;letter-spacing:.1em}'
@@ -120,6 +121,14 @@
     + '.bk-month td{color:#2E2618;font-weight:700}'
     + '.bk-month td.cur{background:#F2F7FF;box-shadow:inset 0 0 0 1.5px #2563EB}'
     + '.bk-month td small{display:block;font-size:7pt;color:#8A7350;font-weight:700}'
+    + '.a4-page.bk{overflow:hidden}'
+    + '.a4-page.bk .mz-tbl{width:100%!important;table-layout:fixed!important;border-collapse:collapse}'
+    + '.a4-page.bk .mz-st{width:100%!important;min-width:0!important}'
+    + '.a4-page.bk .mz-tbl th,.a4-page.bk .mz-tbl td{padding:.5mm .15mm!important;font-size:6.4pt!important;line-height:1.18!important;word-break:keep-all}'
+    + '.a4-page.bk .mz-tbl thead th b{font-size:6.8pt!important}.a4-page.bk .mz-tbl thead th i{font-size:5.8pt!important}'
+    + '.a4-page.bk .mz-g{width:3.8mm!important;height:3.8mm!important;font-size:7.6pt!important;line-height:1!important}'
+    + '.a4-page.bk .mz-st .mz-sh td b,.a4-page.bk .mz-tbl td b{font-size:6.6pt!important}'
+    + '.a4-page.bk .mz-tbl td small{font-size:5.4pt!important}'
     + '.bk-rules{border:1px solid #D9C49A;border-radius:2mm;background:linear-gradient(180deg,#FBF3E2,#FFFDF7);padding:3mm 3.6mm;margin:0 0 3.2mm;box-shadow:0 1px 0 #EFE3CB}'
     + '.bk-rules .rh{display:flex;align-items:center;gap:2mm;font-size:8.2pt;letter-spacing:.1em;color:#8A5A0B;font-weight:900;margin:0 0 1.8mm;border-bottom:1px dashed #E0CDA6;padding-bottom:1.4mm}'
     + '.bk-rules .rh i{font-style:normal;background:#8A5A0B;color:#FFF8E8;border-radius:99px;padding:.4mm 2.2mm;font-size:6.8pt;letter-spacing:.02em}'
@@ -182,6 +191,8 @@
     + '@page{size:A4;margin:0}'
     + '.a4-page.bk{width:210mm!important;max-width:210mm!important;min-height:0!important;height:297mm!important;padding:15mm 14mm 11mm!important;margin:0 auto!important;box-shadow:none!important;break-after:page;page-break-after:always;break-inside:avoid}'
     + '.a4-page.bk>.bk-seal{display:flex!important}'
+    + '.a4-page.bk>img.bk-seal-img{position:absolute!important;right:12mm;bottom:20mm;width:25mm;opacity:.9;display:block!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
+    + '.bk-seal-img{display:block!important}'
     + '.a4-page.bk:last-child{break-after:auto;page-break-after:auto}'
     + '.bk-verdict,.bk-ev,.bk-two,.bk-when,.bk-year,.bk-month,.bk-card,.bk-rules,.bk-key,.bk-kp{break-inside:avoid;page-break-inside:avoid}'
     + '}';
@@ -553,7 +564,7 @@
               '<div style="margin-top:1.2mm;font-size:9pt;line-height:1.55;color:#2E2618;font-weight:700">' + r[1] + '</div></div>';
           }).join('') + '</div>';
       })() +
-      '<div class="bk-seal">명운사주<br />직인</div>' +
+      '<img class="bk-seal-img" src="assets/mys_seal_hanja.png" alt="명운사주 직인" />' +
       '<div class="bk-sign" style="padding-right:30mm"><span>문서번호 ' + ctx.docno + '<br />발행일 ' + ctx.issued + '</span>' +
       '<div class="sg"><i>명운사주 대표</i><b></b><span>서명 · 직인</span></div></div>');
   }
@@ -1188,7 +1199,7 @@
   }
   function keyCard(text, label) {
     if (!text) return '';
-    return '<div class="bk-key"><div class="k">★ ' + (label || '명운사주 핵심 감별 포인트') + '</div><p>' + text + '</p></div>';
+    return '<div class="bk-key"><div class="k">★ ' + (label || '이 장에서 못을 박을 한 줄') + '</div><p>' + text + '</p></div>';
   }
   function storyHead() { return '<div class="bk-sh">내 삶의 실전 이야기 — 원인부터 앞으로의 선택까지</div>'; }
 
@@ -1918,6 +1929,17 @@
       '<li>' + (cur && (cur.roleB === '기신' || cur.roleB === '구신') ? '이 구간의 <b>무리한 확장과 보증</b>' : '<b>판이 바뀌는 해의 무리한 확장과 보증</b>') + '</li>' +
       '<li>사람에게 나가는 돈(대여·보증·지인 사업)</li>' +
       '<li>검진을 미루는 것</li></ul></div></div>';
+    var cards = '';
+    for (var k = 0; k < 3; k++) {
+      var sk = seunNow(CF, k);
+      var rk = ((CF.seun || []).filter(function (x) { return x.year === sk.y; })[0] || {}).role || '';
+      cards += '<div' + (k === 0 ? ' class="now"' : '') + '><b>' + sk.y + '년</b><span>' + sk.ko + ' · ' + godFlavor(sk.god) + '</span><p>' +
+        (rk === '용신' || rk === '희신' ? '미뤄 둔 일을 시작하면 남는 해입니다. <b>6개월 안에 하나를 끝내십시오.</b>'
+          : rk === '기신' ? '확장하면 손실로 돌아옵니다. <b>현금·건강·신용을 지키십시오.</b>'
+            : rk === '구신' ? '결정을 서두르면 조건이 나빠집니다. <b>조건을 다듬는 해</b>입니다.'
+              : '하던 일을 깊게 파면 값이 오릅니다.') + '</p></div>';
+    }
+    inner += '<div class="bk-year" style="margin-top:1mm">' + cards + '</div>';
     inner += '<p class="bk-note"><b>읽는 순서</b> — ① 이 장에서 세 가지를 잡고 ② 한눈에 보는 아홉 줄로 전체를 확인한 뒤 ③ 궁금한 분야만 골라 읽으십시오. 순서대로 읽지 않아도 결론은 같습니다.</p>';
     return section(head(ctx, ctx.docno, ctx.issued, '심층 분석 리포트') + inner);
   }
