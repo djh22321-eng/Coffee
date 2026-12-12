@@ -58,7 +58,7 @@
     + '.bk-verdict{border-left:1.4mm solid var(--bk-red);background:#FFFDF8;border-radius:0 1.6mm 1.6mm 0;padding:3.6mm 5mm;margin:0 0 4.2mm}'
     + '.bk-verdict .k{font-size:7.4pt;letter-spacing:.26em;color:#A4302A;font-weight:800}'
     + '.bk-verdict h4{margin:1.6mm 0 0;font-size:13.2pt;font-weight:800;line-height:1.45;letter-spacing:-.035em;color:#1B150E}'
-    + '.bk-p{margin:0 0 3.2mm;font-size:10.2pt;line-height:1.8;color:#2E2618;font-weight:600;letter-spacing:-.012em;word-break:keep-all}'
+    + '.bk-p{margin:0 0 2.8mm;font-size:10.1pt;line-height:1.74;color:#2E2618;font-weight:600;letter-spacing:-.012em;word-break:keep-all}'
     + '.bk-p b{color:#8A4A12;font-weight:900}'
     + '.bk-ev{border:1px dashed #D8C6A2;border-radius:2mm;background:#FFFCF4;padding:4mm 5mm;margin:4mm 0}'
     + '.bk-ev h5{margin:0 0 2.4mm;font-size:8.6pt;letter-spacing:.06em;color:#8A5A0B;font-weight:900}'
@@ -129,9 +129,13 @@
     + '.a4-page.bk .mz-g{width:3.8mm!important;height:3.8mm!important;font-size:7.6pt!important;line-height:1!important}'
     + '.a4-page.bk .mz-st .mz-sh td b,.a4-page.bk .mz-tbl td b{font-size:6.6pt!important}'
     + '.a4-page.bk .mz-tbl td small{font-size:5.4pt!important}'
-    + '.bk-rules{border:1px solid #D9C49A;border-radius:2mm;background:linear-gradient(180deg,#FBF3E2,#FFFDF7);padding:3mm 3.6mm;margin:0 0 3.2mm;box-shadow:0 1px 0 #EFE3CB}'
-    + '.bk-rules .rh{display:flex;align-items:center;gap:2mm;font-size:8.2pt;letter-spacing:.1em;color:#8A5A0B;font-weight:900;margin:0 0 1.8mm;border-bottom:1px dashed #E0CDA6;padding-bottom:1.4mm}'
-    + '.bk-rules .rh i{font-style:normal;background:#8A5A0B;color:#FFF8E8;border-radius:99px;padding:.4mm 2.2mm;font-size:6.8pt;letter-spacing:.02em}'
+    + '.bk-rules{border:1.4px solid #C9A45C;border-radius:2.2mm;background:linear-gradient(180deg,#FBF2DF,#FFFDF7);padding:2.6mm 3.4mm 3mm;margin:0 0 2.6mm;box-shadow:0 2px 0 #E7D6B4}'
+    + '.bk-client{border:1px solid #E7D8BA;border-left:1.8mm solid #A97922;border-radius:0 2mm 2mm 0;background:#FFFDF8;padding:2.8mm 3.6mm 1.4mm;margin:0 0 2.6mm}'
+    + '.bk-client>.ch{display:flex;align-items:baseline;gap:2.4mm;margin:0 0 2mm;padding-bottom:1.4mm;border-bottom:1px dashed #EADFC6}'
+    + '.bk-client>.ch b{font-size:9.6pt;font-weight:900;color:#5B3B1D;letter-spacing:-.02em}'
+    + '.bk-client>.ch span{font-size:7.4pt;color:#9A8763;font-weight:700}'
+    + '.bk-rules .rh{display:flex;align-items:center;gap:2mm;font-size:8.4pt;letter-spacing:.04em;color:#FFF6E6;font-weight:900;margin:-.4mm -0.8mm 2mm;background:linear-gradient(90deg,#6B4A16,#8A5A0B);border-radius:1mm;padding:1.2mm 2.4mm}'
+    + '.bk-rules .rh i{font-style:normal;background:#FFF4DE;color:#6B4A16;border-radius:99px;padding:.5mm 2.2mm;font-size:6.8pt;letter-spacing:.02em;font-weight:900}'
     + '.bk-rules ul{margin:0;padding:0;list-style:none}'
     + '.bk-rules li{font-size:8.5pt;line-height:1.58;color:#3A2E1A;font-weight:700;padding-left:3.2mm;position:relative;margin-bottom:.9mm;word-break:keep-all}'
     + '.bk-rules li:before{content:"\\25AA";position:absolute;left:0;top:-.2mm;color:#B08A3E;font-size:7pt}'
@@ -776,6 +780,18 @@
     inner += '<div class="bk-year">' + cards + '</div>';
     inner += '<div class="bk-ch" style="font-size:10pt"><span class="n" style="width:6mm;height:6mm;font-size:8.6pt">月</span>' + Y + '년 월운 — 양력 1~12월</div>';
     inner += '<div data-trim="month"><table class="bk-month"><tbody>' + head1 + row2 + row3 + row4 + row5 + '</tbody></table></div>';
+    /* 내년 상반기 — 달별 세밀 처방 (가까운 시기는 촘촘하게) */
+    (function () {
+      var ny = Y + 1, cells = '', adv2 = { 편재: '수금', 정재: '정산', 편관: '점검', 정관: '문서', 식신: '시작', 상관: '홍보', 편인: '공부', 정인: '자격', 비견: '몫 정리', 겁재: '지출주의' };
+      for (var i = 1; i <= 6; i++) {
+        var c = computeSaju({ y: ny, m: i, d: 15, h: 12, mi: 0, hourUnknown: true, lateZi: false });
+        var gs = tenGod(dS, c.mS);
+        cells += '<td><b>' + i + '월</b><br />' + STEM_H[c.mS] + BRANCH_H[c.mB] + '<small>' + gs + ' · ' + (adv2[gs] || '균형') + '</small></td>';
+      }
+      inner += '<div data-trim="month2" style="margin-top:2mm"><div class="bk-ch" style="font-size:10pt"><span class="n" style="width:6mm;height:6mm;font-size:8.6pt">月</span>' + ny + '년 상반기 — 달별로 잡는 순서</div>' +
+        '<table class="bk-month"><tbody><tr>' + cells + '</tr></tbody></table></div>';
+    })();
+    inner += '<p class="bk-note" style="margin-top:2mm;font-size:8.2pt"><b>물상·업상 대체</b> — ' + substLine(CF) + '</p>';
     var planRows = [0, 1, 2].map(function (k) {
       var c = computeSaju({ y: Y + k, m: 6, d: 15, h: 12, mi: 0, hourUnknown: true, lateZi: false });
       var gs = tenGod(dS, c.yS), gb = tenGod(dS, BRANCH_MAIN[c.yB]);
@@ -959,7 +975,7 @@
       return '<tr><th>' + r[0] + '</th><td><span style="color:#8A7350;font-size:7.8pt;font-weight:800">' + r[1] + '</span><br />' + r[2] + '</td></tr>';
     }).join('');
     var inner = ch('직업 판정 5단계 — 무엇을 먹고 사는가', '직');
-    inner += '<p class="bk-note" data-trim="note" style="margin:0 0 2mm">아래는 상담사가 쓰는 <b>직업 판정 공식표</b>입니다. 원국 값 그대로라 용어가 남아 있습니다 — 쉬운 풀이는 앞 장 「결혼·배우자」 앞의 「직업·재능」에 있습니다.</p>';
+    inner += '<p class="bk-note" data-trim="note" style="margin:0 0 2mm">아래는 상담사가 쓰는 <b>직업 판정 공식표</b>입니다. 원국 값 그대로라 용어가 남아 있습니다 — 쉬운 풀이는 앞 장 「직업·재능」에 있습니다.</p>';
     inner += verdict('이 사주는 <b>' + J.sec[0] + '</b> 쪽에서 돈이 붙습니다. 한 우물을 정하고 나머지는 도구로 쓰십시오.');
     inner += '<p class="bk-p" style="font-size:9.3pt">직업은 팔자의 절반입니다. 순서를 바꾸면 답이 틀어지므로, 계절 → 오행 → 돈·직장의 자리 → 비어 있는 별 → 타고난 별 순서로 내렸습니다.</p>';
     inner += '<table class="bk-5t"><tbody>' + rows + '</tbody></table>';
@@ -1137,6 +1153,8 @@
     편재: '크게 도는 돈', 정재: '고정된 돈', 편관: '압박과 책임', 정관: '직책과 규율', 편인: '남다른 배움', 정인: '든든한 배움·문서'
   };
   var EL_JOB = ['교육·기획·출판·유통', '요식·미용·방송·광고·전자', '부동산·중개·창고·물류', '금융·회계·법무·감정평가', '무역·여행·데이터·IT'];
+  var BR_IMG = ['강가·밤길·물소리', '논·습지·창고', '숲·큰 나무·언덕', '풀밭·공원·울타리', '둑·습지·창고', '언덕·번화가',
+    '대로·번화가·햇볕', '마른 밭·언덕', '큰길·기계·금속', '정원·수확·금속', '고지대·마른 언덕', '바다·큰 물·물가'];
   var POS_PLAIN = { '년간': '집안·초년 자리', '년지': '집안·초년 자리', '월간': '직장·사회 자리', '월지': '직장·사회 자리', '일간': '내 자리', '일지': '내 자리(배우자)', '시간': '말년·자녀 자리', '시지': '말년·자녀 자리' };
   function posTxt(arr) { return (arr || []).map(function (x) { return POS_PLAIN[x] || x; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).join('·'); }
   function godFlavor(g) {
@@ -1192,9 +1210,11 @@
   /* ── 상단 : 상담사 감별 근거 카드 ─────────────────────────── */
   function ruleCard(rules, chips) {
     if (!rules || !rules.length) return '';
-    return '<div class="bk-rules"><div class="rh"><i>공식 판정</i>상담사 감별 근거 · 이 원국의 실제 값</div><ul>' +
-      rules.filter(Boolean).map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ul>' +
-      (chips && chips.length ? '<div class="chips">' + chips.filter(Boolean).map(function (c) { return '<span class="chip">' + c + '</span>'; }).join('') + '</div>' : '') +
+    var rs = rules.filter(Boolean).slice(0, 3);
+    var cs = (chips || []).filter(Boolean).slice(0, 4);
+    return '<div class="bk-rules"><div class="rh"><i>전문가</i>전문가 감별 · 통변 규칙</div><ul>' +
+      rs.map(function (r) { return '<li>' + r + '</li>'; }).join('') + '</ul>' +
+      (cs.length ? '<div class="chips">' + cs.map(function (c) { return '<span class="chip">' + c + '</span>'; }).join('') + '</div>' : '') +
       '</div>';
   }
   function keyCard(text, label) {
@@ -1207,11 +1227,11 @@
   function page2(ctx, o) {
     var inner = ch(o.title, o.no);
     inner += ruleCard(o.rules, o.chips);
+    inner += '<div class="bk-client"><div class="ch"><b>의뢰인을 위한 쉬운 해설</b><span>여기서부터는 어려운 용어 없이 읽으시면 됩니다</span></div>';
     if (o.verdict) inner += '<div class="bk-lead">' + o.verdict + '</div>';
-    inner += storyHead();
     inner += '<div class="bk-storyblock">' + (o.story || []).filter(Boolean).map(function (x) {
       return '<p class="bk-p" data-trim="story">' + x + '</p>';
-    }).join('') + '</div>';
+    }).join('') + '</div></div>';
     if (o.key) inner += keyCard(o.key, o.keyLabel);
     if (o.after) inner += o.after;
     if (o.whenHtml) inner += '<div data-trim="when">' + o.whenHtml + '</div>';
@@ -1262,7 +1282,7 @@
         (low.length ? ' → <b>' + low.join('·') + ' 비어 있음</b>' : '')
     ];
     var chips = [
-      '일간 ' + D.dKo + EL_HAN[D.dEl],
+      '일간 ' + D.dKo + '(' + EL_HAN[D.dEl] + ')',
       '격 ' + ((CF.G && CF.G.name) || '—'),
       '강약 ' + pct + '%',
       ((CF.JK && CF.JK.name) || '') + ' 조후',
@@ -1298,6 +1318,8 @@
             : first === '일' ? '내 이름을 건 일과 가까운 사람에게 이 기질이 먼저 나옵니다. 가족에게는 더 무뚝뚝하게 보일 수 있습니다.'
               : '후배·자식·투자처럼 뒤쪽 자리에서 이 기질이 쓰입니다. 나이가 들수록 강해집니다.';
       })(),
+      '일하는 현장도 사주가 정합니다. 월지가 <b>' + (D.month ? D.month.bKo + '월' : '—') + '</b>이라 ' + BR_IMG[(D.month && typeof D.month.b === 'number') ? D.month.b : 0] + ' 같은 환경에서 능률이 오릅니다. ' +
+        '사무실에만 갇히면 답답해지고, <b>몸을 움직이거나 사람이 오가는 현장이 섞인 자리</b>에서 실력이 드러납니다.',
       (low.length ? '반대로 <b>' + low.map(function (k) { return grpName(CF, k); }).join('·') + '</b>은 얇습니다. 그 자리에서 오는 기회는 저절로 오지 않으니 <b>스스로 만들어 잡으셔야 합니다.</b> '
         : '다섯 가지 힘이 모두 있어 어느 하나가 결핍으로 몰리지 않습니다. 대신 강한 쪽으로 삶이 기울기 쉬우니 균형을 의식하셔야 합니다.') +
         ' 지금은 <b>' + (nowDaeun(CF) ? nowDaeun(CF).fromAge + '~' + nowDaeun(CF).toAge + '세 ' + nowDaeun(CF).ko : '첫 10년 흐름 전') + '</b> 구간이라, ' +
@@ -1325,13 +1347,13 @@
       '【조후 처방】 ' + ((CF.JK && CF.JK.name) || '') + ' · ' + ((CF.JK && CF.JK.temp) || '') + ' → ' + ((CF.Y && CF.Y.why) || '')
     ];
     var chips = ['용신 ' + EL_NAME[y], '희신 ' + EL_NAME[(CF.Y && CF.Y.hee != null) ? CF.Y.hee : y], '기신 ' + EL_NAME[gi], '결핍 ' + (lack.join('·') || '없음'), '과다 ' + (over.join('·') || '없음')];
-    var verdict = '이 사주에 약이 되는 기운은 <b>' + EL_NAME[y] + '</b>입니다. ' + EL_NAME[y] + '이 붙는 자리에서 결정을 내리면 <b>같은 선택이 더 편하게 풀립니다.</b>';
+    var verdict = '이 사주에 약이 되는 기운은 <b>' + EL_NAME[y] + '</b>입니다. ' + EL_NAME[y] + josa(EL_NAME[y], '이', '가') + ' 붙는 자리에서 결정을 내리면 <b>같은 선택이 더 편하게 풀립니다.</b>';
     var story = [
       '여덟 글자를 세어 보면 ' + [0, 1, 2, 3, 4].map(function (i) { return EL_PLAIN[i] + ' ' + cnt[i]; }).join(', ') + '입니다. ' +
-        (lack.length ? '<b>' + lack.join('·') + '이 아예 없습니다.</b> ' : '') +
-        (over.length ? '<b>' + over.join('·') + '이 넘칩니다.</b> ' : '') +
+        (lack.length ? '<b>' + lack.join('·') + josa(lack[lack.length - 1], '이', '가') + ' 아예 없습니다.</b> ' : '') +
+        (over.length ? '<b>' + over.join('·') + josa(over[over.length - 1], '이', '가') + ' 넘칩니다.</b> ' : '') +
         '넘치는 기운은 그대로 두면 사람이 그 쪽으로 기울고, 비어 있는 기운은 인생에서 계속 아쉬움으로 남습니다.',
-      '그래서 이 사주에는 <b>' + EL_NAME[y] + '</b>을 일부러 채워야 합니다. 어렵게 생각할 것 없습니다. ' +
+      '그래서 이 사주에는 <b>' + EL_NAME[y] + '</b>' + josa(EL_NAME[y], '을', '를') + ' 일부러 채워야 합니다. 어렵게 생각할 것 없습니다. ' +
         '옷과 지갑, 방석과 이불처럼 하루 종일 몸에 닿는 것부터 ' + (EL_COLOR_DEF[y] || '') + ' 계열로 바꾸십시오. ' +
         '집이나 사무실에서는 ' + (EL_DIR_DEF[y] || '') + ' 자리에 앉아 큰 결정을 하십시오. 같은 결정도 그 자리에서 하면 덜 흔들립니다.',
       '반대로 <b>' + EL_NAME[gi] + '</b>이 강해지는 때에는 큰 지출과 보증, 새 계약을 미루십시오. ' +
@@ -1415,6 +1437,22 @@
     });
   }
 
+  /* ── 물상·업상 대체 처방 (약한 시기를 깎아내는 현실 행동) ── */
+  var SUBST = {
+    0: '나무 — 원예·화분·목공·종이 정리·산책',
+    1: '불 — 요리·향·햇볕 쬐기·따뜻한 차·사진 정리',
+    2: '흙 — 도예·화분 흙 갈기·벽 정리·창고 정돈',
+    3: '쇠 — 공구 수리·금속 정리·이발·가위질·회계 정리',
+    4: '물 — 수영·욕조·낚시·물 청소·통장 정리'
+  };
+  function substLine(CF) {
+    var gi = (CF.Y && CF.Y.gi != null) ? CF.Y.gi : 4, yong = (CF.Y && CF.Y.yong != null) ? CF.Y.yong : 0;
+    return '나쁜 기운이 들어오는 달에는 그 기운을 <b>일과 환경으로 먼저 써 버리십시오(물상·업상 대체)</b>. ' +
+      EL_NAME[gi] + ' 기운이 부담이면 ' + SUBST[gi] + '처럼 그 성질의 일을 미리 해 두고, ' +
+      '약이 되는 ' + EL_NAME[yong] + ' 기운은 ' + SUBST[yong] + '으로 매일 채우십시오. ' +
+      '<b>같은 기운을 생활에서 먼저 쓰면 그 달의 충돌이 그만큼 줄어듭니다.</b>';
+  }
+
   /* ── ⑤ 지금 움직일 때인가 ───────────────────────────────── */
   function secNow(ctx) {
     var CF = ctx.CF, cur = nowDaeun(CF), s0 = seunNow(CF, 0), s1 = seunNow(CF, 1), s2 = seunNow(CF, 2);
@@ -1438,7 +1476,16 @@
             : s0.god === '식신' || s0.god === '상관' ? '내 재주를 밖으로 꺼내 보이는 자리를 하나 만드십시오.'
               : '배움·문서·자격을 하나 더 갖추면 내년이 편해집니다.'),
       '내년 ' + s1.y + '년은 ' + godFlavor(s1.god) + ', ' + s2.y + '년은 ' + godFlavor(s2.god) + '입니다. ' +
-        '큰 결정은 ' + (r0 === '용신' || r0 === '희신' ? '올해 조건을 정하고 내년에 실행하는 순서' : '올해 조건을 정리해 두고 내년 이후로 미루는 순서') + '가 안전합니다.'
+        '큰 결정은 ' + (r0 === '용신' || r0 === '희신' ? '올해 조건을 정하고 내년에 실행하는 순서' : '올해 조건을 정리해 두고 내년 이후로 미루는 순서') + '가 안전합니다.',
+      (function () {
+        var now = new Date(), out = [], adv = { 편재: '수금·계약', 정재: '정산·저축', 편관: '책임·점검', 정관: '문서·시험', 식신: '시작·제안', 상관: '홍보·발표', 편인: '공부·정리', 정인: '자격·계약서', 비견: '내 몫 확정', 겁재: '지출 주의' };
+        for (var i = 1; i <= 4; i++) {
+          var d0 = new Date(now.getFullYear(), now.getMonth() + i, 15);
+          var c0 = computeSaju({ y: d0.getFullYear(), m: d0.getMonth() + 1, d: 15, h: 12, mi: 0, hourUnknown: true, lateZi: false });
+          out.push((d0.getMonth() + 1) + '월 ' + STEM_KO[c0.mS] + BRANCH_KO[c0.mB] + '(' + tenGod(CF.D.dS, c0.mS) + '·' + adv[tenGod(CF.D.dS, c0.mS)] + ')');
+        }
+        return '앞으로 넉 달은 <b>' + out.join(' · ') + '</b>입니다. ' + substLine(CF);
+      })()
     ];
     return page2(ctx, {
       title: '지금 움직일 때인가 — 올해의 판정', no: 5, rules: rules, verdict: verdict, story: story,
@@ -1484,7 +1531,7 @@
     return page2(ctx, {
       title: '직업·재능 — 무엇을 먹고 사는가', no: 6, rules: rules, verdict: verdict, story: story,
       key: '이름을 걸 업은 <b>' + J.sec[0] + '</b> 하나입니다. 여기에 시간을 몰아넣지 않으면 <b>10년 뒤에도 같은 자리</b>에 서 있습니다.',
-      keep: ['이름 걸 업 하나 정하고 나머지는 곁일로', '동업은 지분·정산을 문서로'],
+      keep: ['이름 걸 업 하나 정하고 나머지는 곁일로', (function(){var mv=seunN(CF,3).filter(function(x){return ['정관','편관'].indexOf(x.sGod)>=0||['정관','편관'].indexOf(x.bGod)>=0;})[0];return mv? mv.year+'년 — 이직·창업은 움직여도 됩니다.':'올해와 내년은 이직·창업을 참으십시오.';})()],
       avoid: [JOB_AVOID[J.dEl] || '빠른 유행 승부', (J.gi != null ? elName(J.gi) + ' 기운이 강한 달의 큰 계약' : '검증 없는 큰 계약')]
     });
   }
@@ -1524,7 +1571,7 @@
     ];
     return page2(ctx, {
       title: '돈은 어떻게 벌고 지키나', no: 7, rules: rules, chips: chips, verdict: verdict, story: story,
-      key: '이 사주에서 돈이 새는 곳은 시장이 아니라 <b>사람</b>입니다. 사람에게 나가는 돈을 끊는 것만으로 <b>1년 수입이 달라집니다.</b>',
+      key: (bi >= (g['재성'] || 0) ? '이 사주는 <b>투자형이 아니라 저축형</b>입니다. 크게 벌이기보다 새는 곳을 막는 쪽이 빠릅니다. ' : '이 사주는 <b>번 돈이 남는 구조</b>입니다. ' ) + '사람에게 나가는 돈을 끊는 것만으로 <b>1년 수입이 달라집니다.</b>',
       keep: ['버는 통장과 지키는 통장 분리', '사람과 돈이 걸린 일은 종이에 남기기', '수금일을 달력에 고정'],
       avoid: ['보증·대여·지인 사업 투자', '수금 확인 없는 추가 지출']
     });
@@ -1602,7 +1649,7 @@
     ];
     return page2(ctx, {
       title: '결혼 · 배우자 — 누구와 오래 가는가', no: 9, rules: rules, chips: chips, verdict: verdict, story: story,
-      key: '배우자와의 문제는 성격 차이가 아니라 <b>말의 온도</b>에서 생깁니다. 싸움의 순간에 한 문장을 삼키면 <b>그 관계는 10년 더 갑니다.</b>',
+      key: '배우자는 <b>' + (['정관','편관'].indexOf(sp) >= 0 ? '전문직·사회활동형' : ['정재','편재'].indexOf(sp) >= 0 ? '살림·재산 관리형' : '가정·돌봄형') + '</b>입니다. 문제는 성격 차이가 아니라 <b>말의 온도</b>에서 생기니, 싸움의 순간에 한 문장을 삼키면 <b>그 관계는 10년 더 갑니다.</b>',
       keep: ['집·재산은 문서로 묶기', '큰 결정은 함께, 책임은 한 사람이', '고마움을 말로 표현'],
       avoid: ['감정으로 하는 이별 통보', '배우자 자리가 흔들리는 해의 큰 지출']
     });
@@ -1689,6 +1736,9 @@
       story.push('자식운은 결혼 여부에 따라 달라집니다. <b>결혼하지 않으면 자녀 자리(태어난 시간)는 실제 자녀로 열리지 않고</b>, 본인의 말년·일·재주로만 쓰입니다. ' +
         '그래서 지금 자녀 걱정보다 <b>내 재주와 일을 키우는 데 집중하는 것</b>이 이 사주에 맞습니다.' +
         (marital ? '' : ' 결혼 여부가 입력되지 않아, 두 경우를 나누어 풀어 드립니다.'));
+      story.push('<b>아이를 낳아 기르면 이 자리가 켜지고, 낳지 않으면 아무리 무거운 기운이 앉아 있어도 나에게는 닿지 않습니다.</b> ' +
+        '산에 들어가면 세상의 소음이 들리지 않는 것과 같습니다. 자식 자리는 자식이 있을 때만 작동하는 스위치입니다. ' +
+        '그래서 지금은 이 자리를 <b>내 말년과 재주를 키우는 데 쓰고</b>, 결혼과 자녀가 생기면 그때 이 자리의 기운이 실제로 켜집니다.');
       story.push('<b>만약 결혼을 하셨거나 앞으로 결혼을 하신다면</b>, 자녀 자리 기준으로 자녀는 이런 성향과 인연으로 들어옵니다. ' +
         '자녀 자리는 <b>' + (hasH ? pKoOf(h) + '(' + h.stage + ')' : '시간 미상') + '</b>이고 ' + (hasH ? '그 자리에 <b>' + godPlain(h.bGod) + '의 기운</b>이 앉아 있습니다. ' + trait + ' ' + stageTxt : '시간을 몰라 기질까지는 단정하지 않습니다.'));
       story.push('자녀의 별은 겉으로 <b>' + vis + '개</b>, 속까지 세면 <b>' + all + '자리</b>입니다. ' +
@@ -1705,11 +1755,11 @@
     var key = married
       ? (chung ? '자녀와의 거리는 <b>서운함이 아니라 배려</b>입니다. 붙잡는 순간 관계가 끊어지고, 놓아 주는 순간 평생 이어집니다.'
         : '자녀에게 남길 것은 <b>재산이 아니라 일하는 태도</b>입니다. 돈으로 채우면 5년, 태도로 채우면 평생 남습니다.')
-      : '<b>결혼이 자녀 인연의 문을 엽니다.</b> 그 전까지 시주는 당신의 재주와 말년을 키우는 자리로 쓰이고 있습니다.';
+      : '<b>결혼이 자녀 인연의 문을 엽니다.</b> 그 전까지 자녀 자리는 당신의 재주와 말년을 키우는 곳으로 쓰이고 있습니다.';
     var branchTbl = '<table class="bk-tbl" style="margin-top:1mm"><thead><tr><th style="width:16mm">구분</th><th>이 리포트가 읽는 방식</th></tr></thead><tbody>' +
       '<tr><th>기혼</th><td>배우자 자리(일)와 자녀 자리(시)를 이어 <b>실제 자녀로</b> 풀어 읽습니다. 자녀의 기질·관계·독립 시기를 그대로 짚습니다.</td></tr>' +
       '<tr><th>미혼</th><td>자녀 자리는 아직 열리지 않습니다. <b>말년·재주·투자</b>로 쓰이고, 결혼 후에 자녀로 발현됩니다. <b>결혼 시점이 인연의 문을 엽니다.</b></td></tr>' +
-      '</tbody></table><p class="bk-note" style="margin-top:1.6mm">이 사주는 <b>' + (married ? '기혼' : (marital ? marital : '결혼 여부 미확인')) + '</b>으로 확인되어 ' +
+      '</tbody></table><p class="bk-note" style="margin-top:1.6mm">이 사주는 <b>' + (married ? '기혼' : (marital ? marital : '결혼 여부 미확인')) + '</b>' + ((married || marital) ? '으로 확인되어 ' : '이라 ') +
       (married ? '<b>왼쪽(기혼)</b> 기준으로 읽었습니다.' : '<b>오른쪽(미혼)</b> 기준으로 읽고, 결혼 시의 모습을 함께 담았습니다.') + '</p>';
     var whenRows = married && timing.length ? '<div class="bk-ch" style="font-size:10pt;margin-top:1mm"><span class="n" style="width:6mm;height:6mm;font-size:8.6pt">時</span>자녀로 집안이 움직이는 해</div>' +
       '<table class="bk-when"><tbody>' + timing.slice(0, 3).map(function (s) {
@@ -1746,6 +1796,11 @@
       (jae === 0 ? '아버지의 별이 없습니다. 아버지와의 인연이 멀거나 집을 오래 비우는 환경이었습니다. <b>그 빈자리는 돈을 직접 벌어야 한다는 기준</b>으로 남았습니다.'
         : jae === 1 ? '아버지의 별은 한 자리에만 앉아 있습니다. 인연이 넓게 퍼지기보다 <b>한두 번의 결정적인 장면</b>으로 남습니다.'
           : '아버지의 별이 넓게 퍼져 있습니다. 아버지의 영향이 집안·직장·내 자리까지 닿아, <b>일과 돈을 다루는 방식을 아버지에게서 배웠습니다.</b>'),
+      '형제는 <b>형제의 기운 ' + ((CF.D.godCount['비견'] || 0) + (CF.D.godCount['겁재'] || 0)) + '개</b>로 봅니다. ' +
+        (((CF.D.godCount['비견'] || 0) + (CF.D.godCount['겁재'] || 0)) >= 2 ? '형제나 형제 같은 친구가 많고, 어려울 때 실제로 손을 내미는 사람이 있습니다. 다만 <b>재산 문제로 한 번 다툽니다.</b>'
+          : ((CF.D.godCount['비견'] || 0) + (CF.D.godCount['겁재'] || 0)) === 1 ? '형제 인연이 한 갈래로 분명합니다. 의지할 사람은 한 명이지만 그 한 명이 오래 갑니다.'
+            : '형제의 도움이 적고 집안 부담을 혼자 지는 구조입니다. <b>그래서 돈 문제는 문서로 끊어 두셔야 합니다.</b>') +
+        ' 부모의 살림은 아버지의 별(재성) ' + jae + '개로 보면 ' + (jae >= 2 ? '넉넉했거나 집안에 돈이 도는 편이었습니다.' : jae === 1 ? '한때는 넉넉했지만 오래 이어지지 않았습니다.' : '넉넉하지 않아 일찍 돈의 무게를 알았습니다.'),
       '부모 복은 영원하지 않습니다. 이 사주는 <b>지금부터는 내가 집안을 떠받치는 쪽</b>으로 바뀝니다. ' +
         '부모의 재산·의료·간병은 형제와 <b>문서로 정리</b>하십시오. 말로 정하면 반드시 다툽니다.',
       '부모와의 시간은 <b>남은 시간으로 계산</b>하십시오. 올해 안에 한 번은 부모가 원하는 것을 먼저 물어보는 자리를 만드십시오. 그 한 번이 오래 남습니다.'
@@ -1783,12 +1838,15 @@
         (hot ? '더위에 강한 대신 열을 받으면 혈압이 오르고 잠이 얕아집니다. 찬물·냉방·그늘이 약이 됩니다.'
           : '추위에 약한 대신 열을 받으면 오래 갑니다. 따뜻한 물·햇볕·온돌이 약이 됩니다.') +
         ' 그래서 같은 병도 ' + (hot ? '여름과 불의 기운이 강한 달에 먼저 옵니다.' : '겨울과 물의 기운이 강한 달에 먼저 옵니다.'),
-      '가장 얇은 기운은 <b>' + weak.map(function (i) { return EL_PLAIN[i]; }).join('·') + '</b>입니다. 몸에서는 <b>' + weak.map(function (i) { return EL_ORGAN[i]; }).join(', ') + '</b>가 먼저 신호를 보냅니다. ' +
+      '가장 얇은 기운은 <b>' + weak.map(function (i) { return EL_PLAIN[i]; }).join('·') + '</b>입니다. 몸에서는 <b>' + weak.map(function (i) { return EL_ORGAN[i]; }).join(', ') + '</b>' + josa(EL_ORGAN[weak[weak.length - 1]], '이', '가') + ' 먼저 신호를 보냅니다. ' +
         (cnt[weak[0]] === 0 ? '아예 없는 기운이라 평소에 의식적으로 채워야 합니다.' : '수치가 낮아 계절이 바뀔 때 먼저 흔들립니다.') +
         ' 반대로 <b>' + EL_PLAIN[over] + '</b>이 넘칩니다. 그 기운이 몸에서 도는 자리(혈액·체액·근육)가 피곤해집니다.',
       '지금 ' + (cur ? '<b>' + cur.ko + '</b> 구간' : '첫 구간') + '은 ' + (cur ? roleLine(cur.roleB) : '') + ' ' +
         (cur && (cur.roleB === '기신' || cur.roleB === '구신') ? '<b>이 구간에 검진을 미루면 회복이 늦습니다.</b> 혈압·혈당·허리부터 1년에 한 번 확인하십시오.'
           : '평소의 리듬을 지키면 크게 흔들리지 않습니다. 그래도 40대 이후부터는 1년에 한 번 검진하십시오.'),
+      '몸의 신호는 구체적으로 이렇게 옵니다 — ' + (/(한)/.test(jk) ? '<b>손발이 차고, 아침에 일어나기 힘들며, 기름진 음식 뒤에 더부룩합니다.</b> 허리와 무릎이 시리고, 밤에 화장실을 자주 갑니다.'
+        : '<b>얼굴과 목이 달아오르고, 잠이 얕으며, 입이 마릅니다.</b> 혈압이 오르내리고, 스트레스를 받으면 위가 먼저 놀랍니다.') +
+        ' 계절로는 ' + (/(한)/.test(jk) ? '겨울과 이른 봄, 비 오는 날' : '여름과 건조한 날') + '에 먼저 흔들립니다. 그때는 무리한 일정을 잡지 마십시오.',
       '처방은 어렵지 않습니다. ' + (hot ? '<b>찬 음식과 냉방을 줄이고, 물을 자주 마시고, 밤 12시 전에 눕는 것</b>이 가장 큰 약입니다.'
         : '<b>찬 음식과 냉방을 끊고, 배와 허리를 데우고, 아침 햇볕을 15분 쬐는 것</b>이 가장 큰 약입니다.') +
         ' 건강 이야기는 참고이며, 이상이 느껴지면 반드시 병원에서 확인하십시오.'
@@ -1830,10 +1888,14 @@
     var story = [
       '이사는 마음먹어서 되는 일이 아니라 <b>자극이 오는 해</b>에 이뤄집니다. 집안 자리와 문서 자리가 흔들리는 해에 계약·매매·등기가 실제로 움직입니다. ' +
         '이 사주는 ' + (hits.length ? '<b>' + hits.slice(0, 2).map(function (h) { return h.y + '년'; }).join('·') + '</b>이 그 자리입니다.' : '가까운 8년 안에 그 자극이 없습니다.'),
-      '지금 10년은 <b>' + typeTxt + '</b>입니다. ' + (grp === '확장' ? '몸을 넓히는 때라 이사·확장이 맞습니다. 다만 <b>빌린 돈으로 넓히면 2년 뒤에 눌립니다.</b>'
+      ((CF.sinsal || []).some(function (x) { return x.name === '역마' && x.at && x.at.length; }) ? '이 사주에는 <b>역마</b>가 있어 한곳 정착보다 <b>이동·외지·출장형</b>이 맞습니다. 집을 크게 사서 묶이기보다, 필요할 때 옮길 수 있는 형태가 안전합니다. ' : '이 사주는 <b>역마가 없어 한곳 정착형</b>입니다. 이사보다 같은 권역에서 자리를 키우는 쪽이 남습니다. ') +
+        '지금 10년은 <b>' + typeTxt + '</b>입니다. ' + (grp === '확장' ? '몸을 넓히는 때라 이사·확장이 맞습니다. 다만 <b>빌린 돈으로 넓히면 2년 뒤에 눌립니다.</b>'
         : grp === '축소' ? '줄이는 때라 팔고 작은 곳으로 옮기는 것이 맞습니다. <b>버티면 더 새어 나갑니다.</b>'
           : grp === '문서' ? '매매·등기로 움직이는 때입니다. <b>권리관계를 먼저 확인하고 계약하십시오.</b>'
-            : '정리하는 때입니다. 지금 자리를 정돈하고 다음 자리를 준비하십시오.'),
+            : '정리하는 때입니다.'),
+      '태어난 집 주변은 <b>' + (yB ? BR_IMG[yB.branch] : '평지') + '</b>의 물상이었고, 지금 사는 곳도 ' + (hB ? BR_IMG[hB.branch] : '평지') + ' 쪽 성질이 강합니다. ' +
+        '이 사주는 <b>' + (/한/.test(CF.JK && CF.JK.name) ? '볕이 들고 물기가 적은 언덕·남향' : '물이나 그늘이 가까운 평지') + '</b>가 몸에 맞습니다. ' +
+        '계곡·절벽처럼 물이 급하게 흐르는 곳, 큰 도로가 정면으로 꽂히는 집은 피하십시오.',
       '집을 고를 때는 방향을 보십시오. 이 사주는 <b>' + (EL_DIR_DEF[CF.Y.yong] || '') + '</b>이 열린 집이 약이 되고, ' +
         '반대 방향이 정면으로 열린 집은 고달픕니다. 아파트라 고를 수 없으면 <b>그 방향이 막힌 집</b>이 무난합니다. ' +
         '물(배수)은 ' + (EL_DIR_DEF[CF.Y.yong] || '') + '으로 빠져야 돈이 지켜집니다.',
@@ -1846,7 +1908,7 @@
     return page2(ctx, {
       title: '이사·주거·개운 — 어디로, 언제, 무엇을 바꾸는가', no: 13, rules: rules, verdict: verdict, story: story,
       whenHtml: whenRows ? '<table class="bk-when"><tbody>' + whenRows + '</tbody></table>' : '',
-      key: (hits.length ? '<b>' + hits[0].y + '년</b>이 이사의 해입니다. 그 전 6개월에 <b>권리관계와 현금</b>을 정리해 두지 않으면 좋은 자리를 놓칩니다.'
+      key: (hits.length ? '<b>' + hits[0].y + '년 — 이사는 가야 합니다.</b> 그 전 6개월에 <b>권리관계와 현금</b>을 정리해 두지 않으면 좋은 자리를 놓칩니다. 올해와 ' + (hits[0].y - 1) + '년은 <b>참아야 합니다.</b>'
         : '지금은 <b>옮기는 해가 아닙니다.</b> 자리를 지키며 다음 자극을 기다리는 것이 이 사주에 맞습니다.'),
       keep: ['등기부·건축물대장 먼저 확인', '이사 후 3개월 현금 확보', '용신 방향·색으로 집 고르기'],
       avoid: ['부딪히는 해의 무리한 확장', '권리관계 확인 없는 가계약', '배수 방향이 반대로 열린 집']
@@ -2001,7 +2063,7 @@
       }
       box.innerHTML = inner;
       if (box.scrollHeight <= FIT_LIMIT) { box.innerHTML = ''; return inner; }
-      var order = ['extra', 'when', 'ev', 'boxes', 'deep', 'summary2', 'note', 'plan', 'month', 'prec3', 'prec2', 'story'];
+      var order = ['extra', 'when', 'plan', 'ev', 'boxes', 'deep', 'summary2', 'month2', 'note', 'month', 'prec3', 'prec2', 'story'];
       for (var k = 0; k < order.length; k++) {
         var key = order[k];
         for (var n = 0; n < 8; n++) {
