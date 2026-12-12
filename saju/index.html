@@ -10,6 +10,7 @@
 <link rel="icon" type="image/png" href="assets/logo_mark.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
 <link rel="manifest" href="manifest.webmanifest" />
+<link rel="stylesheet" href="assets/mys_daily.css?v=20261212j" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="명운사주" />
@@ -1953,7 +1954,7 @@
     .bt-state .bt-mstx{max-width:78px;}
   }
 
-  /* ===== 이하준 예시 리포트 (17쪽 샘플) 버튼 ===== */
+  /* ===== 이하준 예시 리포트 (23쪽 샘플) 버튼 ===== */
   .svc-sample{display:flex;align-items:center;gap:9px;width:100%;margin:10px 0 0;padding:9px 11px;text-align:left;cursor:pointer;
     border:1.5px solid #C9A45C;border-radius:11px;background:linear-gradient(180deg,#FFF9E6,#FBEBC8);
     box-shadow:0 3px 10px rgba(160,115,45,.14);transition:background .16s,border-color .16s,transform .12s,box-shadow .16s;}
@@ -3129,6 +3130,10 @@ h1.m40-h{ margin:0; }
 #m40l .hello-tx{ white-space:pre-wrap; }
 #m40l .hello-caret{ display:inline-block; width:.5em; color:#C6822F; animation:helloCaret 1.05s steps(1,end) infinite; }
 @keyframes helloCaret{ 0%,55%{ opacity:1 } 56%,100%{ opacity:0 } }
+/* 2026-12-12 — 답변 글자는 성우 목소리가 시작되는 순간부터 소리 속도에 맞춰 찍힙니다.
+   소리가 나기까지 아주 짧은 동안만 이 대기 표시가 보입니다. */
+#m40l .cap-wait{ color:#8A7458; font-style:italic; animation:capWait 1.15s ease-in-out infinite; }
+@keyframes capWait{ 0%,100%{ opacity:.5 } 50%{ opacity:1 } }
 
 /* 연결 중 안내는 스테이지 상태문장과 같은 말이라 겹치지 않게 감춥니다 */
 #m40l .m40l-wait{ display:none !important; }
@@ -3516,6 +3521,30 @@ h1.m40-h{ margin:0; }
   .mnb::after{ display:none; }
 }
 </style>
+<!-- llano-guard:css:start (2026-12-12 3사 공통 콘텐츠 보호) -->
+<style id="llanoGuardCss">
+/* ===== 3사 공통 콘텐츠 보호 — 복사·저장·유출 방지 (2026-12-12) ===== */
+html.llano-guard body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}
+html.llano-guard img,html.llano-guard video,html.llano-guard svg{-webkit-user-drag:none;-khtml-user-drag:none;-moz-user-drag:none;-o-user-drag:none;user-drag:none;-webkit-touch-callout:none}
+html.llano-guard input,html.llano-guard textarea,html.llano-guard select,html.llano-guard [contenteditable=""],html.llano-guard [contenteditable="true"],html.llano-guard [contenteditable="plaintext-only"],html.llano-guard .allow-copy,html.llano-guard [data-allow-copy]{-webkit-user-select:text !important;-moz-user-select:text !important;-ms-user-select:text !important;user-select:text !important;-webkit-touch-callout:default !important}
+html.llano-guard .allow-copy,html.llano-guard [data-allow-copy]{-webkit-user-drag:auto}
+html.llano-guard.llano-guard-relaxed body,html.llano-guard.llano-guard-relaxed img{-webkit-user-select:auto !important;user-select:auto !important;-webkit-touch-callout:default !important}
+/* 안내 토스트 */
+.llano-guard-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,10px);z-index:2147483000;background:rgba(9,21,34,.93);color:#fff;font:600 13.5px/1.5 "Noto Sans KR","Malgun Gothic",sans-serif;padding:11px 18px;border-radius:999px;box-shadow:0 10px 28px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;max-width:calc(100vw - 36px);text-align:center;word-break:keep-all;letter-spacing:-.01em}
+.llano-guard-toast.on{opacity:1;transform:translate(-50%,0)}
+/* 캡처 시도 시 화면 가림(0.8초) */
+html.llano-capture body{filter:blur(16px) saturate(.55);transition:filter .12s ease}
+/* 유료·분석 결과 화면 연한 대각선 워터마크 */
+html.llano-guard .a4-page{background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27420%27%20height%3D%27260%27%3E%3Cg%20font-family%3D%27Noto%20Sans%20KR%2CMalgun%20Gothic%2Csans-serif%27%20font-weight%3D%27800%27%20text-anchor%3D%27middle%27%20fill%3D%27%230B2239%27%20fill-opacity%3D%270.055%27%3E%3Ctext%20x%3D%27210%27%20y%3D%27128%27%20font-size%3D%2717%27%20transform%3D%27rotate%28-24%20210%20130%29%27%3EMYEONGUNSAJU%20%C2%B7%20%EB%AC%B4%EB%8B%A8%20%EB%B3%B5%EC%82%AC%C2%B7%EB%B0%B0%ED%8F%AC%20%EA%B8%88%EC%A7%80%3C%2Ftext%3E%3Ctext%20x%3D%27210%27%20y%3D%27160%27%20font-size%3D%2711.5%27%20fill-opacity%3D%270.045%27%20transform%3D%27rotate%28-24%20210%20130%29%27%3Emyeongunsaju.com%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-repeat:repeat;background-size:420px 260px;background-position:center top}
+/* 인쇄 — 정식 인쇄 영역(리포트·계약서 등) 외에는 백지+경고만 */
+@media print{
+  html.llano-guard:not(.llano-print-ok) body > *{display:none !important}
+  html.llano-guard:not(.llano-print-ok) body::before{content:"무단 인쇄가 제한된 페이지입니다.\A 정식 리포트는 화면의 [PDF 저장 / 인쇄] 버튼을 이용해 주세요.\A\A LLANO · MYEONGUNSAJU";display:block !important;white-space:pre-wrap;font-family:"Noto Sans KR","Malgun Gothic",sans-serif;font-size:15pt;line-height:2;padding:34mm 18mm;color:#111;background:#fff}
+  html.llano-guard .a4-page{background-image:none !important}
+}
+
+</style>
+<!-- llano-guard:css:end -->
 </head>
 <body>
 
@@ -3588,8 +3617,8 @@ h1.m40-h{ margin:0; }
          title="명운 원장님이 비법을 전수한 AI 수제자 — 102시간 직강·실전 통변 비법 전수, 24시간 음성·문자 상담"
          aria-label="명운 원장님이 비법을 전수한 AI 수제자 — 24시간 음성·문자 상담"><span class="nc-e" aria-hidden="true">🎙️</span><span class="nc-t">AI 수제자</span></a>
       <a href="#products" class="nav-core" onclick="coreGo('print', event)"
-         title="정밀 사주 프린트 자료 — A4 17쪽 심층 리포트 소장·출력(PDF)"
-         aria-label="정밀 사주 프린트 자료 — A4 17쪽 심층 리포트"><span class="nc-e" aria-hidden="true">🖨️</span><span class="nc-t">프린트 자료</span></a>
+         title="정밀 사주 프린트 자료 — A4 23쪽 심층 리포트 소장·출력(PDF)"
+         aria-label="정밀 사주 프린트 자료 — A4 23쪽 심층 리포트"><span class="nc-e" aria-hidden="true">🖨️</span><span class="nc-t">프린트 자료</span></a>
       <a href="#products" class="nav-core" onclick="coreGo('call', event)"
          title="명운 원장님 직접 상담 예약 — 15분·40분·60분 1:1 전화·대면"
          aria-label="명운 원장님 직접 상담 예약 — 15분·40분·60분 1:1 전화·대면"><span class="nc-e" aria-hidden="true">📞</span><span class="nc-t">원장님 직접 상담</span></a>
@@ -3622,7 +3651,7 @@ h1.m40-h{ margin:0; }
       </a>
       <a href="#products" class="m-core" onclick="coreGo('print'); closeMenu(); return false;">
         <span class="mc-ic" aria-hidden="true">🖨️</span>
-        <span class="mc-tx"><b>정밀 사주 프린트 자료</b><i>A4 17쪽 심층 리포트 · 소장·출력</i></span>
+        <span class="mc-tx"><b>정밀 사주 프린트 자료</b><i>A4 23쪽 심층 리포트 · 소장·출력</i></span>
         <span class="arr" aria-hidden="true">›</span>
       </a>
       <a href="#products" class="m-core" onclick="coreGo('call'); closeMenu(); return false;">
@@ -3685,11 +3714,11 @@ h1.m40-h{ margin:0; }
         <span class="c3-go" aria-hidden="true">›</span>
       </button>
       <button type="button" class="c3" onclick="coreGo('print', event)"
-              title="정밀 사주 프린트 자료 — A4 17쪽 심층 리포트 소장·출력(PDF)">
+              title="정밀 사주 프린트 자료 — A4 23쪽 심층 리포트 소장·출력(PDF)">
         <span class="c3-ic" aria-hidden="true">🖨️</span>
         <span class="c3-bd">
           <span class="c3-t">정밀 사주 프린트 자료 <span class="c3-p" id="c3pPdf">19,000원</span></span>
-          <span class="c3-s">A4 17쪽 심층 리포트 — 소장 · 출력(PDF)</span>
+          <span class="c3-s">A4 23쪽 심층 리포트 — 소장 · 출력(PDF)</span>
         </span>
         <span class="c3-go" aria-hidden="true">›</span>
       </button>
@@ -3702,6 +3731,42 @@ h1.m40-h{ margin:0; }
         </span>
         <span class="c3-go" aria-hidden="true">›</span>
       </button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 신뢰 지표 (2026-12-12) ================= -->
+<section class="trust" id="trust" aria-label="명운사주 신뢰 지표">
+  <div class="wrap trust-in">
+    <span class="tb"><span class="dot" aria-hidden="true"></span><b>정통 명리<span class="tb-x"> 통계학</span></b><span class="tb-x"> 고전 5서 · 강의 216편 · </span> 규칙 198장</span>
+    <span class="tb tb-hm"><span class="dot" aria-hidden="true"></span><b>오류 점검 40항목</b> 전수 검산</span>
+    <span class="tb"><span class="dot" aria-hidden="true"></span><b>결제 전 23쪽 공개</b><span class="tb-x"> 리포트 전체를 먼저</span></span>
+    <span class="tb tb-hm" id="tbOrders" hidden></span>
+    <span class="tb" id="tbReviews" hidden></span>
+    <button class="tb tb-go" type="button" onclick="MYS_REVIEW.open()">후기 보기 ›</button>
+  </div>
+</section>
+
+<!-- ================= 오늘의 운세 · 내 일진 달력 (2026-12-12) ================= -->
+<section class="today" id="today" aria-label="오늘의 운세와 내 일진 달력">
+  <div class="wrap">
+    <div class="td-card">
+      <div class="td-head">
+        <span class="td-h"><i aria-hidden="true">☀️</i>오늘의 운세</span>
+        <span class="td-date" id="tdDate">오늘</span>
+        <span class="td-gan" id="tdGan">내 사주 기준</span>
+        <button class="td-calbtn" type="button" id="tdCalBtn" aria-expanded="false" aria-controls="tdCal">이번 달 일진 달력 ▾</button>
+      </div>
+      <div class="td-body" id="tdBody">
+        <p class="td-empty">생년월일을 넣으면 <b>내 사주 기준</b>으로 오늘의 흐름과 이번 달 일진을 보여 드립니다.</p>
+        <button class="td-input" type="button" id="tdInput">🀄 생년월일 넣고 오늘 운세 보기</button>
+      </div>
+      <div class="td-cal" id="tdCal" hidden>
+        <div class="td-cal-h" id="tdCalH"></div>
+        <div class="td-cal-grid" id="tdCalGrid"></div>
+        <p class="td-pick" id="tdPick">날짜를 누르면 그날의 흐름을 한 줄로 보여 드립니다.</p>
+        <p class="td-legend">● 초록 = 힘을 실어 주는 날 · ● 붉은색 = 부딪히기 쉬운 날 · 오늘은 금색 테두리</p>
+      </div>
     </div>
   </div>
 </section>
@@ -3795,7 +3860,7 @@ h1.m40-h{ margin:0; }
       </button>
       <button type="button" class="mnb" data-mn="a4">
         <span class="mnb-ic" aria-hidden="true">📄</span>
-        <span class="mnb-tx"><b>17쪽 PDF 미리보기</b><i>받으실 리포트 그대로</i></span>
+        <span class="mnb-tx"><b>23쪽 PDF 미리보기</b><i>받으실 리포트 그대로</i></span>
         <span class="mnb-go" aria-hidden="true">›</span>
       </button>
       <button type="button" class="mnb" data-mn="worry">
@@ -4005,7 +4070,7 @@ h1.m40-h{ margin:0; }
   <div class="wrap">
     <div class="promo-head">
       <h2><span class="rule"></span>명운사주 스토리 영상<span class="rule b"></span></h2>
-      <p>저명한 명리학자의 사주풀이 비법에 AI 정밀 분석을 더했습니다 — 17쪽 심층 리포트와 24시간 AI 음성 상담까지, 1분 남짓으로 먼저 보세요.</p>
+      <p>저명한 명리학자의 사주풀이 비법에 AI 정밀 분석을 더했습니다 — 23쪽 심층 리포트와 24시간 AI 음성 상담까지, 1분 남짓으로 먼저 보세요.</p>
     </div>
     <div class="promo-card">
       <video class="promo-video" id="promoVideo" poster="assets/story_poster.jpg?v=20261210" controls playsinline preload="metadata" width="1920" height="1080" aria-label="명운사주 스토리 소개 영상">
@@ -4024,7 +4089,7 @@ h1.m40-h{ margin:0; }
 <section class="a4prev" id="a4-preview">
   <div class="wrap">
     <div class="a4prev-head">
-      <h2><span class="rule"></span>A4 17쪽 리포트, 미리 보기<span class="rule b"></span></h2>
+      <h2><span class="rule"></span>A4 23쪽 리포트, 미리 보기<span class="rule b"></span></h2>
       <p>결제 전에 실제 리포트를 그대로 확인하세요. 표지·요약표·총론까지, 받아 보실 자료와 같은 서식입니다.</p>
     </div>
     <div class="a4prev-grid">
@@ -4043,7 +4108,7 @@ h1.m40-h{ margin:0; }
     </div>
     <div class="a4prev-acts">
       <button class="a4-btn" type="button" onclick="openA4SampleReport()">📄 심층 리포트 전체 예시 보기</button>
-      <span class="note">가상 인물(이하준)로 만든 실제 리포트 · 본인 사주는 신청 시 17쪽 전체가 열립니다</span>
+      <span class="note">가상 인물(이하준)로 만든 실제 리포트 · 본인 사주는 신청 시 23쪽 전체가 열립니다</span>
     </div>
   </div>
 </section>
@@ -4054,7 +4119,7 @@ h1.m40-h{ margin:0; }
     <div class="svc-slim">
       <span class="ss-h">상품·가격 한눈에</span>
       <span class="ss-i">24시간 AI 상담 <b id="ssAi">9,900원</b></span>
-      <span class="ss-i">A4 17쪽 심층 리포트 <b id="ssPdf">19,000원</b></span>
+      <span class="ss-i">A4 23쪽 심층 리포트 <b id="ssPdf">19,000원</b></span>
       <span class="ss-i">전화 상담 <b id="ssCall">15,000원~</b></span>
       <button class="ss-go" type="button" onclick="MNV.open('intro')">자료실 메뉴판 열기 ›</button>
     </div>
@@ -4088,7 +4153,7 @@ h1.m40-h{ margin:0; }
         <button class="svc-sample" type="button" onclick="openA4SampleReport()"
                 title="가상 인물 이하준으로 만든 실제 전체 리포트를 결제 없이 그대로 확인합니다">
           <span class="ss-ico" aria-hidden="true">📄</span>
-          <span class="ss-tx"><b>이하준 예시 리포트 보기 (17쪽 샘플)</b><i>결제 전에 실제 리포트 전체를 그대로 확인</i></span>
+          <span class="ss-tx"><b>이하준 예시 리포트 보기 (23쪽 샘플)</b><i>결제 전에 실제 리포트 전체를 그대로 확인</i></span>
         </button>
         <div class="price" id="prReport">19,000<small>원</small></div>
         <button class="svc-btn" type="button" onclick="openPay('심층 사주 분석 리포트', 19000, 'report')">리포트 받기</button>
@@ -4101,7 +4166,7 @@ h1.m40-h{ margin:0; }
             <i class="pbadge"><svg viewBox="0 0 24 24"><path d="M8.2 4.5c.9 0 1.5.6 1.9 1.6l.6 1.6c.3.8.1 1.4-.5 1.9l-1 .8c.9 1.9 2.4 3.4 4.3 4.3l.8-1c.5-.6 1.1-.8 1.9-.5l1.6.6c1 .4 1.6 1 1.6 1.9v1.6c0 1.5-1.2 2.6-2.7 2.4C9.4 19.1 4.9 14.6 3.8 6.6c-.2-1.2.8-2.1 2.2-2.1z"/></svg></i>
           </span>
           <div class="svc-ceo">
-            <img src="assets/profile.jpg" alt="명운사주 대표 임동호" />
+            <img src="assets/profile.jpg" alt="명운사주 원장" />
             <div><h3>1:1 전문가 상담 예약</h3><p>명운 대표가 직접 통화로 상담하세요</p></div>
           </div>
         </div>
@@ -4211,7 +4276,7 @@ h1.m40-h{ margin:0; }
           <div class="rep-actions">
             <button class="a4-btn" id="a4Btn" type="button" onclick="openA4Report()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h7.5L19 8v12.5H7z"/><path d="M14.2 3.5V8H19"/><path d="M10 12h6M10 15.5h4"/></svg>A4 사주풀이 분석 자료 (PDF)</button>
             <button class="a4-sample-btn" type="button" onclick="openA4SampleReport()"
-                    title="가상 인물 이하준으로 만든 실제 전체 리포트를 결제 없이 그대로 확인합니다">📄 이하준 예시 17쪽 리포트</button>
+                    title="가상 인물 이하준으로 만든 실제 전체 리포트를 결제 없이 그대로 확인합니다">📄 이하준 예시 23쪽 리포트</button>
             <span class="a4-note" id="a4Note">🔒 정회원 전용 — 맛보기에서는 잠겨 있습니다</span>
           </div>
 
@@ -4314,7 +4379,7 @@ h1.m40-h{ margin:0; }
         </div>
 
         <a class="cta-call" href="#" onclick="openPay('1:1 전문가 전화 상담', 15000, 'call'); return false;">
-          <span class="ph"><img src="assets/profile.jpg" alt="명운사주 대표 임동호" /><i aria-hidden="true">📞</i></span>
+          <span class="ph"><img src="assets/profile.jpg" alt="명운사주 원장" /><i aria-hidden="true">📞</i></span>
           <div>
             <strong>1:1 전문가 전화 상담 예약하기</strong>
             <span>사주 전문가와 직접 통화로 더 깊이 있는 상담을 받아보세요.</span>
@@ -4359,7 +4424,7 @@ h1.m40-h{ margin:0; }
       <ol class="steps steps3">
         <li><b>1</b><span>선생님 <strong>10명 중 한 분</strong>을 고르고 생년월일을 넣습니다. (5초)</span></li>
         <li><b>2</b><span>상담실에서 <strong>내 만세력</strong>을 보며 음성·문자로 바로 묻습니다.</span></li>
-        <li><b>3</b><span>더 깊이 볼 때는 <strong>17쪽 리포트</strong>나 1:1 전화 상담으로 이어 갑니다.</span></li>
+        <li><b>3</b><span>더 깊이 볼 때는 <strong>23쪽 리포트</strong>나 1:1 전화 상담으로 이어 갑니다.</span></li>
       </ol>
       <p class="notice">상품은 1회 신청 단건입니다(자동결제 없음). 신청서 접수 후 확인 연락으로 상담 일정과 결제 방법을 안내드립니다. 음력 변환은 1900~2049년, 절입 시각은 천문 계산치(태양 황경, ±1분) 기준입니다.</p>
       <div class="share-box" id="shareBox">
@@ -4419,6 +4484,12 @@ h1.m40-h{ margin:0; }
     </div>
     <div class="modal-body">
       <div class="field"><label for="payOption">상품 · 상담 시간 선택</label><select id="payOption" onchange="syncPayOption()"></select></div>
+      <div class="wonjang-prev" id="wonjangPrevBox" hidden style="margin:-4px 0 14px;padding:12px 14px;border:1px solid #E7CB93;border-radius:12px;background:#FFF9EC;">
+        <b style="color:#7A4C12;">🎙️ 원장님 AI 목소리 미리 듣기</b>
+        <p style="margin:4px 0 8px;font-size:13px;color:#6B5330;">원장님 목소리로 만든 AI 안내입니다. 실제 상담은 원장님이 직접 전화드립니다.</p>
+        <button type="button" onclick="wonjangSay('greet','wonjangPrevNote')" style="padding:8px 14px;border:0;border-radius:999px;background:#7A4C12;color:#fff;font-weight:800;cursor:pointer;">▶ 10초 들어 보기</button>
+        <span id="wonjangPrevNote" style="margin-left:8px;font-size:12px;color:#8A6A3A;"></span>
+      </div>
       <div class="field" id="payTeacherField">
         <label for="payTeacher">담당 선생님 선택</label>
         <select id="payTeacher" onchange="payTeacherSync()">
@@ -4427,7 +4498,7 @@ h1.m40-h{ margin:0; }
         <p class="pb-tip" id="payTeacherTip" style="margin-top:4px;">고르지 않으시면 접수 내용의 고민에 가장 맞는 선생님으로 자동 연결합니다.</p>
       </div>
       <div class="pay-fam">
-        👨‍👩‍👧 <b>가족 2인~ 신청 시 추가 1인당 30% 할인</b> — AI 상담 <b id="payFamAi">6,900원</b> · A4 17쪽 PDF <b id="payFamPdf">13,000원</b>.
+        👨‍👩‍👧 <b>가족 2인~ 신청 시 추가 1인당 30% 할인</b> — AI 상담 <b id="payFamAi">6,900원</b> · A4 23쪽 PDF <b id="payFamPdf">13,000원</b>.
         신청서 <b>질문 메모</b>에 가족 추가 인원(예: 배우자 1명)을 적어 주시면 할인 금액으로 접수해 드립니다.
       </div>
       <div class="pay-acct2" id="payResult" hidden></div>
@@ -4597,7 +4668,7 @@ h1.m40-h{ margin:0; }
           <li><b>기본 공개</b> — 만세력 원국 8자 · 십신 · 오행 분포 · 진태양시 보정 · 일주 핵심 요약</li>
           <li class="lock"><b>6대 영역 심층 본문</b> — 성격 · 재물/사업 · 직업 · 애정/가정 · 건강 · 2026 세운</li>
           <li class="lock"><b>대운 · 세운 정밀 처방</b> — 10년 주기 대운표, 대운×세운 교차, 용신·조후 상세</li>
-          <li class="lock"><b>A4 사주풀이 분석 자료</b> — 인쇄·PDF 저장 (전용 서식 17쪽)</li>
+          <li class="lock"><b>A4 사주풀이 분석 자료</b> — 인쇄·PDF 저장 (전용 서식 23쪽)</li>
         </ul>
         <div class="intro-price">
           <div class="ip-card"><span>24시간 AI 상담 · 정회원</span><b id="ipAi">9,900원</b><small>웹 심층 풀이 전체 + AI 상담</small></div>
@@ -4633,7 +4704,7 @@ h1.m40-h{ margin:0; }
       <div class="op-prices">
         <div class="op-row"><span>정가 (24시간 AI 상담 · 정회원)</span><s>19,000원</s></div>
         <div class="op-row now"><span>특별할인 <b class="op-rate">48%</b></span><b>9,900원</b></div>
-        <div class="op-row"><span>A4 17쪽 심층 사주 분석 리포트</span><b>19,000원</b></div>
+        <div class="op-row"><span>A4 23쪽 심층 사주 분석 리포트</span><b>19,000원</b></div>
       </div>
       <button class="m-btn primary op-cta" type="button" onclick="popGo()">첫 회원가입 특별할인 신청하기</button>
       <p class="op-note">1회 신청 상품입니다 · 자동결제(정기결제) 없음</p>
@@ -4680,6 +4751,7 @@ h1.m40-h{ margin:0; }
       <button class="adm-tab" type="button" role="tab" aria-selected="false" data-atab="orders" onclick="adminTab('orders')">② 상담 · PDF 접수</button>
       <button class="adm-tab" type="button" role="tab" aria-selected="false" data-atab="issue" onclick="adminTab('issue')">③ A4 PDF 발행</button>
       <button class="adm-tab" type="button" role="tab" aria-selected="false" data-atab="settings" onclick="adminTab('settings')">④ 가격 · 공지</button>
+      <button class="adm-tab" type="button" role="tab" aria-selected="false" data-atab="voice" onclick="adminTab('voice')">⑤ 🎙️ 원장님 목소리</button>
     </div>
 
     <div class="modal-body adm-body">
@@ -4733,7 +4805,7 @@ h1.m40-h{ margin:0; }
       <!-- ③ A4 PDF 발행 -->
       <section class="adm-pane" id="admPane-issue" role="tabpanel" aria-label="A4 PDF 발행">
         <div class="adm-card">
-          <div class="adm-card-head"><h4>의뢰인 A4 사주풀이 분석 자료 발행</h4><span class="adm-hint">17쪽 A4 · 인쇄·PDF 저장</span></div>
+          <div class="adm-card-head"><h4>의뢰인 A4 사주풀이 분석 자료 발행</h4><span class="adm-hint">23쪽 A4 · 인쇄·PDF 저장</span></div>
           <div class="adm-form">
             <div class="field"><label for="aiName">의뢰인 이름</label><input type="text" id="aiName" placeholder="성함" /></div>
             <div class="field"><label for="aiGender">성별</label><select id="aiGender"><option value="남">남자</option><option value="여">여자</option></select></div>
@@ -4745,10 +4817,10 @@ h1.m40-h{ margin:0; }
             <div class="field"><label for="aiNote">메모 (발행 이력에 기록)</label><input type="text" id="aiNote" placeholder="예) 전화 40분 상담 후 발행" /></div>
           </div>
           <div class="adm-row-acts">
-            <button class="adm-btn primary" type="button" onclick="adminIssueA4()">A4 분석자료 미리보기 (17쪽)</button>
+            <button class="adm-btn primary" type="button" onclick="adminIssueA4()">A4 분석자료 미리보기 (23쪽)</button>
             <button class="adm-btn" type="button" onclick="adminIssueA4(true)">미리보기 → 바로 인쇄</button>
           </div>
-          <p class="adm-note">미리보기 창 위의 <b>PDF로 저장 / 인쇄</b> 버튼을 누르면 A4 17쪽 PDF가 만들어집니다. 발행한 건은 <b>② 접수 내역</b>에 ‘완료’로 기록됩니다.</p>
+          <p class="adm-note">미리보기 창 위의 <b>PDF로 저장 / 인쇄</b> 버튼을 누르면 A4 23쪽 PDF가 만들어집니다. 발행한 건은 <b>② 접수 내역</b>에 ‘완료’로 기록됩니다.</p>
           <div class="adm-scroll" id="admIssueHistory" style="margin-top:10px;"></div>
         </div>
       </section>
@@ -4778,7 +4850,7 @@ h1.m40-h{ margin:0; }
         </div>
         <div class="adm-card">
           <div class="adm-card-head"><h4>사이트 상단 안내 문구</h4><span class="adm-hint">비우면 안내 줄이 사라집니다</span></div>
-          <div class="field"><textarea id="stNotice" rows="3" placeholder="예) 정회원 가입 시 6대 영역 심층 풀이와 A4 분석 자료(PDF 17쪽)를 바로 드립니다."></textarea></div>
+          <div class="field"><textarea id="stNotice" rows="3" placeholder="예) 정회원 가입 시 6대 영역 심층 풀이와 A4 분석 자료(PDF 23쪽)를 바로 드립니다."></textarea></div>
         </div>
         <div class="adm-row-acts">
           <button class="adm-btn primary" type="button" onclick="adminSaveSettingsUI()">저장하고 사이트에 적용</button>
@@ -4787,6 +4859,25 @@ h1.m40-h{ margin:0; }
         </div>
         <p class="adm-note">가격·문구는 <b>이 관리자 브라우저에 저장</b>되어 관리자 화면에서 바로 확인·테스트할 수 있습니다. 모든 방문자에게 똑같이 적용하려면 배포 파일에 반영해야 하므로, 확정된 가격을 알려 주시면 사이트에 고정해 드립니다.</p>
       </section>
+
+      <!-- ⑤ 🎙️ 원장님 목소리 -->
+      <section class="adm-pane" id="admPane-voice" role="tabpanel" aria-label="원장님 AI 목소리 테스트">
+        <div class="adm-card">
+          <div class="adm-card-head"><h4>🎙️ 원장님 AI 목소리 테스트</h4><span class="adm-hint">일레븐랩스 · 명운사주 원장 클론 보이스</span></div>
+          <p class="adm-note">손님에게 실제로 나가는 <b>원장님 AI 목소리</b>를 그대로 들려 드립니다. 무료 테스트 모드(🧪)와 상관없이 실제 성우 음성으로 재생되고, 짧은 인사는 서버가 30분 기억하므로 여러 번 눌러도 글자 수가 거의 들지 않습니다. (속도 0.96 · stability 0.45 · similarity 0.88)</p>
+          <div class="adm-row-acts">
+            <button class="adm-btn primary" type="button" onclick="wonjangSay('greet','wonjangSayNote')">▶ 원장님 인사 듣기 (약 10초)</button>
+            <button class="adm-btn" type="button" onclick="wonjangSay('consult','wonjangSayNote')">▶ 상담 시작 멘트 듣기</button>
+            <span class="adm-hint" id="wonjangSayNote"></span>
+          </div>
+          <div class="field"><label for="wonjangText">직접 써서 들어 보기 (250자까지)</label><textarea id="wonjangText" rows="3" placeholder="예) 안녕하세요, 명운사주 원장입니다. 오늘 하루도 고생 많으셨습니다."></textarea></div>
+          <div class="adm-row-acts">
+            <button class="adm-btn" type="button" onclick="wonjangSay('custom','wonjangSayNote')">이 문장으로 듣기</button>
+            <span class="adm-hint">문장을 바꿔 가며 속도·톤을 확인하실 수 있습니다.</span>
+          </div>
+        </div>
+        <p class="adm-note">명운 원장님 전용 목소리입니다. 남자 상담실장(도현)과 남자 선생님(도경·문호·태오·진우·재훈)은 기존 AI 성우 목소리로 구분됩니다.</p>
+      </section>
     </div>
   </div>
 </div>
@@ -4794,9 +4885,9 @@ h1.m40-h{ margin:0; }
 <!-- ================= A4 사주풀이 분석 자료 (인쇄·PDF 전용 뷰) ================= -->
 <div id="a4PrintRoot" role="dialog" aria-modal="true" aria-label="A4 사주풀이 분석 자료">
   <div class="a4-toolbar">
-    <span class="tb-title" id="a4Title">명운사주 A4 사주풀이 분석 자료 (17쪽)</span>
+    <span class="tb-title" id="a4Title">명운사주 A4 사주풀이 분석 자료 (23쪽)</span>
     <span class="tb-sample" id="a4SampleTag" hidden>예시 샘플 · 이하준</span>
-    <button type="button" id="a4AiBtn" onclick="mysAiGenerate()" hidden>AI 정밀 통변</button>
+    <button type="button" id="a4AiBtn" onclick="mysAiGenerate()" hidden>📖 인생 이야기 통변 붙이기</button>
     <button class="primary" type="button" onclick="printA4Report()">PDF로 저장 / 인쇄</button>
     <button type="button" class="sample" id="a4SampleCta" onclick="a4SampleToPay()" hidden>내 사주로 신청 (19,000원)</button>
     <button type="button" onclick="closeA4Report()">닫기</button>
@@ -4812,8 +4903,8 @@ h1.m40-h{ margin:0; }
 <script src="assets/myeongun_plain.js?v=20261210a"></script>
 <script src="assets/myeongun_method.js?v=20261210f"></script>
 <script src="assets/myeongun_report.js?v=20261210b"></script>
-<script src="assets/mys_a4_book.js?v=20261212a"></script>
-<script src="assets/mys_ai_report.js?v=20261210a"></script>
+<script src="assets/mys_a4_book.js?v=20261212b"></script>
+<script src="assets/mys_ai_report.js?v=20261212a"></script>
 <script>
 /* =========================================================
    1. 기본 상수
@@ -6154,8 +6245,8 @@ function memberPayResult(r, depositor){
   const tgt = (typeof mysTargetGet === 'function') ? mysTargetGet() : null;
   box.hidden = false;
   box.innerHTML =
-    '<div class="pb-h">✅ 접수 완료 · 접수번호 <b id="payReceipt">' + mysEsc(r.receipt) + '</b></div>' +
-    '<div class="pay-acct-hero">' +
+    '<div class="pb-h">✅ 접수 완료 · 접수번호 <b id="payReceipt" class="allow-copy">' + mysEsc(r.receipt) + '</b></div>' +
+    '<div class="pay-acct-hero allow-copy">' +
       '<div class="pah-k">입금 계좌</div>' +
       '<div class="pah-bank">' + mysEsc(acct.bank) + '</div>' +
       '<div class="pah-num">' + mysEsc(acct.number) + '</div>' +
@@ -8113,6 +8204,7 @@ function openPay(title, price, key){
   $id('modalTitle').textContent = key === 'call' ? '1:1 전화 상담 예약'
     : key === 'report' ? '심층 리포트 신청' : 'AI 상담 신청';
   syncPayOption();
+  try { if (typeof wonjangPrevSync === 'function') wonjangPrevSync(key); } catch (e) {}
   if (typeof payTeacherInit === 'function') payTeacherInit(key);
   if (typeof memberShowPayAccount === 'function') memberShowPayAccount();
   if (typeof mysWhenInit === 'function') mysWhenInit();
@@ -11014,14 +11106,14 @@ function c17DeepHTML(a){
 /* =========================================================
    명운사주 — A4 사주풀이 분석 자료 (인쇄 · PDF)
    ---------------------------------------------------------
-   · 정회원 전용. @media print 로 A4 17쪽 조판.
+   · 정회원 전용. @media print 로 A4 23쪽 조판.
    · 한지(아이보리) · 앤틱 골드 · 딥브라운 서식
    · 12지신 태극 로고 · 임동호 대표 프로필/소개
    · 의뢰인 생년월일시 · 진태양시 보정 · 원국 8자 · 오행 균형
    · 용신/조후 · 대운 흐름 · 2026 병오년 세운 · 6대 영역 종합 풀이
    ========================================================= */
 const A4_EL_CLS = ['wood', 'fire', 'earth', 'metal', 'water'];
-const A4_TOTAL_PAGES = 17;
+const A4_TOTAL_PAGES = 23;
 const A4_MAIL = 'llanodiscovery@naver.com';
 
 function a4Pad(n){ return String(n == null ? 0 : n).padStart(2, '0'); }
@@ -11110,7 +11202,7 @@ function a4ContentsBox(){
     ['14쪽', '건강과 개운 처방 — 색·방위·음식·하루 루틴'],
     ['15쪽', '지금 필요한 기운 처방과 10년 흐름표'],
     ['16쪽', `2026년의 기운 — 돈·일·시기와 월별 흐름`],
-    ['17쪽', '종합 정리 · 대표 소개 · 상담 안내']
+    ['23쪽', '종합 정리 · 대표 소개 · 상담 안내']
   ];
   return `<div class="rp-contents">
     <div class="ct-h">이 자료의 구성 <span>전 ${A4_TOTAL_PAGES}쪽</span></div>
@@ -11781,7 +11873,7 @@ function a4Page9(d){
   );
 }
 
-/* ---------- 17쪽 : 종합 · 상담 안내 ---------- */
+/* ---------- 23쪽 : 종합 · 상담 안내 ---------- */
 function a4Page10(d, docno, issued){
   const a = d.a, r = d.r, meta = d.meta;
   const summary = [
@@ -11803,7 +11895,7 @@ function a4Page10(d, docno, issued){
     `<div class="rp-sign">
       <img src="assets/profile.jpg" alt="명운사주 대표" />
       <div>
-        <b>명운사주 대표 임동호</b>
+        <b>명운사주 원장</b>
         <span>정통 사주명리 · 입춘 24절기 정밀 만세력 · 1:1 전화 상담<br />“명확한 운세를 아는 사주, 명운사주” — 자신을 알고 부족한 부분을 채워 다가올 대운을 붙잡으시길 바랍니다.</span>
       </div>
     </div>` +
@@ -11909,7 +12001,7 @@ function closeA4Report(){
   state.a4open = false;
   state.a4sample = false;
   const t = document.getElementById('a4Title');
-  if (t) t.textContent = '명운사주 A4 사주풀이 분석 자료 (17쪽)';
+  if (t) t.textContent = '명운사주 A4 사주풀이 분석 자료 (23쪽)';
   ['a4SampleNote', 'a4SampleCta', 'a4SampleTag'].forEach(function(id){
     const el = document.getElementById(id);
     if (el) el.hidden = true;
@@ -11921,7 +12013,7 @@ function closeA4Report(){
 /* =========================================================
    예시 샘플 리포트 — 가상 인물 이하준 (1992.11.07 06:20 남 · 양력)
    · 실제 사주 엔진(computeSaju → analyse → buildA4Report)으로 그대로 계산
-   · 잠금 없이 17쪽 전체를 보여 주고, 결제 전에 완성도를 확인하게 한다
+   · 잠금 없이 23쪽 전체를 보여 주고, 결제 전에 완성도를 확인하게 한다
    ========================================================= */
 const A4_SAMPLE = { name: '이하준', gender: '남', y: 1992, m: 11, d: 7, h: 6, mi: 20 };
 const A4_SAMPLE_NOTE = '※ 예시 샘플(가상 인물 이하준 · 1992.11.07 06:20 남 · 양력) — 본인 사주는 신청 시 전체 열람';
@@ -12651,7 +12743,7 @@ document.addEventListener('keydown', e => {
   var KEY = 'mys_openpop_skip_v1';
   var SHARE_URL = 'https://myeongunsaju.com/';
   var SHARE_TITLE = '명운사주 — 사주풀이 · 24시간 AI 상담';
-  var SHARE_TEXT = '정통 만세력으로 보는 내 사주, 17쪽 리포트와 24시간 AI 상담까지.';
+  var SHARE_TEXT = '정통 만세력으로 보는 내 사주, 23쪽 리포트와 24시간 AI 상담까지.';
 
   function today() {
     var d = new Date();
@@ -13236,7 +13328,11 @@ function vxLegacyStart(){
     const hello = (typeof window.M40LGreetText === 'function')
       ? window.M40LGreetText()
       : `안녕하세요, 명운사주입니다. ${vxName()}의 원국을 제가 직접 읽어 드릴게요. 어떤 점이 가장 궁금하신가요?`;
-    addMsg('ai', `<p class="vx-lead">${hello}</p><p class="vx-more">말로 편하게 물어보세요. “그만”이라고 하시면 끝납니다.</p>`);
+    /* 2026-12-12 — 상담실이 이미 같은 인사로 말했으면 글자를 또 찍지 않습니다(같은 인사 두 번 방지). */
+    let said = false;
+    try { said = !!(window.M40LGreeted && window.M40LGreeted()); } catch (e){ said = false; }
+    if (said) addMsg('ai', '<p class="vx-more">말로 편하게 물어보세요. “그만”이라고 하시면 끝납니다.</p>');
+    else addMsg('ai', `<p class="vx-lead">${hello}</p><p class="vx-more">말로 편하게 물어보세요. “그만”이라고 하시면 끝납니다.</p>`);
     /* 2026-12-11 동호님 — 인사는 글로만 띄우고, 손님이 말하기 전에는 소리를 내지 않습니다. */
     setTimeout(() => { if (VX.on) vxListen(); }, 450);
   } else {
@@ -13404,7 +13500,8 @@ function vrtPcm(f32){
    ══════════════════════════════════════════════════════════════════ */
 var ELTTS = (function () {
   var st = { on: true, active: false, fails: 0, until: 0, buf: '', queue: [], pumping: false,
-             actx: null, an: null, cur: null, buf8: null, onFail: null, sp: 0 };
+             actx: null, an: null, cur: null, buf8: null, onFail: null, sp: 0,
+             greetSrc: null, onSay: null };   /* greetSrc: 인사 재생 중 / onSay: 문장이 소리로 시작될 때 알림 */
 
   function base() {
     try { return vxApiBase(); } catch (e) { return 'https://llano-api.djh22321.workers.dev'; }
@@ -13413,7 +13510,11 @@ var ELTTS = (function () {
     try { return (VRT.persona && VRT.persona.gender === '남') ? 'male' : 'female'; } catch (e) { return 'female'; }
   }
   function speed() {
-    try { return (typeof mysSpeedRead === 'function') ? mysSpeedRead() : 1.1; } catch (e) { return 1.1; }
+    /* 2026-12-12 동호님 — "가장 차분하고 안정감 있는 배속" → 선생님·상담실장 성우 음성은 0.85 배속.
+       · 0.96("조금 바른 느낌") → 0.91 → 0.85로 한 단계 더 낮췄습니다(인사 mp3도 같은 0.85로 다시 구움).
+       · 원장님(동호님) 클론 목소리 'dongho'는 서버가 0.96으로 고정하므로 여기 값과 무관합니다.
+       · 상담창의 🐢/⚡ 배속은 실시간 음성에만 쓰고, 성우 음성(TTS)은 항상 이 값입니다. */
+    return 0.85;
   }
   function usable() { return !!st.on && Date.now() >= st.until && !(window.__vxFT && window.__vxFT.on()); }
 
@@ -13464,7 +13565,9 @@ var ELTTS = (function () {
     return fetch(url, {
       method: 'POST', cache: 'no-store',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text: text.slice(0, 600), gender: gender(), speed: speed() })
+      /* 2026-12-12 — 남자 상담사(상담실장 도현·선생님 도경·문호·태오·진우·재훈)는 기존 남자 AI 성우(올드트리),
+         여성은 기존 미리(miri). 동호님(명운 원장님) 클론 목소리 'dongho' 는 원장님 전용이라 여기서는 보내지 않습니다. */
+      body: JSON.stringify({ text: text.slice(0, 600), gender: gender(), voiceId: '', speed: speed() })
     }).then(function (res) {
       if (!res.ok) {
         return res.json().catch(function () { return {}; }).then(function (j) {
@@ -13481,35 +13584,48 @@ var ELTTS = (function () {
     }).catch(function () { return null; });
   }
 
-  function play(buf) {
+  /* 입 모양·자막이 같이 쓰는 분석기(재생되는 소리의 세기를 읽습니다) */
+  function anNode() {
+    var ctx = actx();
+    if (!ctx) return null;
+    try {
+      if (!st.an) {
+        st.an = ctx.createAnalyser();
+        st.an.fftSize = 512;
+        st.an.smoothingTimeConstant = 0.6;
+        st.an.connect(ctx.destination);
+      }
+      return st.an;
+    } catch (e) { return null; }
+  }
+
+  function play(buf, rawLen) {
     return new Promise(function (resolve) {
       var ctx = actx();
       if (!ctx) { resolve(false); return; }
       try { if (ctx.state === 'suspended') ctx.resume(); } catch (e) {}
       try {
-        if (!st.an) {
-          st.an = ctx.createAnalyser();
-          st.an.fftSize = 512;
-          st.an.smoothingTimeConstant = 0.6;
-          st.an.connect(ctx.destination);
-        }
+        var an = anNode();
+        if (!an) { resolve(false); return; }
         var src = ctx.createBufferSource();
         src.buffer = buf;
-        src.connect(st.an);
+        src.connect(an);
         src.onended = function () { if (st.cur === src) st.cur = null; resolve(true); };
         st.cur = src;
         src.start(0);
+        /* 2026-12-12 — 소리가 실제로 시작된 바로 이 순간, 자막도 같은 속도로 찍히기 시작합니다 */
+        if (st.onSay && rawLen) { try { st.onSay(rawLen, buf.duration * 1000); } catch (e) {} }
       } catch (e) { resolve(false); }
     });
   }
 
   /* 한 문장 재생 — 실패하면 한 번만 더 시도 */
-  function say(text) {
+  function say(text, rawLen) {
     var t = clean(text);
     if (!t || !usable()) return Promise.resolve(false);
     return fetchSay(t).then(function (buf) {
-      if (buf) return play(buf);
-      return fetchSay(t).then(function (b2) { return b2 ? play(b2) : false; });
+      if (buf) return play(buf, rawLen);
+      return fetchSay(t).then(function (b2) { return b2 ? play(b2, rawLen) : false; });
     }).then(function (ok) {
       if (ok) { st.fails = 0; return true; }
       st.fails += 1;
@@ -13524,7 +13640,7 @@ var ELTTS = (function () {
     (function loop() {
       if (!st.queue.length) { st.pumping = false; return; }
       var t = st.queue.shift();
-      say(t).then(function (ok) {
+      say(t.t, t.n).then(function (ok) {
         if (!ok) {
           st.queue.length = 0;
           st.pumping = false;
@@ -13537,15 +13653,53 @@ var ELTTS = (function () {
   }
 
   function enqueue(list) {
-    list.forEach(function (t) { var x = clean(t); if (x) st.queue.push(x); });
+    list.forEach(function (t) {
+      var raw = String(t == null ? '' : t);
+      var x = clean(raw);
+      if (!x) { st.carry = (st.carry || 0) + raw.length; return; }
+      st.queue.push({ t: x, n: Math.max(1, raw.length + (st.carry || 0)) });
+      st.carry = 0;
+    });
     pump();
+  }
+
+  /* ══════════════════════════════════════════════════════════════════
+     첫 인사 전용 재생 — 미리 구워 둔 성우 mp3 조각을 이어 붙입니다 (2026-12-12)
+     · 날씨 조각 + 선생님 조각을 한 타임라인에 예약해 사이가 벌어지지 않습니다.
+     · 소리가 나는 그 순간부터 같은 속도로 글자가 찍힙니다(말과 자막이 동시에).
+     · 한 번 받은 조각은 화면이 살아 있는 동안 그대로 씁니다 — 인터벌 0, 추가 비용 0.
+     ══════════════════════════════════════════════════════════════════ */
+  var GB = {}, gStop = null;
+  function greetHalt() { if (gStop) { var f = gStop; gStop = null; try { f(); } catch (e) {} } }
+  function loadBuf(url) {
+    if (GB[url]) return Promise.resolve(GB[url]);
+    return fetch(url, { cache: 'force-cache' }).then(function (r) {
+      return r.ok ? r.arrayBuffer() : null;
+    }).then(function (ab) {
+      if (!ab) return null;
+      var ctx = actx();
+      if (!ctx || !ctx.decodeAudioData) return null;
+      return ctx.decodeAudioData(ab).catch(function () { return null; });
+    }).then(function (b) { if (b) GB[url] = b; return b; }).catch(function () { return null; });
+  }
+  /* 낭독(문장)만 멈춥니다 — 인사 재생은 greetHalt 가 따로 맡습니다 */
+  function stopSpeech() {
+    st.active = false; st.buf = ''; st.queue.length = 0;
+    if (st.greetSrc) return;
+    try { if (st.cur) { var c = st.cur; st.cur = null; c.onended = null; c.stop(); } } catch (e) {}
+  }
+  function stopAll() {
+    st.active = false; st.buf = ''; st.queue.length = 0;
+    try { if (st.cur) { var c = st.cur; st.cur = null; c.onended = null; c.stop(); } } catch (e) {}
+    st.greetSrc = null;
+    greetHalt();
   }
 
   return {
     usable: usable,
     /* 응답이 시작될 때 — OpenAI 쪽 소리는 음소거하고 성우 목소리로 갈아탑니다 */
     /* 🧪 무료 테스트 모드에서는 일레븐랩스 대신 브라우저 음성으로 읽습니다 */
-    begin: function () { try { if (window.__vxFT && window.__vxFT.on()) return; } catch (e){} st.active = usable(); st.buf = ''; st.queue.length = 0; },
+    begin: function () { try { if (window.__vxFT && window.__vxFT.on()) return; } catch (e){} st.active = usable(); st.buf = ''; st.carry = 0; st.queue.length = 0; greetHalt(); },   /* 답변이 시작되면 남아 있던 인사 소리는 바로 멈춥니다 */
     /* 답변이 흘러오는 동안 — 문장이 끝날 때마다 큐에 */
     push: function (delta) {
       if (!st.active) return;
@@ -13557,14 +13711,117 @@ var ELTTS = (function () {
     },
     /* 답변 끝 — 남은 문장까지 큐에. 생성이 끝나도 큐에 남은 문장은 끝까지 재생합니다. */
     end: function () { if (!st.active) return; enqueue(split(st.buf, true)); },
-    finish: function () { st.buf = ''; },
-    stop: function () {
-      st.active = false; st.buf = ''; st.queue.length = 0;
-      try { if (st.cur) { var c = st.cur; st.cur = null; c.onended = null; c.stop(); } } catch (e) {}
-    },
+    finish: function () { st.buf = ''; st.carry = 0; },
+    stop: stopAll,
     /* 성우가 말하는 중(생성 중이거나 재생 중·대기 중) — OpenAI PCM·음성은 쉬게 합니다 */
-    owns: function () { return usable() && (!!st.active || !!st.cur || st.queue.length > 0); },
+    owns: function () { return usable() && (!!st.active || !!st.cur || !!st.greetSrc || st.queue.length > 0); },
     playing: function () { return !!st.cur; },
+    /* 소리를 내고 있거나 낼 준비 중(문장 받는 중 포함) — 자막 싱크의 안전장치가 씁니다 */
+    busy: function () { return !!(st.cur || st.queue.length || st.pumping || st.greetSrc); },
+    /* 문장이 소리로 시작될 때 알림(자막 싱크용) — fn(글자수, 재생 길이ms) */
+    onSay: function (fn) { st.onSay = (typeof fn === 'function') ? fn : null; },
+    /* 인사 조각 미리 받기 — 카드에 손이 닿는 순간 불러 두면 열 때 0초에 가깝습니다 */
+    prefetchGreet: function (parts) {
+      try {
+        if (!parts || !parts.length || !actx()) return;
+        parts.forEach(function (p) { if (p && p.url) loadBuf(p.url); });
+      } catch (e) {}
+    },
+    /* 인사 재생 + 글자 동시 — onText(지금까지 찍힌 글자), onDone()
+       재생이 시작되면 true, 소리를 낼 수 없으면 false(글자만 찍는 쪽으로 넘김) */
+    speakGreet: function (parts, onText, onDone) {
+      return new Promise(function (resolve) {
+        var settled = false, halted = false, tick = 0, endT = 0, srcs = [];
+        var full = (parts || []).map(function (p) { return String((p && p.text) || ''); }).join(' ');
+        function settle(ok) {
+          if (settled) return; settled = true;
+          if (tick) { clearInterval(tick); tick = 0; }
+          if (endT) { clearTimeout(endT); endT = 0; }
+          if (gStop === halt) gStop = null;
+          resolve(!!ok);
+          if (onDone) { var f = onDone; onDone = null; try { f(); } catch (e) {} }
+        }
+        function halt() {
+          if (settled) return;
+          halted = true;
+          srcs.forEach(function (s) { try { s.stop(); } catch (e) {} });
+          if (st.cur && srcs.indexOf(st.cur) >= 0) st.cur = null;
+          if (st.greetSrc === srcs) st.greetSrc = null;
+          if (onText) { try { onText(full); } catch (e) {} }
+          settle(false);
+        }
+        try {
+          if (!parts || !parts.length) { settle(false); return false; }
+          var ctx = actx();
+          if (!ctx) { settle(false); return false; }
+          var go = function () {
+            Promise.all(parts.map(function (p) { return loadBuf(p.url); })).then(function (bufs) {
+            if (settled || halted) return;
+            for (var i = 0; i < bufs.length; i++) if (!bufs[i]) { settle(false); return; }
+            var an = anNode();
+            if (!an) { settle(false); return; }
+            greetHalt();          /* 앞서 하던 인사는 멈춥니다 */
+            stopSpeech();         /* 진행 중이던 낭독도 멈춥니다 */
+            var t0 = ctx.currentTime + 0.07;
+            var at = t0, spans = [];
+            bufs.forEach(function (buf, i) {
+              var src = ctx.createBufferSource();
+              src.buffer = buf;
+              try { src.connect(an); } catch (e) { try { src.connect(ctx.destination); } catch (e2) {} }
+              try { src.start(at); } catch (e) {}
+              spans.push({ s: at - t0, d: buf.duration, t: String((parts[i] && parts[i].text) || '') });
+              at += buf.duration;
+              srcs.push(src);
+            });
+            var total = at - t0;
+            st.greetSrc = srcs;
+            st.cur = srcs[0] || null;
+            gStop = halt;
+            function paint() {
+              if (settled) return;
+              var el = ctx.currentTime - t0;
+              if (el < 0) el = 0;
+              if (el >= total) {          /* 소리 시계 기준으로 끝났는지 판단 — 기기가 느려도 말과 자막이 어긋나지 않게 */
+                if (onText) { try { onText(full); } catch (e) {} }
+                if (st.cur && srcs.indexOf(st.cur) >= 0) st.cur = null;
+                st.greetSrc = null;
+                settle(true);
+                return;
+              }
+              var out = [];
+              for (var i = 0; i < spans.length; i++) {
+                var s = spans[i], n = 0;
+                if (el >= s.s + s.d) n = s.t.length;
+                else if (el > s.s) n = Math.round(s.t.length * ((el - s.s) / Math.max(0.05, s.d)));
+                if (n <= 0) break;
+                out.push(s.t.slice(0, n));
+                if (n < s.t.length) break;
+              }
+              if (onText) { try { onText(out.join(' ')); } catch (e) {} }
+            }
+            tick = setInterval(paint, 55);
+            endT = setTimeout(function () {      /* 마지막 안전장치 — 소리 시계가 멈춰 버린 기기에서도 글자가 남지 않게 */
+              if (settled) return;
+              if (st.cur && srcs.indexOf(st.cur) >= 0) st.cur = null;
+              st.greetSrc = null;
+              if (onText) { try { onText(full); } catch (e) {} }
+              settle(true);
+            }, total * 1000 + 6000);
+            paint();
+          }).catch(function () { settle(false); });
+          };
+          /* 소리를 낼 수 있는 상태인지 먼저 확인 — 손님이 누른 그 순간이면 바로 깨어납니다.
+             깨어나지 못하는 화면(페이지가 저절로 열린 경우·자동재생 금지)에서는 글자만 찍습니다. */
+          if (ctx.state === 'running') { go(); return false; }
+          try {
+            var pr = ctx.resume();
+            if (pr && pr.then) pr.then(function () { if (ctx.state === 'running') go(); else settle(false); }, function () { settle(false); });
+            else settle(false);
+          } catch (e) { settle(false); }
+        } catch (e) { settle(false); }
+        return false;
+      });
+    },
     /* 입·표정 모션용 실시간 세기(0~1) */
     level: function () {
       if (!st.cur || !st.an) return 0;
@@ -13939,8 +14196,88 @@ try {
 } catch (e){}
 
 /* 현재 계산된 원국·17대 요약을 한 덩어리 글로 만듭니다. */
+/* ══ v2.0 판정 사실 — 무료 테스트 채팅(gpt-4o-mini)·AI 상담이 계산 없이 그대로 말하게 (2026-12-12) ══
+   직업 5단계·무자법·이사 자극 해·시험 좋은 해·방향을 화면이 미리 계산해 [v2 판정 자료]로 넣습니다. */
+function v2Facts(r, a){
+  var out = [];
+  try {
+    var gc = r.godCount || {};
+    var G10 = ['비견','겁재','식신','상관','편재','정재','편관','정관','편인','정인'];
+    var absent = G10.filter(function (n) { return !(gc[n] > 0); });
+    out.push('없는 십신(무자법): ' + (absent.join('·') || '없음'));
+    var cnt = r.elements || [0,0,0,0,0], sEl = 0;
+    cnt.forEach(function (v, i) { if (v > cnt[sEl]) sEl = i; });
+    var SEC = ['교육·기획·출판·유통', '요식·미용·방송·광고·전자', '부동산·중개·창고·물류·플랫폼', '금융·회계·법무·정밀·감정평가', '무역·물류·여행·데이터·IT'];
+    var yong = a.yong, hee = (a.yong2 != null ? a.yong2 : a.yong), gi = a.avoid;
+    var cand = [SEC[yong]];
+    if (hee !== yong) cand.push(SEC[hee]);
+    if (((gc['정관'] || 0) + (gc['편관'] || 0)) >= 2) cand.push('자격·조직 직(공공·금융·법무·교육)');
+    else if (gc['정재']) cand.push('고정 수입 — 회계·자산관리·제조·공무');
+    else if (gc['편재']) cand.push('성과 수입 — 영업·유통·사업·해외');
+    out.push('v2 직업 판정: 계절 ' + ((a.wg && a.wg.joohu && a.wg.joohu.label) || '') +
+      ' / 가장 센 기운 ' + EL_NAME[sEl] + ' / 약 ' + EL_NAME[yong] + '·희 ' + EL_NAME[hee] +
+      ' / 업종 후보: ' + cand.slice(0, 3).join(' | '));
+    var GROUP = (window.SAJU_CORE_V3 && SAJU_CORE_V3.GROUP) || {};
+    var pos = function (grp) {
+      var o = [], keys = [['년','year'], ['월','month'], ['일','day'], ['시','hour']];
+      keys.forEach(function (k) {
+        var g = (r.gods || {})[k[1]] || (r.gods || {})[k[0]];
+        if (!g) return;
+        if (GROUP[g.stem] === grp) o.push(k[0] + '간');
+        if (GROUP[g.branch] === grp || GROUP[g.branchGod] === grp) o.push(k[0] + '지');
+      });
+      return o.join('·') || '겉으로 없음';
+    };
+    out.push('v2 자리: 돈의 별 ' + pos('재성') + ' / 직장의 별 ' + pos('관성') + ' / 배움의 별 ' + pos('인성'));
+    var Y = new Date(Date.now() + 9 * 3600000).getUTCFullYear();
+    var yB = r.branches[0], hB = r.branches[3], hits = [];
+    for (var k = 0; k < 6; k++) {
+      var c = computeSaju({ y: Y + k, m: 6, d: 15, h: 12, mi: 0, hourUnknown: true, lateZi: false });
+      var cy = (yB != null && ((c.yB - yB + 12) % 12 === 6));
+      var ch = (hB != null && ((c.yB - hB + 12) % 12 === 6));
+      if (cy || ch) hits.push((Y + k) + '년(' + (cy && ch ? '집안·문서' : cy ? '집안' : '문서·말년') + ')');
+    }
+    out.push('v2 이사 자극 해: ' + (hits.join(' · ') || '앞으로 6년 없음'));
+    var exams = [];
+    for (var k2 = 0; k2 < 5; k2++) {
+      var c2 = computeSaju({ y: Y + k2, m: 6, d: 15, h: 12, mi: 0, hourUnknown: true, lateZi: false });
+      var gs = tenGod(r.dS, c2.yS), gb = tenGod(r.dS, BRANCH_MAIN[c2.yB]);
+      if (['정인','편인','정관','편관'].indexOf(gs) >= 0 || ['정인','편인','정관','편관'].indexOf(gb) >= 0) exams.push((Y + k2) + '년(' + gs + '·' + gb + ')');
+    }
+    out.push('v2 시험·자격 좋은 해: ' + (exams.join(' · ') || '가까운 5년 없음'));
+    var band = ((yB == null ? 0 : yB) % 12) % 4;
+    var FACE = ['북(원숭이·쥐·용)', '서(뱀·닭·소)', '남(범·말·개)', '동(돼지·토끼·양)'];
+    var WATER = ['동쪽', '북쪽', '서쪽', '남쪽'];
+    out.push('v2 방향: 피할 방향 ' + FACE[band] + ' / 물(배수)이 빠질 방향 ' + WATER[band]);
+    out.push('위 v2 판정 자료는 화면이 계산한 사실이다. 직업·무자법·이사·학업·궁합·개운 질문에는 이 값을 그대로 근거로 쓰고, 자료에 없는 연도·업종은 만들지 않는다.');
+  } catch (e) { /* 계산 실패 시 아무것도 넣지 않는다 */ }
+  return out.join('\n');
+}
+
 function vrtContext(){
-  const last = state && state.last;
+  let last = state && state.last;
+  /* 2026-12-12 — 본 사주풀이 폼을 거치지 않고 만세력에서 바로 상담실로 온 경우에도
+     저장된 생년월일로 판정 자료를 만들어 AI가 헛말을 하지 않게 합니다. */
+  if (!last){
+    try {
+      const sb = JSON.parse(localStorage.getItem('mys_birth_v1') || 'null');
+      if (sb && sb.y >= 1900 && sb.m >= 1 && sb.d >= 1){
+        let y = sb.y, m = sb.m, d = sb.d;
+        if (sb.cal === 'lunar' && typeof lunarToSolarJDN === 'function'){
+          const j = lunarToSolarJDN(y, m, d, false);
+          if (j){ const p2 = jdnToParts(j); if (p2){ y = p2.y; m = p2.m; d = p2.d; } }
+        }
+        let h = parseInt(sb.hour, 10);
+        if (sb.ampm === 'pm' && h < 12) h += 12;
+        if (sb.ampm === 'am' && h === 12) h = 0;
+        const unk = !!sb.unk;
+        const input = { y:y, m:m, d:d, h:(unk ? 12 : (isFinite(h) ? h : 12)), mi:0,
+          hourUnknown: unk, lateZi: false, dst: false, regionMin: 0,
+          birth: y + '.' + m + '.' + d, time: unk ? '모름' : h + '시' };
+        last = { result: computeSaju(input), meta: { gender: sb.gender === '여' ? '여' : '남', hourUnknown: unk }, name: '고객', input: input };
+      }
+    } catch (e){}
+  }
   if (!last) return '';
   let a = state.analysis;
   try { if (!a && typeof analyse === 'function') a = analyse(last.result, last.meta); } catch (e){ a = null; }
@@ -13951,6 +14288,12 @@ function vrtContext(){
   out.push('※ 아래는 화면이 계산한 내부 자료다. 항목 이름(원국·오행 분포·일간·용신·격국·대운·세운·월운·비견 등)과 한자는 소리 내어 읽지 않는다. 뜻만 골라 이 손님의 생활어로 풀어 말한다.');
   out.push('의뢰인: ' + nm + ' / ' + (a.gender || (last.meta && last.meta.gender) || '') +
     (last.input && last.input.birth ? ' / ' + last.input.birth + (last.input.time ? ' ' + last.input.time : '') : ''));
+  /* 2026-12-12 — 나이를 정확히 못 박는다. 10년 흐름의 시작 나이를 현재 나이로 착각하지 않게. */
+  try {
+    const nowY = new Date(Date.now() + 9 * 3600000).getUTCFullYear();
+    const by = (last.input && last.input.y) || (r.solar && r.solar.y);
+    if (by) out.push('기준 나이: ' + nowY + '년 = 만 ' + (nowY - by) + '세 — 나이는 반드시 이 만 나이로 말한다. 10년 흐름의 시작 나이(예: 55세)를 현재 나이로 말하지 않는다.');
+  } catch (e){}
   try {
     const pil = [0, 1, 2, 3].map(function (i){
       const s = r.stems[i], b = r.branches[i];
@@ -13969,7 +14312,9 @@ function vrtContext(){
     if (wg.gyeok && wg.gyeok.name) out.push('격국: ' + wg.gyeok.name + (wg.gyeok.desc ? ' — ' + vrtStrip(wg.gyeok.desc) : ''));
     if (wg.joohu) out.push('조후: ' + (wg.joohu.label || '') + ' / ' + (wg.joohu.season || '') +
       ' / 필요한 기운 ' + EL_NAME[wg.joohu.primary]);
-    if (wg.daeun && wg.daeun.current) out.push('현재 대운: ' + wg.daeun.current.name + ' (' + wg.daeun.current.godStem + ')');
+    if (wg.daeun && wg.daeun.current) out.push('지금 10년 흐름(속으로만 읽고 "대운"·간지 이름은 소리 내지 않는다): ' +
+      (typeof plainText === 'function' ? plainText(wg.daeun.current.godStem || '') : (wg.daeun.current.godStem || '')) +
+      (wg.daeun.current.fromAge != null ? ' · ' + wg.daeun.current.fromAge + '~' + wg.daeun.current.toAge + '세 구간' : ''));
   } catch (e){}
   try {
     if (typeof yfVoiceTable === 'function') out.push(yfVoiceTable(a));
@@ -14026,6 +14371,10 @@ function vrtContext(){
       out.push(mem);
     }
   } catch (e){}
+  try {
+    var v2f = v2Facts(r, a);
+    if (v2f) out.push('[v2 판정 자료 — 내부 계산값, 항목 이름과 한자는 읽지 않는다]\n' + v2f);
+  } catch (e){}
   return out.join('\n').slice(0, 14000);
 }
 
@@ -14043,7 +14392,7 @@ function vrtPerson(a){
       const ps = (t.points && t.points.length ? t.points : (t.story || [])).slice(0, 2)
         .map(vrtStrip).filter(Boolean);
       const one = ps.length ? ps.join(' ') : vrtStrip(t.lead || t.verdict || '');
-      if (one) out.push('- ' + want[t.id] + ': ' + vrtCut(one, 260));
+      if (one) out.push('- ' + want[t.id] + ': ' + (typeof plainText === 'function' ? plainText(vrtCut(one, 260)) : vrtCut(one, 260)));
     });
   } catch (e){ return ''; }
   return out.join('\n');
@@ -14456,12 +14805,81 @@ function vrtNewAiBubble(){
 
 function vrtPaint(done){
   if (!VRT.asstEl) return;
+  /* 자막 싱크가 켜져 있으면 — 받아 둔 글자를 소리 속도에 맞춰 찍습니다 */
+  if (CAP.on && CAP.el === VRT.asstEl) { capPaint(); return; }
   VRT.asstEl.innerHTML = String(VRT.asstText || '').replace(/[&<>]/g, function (c){
     return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c];
   }) + (done ? '' : '<span class="vx-caret">▍</span>');
   const body = document.getElementById('chatBody');
   if (body) body.scrollTop = body.scrollHeight;
 }
+
+/* ══════════════════════════════════════════════════════════════════
+   자막 싱크 (2026-12-12 동호님) — "말하는 것과 문자 찍히는 것이 동시에"
+   · 답변 글자는 받는 즉시 다 찍지 않고, 그 문장이 **성우 목소리(일레븐랩스)로 시작되는 순간**부터
+     소리 길이에 맞춰 한 글자씩 찍힙니다. → 말과 자막이 같이 흐릅니다.
+   · 성우 음성이 막힌 기기(예산 소진·무료 테스트·음소거)에서는 예전처럼 바로 찍혀 막히지 않습니다.
+   ══════════════════════════════════════════════════════════════════ */
+var CAP = { on:false, el:null, full:'', shown:0, done:0, t0:0, from:0, to:0, dur:0, iv:0, wd:0 };
+function capHtml() {
+  var t = (CAP.shown >= CAP.full.length) ? CAP.full : CAP.full.slice(0, CAP.shown);
+  var s = String(t).replace(/[&<>]/g, function (c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;' }[c]; });
+  if (CAP.shown >= CAP.full.length) return s;
+  if (!CAP.shown && CAP.full) return '<span class="cap-wait">답변 준비 중…</span>';
+  return s + '<span class="vx-caret">▍</span>';
+}
+function capPaint() {
+  if (!CAP.el) return;
+  CAP.el.innerHTML = capHtml();
+  var body = document.getElementById('chatBody');
+  if (body) body.scrollTop = body.scrollHeight;
+}
+function capArm() {
+  clearTimeout(CAP.wd);
+  CAP.wd = setTimeout(function () {
+    if (!CAP.on) return;
+    if (CAP.shown >= CAP.full.length) return;
+    var busy = false, anim = !!CAP.iv;
+    try { busy = !!(window.ELTTS && ELTTS.busy && ELTTS.busy()); } catch (e) { busy = false; }
+    if (!busy && !anim) { capFlush(); return; }      /* 소리가 끝났는데 글자가 남았으면 바로 보여 줍니다 */
+    capArm();
+  }, 1200);
+}
+function capReset(el) {
+  clearInterval(CAP.iv); clearTimeout(CAP.wd); CAP.iv = 0; CAP.wd = 0;
+  CAP.el = el || null; CAP.full = ''; CAP.shown = 0; CAP.done = 0; CAP.t0 = 0; CAP.from = 0; CAP.to = 0; CAP.dur = 0;
+  CAP.on = (function () { try { return !!(el && window.ELTTS && ELTTS.usable()); } catch (e) { return false; } })();
+  if (CAP.on) capArm();
+}
+function capFlush() {
+  clearInterval(CAP.iv); clearTimeout(CAP.wd); CAP.iv = 0; CAP.wd = 0;
+  CAP.shown = CAP.full.length; CAP.done = CAP.full.length;
+  capPaint();
+}
+function capAdd() {
+  if (!CAP.el) return;
+  if (!CAP.on) { capFlush(); return; }
+  if (!CAP.iv) capPaint();            /* 아직 소리가 안 나왔으면 '답변 준비 중' 표시만 */
+  capArm();
+}
+function capSay(n, durMs) {
+  if (!CAP.on) return;
+  clearTimeout(CAP.wd);
+  CAP.from = Math.max(CAP.shown, CAP.done);
+  CAP.done += Math.max(1, n | 0);
+  CAP.to = CAP.done;
+  CAP.t0 = Date.now();
+  CAP.dur = Math.max(120, durMs || 0);
+  if (CAP.dur < 170) { CAP.shown = CAP.to; capPaint(); capArm(); return; }
+  if (CAP.iv) { capArm(); return; }
+  CAP.iv = setInterval(function () {
+    var p = (Date.now() - CAP.t0) / CAP.dur;
+    if (p >= 1) { CAP.shown = CAP.to; capPaint(); clearInterval(CAP.iv); CAP.iv = 0; capArm(); return; }
+    var v = Math.round(CAP.from + (CAP.to - CAP.from) * p);
+    if (v > CAP.shown) { CAP.shown = v; capPaint(); }
+  }, 55);
+}
+try { if (window.ELTTS && ELTTS.onSay) ELTTS.onSay(capSay); } catch (e) {}
 
 function vrtEvent(ev){
   const t = ev && ev.type;
@@ -14475,6 +14893,7 @@ function vrtEvent(ev){
   if (t === 'input_audio_buffer.speech_started') {
     if (VRT.mode === 'webrtc' && VRT.audio) { try { VRT.audio.muted = true; } catch (e){} }
     try { if (window.ELTTS) ELTTS.stop(); } catch (e){}   /* 끼어들면 성우 목소리도 바로 멈춤 */
+    try { if (CAP.on) capFlush(); } catch (e){}            /* 끼어들어도 자막은 남은 글자까지 보여 줍니다 */
     vxStatus('listen');
     return;
   }
@@ -14503,6 +14922,7 @@ function vrtEvent(ev){
     try { if (window.ELTTS) ELTTS.begin(); } catch (e){}
     VRT.asstText = '';
     VRT.asstEl = vrtNewAiBubble();
+    try { capReset(VRT.asstEl); } catch (e){}
     vxStatus('speak');
     vxCut(true);
     return;
@@ -14510,6 +14930,7 @@ function vrtEvent(ev){
   if (t === 'response.output_audio_transcript.delta' || t === 'response.audio_transcript.delta') {
     VRT.asstText += String(ev.delta || '');
     try { if (window.ELTTS) ELTTS.push(String(ev.delta || '')); } catch (e){}
+    try { if (CAP.on || CAP.el) { CAP.full = VRT.asstText; capAdd(); } } catch (e){}
     vrtPaint(false);
     return;
   }
@@ -14517,6 +14938,7 @@ function vrtEvent(ev){
     if (ev.transcript) VRT.asstText = String(ev.transcript);
     if (VRT.asstText && typeof vrtMemAdd === 'function') vrtMemAdd('ai', VRT.asstText);
     try { if (window.ELTTS) ELTTS.end(); } catch (e){}
+    try { if (CAP.on || CAP.el) { CAP.full = VRT.asstText; capArm(); } } catch (e){}
     vrtPaint(true);
     return;
   }
@@ -14595,6 +15017,7 @@ function vrtStop(){
   clearTimeout(VRT.timer);
   VRT.timer = null;
   try { if (window.ELTTS) ELTTS.stop(); } catch (e){}
+  try { CAP.on = false; } catch (e){}
   try { if (VRT.on) vrtSend({ type: 'response.cancel' }); } catch (e){}
   vrtTeardown();
   VRT.on = false;
@@ -14688,7 +15111,7 @@ function vrtSelftest(question){
    ---------------------------------------------------------
    · 관리자 전용 (대표 계정 llano7295 로그인 시에만 열림)
    · ① 회원·정회원 승인  ② 상담·PDF·정회원 접수 내역(CSV)
-   · ③ 의뢰인 A4 분석자료 즉시 발행(17쪽 인쇄/PDF)
+   · ③ 의뢰인 A4 분석자료 즉시 발행(23쪽 인쇄/PDF)
    · ④ 상품 가격·상단 안내 문구 설정
    · 회원·접수·승인은 서버(llano-api)와 실시간 연동 — 다른 기기에서도 동일
    · 서버에 닿지 않으면 이 브라우저(localStorage) 자료로 동작
@@ -14697,7 +15120,7 @@ const MYS_KEY_ORDERS = 'mys_orders_v1';
 const MYS_KEY_SET    = 'mys_settings_v1';
 const MYS_SET_DEF = {
   ai: 9900, pdf: 19000, call15: 15000, call40: 35000, call60: 50000,
-  notice: '정회원 가입 시 6대 영역 심층 풀이와 A4 사주풀이 분석 자료(PDF 17쪽)를 바로 이용하실 수 있습니다.'
+  notice: '정회원 가입 시 6대 영역 심층 풀이와 A4 사주풀이 분석 자료(PDF 23쪽)를 바로 이용하실 수 있습니다.'
 };
 const ADM_KIND = { chat: 'AI 상담', report: 'PDF 리포트', call: '전화 상담', issue: 'A4 발행', member: '정회원 신청' };
 let adminFilter = 'all';
@@ -15271,7 +15694,7 @@ function adminIssueA4(printAfter){
 
   adminOrderAdd({
     kind: 'issue',
-    product: 'A4 사주풀이 분석 자료 (17쪽) 발행',
+    product: 'A4 사주풀이 분석 자료 (23쪽) 발행',
     price: 0,
     name,
     phone: '',
@@ -16591,6 +17014,7 @@ function adminPrefillLogin(){
   var conf = q('m40c'), confBg = q('m40cBg');
   function openConf(i) {
     var c = C[i];
+    try { if (window.M40LPreGreet) window.M40LPreGreet(i); } catch (e0) {}
     var im = q('m40cImg'); if (im) im.src = imgOf(c);
     var nm = q('m40cNm'); if (nm) nm.textContent = c.n + ' 선생님';
     var sp = q('m40cSp'); if (sp) sp.textContent = c.sp;
@@ -16639,6 +17063,7 @@ function adminPrefillLogin(){
 
   function openQuick(i) {
     var c = C[i >= 0 ? i : 0];
+    try { if (window.M40LPreGreet) window.M40LPreGreet(i >= 0 ? i : 0); } catch (e0) {}
     var t = q('vqTitle'), sub = document.querySelector('#vxQuick .vq-sub'), go = q('vqGo');
     if (t) t.textContent = c.n + ' 선생님과 상담 시작';
     if (sub) sub.innerHTML = '생년월일 네 가지만 넣으면 <b>' + esc(c.n) + ' 선생님</b>이 바로 읽어 드려요.';
@@ -16911,20 +17336,84 @@ function adminPrefillLogin(){
   var MEDIA_V = '20261211b';   /* 영상 교체 시 캐시를 비우는 표식 */
   var TALK = { until: 0, failed: false, el: null };   /* 말하기 판정 (조용해져도 430ms 는 이어서) */
 
-  /* ── 첫 인사 ──
-     손님이 들어오면 급하게 몰아치지 않고, 안부와 궁금한 것을 묻는 한두 문장을
-     차분히 먼저 건넵니다. 상담 회차마다 순환하므로 같은 인사가 되풀이되지 않습니다. */
-  var GREET = [
-    '안녕하세요, {n} 선생님입니다. 오늘 하루는 어떻게 지내셨어요? 마음에 가장 걸리는 것부터 천천히 말씀해 주세요.',
-    '어서 오세요, {n}입니다. 기다리고 있었어요. 급하게 하지 않으셔도 되니, 요즘 가장 궁금하신 것부터 편하게 꺼내 주세요.',
-    '반갑습니다, {n} 선생님입니다. 사주는 마음이 편할 때 가장 잘 읽혀요. 오늘은 어떤 점이 궁금해서 오셨는지 천천히 들려주세요.',
-    '안녕하세요, {n}입니다. 차 한 잔 두고 이야기하듯 편하게 하시면 돼요. 요즘 가장 답답하신 부분부터 말씀해 주세요.',
-    '오셨네요, 반가워요. {n} 선생님입니다. 서두르지 않으셔도 됩니다. 올해 가장 알고 싶으신 한 가지부터 천천히 말씀해 주세요.',
-    '안녕하세요, {n} 선생님입니다. 여기까지 오시느라 마음이 무거우셨을 것 같아요. 어떤 일이 가장 궁금하신지부터 여쭤볼게요.',
-    '네, 어서 오세요. {n}입니다. 사주는 천천히 봐야 제대로 보여요. 지금 가장 궁금하신 것 한 가지부터 말씀해 주세요.',
-    '반갑습니다, {n} 선생님입니다. 오늘 하루는 어떠셨어요? 궁금하신 점을 하나씩, 천천히 풀어 드릴게요.',
-    '안녕하세요, {n} 선생님입니다. 먼저 마음을 가다듬고 시작할게요. 오늘은 어떤 이야기를 나누고 싶으신지 천천히 말씀해 주세요.'
-  ];
+  /* ── 첫 인사 — 한 문장, 조금 더 여유 있게 (2026-12-12 동호님)
+     "조금 더 길었으면 좋겠어." → 인사 + 질문 유도 **한 문장(총 4.5~5.5초, 날씨 조각 포함)**.
+     · 10명이 같은 말을 기계적으로 반복하지 않도록 **선생님 말투 + 그날 날씨·시간대·계절**을 한 줄로 섞습니다.
+       예) "쌀쌀한 날이네요, 명운 원장님 제자, 서연입니다. 요즘 삶에서 가장 답답하거나 꼭 짚고 싶은 흐름이 있으신가요?"
+     · 그 문장은 미리 구워 둔 성우 mp3 두 조각(날씨 + 이름)을 이어 붙여 재생하고,
+       재생되는 그 속도에 맞춰 글자가 같이 찍힙니다 — 말과 자막이 동시에, 기다리는 침묵 없이.
+     · 2026-12-12 : 성우 음성은 0.85배속(차분하게)으로 다시 구웠습니다. 동호님 목소리(dongho)만 0.96 그대로.
+     · 10명 선생님 인사말은 "명운 원장님 제자, ○○입니다."로 시작합니다(상담실장 지윤·도현은 그대로). */
+  var GREET_NAME = {
+    서연: { k: 'seoyeon', t: '명운 원장님 제자, 서연입니다. 요즘 삶에서 가장 답답하거나 꼭 짚고 싶은 흐름이 있으신가요?' },
+    하윤: { k: 'hayun', t: '명운 원장님 제자, 하윤입니다. 지금 마음속에 두고 계신 분이나 인연에 대해 가장 궁금한 게 무엇인가요?' },
+    지안: { k: 'jian', t: '명운 원장님 제자, 지안입니다. 일이나 자리 변화 때문에 지금 결정하셔야 할 문제가 있으신가요?' },
+    도경: { k: 'dogyeong', t: '명운 원장님 제자, 도경입니다. 지나온 흐름과 앞으로의 선택 중 어떤 부분부터 함께 볼까요?' },
+    유진: { k: 'yujin', t: '명운 원장님 제자, 유진입니다. 자녀분이나 가족 일 중에서 요즘 제일 마음 쓰이시는 게 무엇인가요?' },
+    세라: { k: 'sera', t: '명운 원장님 제자, 세라입니다. 요즘 몸 컨디션이나 유독 신경 쓰이시는 부분이 있으신가요?' },
+    문호: { k: 'munho', t: '명운 원장님 제자, 문호입니다. 지금 하시는 사업이나 자금 흐름에서 가장 급한 고민이 무엇인가요?' },
+    태오: { k: 'taeo', t: '명운 원장님 제자, 태오입니다. 앞두고 계신 계약이나 꼭 매듭지어야 할 일이 있으신가요?' },
+    진우: { k: 'jinwoo', t: '명운 원장님 제자, 진우입니다. 준비하고 계신 시험이나 합격을 앞둔 일정이 언제인가요?' },
+    재훈: { k: 'jaehun', t: '명운 원장님 제자, 재훈입니다. 이사나 매매를 생각 중인 시기와 방향부터 말씀해 주시겠어요?' },
+    지윤: { k: 'jiyun', t: '지윤입니다. 궁금하신 것부터 차분히 말씀해 주세요.' },
+    도현: { k: 'dohyeon', t: '도현입니다. 마음에 걸리는 일부터 천천히 짚어 드릴게요.' }
+  };
+  var GREET_FLAVOR = {
+    morning: '좋은 아침이네요,', day: '포근한 낮이네요,', evening: '잔잔한 저녁이네요,', night: '고요한 밤이네요,',
+    cold: '쌀쌀한 날이네요,', rain: '비 내리는 날이네요,', snow: '눈 오는 날이네요,', cloud: '흐린 하늘이네요,',
+    hot: '무더운 날이네요,', clear: '맑은 하늘이네요,', spring: '따뜻한 봄날이네요,', autumn: '선선한 가을이네요,'
+  };
+  /* 그날의 날씨·시간대·계절 — 위 mp3 조각 중 하나를 고릅니다 */
+  function greetFlavorKey() {
+    var w = null, hh = 12, mo = 12;
+    try { w = wxToday(); } catch (e) { w = null; }
+    try { var d0 = new Date(); hh = d0.getHours(); mo = d0.getMonth() + 1; } catch (e) {}
+    if (w) {
+      var L = String(w.label || '');
+      if (/눈/.test(L)) return 'snow';
+      if (/비|이슬비|소나기|뇌우/.test(L)) return 'rain';
+      if (/안개|흐림/.test(L)) return 'cloud';
+      if (w.temp >= 27) return 'hot';
+      if (w.temp <= 4) return 'cold';
+      if (hh < 11) return 'morning';
+      if (hh < 17) return 'day';
+      if (hh < 21) return 'evening';
+      return 'night';
+    }
+    if (mo >= 3 && mo <= 5) return 'spring';
+    if (mo >= 6 && mo <= 8) return 'hot';
+    if (mo >= 9 && mo <= 11) return 'autumn';
+    return 'cold';
+  }
+  /* 인사말 + 그 말을 그대로 담은 성우 조각들 */
+  function greetParts(c) {
+    var nm = (c && c.n) ? String(c.n) : '';
+    var g = (c && c.g === '남') ? 'm' : 'f';
+    var fk = greetFlavorKey();
+    var ft = GREET_FLAVOR[fk] || '';
+    var N = GREET_NAME[nm] || null;
+    var parts = [];
+    /* ?v= : 2026-12-12 0.85배속으로 다시 구운 파일 — 브라우저·CDN의 예전 mp3 캐시를 건너뛰게 */
+    if (ft) parts.push({ url: 'assets/greet/f-' + fk + '-' + g + '.mp3?v=20261212d', text: ft });
+    if (N) parts.push({ url: 'assets/greet/n-' + N.k + '.mp3?v=20261212d', text: N.t });
+    var text = parts.map(function (p) { return p.text; }).join(' ').trim();
+    if (!text) text = '안녕하세요, 어떤 게 궁금하십니까?';
+    return { text: text, parts: parts };
+  }
+  try {
+    window.M40LGreetParts = function () {
+      var c = (typeof M !== 'undefined' && M && M.i >= 0 && DATA[M.i]) ? DATA[M.i] : null;
+      return greetParts(c);
+    };
+    /* 상담실장(요술 램프)도 같은 날씨 조각을 쓸 수 있게 열어 둡니다 */
+    window.M40LGreetFlavor = function (g) {
+      var fk = greetFlavorKey();
+      var t = GREET_FLAVOR[fk] || '';
+      return t ? { key: fk, gender: (g === 'male' ? 'm' : 'f'), text: t,
+                   url: 'assets/greet/f-' + fk + '-' + (g === 'male' ? 'm' : 'f') + '.mp3?v=20261212d' } : null;
+    };
+  } catch (e) {}
+  var GREET = [];   /* 예전 긴 인사 묶음은 2026-12-12 에 위 짧은 인사로 대체했습니다 */
 
   function helloIdx() {
     try { var v = parseInt(localStorage.getItem(LS_HELLO) || '0', 10); return isFinite(v) ? Math.abs(v) : 0; }
@@ -17037,29 +17526,7 @@ function adminPrefillLogin(){
     if (L === '흐림') return '오늘 하늘이 흐린 곳이 많은데, 마음은 좀 어떠신지요,';
     return '오늘 바깥 날씨가 ' + feel + '데,';
   }
-  function greetText(c) {
-    var nm = (c && c.n) ? c.n : '명운';
-    var i = helloIdx() % GREET.length;
-    var base = GREET[i].replace('{n}', nm);
-    var w = null;
-    try { w = wxToday(); } catch (e) { w = null; }
-    /* 지역을 모를 때는 날씨를 단정하지 않고, 세 번째 인사마다 가볍게 열어 묻습니다:
-       "날이 서늘한데, 지금 계신 곳은 날씨가 어떠신가요?" — 손님이 답하면 본론으로. */
-    if (w && !w.conf && helloIdx() % 3 === 2) {
-      var feel = wxFeelWord(w.temp);
-      var hot = w.temp >= 27;
-      var ASK = [
-        '안녕하세요, {n} 선생님입니다. 날이 ' + feel + '데, 지금 계신 곳은 날씨가 어떠신가요?',
-        '어서 오세요, {n}입니다. 오늘 바깥이 ' + feel + '죠? 계신 곳 날씨는 좀 어떠신가요?',
-        '반갑습니다, {n} 선생님입니다. 요즘 날씨가 ' + feel + '데, 지금 계신 곳은 ' +
-          (hot ? '더위는 괜찮으신가요?' : '좀 어떠신가요?')
-      ];
-      return ASK[i % ASK.length].replace('{n}', nm);
-    }
-    var cl = '';
-    try { cl = wxClause(w); } catch (e) { cl = ''; }
-    return cl ? cl + ' ' + base : base;
-  }
+  function greetText(c) { return greetParts(c).text; }
   /* 서버(지시문)에도 같은 날씨를 넘깁니다 — 지역이 확인된 경우에만 지역명을 씁니다 */
   window.M40LWeather = function () {
     var w = wxToday();
@@ -17081,7 +17548,7 @@ function adminPrefillLogin(){
     open: false, i: -1, mic: true, snd: true, opening: false,
     t0: 0, tick: null, left: 0, tickets: 0, granted: [],
     poll: null, order: null, scrollY: 0, moved: [], picked: '', waitT: null,
-    greeted: false, helloText: '', helloBub: null, helloAdopted: false, helloAt: 0
+    greeted: false, helloText: '', helloBub: null, helloAdopted: false, helloAt: 0, helloMute: false
   };
 
   function esc(s) {
@@ -17146,7 +17613,8 @@ function adminPrefillLogin(){
     if (!body) return;
     if (!force && body.children.length) return;      /* 이미 대화가 오갔으면 다시 인사하지 않음 */
     M.greeted = true;
-    var text = greetText(c);
+    var G = greetParts(c);
+    var text = G.text;
     M.helloText = text;
     M.helloAt = Date.now();
     try { localStorage.setItem(LS_HELLO, String(helloIdx() + 1)); } catch (e) {}
@@ -17162,27 +17630,122 @@ function adminPrefillLogin(){
     var tx = bub.querySelector('.hello-tx');
     var caret = bub.querySelector('.hello-caret');
     if (!tx) return;
-    /* 차분한 속도: 한 글자씩 28ms — 80자 남짓을 2.3초에 걸쳐 건넵니다. */
-    var n = 0, step = 1;
-    var timer = setInterval(function () {
-      if (!document.body.contains(bub)) { clearInterval(timer); return; }
-      n += step;
-      tx.textContent = text.slice(0, n);
-      body.scrollTop = body.scrollHeight;
-      /* 목소리를 읽지 못하는 상황에서도, 한 글자씩 차오르는 결에 맞춰 입가가 살아 있게 */
+    helloRun(G, tx, caret);
+  }
+
+  /* ── 인사 — 소리와 글자를 같은 순간에 (2026-12-12 동호님) ──
+     · 미리 구운 성우 mp3 가 재생되는 바로 그 속도로 글자가 찍힙니다.
+     · 소리를 낼 수 없으면(음소거·기기 제한·파일 실패) 글자만 바로 찍어 막히지 않게 합니다. */
+  function helloRun(G, tx, caret) {
+    var text = String(G.text || '');
+    var body = $('chatBody');
+    var started = false, fallback = false, wd = null, micT = null;
+    if (M.helloTimer) { try { clearInterval(M.helloTimer); } catch (e) {} M.helloTimer = null; }
+    function micOn() {
+      if (!M.helloMute) return;
+      M.helloMute = false;
+      if (micT) { clearTimeout(micT); micT = null; }
+      try { applyMic(); } catch (e) {}
+    }
+    function micOff() {
+      /* 마이크가 열려 있을 때만 — 성우 목소리를 손님 말로 잘못 알아듣지 않게 */
+      if (M.helloMute) return;
+      try { if (!VRT.mic && !VRT.wsMic) return; } catch (e) { return; }
+      M.helloMute = true;
+      try { applyMic(); } catch (e) {}
+      if (micT) clearTimeout(micT);
+      micT = setTimeout(micOn, 9000);      /* 무슨 일이 있어도 9초 뒤에는 다시 엽니다 */
+    }
+    function paintNow(s) {
+      if (!document.body.contains(tx)) return false;
+      if (tx.textContent !== s) tx.textContent = s;
+      if (body) body.scrollTop = body.scrollHeight;
       VM.typeAt = vmNow(); VM.typeN++;
-      if (n >= text.length) {
-        clearInterval(timer);
-        tx.textContent = text;
+      return true;
+    }
+    function typeOnly() {
+      if (fallback) return;
+      fallback = true;
+      if (wd) { clearTimeout(wd); wd = null; }
+      micOn();
+      try { if (window.ELTTS && ELTTS.stop) ELTTS.stop(); } catch (e) {}
+      var n = 0;
+      M.helloTimer = setInterval(function () {
+        if (!document.body.contains(tx)) { clearInterval(M.helloTimer); M.helloTimer = null; return; }
+        n += 1;
+        paintNow(text.slice(0, n));
+        if (n >= text.length) {
+          clearInterval(M.helloTimer); M.helloTimer = null;
+          if (caret) caret.style.display = 'none';
+        }
+      }, 42);
+    }
+    var can = false;
+    try { can = !!(M.snd && window.ELTTS && typeof ELTTS.speakGreet === 'function' && G.parts && G.parts.length); } catch (e) { can = false; }
+    if (!can) { typeOnly(); return; }
+    /* 소리가 나기까지 1.8초를 넘기면(기기 막힘·파일 없음) 글자로 먼저 안내합니다 */
+    wd = setTimeout(function () { if (!started) typeOnly(); }, 1800);
+    try {
+      ELTTS.speakGreet(G.parts, function (shown) {
+        started = true;
+        if (wd) { clearTimeout(wd); wd = null; }
+        if (fallback) return;
+        micOff();
+        paintNow(shown);
+      }, function () {
+        started = true;
+        if (wd) { clearTimeout(wd); wd = null; }
+        micOn();
         if (caret) caret.style.display = 'none';
-      }
-    }, 28);
-    M.helloTimer = timer;
+      }).then(function (ok) {
+        if (wd) { clearTimeout(wd); wd = null; }
+        micOn();
+        if (!ok && !started) typeOnly();
+      }).catch(function () { micOn(); if (!started) typeOnly(); });
+    } catch (e) { typeOnly(); }
   }
   window.M40LGreetText = function () {
     var c = (M.i >= 0 && DATA[M.i]) ? DATA[M.i] : null;
     return M.helloText || greetText(c);
   };
+
+  /* ── 인사 음성 미리 받기 (2026-12-12) ──
+     카드에 손이 닿는 순간(또는 목록이 화면에 들어오는 순간) 인사 mp3 를 미리 받아 둡니다.
+     상담실이 열리면 받는 시간 없이 바로 인사가 시작됩니다. 한 번 받은 조각은 다시 받지 않습니다. */
+  (function () {
+    var grid = document.getElementById('m40Grid');
+    function pre(i) {
+      try {
+        if (!(i >= 0 && i < DATA.length)) return;
+        if (!window.ELTTS || !ELTTS.prefetchGreet) return;
+        var g = greetParts(DATA[i]);
+        if (g && g.parts) ELTTS.prefetchGreet(g.parts);
+      } catch (e) {}
+    }
+    window.M40LPreGreet = pre;
+    if (!grid) return;
+    ['pointerenter', 'pointerdown', 'touchstart', 'focusin'].forEach(function (ev) {
+      grid.addEventListener(ev, function (e) {
+        var card = e.target && e.target.closest ? e.target.closest('.m40-card') : null;
+        if (card) pre(Number(card.getAttribute('data-i')));
+      }, { passive: true });
+    });
+    try {
+      if (window.IntersectionObserver) {
+        var seen = {};
+        var io = new IntersectionObserver(function (rows) {
+          rows.forEach(function (r) {
+            if (!r.isIntersecting) return;
+            var i = Number(r.target.getAttribute('data-i'));
+            if (!isFinite(i) || seen[i] || i > 3) return;   /* 먼저 보이는 네 분만 가볍게 */
+            seen[i] = 1;
+            pre(i);
+          });
+        }, { rootMargin: '120px' });
+        Array.prototype.forEach.call(grid.children, function (c) { io.observe(c); });
+      }
+    } catch (e) {}
+  })();
 
   function fmt(sec) {
     sec = Math.max(0, Math.round(sec));
@@ -17395,7 +17958,8 @@ function adminPrefillLogin(){
     clearInterval(M.poll); M.poll = null;
     M.open = false;
     M.mic = true; M.snd = true;
-    M.greeted = false; M.helloText = ''; M.helloBub = null; M.helloAdopted = false; M.helloAt = 0;
+    M.greeted = false; M.helloText = ''; M.helloBub = null; M.helloAdopted = false; M.helloAt = 0; M.helloMute = false;
+    try { CAP.on = false; CAP.el = null; clearInterval(CAP.iv); clearTimeout(CAP.wd); } catch (e0) {}
     if (M.helloTimer) { try { clearInterval(M.helloTimer); } catch (e) {} M.helloTimer = null; }
     root.classList.remove('on', 'speak', 'conn', 'ended');
     root.hidden = true;
@@ -17468,8 +18032,11 @@ function adminPrefillLogin(){
     if (e) e.textContent = M.mic ? '🎙️' : '🔇';
   }
   function applyMic() {
-    try { if (VRT.mic) VRT.mic.getAudioTracks().forEach(function (t) { t.enabled = M.mic; }); } catch (e) {}
-    try { if (VRT.wsMic) VRT.wsMic.getAudioTracks().forEach(function (t) { t.enabled = M.mic; }); } catch (e) {}
+    /* 인사 소리가 나는 동안에는 마이크를 잠시 닫습니다 — 성우 목소리를 손님 말로 잘못 듣고
+       인사를 끊는 일을 막습니다. 인사가 끝나면 바로 다시 열립니다. (2026-12-12) */
+    var on = !!M.mic && !M.helloMute;
+    try { if (VRT.mic) VRT.mic.getAudioTracks().forEach(function (t) { t.enabled = on; }); } catch (e) {}
+    try { if (VRT.wsMic) VRT.wsMic.getAudioTracks().forEach(function (t) { t.enabled = on; }); } catch (e) {}
   }
   function toggleMic() {
     M.mic = !M.mic;
@@ -17878,16 +18445,9 @@ function adminPrefillLogin(){
     if (M.helloAdopted || !M.helloBub || !document.body.contains(M.helloBub)) return;
     M.helloAdopted = true;
     finishHello();
-    /* base 핸들러가 방금 만든 빈 말풍선을 지우고, 인사 말풍선을 그대로 둡니다.
-       (목소리가 같은 문장을 말하므로 자막을 또 띄우지 않습니다.) */
-    var body = $('chatBody');
-    var rows = body ? body.querySelectorAll('.row.ai') : [];
-    var last = rows.length ? rows[rows.length - 1] : null;
-    var lastBub = last ? last.querySelector('.bubble.ai') : null;
-    if (lastBub && lastBub !== M.helloBub) { try { last.parentNode.removeChild(last); } catch (e) {} }
-    try {
-      if (typeof VRT !== 'undefined') { VRT.asstText = M.helloText || ''; VRT.asstEl = null; }
-    } catch (e) {}
+    /* 2026-12-12 — 인사는 이제 상담실이 미리 구운 성우 목소리로 따로 말합니다.
+       그래서 첫 답변(response.created)이 인사가 아닙니다. 예전처럼 방금 만든 답변 말풍선을 지우면
+       첫 답변 글자가 사라집니다 — 인사 말풍선은 그대로 두고, 답변은 새 말풍선에 그립니다. */
   }
 
   /* ── 엔진 함수 감싸기 ── */
@@ -18270,7 +18830,8 @@ function adminPrefillLogin(){
 </script>
 
 <!-- ══ 실사 누끼 AI 비서 (요술 램프 · 2026-12-11) — shadow DOM 위젯 ══ -->
-<script src="assets/mys_secretary.js?v=20261212a" defer></script>
+<script src="assets/mys_daily.js?v=20261212j" defer></script>
+<script src="assets/mys_secretary.js?v=20261212quiet1" defer></script>
 
 <style id="mzcss">
 /* ══════════════════════════════════════════════════════════════════
@@ -18665,6 +19226,24 @@ function mzTableHTML(r, a, opt){
   h += '</div>';
   return h;
 }
+/* 대운·세운·월운 띠만 따로 (A4 한 쪽에 나눠 실을 때) */
+function mzStripsHTML(r, a, opt){
+  opt = opt || {};
+  const d = mzData(r, a);
+  if (!d) return '';
+  let h = '';
+  if (d.daeun && opt.daeun !== false){
+    h += mzStripHTML('대운', '대운수 ' + d.daeun.startYears + '년 ' + d.daeun.startRem + '개월 · ' +
+      (d.daeun.forward ? '순행' : '역행'), d.daeun.list, '나이');
+  }
+  if (d.saewoon && opt.saewoon !== false){
+    h += mzStripHTML('세운', '올해는 파란 테두리', d.saewoon.list, '연도');
+  }
+  if (d.monthly && opt.monthly !== false){
+    h += mzStripHTML(d.monthly.year + '년 월운', '양력 1~12월 · 올해 달은 파란 테두리', d.monthly.list, '월');
+  }
+  return h;
+}
 /* 상담실 접힌 줄에 쓰는 한 줄 요약 (8자 · 현재 대운 · 올해 세운) */
 function mzBrief(r, a){
   const dS = r.dS;
@@ -18679,7 +19258,7 @@ function mzBrief(r, a){
       god: tenGod(dS, c.yS) }
   };
 }
-if (typeof window !== 'undefined') window.MZ = { data: mzData, table: mzTableHTML, brief: mzBrief,
+if (typeof window !== 'undefined') window.MZ = { data: mzData, table: mzTableHTML, brief: mzBrief, strips: mzStripsHTML,
   napyeom: mzNapyeom, gongmang: mzGongmang, sal12: mzSal12, stage: mzStage, cheoneul: mzCheoneul };
 </script>
 
@@ -18736,7 +19315,7 @@ if (typeof window !== 'undefined') window.MZ = { data: mzData, table: mzTableHTM
 
   var VIEWS = {
     saju:  { t: '예시 사주 풀이 · 원국 8자 · 오행 · 대운', parts: ['mnSaju'] },
-    a4:    { t: '17쪽 PDF 미리보기 — 받으실 리포트 그대로', parts: ['a4-preview'] },
+    a4:    { t: '23쪽 PDF 미리보기 — 받으실 리포트 그대로', parts: ['a4-preview'] },
     manse: { t: '🀄 내 만세력 바로 보기 — 정통 만세력 표', parts: ['mnManse'] },
     worry: { t: '고민별 상담 예시 — 재물 · 관계 · 사업', parts: ['mnWorry'] },
     story: { t: '명운사주 스토리 영상', parts: ['promo'] },
@@ -18825,7 +19404,7 @@ if (typeof window !== 'undefined') window.MZ = { data: mzData, table: mzTableHTM
     h += '<p class="lead">가상 인물 <b>' + esc(SAMPLE.name) + '</b>(' + SAMPLE.y + '.' +
       ('0' + SAMPLE.m).slice(-2) + '.' + ('0' + SAMPLE.d).slice(-2) + ' ' +
       ('0' + SAMPLE.h).slice(-2) + ':' + ('0' + SAMPLE.mi).slice(-2) + ' · ' + SAMPLE.gender + ' · 양력)의 사주를 ' +
-      '<b>명운사주 만세력 엔진</b>으로 계산한 그대로 보여 드립니다. 같은 엔진이 17쪽 리포트도 만듭니다.</p>';
+      '<b>명운사주 만세력 엔진</b>으로 계산한 그대로 보여 드립니다. 같은 엔진이 23쪽 리포트도 만듭니다.</p>';
     h += '<div class="mn-ex-gz">' + ['년', '월', '일', '시'].map(function (k, i) {
       return '<span>' + k + '주 ' + gz[i] + '</span>';
     }).join('') + '</div>';
@@ -18840,7 +19419,7 @@ if (typeof window !== 'undefined') window.MZ = { data: mzData, table: mzTableHTM
     if (typeof mgWebHTML === 'function') h += '<h3>5. 17대 핵심 풀이</h3>' + mgWebHTML(a);
     if (typeof c17SummaryHTML === 'function') h += c17SummaryHTML(a);
     h += '<div class="mnv-cta">' +
-      '<button class="p" type="button" onclick="openA4SampleReport()">📄 이 사주의 17쪽 리포트 열기</button>' +
+      '<button class="p" type="button" onclick="openA4SampleReport()">📄 이 사주의 23쪽 리포트 열기</button>' +
       '<button class="s" type="button" onclick="MNV.close();var m=document.getElementById(\'m40\');if(m)m.scrollIntoView({behavior:\'smooth\'})">선생님 10명에게 묻기</button>' +
       '</div>';
     h += '<p class="mnv-note">※ 예시는 가상 인물입니다. 실제 상담에서는 손님의 생년월일시로 같은 값이 계산됩니다.</p>';
@@ -18973,6 +19552,8 @@ if (typeof window !== 'undefined') window.MZ = { data: mzData, table: mzTableHTM
         unk: hv == null, ampm: h >= 12 ? 'pm' : 'am', hour: String((h % 12) || 12)
       }));
     } catch (e) {}
+    /* 저장한 뒤에 오늘의 운세 카드를 다시 그립니다 (2026-12-12) */
+    try { window.MYS_TODAY && window.MYS_TODAY.render(); } catch (e) {}
   }
   function mkDraw(y, m, d, hv, gender, out){
     if (!(y >= 1900 && y <= 2049) || !(m >= 1 && m <= 12) || !(d >= 1 && d <= 31)){
@@ -18990,33 +19571,51 @@ if (typeof window !== 'undefined') window.MZ = { data: mzData, table: mzTableHTM
     var top = Object.keys(grp).sort(function (x, y2) { return (grp[y2] || 0) - (grp[x] || 0); })[0] || '—';
     var cnt = r.elements || [0, 0, 0, 0, 0];
     var lines = [];
-    lines.push('<b>' + STEM_H[r.stems[2]] + BRANCH_H[r.branches[2]] + '</b> 일주 · ' +
-      String((STEM_KO[r.stems[2]] || '')) + ' 일간 — 받쳐 주는 힘 <b>' + Math.round((a && a.strength ? a.strength * 100 : 0)) + '%</b>(' + ((a && a.level) || '—') + ')');
-    lines.push('가장 두터운 힘은 <b>' + top + '</b>, 오행은 ' + [0, 1, 2, 3, 4].map(function (i) { return EL_HAN[i] + (cnt[i] || 0); }).join(' · '));
-    if (a) lines.push('필요한 기운 <b>' + EL_NAME[a.yong] + '</b> · 줄일 기운 <b>' + EL_NAME[a.avoid] + '</b> — ' + EL_HAN[a.yong] + ' 기운의 색·방위·습관을 곁에 두세요');
-    if (b) lines.push('지금은 <b>' + (b.daeun ? b.daeun.name + ' 대운(' + b.daeun.fromAge + '~' + b.daeun.toAge + '세)' : '첫 대운 전') +
-      '</b>, ' + b.saewoon.year + '년 <b>' + b.saewoon.name + '</b> 세운은 <b>' + b.saewoon.god + ' 기운</b>으로 들어옵니다');
+    lines.push('<b>' + STEM_H[r.stems[2]] + BRANCH_H[r.branches[2]] + '</b> 태어난 날 — 받쳐 주는 힘 <b>' +
+      Math.round((a && a.strength ? a.strength * 100 : 0)) + '%</b>');
+    if (a) lines.push('필요한 기운 <b>' + EL_NAME[a.yong] + '</b> · 줄일 기운 <b>' + EL_NAME[a.avoid] + '</b> — ' +
+      EL_INFO[a.yong].color + ', ' + EL_INFO[a.yong].dir + ' 방위, ' + EL_INFO[a.yong].habit.split(',')[0] + '을 곁에 두세요');
     var h = '';
     try { h = mzTableHTML(r, a, { mode: 'big' }); } catch (e) { h = ''; }
-    out.innerHTML = h +
-      '<div class="mkm-sum">' + lines.map(function (t) { return '<div>· ' + t + '</div>'; }).join('') + '</div>' +
-      '<div class="mkm-sum" style="border-style:dashed;background:#FFFCF4">시간을 넣으시면 <b>시주(자녀·말년)</b>까지 계산되어 네 기둥이 모두 채워집니다. 지금은 ' +
-      (hv == null ? '시주를 비운 상태입니다.' : '시주까지 계산했습니다.') + '</div>' +
-      '<div class="mkm-cta"><button type="button" class="p" id="mkToTeachers">🎙️ 10명 AI 선생님 상담</button>' +
-      '<button type="button" id="mkToReport">📄 17쪽 심층 리포트 신청</button></div>';
-    var t1 = document.getElementById('mkToTeachers'), t2 = document.getElementById('mkToReport');
+    var story4 = '';
+    try {
+      var four = (window.MYS_STORY && a) ? window.MYS_STORY.four(r, a) : [];
+      if (four && four.length) story4 = '<div class="s4"><p class="s4-h"><i aria-hidden="true">📖</i>성향 핵심 ' + four.length + '줄</p>' +
+        four.map(function (o) { return '<div class="s4-l"><span class="k">' + o.k + '</span><span class="v">' + o.v + '</span></div>'; }).join('') + '</div>';
+    } catch (e) { story4 = ''; }
+    out.innerHTML = story4 + h +
+      '<div class="mkm-sum">' + lines.map(function (t) { return '<div>· ' + t + '</div>'; }).join('') +
+      '<div style="font-size:calc(10.6px*var(--fs));color:#9A7B45">입춘·24절기 절입 시각과 진태양시를 반영해 계산했습니다. ' +
+      (hv == null ? '태어난 시간을 넣으시면 자녀·말년 자리까지 채워집니다.' : '태어난 시간까지 반영했습니다.') + '</div></div>' +
+      '<div class="mkm-cta"><button type="button" class="p pay" id="mkPayAi">🎙️ 9,900원 AI 사주 상담 신청</button>' +
+      '<button type="button" class="pay" id="mkPayReport">📄 19,000원 23쪽 리포트</button>' +
+      '<button type="button" id="mkToTeachers">🎙️ 선생님과 1분 체험</button></div>';
+    function mkPayPrefill() {
+      mkSaveBirth(y, m, d, hv, gender);
+      try {
+        var pb = document.getElementById('payBirth'), pt = document.getElementById('payTime');
+        if (pb && !pb.value) pb.value = y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0') + ' (양력)';
+        if (pt && !pt.value) pt.value = (hv == null ? '모름' : (hv < 12 ? '오전 ' : '오후 ') + ((hv % 12) || 12) + '시');
+      } catch (e) {}
+      try { MNV.close(); } catch (e) {}
+    }
+    var t0 = document.getElementById('mkPayAi'), t2 = document.getElementById('mkPayReport'), t1 = document.getElementById('mkToTeachers');
+    if (t0) t0.addEventListener('click', function () {
+      mkPayPrefill();
+      if (typeof openPay === 'function') openPay('24시간 AI 사주 상담 (9,900원)', 9900, 'chat');
+      else if (typeof openAuth === 'function') openAuth('intro');
+    });
+    if (t2) t2.addEventListener('click', function () {
+      mkPayPrefill();
+      if (typeof openPay === 'function') openPay('심층 사주 분석 리포트 (A4 23쪽)', 19000, 'report');
+      else if (typeof openAuth === 'function') openAuth('intro');
+    });
     if (t1) t1.addEventListener('click', function () {
       mkSaveBirth(y, m, d, hv, gender);
       try { MNV.close(); } catch (e) {}
       var sec = document.getElementById('m40');
       if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
       try { if (typeof mysToast === 'function') mysToast('방금 계산한 사주로 상담합니다. 선생님을 고르시면 바로 이어서 읽어 드립니다.'); } catch (e) {}
-    });
-    if (t2) t2.addEventListener('click', function () {
-      mkSaveBirth(y, m, d, hv, gender);
-      try { MNV.close(); } catch (e) {}
-      if (typeof openPay === 'function') openPay('심층 사주 분석 리포트 (A4 17쪽)', 19000, 'report');
-      else if (typeof openAuth === 'function') openAuth('intro');
     });
     return true;
   }
@@ -19071,5 +19670,393 @@ if (typeof window !== 'undefined') window.MZ = { data: mzData, table: mzTableHTM
   setTimeout(function () { try { renderMk(); } catch (e) {} }, 800);
 })();
 </script>
+
+<script id="wonjangTTSjs">
+/* ══════════════════════════════════════════════════════════════════
+   🎙️ 명운사주 원장 AI 목소리 — 직접 테스트·미리 듣기   (2026-12-12)
+   · llano-api `/ai/tts-el` 에 voiceId 'dongho' 를 보내 실제 성우 음성을 받아 재생합니다.
+   · 무료 테스트 모드(🧪)와 상관없이 동작합니다(0원 브라우저 음성 대체 아님).
+   · 속도·톤은 서버가 고정: speed 0.96 · stability 0.45 · similarity 0.88 · multilingual v2.
+   · 짧은 인사는 서버가 30분 캐시 → 여러 번 눌러도 글자 수가 거의 들지 않습니다.
+   ══════════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+  if (window.__WONJANG_TTS__) return;
+  window.__WONJANG_TTS__ = true;
+
+  var TXT = {
+    greet: '안녕하세요, 명운사주 원장입니다. 오늘 하루도 고생 많으셨습니다. 궁금한 것부터 천천히 말씀해 주세요.',
+    consult: '사주는 마음이 편할 때 가장 잘 읽힙니다. 급하게 하지 않으셔도 되니, 지금 가장 궁금한 것부터 천천히 말씀해 주세요.'
+  };
+  var st = { ctx: null, cur: null, busy: false };
+
+  function base() {
+    try { return vxApiBase(); } catch (e) { return 'https://llano-api.djh22321.workers.dev'; }
+  }
+  function ctx() {
+    if (st.ctx) return st.ctx;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try { st.ctx = new AC(); } catch (e) { st.ctx = null; }
+    return st.ctx;
+  }
+  function note(id, msg) { try { var el = id && document.getElementById(id); if (el) el.textContent = msg || ''; } catch (e) {} }
+  function stop() {
+    try { if (st.cur) { var c = st.cur; st.cur = null; c.onended = null; c.stop(); } } catch (e) {}
+  }
+  function errMsg(j, code) {
+    if (code === 429) return '지금 글자 수 한도(월 예산)에 걸렸습니다. 잠시 뒤 다시 눌러 주세요.';
+    if (j && j.error === 'TTS_KEY_MISSING') return '서버에 일레븐랩스 키가 없습니다.';
+    if (j && j.error) return '재생 실패 (' + j.error + ')';
+    return '재생하지 못했습니다. 다시 한 번 눌러 주세요.';
+  }
+
+  function say(kind, noteId) {
+    var text = TXT[kind] || '';
+    if (kind === 'custom') {
+      var ta = document.getElementById('wonjangText');
+      text = (ta && ta.value ? ta.value : '').trim();
+      if (!text) { note(noteId, '문장을 먼저 적어 주세요.'); try { ta && ta.focus(); } catch (e) {} return; }
+      if (text.length > 250) text = text.slice(0, 250);
+    }
+    if (!text) return;
+    var c = ctx();
+    if (!c) { note(noteId, '이 브라우저에서는 소리를 재생할 수 없습니다.'); return; }
+    try { if (c.state === 'suspended') c.resume(); } catch (e) {}
+    stop();
+    st.busy = true;
+    note(noteId, '원장님 목소리를 받는 중…');
+    fetch(base() + '/ai/tts-el', {
+      method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: text, gender: 'male', voiceId: 'dongho', speed: 0.96 })
+    }).then(function (res) {
+      if (!res.ok) {
+        return res.json().catch(function () { return {}; }).then(function (j) {
+          note(noteId, errMsg(j, res.status)); st.busy = false; return null;
+        });
+      }
+      return res.arrayBuffer().then(function (ab) {
+        return c.decodeAudioData(ab).catch(function () { return null; });
+      });
+    }).then(function (buf) {
+      if (!buf) { st.busy = false; return; }
+      var src = c.createBufferSource();
+      src.buffer = buf; src.connect(c.destination);
+      st.cur = src;
+      src.onended = function () {
+        if (st.cur === src) st.cur = null;
+        st.busy = false;
+        note(noteId, '재생 완료 · 다시 누르면 또 들을 수 있어요.');
+      };
+      src.start(0);
+      note(noteId, '재생 중… (약 ' + Math.max(1, Math.round(buf.duration)) + '초)');
+    }).catch(function () { st.busy = false; note(noteId, '연결하지 못했습니다. 다시 한 번 눌러 주세요.'); });
+  }
+
+  function isAdmin() {
+    try { return typeof memberIsAdmin === 'function' && memberIsAdmin(); } catch (e) { return false; }
+  }
+
+  /* ── 원장님 상담 예약 창(payModal · call)에서 미리 듣기 상자 ── */
+  function prevSync(key) {
+    var box = document.getElementById('wonjangPrevBox');
+    if (!box) return;
+    box.hidden = (key !== 'call');
+  }
+
+  /* ── 관리자용 플로팅 버튼: 어디서든 원장님 목소리를 한 번에 ── */
+  function pill() {
+    if (!isAdmin() || document.getElementById('wonjangPill')) return;
+    var b = document.createElement('button');
+    b.id = 'wonjangPill';
+    b.type = 'button';
+    b.title = '원장님 AI 목소리 테스트 — 누르면 원장님 인사가 나옵니다';
+    b.textContent = '🎙️ 원장님 목소리';
+    b.style.cssText = 'position:fixed;left:14px;bottom:18px;z-index:2147483000;padding:10px 15px;border:1px solid #E0BE7C;'
+      + 'border-radius:999px;background:linear-gradient(180deg,#FFF8E8,#F6E3B8);color:#6B4410;font-weight:900;font-size:13px;'
+      + 'box-shadow:0 6px 18px rgba(120,80,20,.22);cursor:pointer;letter-spacing:-.2px;';
+    b.onclick = function () {
+      b.textContent = '🎙️ 재생 중…';
+      window.wonjangSay('greet', '');
+      setTimeout(function () { b.textContent = '🎙️ 원장님 목소리'; }, 14000);
+    };
+    document.body.appendChild(b);
+  }
+
+  window.wonjangSay = say;
+  window.wonjangPrevSync = prevSync;
+
+  try {
+    setTimeout(pill, 1200); setTimeout(pill, 4000);
+    document.addEventListener('click', function () { setTimeout(pill, 400); }, { passive: true });
+  } catch (e) {}
+})();
+</script>
+<!-- llano-guard:js:start (2026-12-12 3사 공통 콘텐츠 보호) -->
+<script id="llanoGuardJs">
+/* ===== 3사 공통 콘텐츠 보호 — 복사·저장·유출 방지 (2026-12-12) =====
+   · 일반 방문자·회원: 드래그·복사·우클릭·이미지 저장·소스/개발자도구·페이지 저장·일반 인쇄 차단
+   · 예외: 입력칸 · .allow-copy(계좌·연락처·쿠폰) · 관리자 세션 · ?admin=1·?test=1
+   · 사이트 자체 인쇄 버튼(정식 리포트 PDF)은 그대로 동작 */
+(function () {
+  'use strict';
+  var W = window, D = document;
+  if (W.__llanoGuardOn) return;
+  W.__llanoGuardOn = true;
+  var SITE = 'saju';
+  var docEl = D.documentElement;
+  docEl.classList.add('llano-guard');
+  docEl.setAttribute('data-llano-guard', SITE);
+
+  /* ---------- 관리자·테스트 예외 ---------- */
+  function isRelaxed() {
+    try {
+      if (W.__llanoAllowCopy === true || W.__llanoAllowPrint === true) return true;
+      if (/[?&](admin|test)=1(&|$)/.test(location.search)) return true;
+      if (W.sessionStorage && sessionStorage.getItem('llano_admin_auth_v1') === '1') return true;
+      var ls = W.localStorage;
+      if (ls) {
+        for (var i = 0, n = Math.min(ls.length, 60); i < n; i++) {
+          var k = ls.key(i) || '';
+          if (!/admin|member|auth|user|mys|llano/i.test(k)) continue;
+          var v = ls.getItem(k) || '';
+          if (v.length < 8000 && /"admin"\s*:\s*true|"role"\s*:\s*"admin"|"plan"\s*:\s*"admin"/.test(v)) return true;
+        }
+      }
+    } catch (e) {}
+    return false;
+  }
+  var RELAX = isRelaxed();
+  if (RELAX) docEl.classList.add('llano-guard-relaxed');
+
+  /* ---------- 안내 토스트 ---------- */
+  var tEl = null, tTimer = 0;
+  function toast(msg) {
+    try {
+      if (!tEl) {
+        tEl = D.createElement('div');
+        tEl.className = 'llano-guard-toast';
+        tEl.setAttribute('role', 'status');
+        tEl.setAttribute('aria-live', 'polite');
+        (D.body || docEl).appendChild(tEl);
+      }
+      tEl.textContent = msg;
+      tEl.classList.add('on');
+      clearTimeout(tTimer);
+      tTimer = setTimeout(function () { tEl.classList.remove('on'); }, 2000);
+    } catch (e) {}
+  }
+
+  /* ---------- 예외 영역 판정 ---------- */
+  var ALLOW_SEL = 'input,textarea,select,[contenteditable=""],[contenteditable="true"],[contenteditable="plaintext-only"],.allow-copy,[data-allow-copy]';
+  function allowed(node) {
+    try {
+      var el = node && (node.nodeType === 1 ? node : node.parentNode);
+      if (!el || !el.closest) return false;
+      return !!el.closest(ALLOW_SEL);
+    } catch (e) { return false; }
+  }
+  function selAllowed() {
+    try {
+      var s = W.getSelection && W.getSelection();
+      if (!s || !s.rangeCount) return false;
+      return allowed(s.getRangeAt(0).commonAncestorContainer);
+    } catch (e) { return false; }
+  }
+
+  /* ---------- 계좌·연락처·쿠폰 번호는 자동으로 복사 허용 ---------- */
+  var RE_BANK = /(계좌|은행|농협|국민|신한|우리|하나|기업은행|카카오뱅크|토스뱅크|케이뱅크|우체국|예금주|입금)/;
+  var RE_ACCT = /\d[\d\-\s]{5,}\d/;
+  var RE_TEL = /(?:^|[^0-9])(?:0\d{1,2})[-. ]?\d{3,4}[-. ]?\d{4}(?:[^0-9]|$)/;
+  var RE_COUPON = /(쿠폰|할인\s*코드|프로모션)/;
+
+  function markNode(el) {
+    if (!el || !el.classList) return;
+    try { el.classList.add('allow-copy'); } catch (e) {}
+  }
+  function markAllowCopy() {
+    if (!D.body) return 0;
+    var hit = 0, seen = 0, n;
+    try {
+      var tw = D.createTreeWalker(D.body, 4, null, false); /* 4 = SHOW_TEXT */
+      while ((n = tw.nextNode()) && seen++ < 90000) {
+        var t = n.nodeValue;
+        if (!t || t.length > 180 || t.indexOf('-') < 0 && t.indexOf('.') < 0 && !/\d{6,}/.test(t)) continue;
+        var p = n.parentElement, ctx = '';
+        try { ctx = (p && p.textContent || '').slice(0, 90); } catch (e) {}
+        var isTel = RE_TEL.test(t);
+        var isAcct = RE_ACCT.test(t) && (RE_BANK.test(t) || RE_BANK.test(ctx) || RE_COUPON.test(ctx));
+        if (isTel || isAcct) { markNode(p); hit++; }
+      }
+    } catch (e) {}
+    return hit;
+  }
+  function allowNear(target) {
+    try {
+      var el = target && target.closest ? target.closest('p,div,span,li,td,dd,address,a,button,strong,b,em,small,label') : null, hop = 0;
+      while (el && hop++ < 3) {
+        var t = (el.textContent || '').slice(0, 200);
+        if (t && (RE_TEL.test(t) || (RE_ACCT.test(t) && (RE_BANK.test(t) || RE_COUPON.test(t))))) { markNode(el); return true; }
+        el = el.parentElement;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  /* ---------- 이벤트 차단 ---------- */
+  function on(ev, fn) { try { D.addEventListener(ev, fn, true); } catch (e) {} }
+
+  on('contextmenu', function (e) {
+    if (RELAX) return;
+    if (allowed(e.target)) return;
+    if (allowNear(e.target)) return;
+    e.preventDefault();
+    toast('우클릭 저장·복사는 제한되어 있습니다.');
+  });
+
+  on('copy', function (e) {
+    if (RELAX) return;
+    if (allowed(e.target) || selAllowed()) return;
+    if (allowNear(e.target)) return;
+    e.preventDefault();
+    toast('무단 복사가 제한되어 있습니다. 필요한 정보는 복사 버튼을 이용해 주세요.');
+  });
+
+  on('cut', function (e) {
+    if (RELAX) return;
+    if (allowed(e.target)) return;
+    e.preventDefault();
+    toast('잘라내기는 제한되어 있습니다.');
+  });
+
+  on('dragstart', function (e) {
+    if (RELAX) return;
+    if (allowed(e.target)) return;
+    e.preventDefault();
+  });
+
+  on('selectstart', function (e) {
+    if (RELAX) return;
+    if (allowed(e.target)) return;
+    if (allowNear(e.target)) return;
+    e.preventDefault();
+  });
+
+  function captureGuard() {
+    try {
+      docEl.classList.add('llano-capture');
+      toast('무단 캡처·복사가 제한되어 있습니다.');
+      setTimeout(function () { docEl.classList.remove('llano-capture'); }, 800);
+    } catch (e) {}
+  }
+
+  on('keydown', function (e) {
+    var k = (e.key || '').toLowerCase();
+    var mod = e.ctrlKey || e.metaKey;
+    if (k === 'printscreen' || (e.code || '') === 'PrintScreen') { e.preventDefault(); captureGuard(); return; }
+    if (RELAX) return;
+    if (k === 'f12') { e.preventDefault(); toast('개발자 도구는 사용할 수 없습니다.'); return; }
+    if (mod && e.shiftKey && (k === 'i' || k === 'j' || k === 'c' || k === 'k')) { e.preventDefault(); toast('개발자 도구는 사용할 수 없습니다.'); return; }
+    if (mod && !e.shiftKey && k === 'u') { e.preventDefault(); toast('소스 보기가 제한되어 있습니다.'); return; }
+    if (mod && k === 's') { e.preventDefault(); toast('페이지 저장이 제한되어 있습니다.'); return; }
+    if (mod && k === 'c') {
+      if (!(allowed(e.target) || selAllowed())) { e.preventDefault(); toast('무단 복사가 제한되어 있습니다.'); }
+      return;
+    }
+    if (mod && k === 'p') {
+      if (!(printIntent() || printAreaOpen())) { e.preventDefault(); toast('인쇄는 화면의 [PDF 저장 / 인쇄] 버튼을 이용해 주세요.'); }
+      return;
+    }
+  });
+
+  on('keyup', function (e) {
+    var k = (e.key || '').toLowerCase();
+    if (k === 'printscreen' || (e.code || '') === 'PrintScreen') captureGuard();
+  });
+
+  /* ---------- 인쇄 잠금 (정식 리포트 인쇄는 허용) ---------- */
+  /* 사이트 자체 [인쇄] 버튼으로 부르는 window.print() 는 방금 누른 클릭을 근거로 허용한다 */
+  var lastClick = 0;
+  function markClick() { lastClick = Date.now(); }
+  on('pointerdown', markClick);
+  on('mousedown', markClick);
+  on('touchstart', markClick);
+  /* 실제로 화면에 떠 있는 인쇄 영역만 인정한다(숨은 컨테이너 때문에 일반 인쇄가 열리지 않도록) */
+  var PRINT_AREAS = '#a4PrintRoot.open,#reportLayer.on,#docLayer.on,#receiptLayer.on,#rp-print-root,#printRoot,.print-root';
+  var PRINT_CLASSES = ['print-receipt', 'print-report', 'print-doc', 'print-permit', 'print-nr', 'print-rights', 'ah-printing', 'print-sheet', 'a4-open'];
+  function printAreaOpen() {
+    try {
+      var els = D.querySelectorAll(PRINT_AREAS);
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        if (el.offsetWidth || el.offsetHeight || el.getClientRects().length) return true;
+      }
+      return false;
+    } catch (e) { return false; }
+  }
+  function printIntent() {
+    if (W.__llanoAllowPrint === true) return true;
+    var b = D.body;
+    if (b && b.classList) { for (var i = 0; i < PRINT_CLASSES.length; i++) if (b.classList.contains(PRINT_CLASSES[i])) return true; }
+    return printAreaOpen();
+  }
+  function jsPrintAllowed() {
+    return RELAX || printIntent() || (Date.now() - lastClick < 2500);
+  }
+  try {
+    var origPrint = W.print;
+    W.print = function () {
+      try {
+        if (!jsPrintAllowed()) { toast('인쇄는 화면의 [PDF 저장 / 인쇄] 버튼을 이용해 주세요.'); return; }
+        W.__llanoPrintPulse = Date.now();
+        W.__llanoPrinting = true;              /* 인쇄창이 닫힐 때까지 백지 방지 클래스를 유지 */
+        docEl.classList.add('llano-print-ok');
+        clearTimeout(W.__llanoPrintTimer);
+        W.__llanoPrintTimer = setTimeout(function () {   /* afterprint가 오지 않는 브라우저용 안전장치 */
+          W.__llanoPrinting = false;
+          docEl.classList.remove('llano-print-ok');
+        }, 300000);
+      } catch (e) {}
+      try { return origPrint.apply(W, arguments); }
+      finally {
+        /* 인쇄창이 즉시 닫힌 경우(헤드리스·차단 브라우저)에만 짧게 정리 */
+        setTimeout(function () {
+          if (!W.__llanoPrinting) { docEl.classList.remove('llano-print-ok'); clearTimeout(W.__llanoPrintTimer); }
+        }, 1200);
+      }
+    };
+  } catch (e) {}
+  try {
+    W.addEventListener('beforeprint', function () {
+      try {
+        if (RELAX || printIntent() || (Date.now() - (W.__llanoPrintPulse || 0) < 600000)) {
+          W.__llanoPrinting = true;
+          docEl.classList.add('llano-print-ok');
+        } else docEl.classList.remove('llano-print-ok');
+      } catch (e) {}
+    });
+    W.addEventListener('afterprint', function () {
+      try {
+        W.__llanoPrinting = false; W.__llanoPrintPulse = 0;
+        clearTimeout(W.__llanoPrintTimer);
+        docEl.classList.remove('llano-print-ok');
+      } catch (e) {}
+    });
+  } catch (e) {}
+
+  /* ---------- 시작 ---------- */
+  function boot() {
+    setTimeout(markAllowCopy, 900);
+    setTimeout(markAllowCopy, 3200);
+    setTimeout(markAllowCopy, 8000);
+  }
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', boot);
+  else boot();
+
+  W.__llanoGuard = { site: SITE, relaxed: RELAX, allowed: allowed, markAllowCopy: markAllowCopy, printIntent: printIntent, jsPrintAllowed: jsPrintAllowed };
+})();
+
+</script>
+<!-- llano-guard:js:end -->
 </body>
 </html>
