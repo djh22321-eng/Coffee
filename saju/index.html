@@ -136,9 +136,9 @@
   }
   .fam-label .dot{width:6px;height:6px;border-radius:50%;background:#B8862D;box-shadow:0 0 0 3px rgba(184,134,45,.16);}
   /* 2026-12-11 : 상단 3사(명운사주·라노·라노마켓) — 한 가지 색·한 가지 규격으로 통일 */
-  .fam-nav{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;min-width:0;}
+  .fam-nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap;row-gap:6px;align-content:center;min-width:0;}
   .fam-item{
-    display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 13px;border-radius:999px;
+    display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:999px;
     border:1px solid #E2CC9C;background:linear-gradient(180deg,#FFFDF7,#FBF2DE);
     text-decoration:none;white-space:nowrap;flex:0 0 auto;
     transition:border-color .16s,background .16s,box-shadow .16s;
@@ -150,7 +150,7 @@
   .fam-ico-svg{width:18px;height:18px;flex:0 0 18px;stroke:#8C5E1A;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
   .fam-item:hover .fam-ico-svg{stroke:#6E4823;}
   .fam-item .fam-tx{display:flex;align-items:center;line-height:1;min-width:0;}
-  .fam-item .fam-tx b{font-size:calc(12.9px*var(--fs)*var(--fx));font-weight:800;color:#3B2A16;letter-spacing:-.02em;white-space:nowrap;}
+  .fam-item .fam-tx b{font-size:calc(12.2px*var(--fs)*var(--fx));font-weight:800;color:#3B2A16;letter-spacing:-.02em;white-space:nowrap;}
   .fam-item .fam-tx i{display:none;}
   .fam-item .fam-go{display:none;}
   .fam-item:hover{border-color:#C9A45C;background:linear-gradient(180deg,#FFFCF0,#F7E8C8);box-shadow:0 2px 6px rgba(160,115,45,.14);}
@@ -1645,11 +1645,17 @@
     .price{font-size:calc(22px*var(--fs)*var(--fx));}
     .field-row{grid-template-columns:1fr;gap:0;}
   }
+  /* 2026-12-13 : 패밀리 바 — 명운사주·라노·라노마켓 세 곳(PC 폭에서도 라벨은 점 표시만 남긴다) */
+  @media (min-width:901px){
+    .fam-label{font-size:0; padding-right:9px;}
+    .fam-label .dot{display:inline-block;}
+    .fam-item{padding:0 10px;gap:5px;}
+  }
   /* 2026-12-11 : 패밀리 바 3개(명운사주·라노·라노마켓)가 좁은 화면에서도 한 줄에 */
   @media (max-width:420px){
     .llano-bar-in{gap:6px;padding:5px 0;min-height:42px;}
-    .fam-nav{gap:5px;flex-wrap:nowrap;}
-    .fam-item{flex:0 0 auto;height:30px;padding:0 9px;gap:6px;min-width:0;}
+    .fam-nav{gap:5px;flex-wrap:wrap;row-gap:5px;}
+    .fam-item{flex:0 0 auto;height:29px;padding:0 9px;gap:5px;min-width:0;}
     .fam-item .fam-ico-img{width:18px;height:18px;flex:0 0 18px;}
     .fam-ico-svg{width:17px;height:17px;flex:0 0 17px;}
     .fam-item .fam-tx b{font-size:calc(11.8px*var(--fs)*var(--fx));}
@@ -1860,7 +1866,6 @@
   .fam-item.fam-mkt:hover{border-color:#C2571B;background:linear-gradient(180deg,#FFF3EA,#FFE1CE);
     box-shadow:0 2px 7px rgba(217,107,39,.20);}
   .fam-item.fam-mkt:hover .fam-ico-svg{stroke:#A34A12;}
-
   /* ===== 날씨 · 지역 선택 (2026-12-10) ===== */
   .bt-wx{cursor:pointer;font-family:inherit;padding-right:9px;-webkit-tap-highlight-color:transparent;transition:background .16s,border-color .16s,color .16s;}
   .bt-wx:hover,.bt-wx:focus-visible{background:#FFF6E0;border-color:#C9A45C;outline:none;}
@@ -1993,6 +1998,34 @@
     background:#fff;color:#5B3B1D;font-size:calc(12.4px*var(--fs)*var(--fx));font-weight:800;cursor:pointer;}
   .pay-acct-hero .pah-copy:active{transform:translateY(1px);}
   .pay-result-rows{margin:2px 0 0;}
+  /* ===== 2026-12-13 — 원장님 직접 전화 안내 · 100% 비밀 보장 ===== */
+  .call-notice{margin:0 0 12px;padding:11px 13px 12px;border:1.8px solid #C9A227;border-radius:12px;
+    background:linear-gradient(180deg,#FFF9E8,#FCEFCF);box-shadow:0 3px 12px rgba(160,120,20,.12);}
+  .call-notice .cn-h{display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+    font-size:calc(13.6px*var(--fs)*var(--fx));font-weight:900;color:#5B3B1D;letter-spacing:-.02em;}
+  .call-notice .cn-lock{font-size:calc(10.8px*var(--fs)*var(--fx));font-weight:900;color:#8C2F1E;
+    background:#FFF1D6;border:1px solid #E0BE7C;border-radius:999px;padding:2px 8px;white-space:nowrap;}
+  .call-notice .cn-p{margin:6px 0 0;font-size:calc(12.7px*var(--fs)*var(--fx));line-height:1.6;color:#4A3E2C;}
+  .call-notice .cn-p b{color:#8C2F1E;font-weight:900;}
+  .call-notice .cn-num{display:block;margin:6px 0 0;padding:4px 9px;
+    border:1px dashed #C9A227;border-radius:8px;background:#fff;font-size:calc(12.4px*var(--fs)*var(--fx));
+    color:#5B3B1D;font-weight:700;line-height:1.55;}
+  .call-notice .cn-num b{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:calc(14.6px*var(--fs)*var(--fx));
+    letter-spacing:.03em;color:#8C2F1E;white-space:nowrap;}
+  .call-notice .cn-sec{margin:8px 0 0;padding-top:6px;border-top:1px dashed #DDC28A;
+    font-size:calc(11.9px*var(--fs)*var(--fx));line-height:1.55;color:#4A3E2C;}
+  .call-notice .cn-sec b{color:#8C2F1E;}
+  @media (max-width:520px){
+    .call-notice{padding:10px 11px 11px;}
+    .call-notice .cn-h{font-size:calc(12.8px*var(--fs)*var(--fx));gap:6px;}
+    .call-notice .cn-lock{font-size:calc(10.3px*var(--fs)*var(--fx));padding:2px 7px;}
+  }
+  /* 예약 접수 완료 화면 — 원장님 직통 전화 안내 */
+  .pay-call-line{margin:9px 0 2px;padding:9px 11px;border:1.5px solid #C9A227;border-radius:10px;
+    background:linear-gradient(180deg,#FFF9E8,#FCEFCF);font-size:calc(12.4px*var(--fs)*var(--fx));line-height:1.55;color:#4A3E2C;}
+  .pay-call-line b{display:block;font-size:calc(13.2px*var(--fs)*var(--fx));font-weight:900;color:#5B3B1D;}
+  .pay-call-line .pcl-num{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:900;color:#8C2F1E;}
+  .pay-call-line .pcl-sub{display:block;margin-top:3px;font-size:calc(11.8px*var(--fs)*var(--fx));color:#6A5B45;}
   .pay-focus{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin-top:2px;}
   .pay-focus label{display:flex;align-items:center;gap:6px;font-size:calc(12.2px*var(--fs)*var(--fx));line-height:1.45;color:#4A3E2C;
     border:1px solid #E3D3B4;border-radius:8px;padding:6px 8px;background:#FFFDF7;cursor:pointer;}
@@ -2564,16 +2597,63 @@ h1.m40-h{ margin:0; }
 .c3.gold .c3-ic{background:rgba(255,247,230,.14);border-color:rgba(255,240,214,.34);}
 .c3-flash{animation:c3flash 1.05s ease-out 2;}
 @keyframes c3flash{0%,100%{box-shadow:0 0 0 0 rgba(184,134,45,0);}45%{box-shadow:0 0 0 6px rgba(201,164,92,.34);}}
+/* 3섹터를 누르면 도착한 곳을 한 번 밝혀 줍니다 (2026-12-13) */
+.go-flash{animation:goflash 1.05s ease-out 2;}
+@keyframes goflash{0%,100%{box-shadow:0 0 0 0 rgba(184,134,45,0);}45%{box-shadow:0 0 0 5px rgba(201,164,92,.42);}}
+
+/* ── 첫 화면 상담사 얼굴 바 (2026-12-13) : 스크롤 없이 바로 보이는 10명 얼굴 ── */
+.c3-faces{margin:9px 0 0;}
+.c3-faces[hidden]{display:none !important;}
+.c3f-top{display:flex;align-items:center;gap:8px;position:relative;padding-left:14px;margin:0 0 6px;}
+.c3f-t{position:relative;font-size:calc(12.4px*var(--fs));font-weight:800;color:#5B3B1D;letter-spacing:-.01em;line-height:1.3;}
+.c3f-t .dot{position:absolute;left:-14px;top:.45em;width:6px;height:6px;border-radius:50%;background:#B8862D;box-shadow:0 0 0 3px rgba(184,134,45,.16);}
+.c3f-t b{color:#A63428;font-weight:900;}
+.c3f-s{margin-left:auto;font-size:calc(11px*var(--fs));font-weight:700;color:#8C7A5E;}
+.c3f-rail{display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 5px;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scrollbar-width:none;}
+.c3f-rail::-webkit-scrollbar{display:none;}
+.c3f-i{flex:0 0 auto;width:86px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:0;border:0;background:none;font-family:inherit;cursor:pointer;scroll-snap-align:start;}
+.c3f-ph{display:block;position:relative;width:76px;height:76px;border-radius:50%;overflow:hidden;background:#F4EAD8;border:2px solid #E6D3A9;box-shadow:0 3px 9px rgba(150,105,40,.14);transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;}
+.c3f-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 16%;}
+.c3f-i:hover .c3f-ph{border-color:#C9A45C;box-shadow:0 6px 14px rgba(160,115,45,.22);transform:translateY(-1px);}
+.c3f-i:active .c3f-ph{transform:scale(.95);}
+.c3f-n{font-size:calc(12.6px*var(--fs));font-weight:800;color:#2A1C0D;line-height:1.15;letter-spacing:-.02em;}
+.c3f-sp{max-width:86px;font-size:calc(10.4px*var(--fs));font-weight:700;color:#A63428;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.c3f-more .c3f-ph{display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#FFFCF3,#F7E8C8);border-style:dashed;color:#8A5C2B;font-size:calc(19px*var(--fs));font-weight:800;}
+.c3f-more .c3f-n{color:#7A5227;}
+.c3f-more .c3f-sp{color:#8C7A5E;}
+@media (max-width:899px){
+  /* 오른쪽에 더 있다는 것을 알려 주는 부드러운 끝단 */
+  .c3f-rail{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 88%,rgba(0,0,0,.25) 100%);mask-image:linear-gradient(90deg,#000 0,#000 88%,rgba(0,0,0,.25) 100%);}
+}
+@media (min-width:900px){
+  .c3-faces{margin:12px 0 0;}
+  .c3f-rail{gap:12px;justify-content:flex-start;padding-bottom:4px;}
+  .c3f-i{width:92px;}
+  .c3f-ph{width:88px;height:88px;}
+  .c3f-sp{max-width:92px;}
+  .c3f-more{display:none;}
+}
+/* 10명 얼굴이 한 줄에 다 들어가는 폭(약 1100px~)에서만 가운데 정렬·전체 노출 */
+@media (min-width:1100px){
+  .c3f-rail{justify-content:center;overflow:visible;padding-bottom:2px;}
+}
+/* 좁은 PC·태블릿(900~1099px)은 얼굴이 잘리지 않게 옆으로 넘겨 봅니다 */
+@media (min-width:900px) and (max-width:1099px){
+  .c3f-rail{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 92%,rgba(0,0,0,.25) 100%);mask-image:linear-gradient(90deg,#000 0,#000 92%,rgba(0,0,0,.25) 100%);scrollbar-width:none;}
+}
 #m40,#products,#fortune{scroll-margin-top:104px;}
+#svcReport,#svcCall{scroll-margin-top:104px;}
 @media (max-width:860px){
-  .core3{padding:9px 0 4px;}
-  .core3-head{font-size:calc(11.8px*var(--fs));margin-bottom:7px;}
-  .core3-in{grid-template-columns:1fr;gap:7px;}
-  .c3{padding:9px 11px;border-radius:13px;}
-  .c3 .c3-ic{flex:0 0 34px;width:34px;height:34px;font-size:calc(17px*var(--fs));}
-  .c3 .c3-t{font-size:calc(14px*var(--fs)*var(--fx));}
-  .c3 .c3-s{font-size:calc(11px*var(--fs));margin-top:2px;}
+  .core3{padding:8px 0 5px;}
+  .core3-head{font-size:calc(11.8px*var(--fs));margin-bottom:6px;}
+  .core3-head .c3h-x{display:none;}
+  .core3-in{grid-template-columns:1fr;gap:6px;}
+  .c3{padding:7px 10px;border-radius:12px;gap:9px;}
+  .c3 .c3-ic{flex:0 0 30px;width:30px;height:30px;font-size:calc(15px*var(--fs));}
+  .c3 .c3-t{font-size:calc(13.6px*var(--fs)*var(--fx));line-height:1.28;}
+  .c3 .c3-s{font-size:calc(10.6px*var(--fs));margin-top:1px;line-height:1.35;}
   .c3 .c3-go{font-size:calc(14px*var(--fs));}
+  .c3 .c3-p{margin-left:4px;padding:0 6px;font-size:calc(11.4px*var(--fs));}
 }
 
 /* ══════════════════════════════════════════════════════════════════
@@ -3476,7 +3556,7 @@ h1.m40-h{ margin:0; }
 @media (max-width:899px){
   .m40-grid{ grid-template-columns:1fr !important; gap:8px; }
   .m40-card{ flex-direction:row; align-items:center; padding:8px 10px; gap:10px; border-radius:14px; }
-  .m40-ph{ width:58px; height:74px; flex:0 0 58px; aspect-ratio:auto !important; border-radius:10px; }
+  .m40-ph{ width:84px; height:108px; flex:0 0 84px; aspect-ratio:auto !important; border-radius:10px; }
   .m40-ph img{ object-position:50% 16%; }
   .m40-no{ left:3px; top:3px; min-width:17px; height:17px; font-size:10px; padding:0 3px; }
   .m40-ai{ display:none; }
@@ -3505,7 +3585,7 @@ h1.m40-h{ margin:0; }
 /* ── 데스크톱 5열 카드: 사진 + 이름·배지 + 전문 + 버튼 (한눈에) ── */
 @media (min-width:1000px){
   .m40-card{ padding:7px 8px 7px 7px; gap:9px; align-items:stretch; }
-  .m40-ph{ width:58px; height:78px; flex:0 0 58px; align-self:center; }
+  .m40-ph{ width:78px; height:104px; flex:0 0 78px; align-self:center; }
   .m40-cb{ gap:0; padding-left:2px; justify-content:center; }
   .m40-nm{ font-size:14.8px; line-height:1.25; }
   .m40-nm small{ font-size:9.4px; }
@@ -3545,8 +3625,291 @@ html.llano-guard .a4-page{background-image:url("data:image/svg+xml;charset=utf-8
 
 </style>
 <!-- llano-guard:css:end -->
+<style id="hero-hanok-video">
+/* ══ 2026-12-13 · 히어로 배경: 한옥 서재 3D 모션 루프(승인 2안) ══ */
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.92;pointer-events:none}
+.hero .veil{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(255,252,245,.97) 0%,rgba(255,252,245,.84) 12%,rgba(255,252,245,0) 24%),
+    linear-gradient(0deg,rgba(255,252,245,.92) 0%,rgba(255,252,245,.55) 5%,rgba(255,252,245,0) 12%),
+    linear-gradient(90deg,rgba(255,252,245,.94) 0%,rgba(255,252,245,.72) 34%,rgba(255,252,245,0) 62%)}
+/* 영상·베일 위로 본문을 올린다(카드·버튼·선생님 얼굴 그대로) */
+.hero > .wrap{position:relative;z-index:2}
+/* 기존 노란 후광은 영상 위에서 은은하게만 */
+.hero::before{opacity:.34 !important;animation:none !important}
+.hero::after{opacity:.28 !important;animation:none !important}
+@media (prefers-reduced-motion:reduce){.hero-video{display:none}}
+/* 좁은 화면: 제목이 위쪽을 차지하므로 아이보리 베일을 위→아래로 */
+@media (max-width:819.98px){
+  .hero .veil{background:linear-gradient(180deg,
+    rgba(255,252,245,.96) 0%,rgba(255,252,245,.82) 12%,rgba(255,252,245,.3) 26%,
+    rgba(255,252,245,.28) 52%,rgba(255,252,245,.62) 70%,rgba(255,252,245,.93) 82%,
+    rgba(255,252,245,.98) 100%)}
+}
+</style>
+<style id="hanok-clear-20261213">
+/* ══ 2026-12-13 대표님 지적 — 노트북에서 한옥 배경이 보이지 않던 문제 ══
+   · 아이보리 덮개를 전체 0.32 이하로 옅게, 위·아래는 6% 안팎의 짧은 페이드만
+   · 배경 전체를 덮는 대신 제목·부제 영역 자체에만 반투명 크림 + blur 로 가독성 확보 */
+.hero-video{opacity:1}
+.hero .veil{
+  background:
+    linear-gradient(180deg, rgba(255,252,245,.30) 0%, rgba(255,252,245,.10) 3%, rgba(255,252,245,0) 6%),
+    linear-gradient(0deg, rgba(255,252,245,.34) 0%, rgba(255,252,245,.12) 4%, rgba(255,252,245,0) 8%),
+    linear-gradient(90deg, rgba(255,252,245,.16) 0%, rgba(255,252,245,.05) 28%, rgba(255,252,245,0) 52%) !important;
+}
+.hero-copy{
+  padding:18px 24px 20px; border-radius:20px;
+  background:rgba(255,252,245,.75);
+  -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
+  box-shadow:0 10px 30px rgba(91,59,29,.10);
+}
+.m40-sec{
+  padding:8px 14px; margin:-8px -14px 9px; border-radius:14px;
+  background:rgba(255,252,245,.74);
+  -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
+}
+.m40-card{background:rgba(255,253,248,.88)}
+@media (max-width:819.98px){
+  .hero .veil{
+    background:
+      linear-gradient(180deg, rgba(255,252,245,.34) 0%, rgba(255,252,245,.12) 4%, rgba(255,252,245,0) 7%),
+      linear-gradient(0deg, rgba(255,252,245,.55) 0%, rgba(255,252,245,.18) 6%, rgba(255,252,245,0) 12%) !important;
+  }
+  .hero-copy{padding:14px 16px 16px; background:rgba(255,252,245,.82)}
+}
+</style>
+<style id="hanok-top-white-20261213">
+/* ════════════════════════════════════════════════════════════════════════
+   2026-12-13 · 대표님 지시 반영 (배치 그대로)
+   ① 한옥 서재 3D 배경이 페이지 최상단(0px)부터 화면 전체에 보이게
+   ② 위쪽 카드·패널은 누런 아이보리 → 백자 순백 반투명 + 얇은 금빛·옥빛 테두리
+   ③ 본문 먹색(#141414) · 가격/버튼/CTA 는 딥에메랄드(#0F5132~#145A32) + 금빛 포인트
+   ════════════════════════════════════════════════════════════════════════ */
+:root{
+  --ink-hi:#141414;
+  --emerald:#0F5132;
+  --emerald-d:#0B3B26;
+  --emerald-h:#145A32;
+  --emerald-l:#E8F1EC;
+  --gold-ln:rgba(198,164,90,.55);
+  --gold-ln2:rgba(198,164,90,.34);
+  --glass:rgba(255,255,255,.90);
+  --glass-band:rgba(255,255,255,.80);
+}
+
+/* ── ① 고정 한옥 배경 (z-index:-1 → 본문은 그 위, 아래 섹션은 각자 종이색으로 덮음) ── */
+.hanok-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
+  background:#120c06 url("assets/hanok/myeongun_hanok_bg_2_web.jpg") center 45%/cover no-repeat;}
+.hanok-bg>video{position:absolute;left:0;right:0;top:-74px;width:100%;height:calc(100% + 74px);object-fit:cover;object-position:50% 45%;}
+.hanok-bg-shade{position:absolute;inset:0;display:block;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(255,203,132,.46) 0%,rgba(255,206,140,.20) 7%,rgba(255,206,140,0) 20%),
+    linear-gradient(180deg,rgba(24,14,4,.10) 0%,rgba(24,14,4,0) 20%,
+    rgba(24,14,4,0) 66%,rgba(24,14,4,.26) 100%);}
+@media (max-width:819.98px){ .hanok-bg>video{object-position:50% 42%;} }
+@media (prefers-reduced-motion:reduce){ .hanok-bg>video{display:none;} }
+
+/* ── ② 위쪽 섹션은 바탕을 비우고 유리에 맡긴다 ── */
+.hero{background:none !important;}
+.core3{background:none !important;border-bottom:0 !important;}
+.trust{background:none !important;border-bottom:0 !important;}
+.today{background:none !important;}
+
+/* ── 상단 패밀리 바 · 헤더 : 백자 유리 ── */
+.llano-bar{background:rgba(255,246,232,.34) !important;border-bottom:1px solid rgba(198,164,90,.45);
+  -webkit-backdrop-filter:blur(9px) saturate(1.25);backdrop-filter:blur(9px) saturate(1.25);}
+.site-head{background:rgba(255,247,234,.46) !important;border-bottom:1px solid rgba(198,164,90,.40);
+  -webkit-backdrop-filter:blur(11px) saturate(1.25);backdrop-filter:blur(11px) saturate(1.25);
+  transition:background .18s ease,box-shadow .18s ease;}
+.site-head.is-scrolled{background:rgba(255,253,247,.95) !important;box-shadow:0 6px 20px rgba(40,26,12,.12);}
+.site-head .brand strong{color:#120D07 !important;text-shadow:0 1px 0 rgba(255,255,255,.9),0 0 14px rgba(255,255,255,.85);}
+.fam-label,.fam-item .fam-tx b,.bt-pill{color:#141414 !important;}
+.fam-label{color:#3F3F3F;}
+.fam-label .dot{background:#0F5132;box-shadow:0 0 0 3px rgba(15,81,50,.14);}
+.fam-item{background:rgba(255,255,255,.88) !important;border-color:var(--gold-ln) !important;
+  box-shadow:0 1px 3px rgba(60,40,10,.10) !important;}
+.fam-item .fam-tx b{color:#141414;}
+.fam-item.fam-mys .fam-ico-svg,.fam-item:hover .fam-ico-svg{stroke:#0F5132;}
+.fam-item.on,.fam-item[aria-current="page"]{background:linear-gradient(170deg,#14603F,#0B3B26) !important;
+  border-color:#0B3B26 !important;box-shadow:0 4px 12px rgba(11,59,38,.28) !important;}
+.fam-item.on .fam-tx b,.fam-item[aria-current="page"] .fam-tx b{color:#FFF7E4;}
+.bt-pill{background:rgba(255,255,255,.90) !important;border-color:var(--gold-ln2) !important;color:#1F1F1F !important;}
+.bt-btn.on{background:linear-gradient(180deg,#14603F,#0B3B26) !important;border-color:#0B3B26 !important;color:#FFF7E4 !important;}
+
+/* ── 헤더 안쪽 버튼 ── */
+.nav a.nav-core{background:rgba(255,255,255,.88) !important;border-color:var(--gold-ln) !important;color:#141414 !important;
+  box-shadow:0 2px 6px rgba(60,40,10,.08) !important;}
+.nav a.nav-core:hover{background:#fff !important;border-color:#0F5132 !important;color:#0F5132 !important;}
+.nav a.nav-core.gold{background:linear-gradient(170deg,#14603F,#0B3B26) !important;border-color:#0B3B26 !important;color:#FFF7E4 !important;
+  box-shadow:0 4px 12px rgba(11,59,38,.26) !important;}
+.nav a.nav-core.gold:hover{background:linear-gradient(170deg,#187049,#0D4730) !important;color:#FFFDF6 !important;}
+.login-btn{background:rgba(255,255,255,.92) !important;border-color:rgba(30,30,30,.18) !important;color:#141414 !important;}
+.login-btn:hover{border-color:#0F5132 !important;color:#0F5132 !important;background:#fff !important;}
+.join-btn{background:linear-gradient(170deg,#14603F,#0B3B26) !important;border-color:#0B3B26 !important;color:#FFF7E4 !important;
+  box-shadow:0 4px 12px rgba(11,59,38,.22) !important;}
+.join-btn:hover{background:linear-gradient(170deg,#187049,#0D4730) !important;color:#FFFDF6 !important;}
+.install-btn{background:rgba(255,255,255,.90) !important;border-color:var(--gold-ln) !important;color:#1F1F1F !important;}
+.install-btn:hover{background:#fff !important;border-color:#0F5132 !important;color:#0F5132 !important;}
+
+/* ── 공지 띠 : 갈색 → 딥에메랄드 ── */
+.notice-bar{background:linear-gradient(95deg,#0B3B26 0%,#0F5132 58%,#14603F 100%) !important;
+  border-bottom:1px solid rgba(198,164,90,.42) !important;}
+.notice-bar .nb-tx{color:#F6F1E2;}
+
+/* ── 상단 3종 (핵심 진입) ── */
+.core3-head{display:inline-block;margin:-5px 0 4px;padding:5px 14px 5px 26px;border-radius:999px;
+  background:rgba(255,255,255,.84);box-shadow:inset 0 0 0 1px var(--gold-ln2);color:#1F1F1F;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);}
+.core3-head b{color:var(--emerald);}
+.core3-head .dot{left:12px;top:50%;margin-top:-3px;background:var(--emerald);box-shadow:0 0 0 3px rgba(15,81,50,.14);}
+.c3{background:var(--glass) !important;border:1px solid var(--gold-ln) !important;
+  box-shadow:0 8px 22px rgba(58,38,10,.16) !important;
+  -webkit-backdrop-filter:blur(8px) saturate(1.04);backdrop-filter:blur(8px) saturate(1.04);}
+.c3:hover{background:#fff !important;border-color:#0F5132 !important;box-shadow:0 12px 28px rgba(11,59,38,.20) !important;}
+.c3 .c3-t{color:var(--ink-hi) !important;}
+.c3 .c3-s{color:#4E4E4E !important;}
+.c3 .c3-ic{background:var(--emerald-l) !important;border-color:rgba(15,81,50,.18) !important;}
+.c3 .c3-go{color:var(--emerald) !important;}
+.c3 .c3-p{background:var(--emerald-l) !important;border-color:rgba(15,81,50,.22) !important;color:var(--emerald) !important;}
+.c3.gold{background:linear-gradient(165deg,#14603F 0%,#0F5132 46%,#0B3B26 100%) !important;border-color:#0B3B26 !important;
+  box-shadow:0 12px 30px rgba(11,59,38,.34) !important;}
+.c3.gold:hover{background:linear-gradient(165deg,#187049 0%,#125A3A 46%,#0D4730 100%) !important;border-color:#0D4730 !important;}
+.c3.gold .c3-t{color:#FFFDF6 !important;}
+.c3.gold .c3-s{color:rgba(246,241,226,.84) !important;}
+.c3.gold .c3-go{color:#EBCB84 !important;}
+.c3.gold .c3-ic{background:rgba(255,255,255,.14) !important;border-color:rgba(255,247,230,.34) !important;}
+.c3.gold .c3-p{background:rgba(255,247,230,.16) !important;border-color:rgba(235,203,132,.55) !important;color:#FFE7B8 !important;}
+
+/* ── 10명 얼굴 바 (영상 위 → 이름에 흰 테두리 그림자) ── */
+.c3f-top{display:inline-flex;padding:3px 12px 3px 26px;margin:-3px 0 3px;border-radius:999px;background:rgba(255,255,255,.84);
+  box-shadow:inset 0 0 0 1px var(--gold-ln2);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);}
+.c3f-t{color:#1F1F1F;} .c3f-t b{color:var(--emerald);} .c3f-s{color:#3F3F3F;}
+.c3f-ph{border-color:rgba(255,255,255,.92) !important;box-shadow:0 6px 16px rgba(30,20,8,.30) !important;}
+.c3f-n{color:#101010 !important;text-shadow:0 1px 0 rgba(255,255,255,.95),0 0 8px rgba(255,255,255,.9);}
+.c3f-sp{color:var(--emerald) !important;text-shadow:0 1px 0 rgba(255,255,255,.95),0 0 8px rgba(255,255,255,.9);}
+
+/* ── 신뢰 지표 ── */
+.trust .tb{background:rgba(255,255,255,.88) !important;border-color:var(--gold-ln2) !important;color:#2B2B2B !important;}
+.trust .tb b{color:var(--emerald) !important;}
+.trust .tb .dot{background:var(--emerald) !important;}
+.trust .tb-go{background:linear-gradient(180deg,#14603F,#0B3B26) !important;border-color:#0B3B26 !important;color:#FFF7E4 !important;}
+
+/* ── 오늘의 운세 카드 ── */
+.today .td-card{background:var(--glass) !important;border:1px solid var(--gold-ln) !important;
+  box-shadow:0 10px 26px rgba(58,38,10,.16) !important;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);}
+.today .td-h{color:var(--ink-hi) !important;}
+.today .td-date{color:#4E4E4E !important;}
+.today .td-gan{color:var(--emerald) !important;background:var(--emerald-l) !important;border-color:rgba(15,81,50,.22) !important;}
+.today .td-calbtn{background:#fff !important;border-color:var(--gold-ln) !important;color:#1F1F1F !important;}
+.today .td-empty{color:#2E2E2E !important;} .today .td-empty b{color:var(--emerald) !important;}
+.today .td-input{background:linear-gradient(180deg,#14603F,#0B3B26) !important;color:#FFFDF6 !important;
+  box-shadow:0 8px 18px -8px rgba(11,59,38,.7) !important;}
+.today .td-line{color:#1F1F1F !important;} .today .td-line .k{color:var(--emerald) !important;}
+.today .td-cal-h{color:#1F1F1F !important;} .today .td-sum b{color:var(--emerald) !important;}
+.today .td-pick{color:#2E2E2E !important;} .today .td-pick b{color:var(--emerald) !important;}
+
+/* ── 히어로 : 영상은 뒤에 그대로, 글자는 흰 유리 위에 ── */
+.hero .veil{background:
+  linear-gradient(0deg,rgba(252,248,240,.99) 0%,rgba(252,248,240,.86) 2.5%,rgba(252,248,240,.52) 8%,
+    rgba(252,248,240,.20) 14%,rgba(252,248,240,0) 21%) !important;}
+.hero-copy{background:rgba(255,255,255,.86) !important;border:1px solid var(--gold-ln2);}
+.m40-eyebrow{background:rgba(255,255,255,.88) !important;box-shadow:inset 0 0 0 1px var(--gold-ln2);border-color:transparent !important;color:#1F1F1F !important;}
+.m40-eyebrow .dot{background:var(--emerald) !important;box-shadow:0 0 0 3px rgba(15,81,50,.14) !important;}
+.m40-sec{background:rgba(255,255,255,.86);box-shadow:inset 0 0 0 1px var(--gold-ln2);border-radius:16px;
+  padding:8px 14px;margin:-8px -14px 9px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);}
+.m40-h{color:var(--ink-hi) !important;}
+.m40-h .cnt{color:var(--emerald) !important;}
+.m40-side{color:#3F3F3F !important;} .m40-side b{color:var(--emerald) !important;}
+.m40-guide{background:rgba(255,255,255,.90) !important;border:1px solid var(--gold-ln2) !important;
+  border-left:4px solid var(--emerald) !important;color:#1F1F1F !important;}
+.m40-guide b{color:var(--emerald) !important;}
+.m40-chip{background:rgba(255,255,255,.90) !important;border-color:var(--gold-ln2) !important;color:#262626 !important;}
+.m40-chip:hover{background:#fff !important;border-color:#0F5132 !important;color:var(--emerald) !important;}
+.m40-chip.on{background:linear-gradient(180deg,#14603F,#0B3B26) !important;border-color:#0B3B26 !important;
+  color:#FFF8EA !important;box-shadow:0 4px 12px rgba(11,59,38,.26) !important;}
+.m40-card{background:rgba(255,255,255,.92) !important;border-color:var(--gold-ln2) !important;
+  box-shadow:0 8px 22px rgba(58,38,10,.14) !important;}
+.m40-card:hover,.m40-card:focus-visible{border-color:#0F5132 !important;box-shadow:0 14px 30px rgba(11,59,38,.20) !important;}
+.m40-nm{color:var(--ink-hi) !important;} .m40-nm small{color:#6B6B6B !important;}
+.m40-sp{color:var(--emerald) !important;}
+.m40-tag{background:var(--emerald-l) !important;border-color:rgba(15,81,50,.20) !important;color:var(--emerald) !important;}
+.m40-qq{background:rgba(232,241,236,.72) !important;border-color:rgba(15,81,50,.16) !important;color:#2A2A2A !important;}
+.m40-go{background:linear-gradient(180deg,#14603F,#0B3B26) !important;color:#FFF8EA !important;
+  box-shadow:0 6px 16px rgba(11,59,38,.28) !important;}
+.m40-go svg{stroke:#F3DFB4 !important;}
+.m40-note{background:rgba(255,255,255,.88) !important;border-color:var(--gold-ln2) !important;color:#3A3A3A !important;}
+.m40-note b{color:var(--emerald) !important;} .m40-note .ic{stroke:#0F5132 !important;}
+.m40-more{color:#3F3F3F !important;} .m40-more b{color:var(--emerald) !important;}
+.m40-known{background:var(--emerald-l) !important;border-color:rgba(15,81,50,.22) !important;color:#1F4F35 !important;}
+.m40-known b{color:#0B3B26 !important;}
+
+/* 내 만세력 바 · 자료 메뉴판도 같은 유리·비취 톤 */
+.mkbar{background:rgba(255,255,255,.92) !important;border-color:var(--gold-ln2) !important;}
+.mkbar .mk-h{color:#1F1F1F !important;}
+.mkbar .mk-go{background:linear-gradient(180deg,#14603F,#0B3B26) !important;color:#FFFDF6 !important;}
+.mkbar .mk-g button.on{background:linear-gradient(180deg,#14603F,#0B3B26) !important;color:#FFF7E4 !important;}
+.mnb{background:rgba(255,255,255,.92) !important;border-color:var(--gold-ln2) !important;}
+.mnb-tx b{color:#141414 !important;} .mnb-tx i{color:#5A5A5A !important;} .mnb-go{color:var(--emerald) !important;}
+.mnb-head{width:max-content;margin:0 auto 9px;padding:4px 15px;border-radius:999px;background:rgba(255,255,255,.84);
+  box-shadow:inset 0 0 0 1px var(--gold-ln2);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);}
+.mnb-head b{color:#141414 !important;} .mnb-head span{color:#3F3F3F !important;}
+.m40-more{width:max-content;margin:12px auto 2px !important;padding:3px 13px;border-radius:999px;background:rgba(255,255,255,.82);
+  box-shadow:inset 0 0 0 1px var(--gold-ln2);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);}
+
+/* ── 히어로 아래 본문 섹션은 각자 종이색으로 영상을 덮는다(스크롤 시 잔상 없음) ── */
+.promo,.services,.fortune,.about,.guide{background:var(--page);}
+/* 푸터 위 68px 틈으로 영상이 비치지 않게 — 같은 자리(68px)를 섹션 안쪽 여백으로 옮김 */
+.services{padding-bottom:72px !important;}
+footer{margin-top:0 !important;}
+
+/* ── 상품 카드 · 하단 주요 버튼도 같은 백자·비취 톤 ── */
+.svc-card{background:#fff !important;border-color:rgba(198,164,90,.45) !important;
+  box-shadow:0 10px 26px rgba(58,38,10,.10) !important;}
+.svc-top h3{color:var(--ink-hi) !important;}
+.svc-list li{color:#3A3A3A !important;}
+.svc-list svg{stroke:var(--emerald) !important;}
+.svc-ico{background:linear-gradient(160deg,#14603F,#0B3B26) !important;}
+.price{color:var(--emerald) !important;}
+.svc-btn{background:linear-gradient(180deg,#14603F,#0B3B26) !important;color:#FFF8EA !important;
+  box-shadow:0 6px 16px rgba(11,59,38,.26) !important;}
+.svc-btn:hover{background:linear-gradient(180deg,#187049,#0D4730) !important;}
+.svc-btn.gold{background:linear-gradient(180deg,#CFA95E,#A97922) !important;color:#2A1C07 !important;}
+.master-row{background:#F1F6F3 !important;border-color:rgba(15,81,50,.14) !important;}
+.master-row strong{color:#123D28 !important;} .master-row span{color:#3F6455 !important;}
+.m-btn.primary{background:linear-gradient(180deg,#14603F,#0B3B26) !important;color:#FFF8EA !important;}
+.m-btn.primary:hover{background:linear-gradient(180deg,#187049,#0D4730) !important;}
+.svc-slim .ss-go,.mkt-line .ml-go{background:linear-gradient(180deg,#14603F,#0B3B26) !important;color:#FFF7E4 !important;}
+.svc-slim .ss-i b{color:var(--emerald) !important;}
+
+/* 만세력 스티키 바도 백자 유리 */
+.mz{background:rgba(255,255,255,.93) !important;border-top:1px solid var(--gold-ln2) !important;}
+</style>
+<script>
+/* 헤더는 첫 화면에서만 유리, 스크롤하면 종이색으로 — 아래 내용이 비치지 않게 */
+(function(){function init(){var h=document.querySelector('.site-head');if(!h)return;var on=null;
+  function u(){var s=(window.scrollY||window.pageYOffset||0)>6;if(s!==on){on=s;h.classList.toggle('is-scrolled',s);}}
+  u();window.addEventListener('scroll',u,{passive:true});window.addEventListener('pageshow',u);}
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',init);}else{init();}})();
+</script>
 </head>
 <body>
+
+<!-- ================= 2026-12-13 · 한옥 서재 3D 배경 (페이지 맨 위 0px부터 화면 전체 고정) ================= -->
+<div class="hanok-bg" aria-hidden="true">
+  <video autoplay muted loop playsinline preload="auto"
+         poster="assets/hanok/myeongun_hanok_bg_2_web.jpg">
+    <source src="assets/hanok/myeongun_hanok_motion_preview.mp4" type="video/mp4" media="(min-width:820px)">
+    <source src="assets/hanok/myeongun_hanok_motion_preview_720p.mp4" type="video/mp4">
+  </video>
+  <i class="hanok-bg-shade"></i>
+  <script>
+  (function(){try{var v=document.currentScript.parentNode.querySelector('video');
+    if(!v||!window.matchMedia||!matchMedia('(max-width:819.98px)').matches)return;
+    var s=v.querySelectorAll('source');if(s.length<2)return;s[0].remove();v.load();}catch(e){}})();
+  </script>
+</div>
 
 <!-- ================= 최상단 : 패밀리(포털) 사이트 연결 ================= -->
 <div class="llano-bar">
@@ -3659,6 +4022,11 @@ html.llano-guard .a4-page{background-image:url("data:image/svg+xml;charset=utf-8
         <span class="mc-tx"><b>명운 원장님 직접 상담 예약</b><i>15분 · 40분 · 60분 1:1 전화·대면</i></span>
         <span class="arr" aria-hidden="true">›</span>
       </a>
+      <a href="#" class="m-core" onclick="closeMenu(); mysVisionOpen(); return false;">
+        <span class="mc-ic" aria-hidden="true">🎬</span>
+        <span class="mc-tx"><b>대표 비전 연설</b><i>라노 그룹 임동호 대표 · 영상 + 연설문 전문</i></span>
+        <span class="arr" aria-hidden="true">›</span>
+      </a>
       <a href="#guide" onclick="closeMenu()">이용안내 <span>›</span></a>
       <a href="#" onclick="memberMenuAuth(); return false;"><span id="mLoginLabel">로그인 / 정회원 안내</span> <span>›</span></a>
       <a href="#" onclick="closeMenu(); installApp(); return false;">앱 설치 (홈 화면에 추가) <span>›</span></a>
@@ -3667,6 +4035,18 @@ html.llano-guard .a4-page{background-image:url("data:image/svg+xml;charset=utf-8
     </div>
   </div>
 </header>
+
+<!-- 2026-12-13 · 첫 화면 최상단 대표 비전 연설 배너 (클릭 한 번에 영상 + 연설문 전문) -->
+<a class="mvz-bar" href="#" id="mvzBar" onclick="mysVisionOpen(event);return false;"
+   aria-label="라노 그룹 임동호 대표 글로벌 비전 연설 영상과 연설문 전문 열기">
+  <span class="mvz-bar-in">
+    <span class="mvz-rec"><i aria-hidden="true"></i>LIVE</span>
+    <b>🎬 대표 비전 연설</b>
+    <em>글로벌 AI 기업 라노 그룹 · 임동호 대표 — 전 세계 청년들과 미래를 향한 나침반</em>
+    <span class="mvz-go">영상 · 연설문 보기 ▶</span>
+  </span>
+</a>
+
 <script>
 /* 2026-12-11 : 상단 겹침 0 보장 — 남는 폭이 없으면 메뉴를 접고 햄버거로 전환 */
 (function () {
@@ -3703,7 +4083,7 @@ html.llano-guard .a4-page{background-image:url("data:image/svg+xml;charset=utf-8
 <!-- ================= 최상단 3종 핵심 진입 (2026-12-11) ================= -->
 <section class="core3" id="core3" aria-label="명운사주 세 가지 상담 방법">
   <div class="wrap">
-    <p class="core3-head"><span class="dot" aria-hidden="true"></span><b>지금 바로 고르는 세 가지</b> — AI 수제자 · 프린트 자료 · 원장님 직접 상담</p>    <div class="core3-in">
+    <p class="core3-head"><span class="dot" aria-hidden="true"></span><b>지금 바로 고르는 세 가지</b><span class="c3h-x"> — AI 수제자 · 프린트 자료 · 원장님 직접 상담</span></p>    <div class="core3-in">
       <button type="button" class="c3 gold" onclick="coreGo('ai', event)"
               title="명운 원장님이 비법을 전수한 AI 수제자 — 102시간 직강·실전 통변 비법 전수, 24시간 음성·문자 상담">
         <span class="c3-ic" aria-hidden="true">🎙️</span>
@@ -3732,8 +4112,75 @@ html.llano-guard .a4-page{background-image:url("data:image/svg+xml;charset=utf-8
         <span class="c3-go" aria-hidden="true">›</span>
       </button>
     </div>
+
+    <!-- 첫 화면 상담사 얼굴 바 (2026-12-13) — 얼굴을 누르면 바로 상담 -->
+    <div class="c3-faces" id="c3Faces" hidden>
+      <div class="c3f-top">
+        <span class="c3f-t"><span class="dot" aria-hidden="true"></span>사주 상담사 <b>10명</b></span>
+        <span class="c3f-s">· 얼굴을 누르면 바로 상담</span>
+      </div>
+      <div class="c3f-rail" id="c3fRail" aria-label="AI 사주 상담사 10명 — 얼굴을 누르면 바로 상담"></div>
+    </div>
   </div>
 </section>
+
+<!-- 2026-12-13 : 상단 3섹터 → 해당 상품·예약 자리로 이동 (coreGo) -->
+<script>
+(function () {
+  /* 3섹터·메뉴가 가리키는 곳입니다.  ai=선생님 10명 / print=19,000원 리포트 카드 / call=1:1 예약 카드 */
+  var MAP = { ai: 'm40', print: 'svcReport', call: 'svcCall' };
+
+  function flash(el) {
+    if (!el) return;
+    el.classList.remove('go-flash');
+    void el.offsetWidth;
+    el.classList.add('go-flash');
+    setTimeout(function () { el.classList.remove('go-flash'); }, 2400);
+  }
+
+  function align(el, smooth) {
+    var head = document.querySelector('.site-head');
+    var off = (head ? head.getBoundingClientRect().height : 0) + 24;
+    var y = Math.max(0, Math.round(el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - off));
+    try { window.scrollTo({ top: y, behavior: smooth ? 'smooth' : 'auto' }); }
+    catch (e) { window.scrollTo(0, y); }
+    return y;
+  }
+
+  window.coreGo = function (which, ev) {
+    if (ev && typeof ev.preventDefault === 'function') ev.preventDefault();
+    var key = MAP[which] ? which : 'ai';
+    var el = document.getElementById(MAP[key]);
+    if (!el) return false;
+    var y = align(el, true);
+    /* 아래쪽 사진이 늦게 불러와져 화면이 밀리는 경우, 손님이 직접 움직이기 전에 한 번 바로잡습니다. */
+    (function settle() {
+      var want = y, last = -1, ticks = 0;
+      var iv = setInterval(function () {
+        var cy = Math.round(window.pageYOffset || 0);
+        ticks++;
+        if (ticks > 16) { clearInterval(iv); return; }
+        if (cy === last) {                       /* 스크롤이 멈춘 뒤에만 판단합니다 */
+          clearInterval(iv);
+          if (Math.abs(cy - want) > 90) return;  /* 손님이 직접 움직였으면 그대로 둡니다 */
+          var head = document.querySelector('.site-head');
+          var off = (head ? head.getBoundingClientRect().height : 0) + 24;
+          if (Math.abs(el.getBoundingClientRect().top - off) > 8) align(el, false);
+        }
+        last = cy;
+      }, 180);
+    })();
+    /* 도착한 곳을 한 번 밝혀 줍니다 — AI는 첫 선생님 카드, 상품은 그 카드 자체 */
+    var target = el;
+    if (key === 'ai') {
+      var card = document.querySelector('#m40Grid .m40-card');
+      if (card) target = card;
+    }
+    flash(target);
+    return false;
+  };
+})();
+</script>
 
 <!-- ================= 신뢰 지표 (2026-12-12) ================= -->
 <section class="trust" id="trust" aria-label="명운사주 신뢰 지표">
@@ -3773,14 +4220,14 @@ html.llano-guard .a4-page{background-image:url("data:image/svg+xml;charset=utf-8
 
 <!-- ================= HERO + 사주풀이 ================= -->
 <section class="hero" id="free-saju">
+  <!-- 2026-12-13 : 한옥 서재 배경은 페이지 최상단 고정 레이어(.hanok-bg)로 옮겼습니다 -->
+  <span class="veil" aria-hidden="true"></span>
   <span class="hero-mist m1" aria-hidden="true"></span>
   <span class="hero-mist m2" aria-hidden="true"></span>
   <div class="wrap">
 
 <!-- ================= 2040 10인 AI 상담사 · 선생님 먼저 고르기 (2026-12-11) ================= -->
 <div class="m40" id="m40">
-  <span class="m40-eyebrow"><span class="dot" aria-hidden="true"></span>24시간 명리 AI 상담 · 선생님 10명</span>
-
   <div class="m40-sec">
     <h1 class="m40-h">지금 고민에 맞는 선생님<span class="cnt" id="m40Cnt">10명</span></h1>
     <span class="m40-side">음성으로 듣고 · <b>문자로도 확인</b></span>
@@ -3835,8 +4282,6 @@ html.llano-guard .a4-page{background-image:url("data:image/svg+xml;charset=utf-8
     <button type="button" class="mk-go" id="mkGo">만세력 바로 보기</button>
     <span class="mk-tip">생년월일만 넣으면 정통 만세력 표(오행 색 · 지장간 · 12운성 · 대운 · 세운)와 핵심 요약 3~4줄을 바로 보여 드립니다.</span>
   </div>
-
-  <p class="m40-more">자료는 <b>메뉴판</b>에서 바로 여세요 — 이 화면 안에서 열립니다.</p>
 </div>
 <!-- /#m40 -->
 
@@ -3881,24 +4326,6 @@ html.llano-guard .a4-page{background-image:url("data:image/svg+xml;charset=utf-8
     </div>
   </div>
 </section>
-
-<!-- 이미 입력한 방문자용 확인 시트 -->
-<div class="m40c-bg" id="m40cBg"></div>
-<div class="m40c" id="m40c" role="dialog" aria-modal="true" aria-labelledby="m40cNm">
-  <button class="m40c-x" type="button" id="m40cX" aria-label="닫기">✕</button>
-  <div class="m40c-top">
-    <img id="m40cImg" src="assets/counselors/c10.jpg" alt="" />
-    <div>
-      <div class="m40c-nm" id="m40cNm">서연 선생님</div>
-      <div class="m40c-sp" id="m40cSp">연애 · 재회 · 속마음</div>
-    </div>
-  </div>
-  <div class="m40c-lab">이미 입력해 두신 사주</div>
-  <div class="m40c-sum" id="m40cSum"></div>
-  <button class="m40c-go" type="button" id="m40cGo">이 선생님과 바로 상담</button>
-  <button class="m40c-edit" type="button" id="m40cEdit">생년월일 수정하기</button>
-  <p class="m40c-hint">처음 1분은 체험이에요. 입력 즉시 음성과 문자가 함께 시작됩니다.</p>
-</div>
 
 
     <!-- 최상단 AI 음성 상담 — 들어오자마자 바로 눌러 통화처럼 대화 (2026-12-09) -->
@@ -4159,7 +4586,7 @@ html.llano-guard .a4-page{background-image:url("data:image/svg+xml;charset=utf-8
         <button class="svc-btn" type="button" onclick="openPay('심층 사주 분석 리포트', 19000, 'report')">리포트 받기</button>
       </article>
 
-      <article class="svc-card">
+      <article class="svc-card" id="svcCall">
         <div class="svc-top">
           <span class="svc-ico photo">
             <img src="assets/profile.jpg" alt="명운사주 대표" />
@@ -4459,7 +4886,7 @@ html.llano-guard .a4-page{background-image:url("data:image/svg+xml;charset=utf-8
       <div class="foot-brand"><img src="assets/logo_mark.png" alt="" /><strong>명운사주</strong></div>
       <p class="foot-copy">정통 만세력 기반 사주풀이 · 24시간 AI 사주 상담 · 심층 PDF 리포트 · 1:1 전화 상담<br />© 2026 명운사주. All rights reserved.</p>
       <p class="foot-biz">
-        <b>신성플라워센터</b> · 사업자등록번호 <b>140-90-73568</b> · 대표 임동호<br />
+        <b>라노</b> · 사업자등록번호 <b>370-92-01975</b> · 대표 임동호<br />
         무통장 입금 계좌는 <b>신청 완료 즉시</b> 안내됩니다 · 문의 <b>llanodiscovery@naver.com</b>
       </p>
     </div>
@@ -4484,6 +4911,12 @@ html.llano-guard .a4-page{background-image:url("data:image/svg+xml;charset=utf-8
     </div>
     <div class="modal-body">
       <div class="field"><label for="payOption">상품 · 상담 시간 선택</label><select id="payOption" onchange="syncPayOption()"></select></div>
+      <div class="call-notice" id="callNoticeBox" hidden role="note" aria-label="원장님 직접 전화 · 비밀 보장 안내">
+        <div class="cn-h">📞 원장님 직접 전화 안내 <span class="cn-lock">🔒 비밀 보장</span></div>
+        <p class="cn-p">예약하신 시간에 <b>명운 원장님이 직접</b> 고객님 연락처로 전화를 드립니다.</p>
+        <p class="cn-num">발신 번호 <b>010-8693-8472</b> · 모르는 번호라도 안심하고 받아주세요</p>
+        <p class="cn-sec">🔒 고객님의 연락처와 사주·상담 내용은 <b>100% 비밀 보장</b>됩니다. 외부에 절대 노출되지 않습니다.</p>
+      </div>
       <div class="wonjang-prev" id="wonjangPrevBox" hidden style="margin:-4px 0 14px;padding:12px 14px;border:1px solid #E7CB93;border-radius:12px;background:#FFF9EC;">
         <b style="color:#7A4C12;">🎙️ 원장님 AI 목소리 미리 듣기</b>
         <p style="margin:4px 0 8px;font-size:13px;color:#6B5330;">원장님 목소리로 만든 AI 안내입니다. 실제 상담은 원장님이 직접 전화드립니다.</p>
@@ -4506,7 +4939,7 @@ html.llano-guard .a4-page{background-image:url("data:image/svg+xml;charset=utf-8
         <div class="pb-h">🏦 입금 안내 · 사업자 정보</div>
         <ul>
           <li><span class="pb-k">입금 안내</span> <b>신청 접수 즉시 입금 계좌가 표시됩니다</b> <span class="pb-sub">신청서를 보낸 분에게만 안내</span></li>
-          <li><span class="pb-k">상호</span> <b>신성플라워센터</b> <span class="pb-sub">사업자등록번호 140-90-73568</span></li>
+          <li><span class="pb-k">상호</span> <b>라노</b> <span class="pb-sub">사업자등록번호 370-92-01975</span></li>
           <li><span class="pb-k">이메일</span> <b>llanodiscovery@naver.com</b></li>
         </ul>
         <p class="pb-tip">아래 <b>온라인 접수</b>를 누르면 접수번호와 <b>입금 계좌가 바로 표시</b>되고, <b>입금 확인 즉시(보통 1분 안에) 자동으로 정회원이 열립니다.</b> 복사·이메일 접수도 그대로 쓸 수 있습니다.</p>
@@ -4727,6 +5160,9 @@ html.llano-guard .a4-page{background-image:url("data:image/svg+xml;charset=utf-8
       </div>
       <ul class="install-steps" id="installSteps"></ul>
       <p class="install-note" id="installNote"></p>
+      <!-- 2026-12-14 — 앱 안 브라우저(피클·카톡·인스타 등)에서 열었을 때: 크롬으로 넘겨 깔끔하게 설치 -->
+      <a class="install-chrome" id="installChrome" href="#" style="display:none;align-items:center;justify-content:center;gap:8px;margin:10px 0 0;padding:13px 16px;border-radius:12px;background:#0f6b4f;color:#fff;font-weight:800;font-size:14px;text-decoration:none">🌐 크롬으로 열어 깔끔히 설치하기</a>
+      <p class="install-note" id="installChromeNote" style="display:none"></p>
       <div class="modal-actions">
         <button class="m-btn" type="button" onclick="closeModal('installModal')">닫기</button>
         <button class="m-btn primary" type="button" onclick="closeModal('installModal'); installApp();">설치 창 열기</button>
@@ -6241,11 +6677,15 @@ function memberPayResult(r, depositor){
   const acct = r.account || { bank: '카카오뱅크', number: '3333-01-4424380', holder: '임동호' };
   MEMBER.lastAccount = acct;
   const amount = Number(r.price || 0).toLocaleString('ko-KR');
+  /* 2026-12-13 — 1:1 전화 상담 접수면 원장님 직통 번호를 결과 화면에도 안내 */
+  const isCall = !!(r.consult) || (typeof mysPayKind === 'function' && mysPayKind() === 'call');
   const focus = String(r.focus || '').trim();
   const tgt = (typeof mysTargetGet === 'function') ? mysTargetGet() : null;
   box.hidden = false;
   box.innerHTML =
     '<div class="pb-h">✅ 접수 완료 · 접수번호 <b id="payReceipt" class="allow-copy">' + mysEsc(r.receipt) + '</b></div>' +
+    (isCall ? '<div class="pay-call-line"><b>📞 예약하신 시간에 원장님 직통(<span class="pcl-num">010-8693-8472</span>)으로 직접 전화를 드립니다.</b>' +
+      '<span class="pcl-sub">모르는 번호라도 안심하고 받아주세요 · 연락처와 사주·상담 내용은 100% 비밀 보장됩니다.</span></div>' : '') +
     '<div class="pay-acct-hero allow-copy">' +
       '<div class="pah-k">입금 계좌</div>' +
       '<div class="pah-bank">' + mysEsc(acct.bank) + '</div>' +
@@ -8191,6 +8631,13 @@ function navCall(e){
   if (e && e.preventDefault) e.preventDefault();
   openPay('1:1 전문가 전화 상담', 15000, 'call');
 }
+/* ── 원장님 직접 전화(발신 010-8693-8472) · 비밀 보장 안내 상자 ──
+   1:1 전화 상담 예약(payKey==='call')에서만 보이고, AI 수제자·PDF 신청에서는 숨깁니다. */
+function callNoticeSync(key){
+  const box = document.getElementById('callNoticeBox');
+  if (!box) return;
+  box.hidden = (key !== 'call');
+}
 function openPay(title, price, key){
   key = (key && PAY_OPTIONS[key]) ? key : 'chat';
   const url = PAY_LINKS[key];
@@ -8205,6 +8652,7 @@ function openPay(title, price, key){
     : key === 'report' ? '심층 리포트 신청' : 'AI 상담 신청';
   syncPayOption();
   try { if (typeof wonjangPrevSync === 'function') wonjangPrevSync(key); } catch (e) {}
+  try { callNoticeSync(key); } catch (e) {}
   if (typeof payTeacherInit === 'function') payTeacherInit(key);
   if (typeof memberShowPayAccount === 'function') memberShowPayAccount();
   if (typeof mysWhenInit === 'function') mysWhenInit();
@@ -12896,7 +13344,7 @@ const INSTALL_STEPS = {
       '<b>“앱 설치”</b> 또는 <b>“홈 화면에 추가”</b> 를 선택합니다.',
       '<b>설치</b>를 누르면 홈 화면에 <b>명운사주</b> 아이콘이 생깁니다.'
     ],
-    note: '설치 창이 자동으로 뜨면 그대로 <b>설치</b>만 누르시면 됩니다.'
+    note: '<b>바로가기 만들기</b>가 아니라 <b>앱 설치</b>를 눌러야 크롬 표시 없는 아이콘으로 깔립니다. 설치 창이 자동으로 뜨면 그대로 <b>설치</b>만 누르시면 됩니다.'
   },
   desktop: {
     title: 'PC — 앱처럼 설치',
@@ -12921,6 +13369,24 @@ function showInstallGuide(){
   if (l) l.textContent = d.lead;
   if (s) s.innerHTML = d.steps.map((x, i) => `<li><b class="n">${i + 1}</b><span>${x}</span></li>`).join('');
   if (n) n.innerHTML = d.note;
+  /* 앱 안 브라우저(피클·카카오톡·인스타·네이버 등)면 크롬으로 넘기는 버튼을 띄웁니다. */
+  const ua2 = navigator.userAgent || '';
+  const inApp = /KAKAOTALK|KAKAOSTORY|Instagram|FBAN|FBAV|FB_IAB|NAVER\(|Line\/|Daum|Pickle|; wv\)/i.test(ua2);
+  const chromeA = document.getElementById('installChrome');
+  const chromeNote = document.getElementById('installChromeNote');
+  if (chromeA && chromeNote) {
+    if (inApp && /Android/i.test(ua2)) {
+      const here = location.origin + '/';
+      chromeA.href = 'intent://' + here.replace(/^https?:\/\//, '') +
+        '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(here) + ';end';
+      chromeA.style.display = 'inline-flex';
+      chromeNote.style.display = 'block';
+      chromeNote.innerHTML = '지금은 <b>앱 안 브라우저</b>입니다. 여기서 [홈 화면에 추가]를 누르면 크롬 표시가 붙은 바로가기만 생깁니다. 위 버튼으로 크롬에서 열어 <b>앱 설치</b>를 눌러 주세요.';
+    } else {
+      chromeA.style.display = 'none';
+      chromeNote.style.display = 'none';
+    }
+  }
   const m = document.getElementById('installModal');
   if (m){
     m.classList.add('open');
@@ -13559,15 +14025,29 @@ var ELTTS = (function () {
     return out;
   }
 
+  /* 2026-12-13 — 선생님 10명 전용 성우 별칭. 서버(llano-api) EL_TEACHERS 표와 1:1 입니다.
+     · 화면이 고른 선생님(VRT.persona.name)에 따라 성우·톤·속도가 서버에서 정해집니다.
+     · 표에 없는 이름(상담실장 지윤·도현 등)은 예전처럼 gender 기본값(미리·올드트리)으로 갑니다. */
+  var EL_ALIAS = {
+    '서연': 'mys_seoyeon', '하윤': 'mys_hayun', '지안': 'mys_jian', '유진': 'mys_yujin', '세라': 'mys_sera',
+    '도경': 'mys_dogyeong', '재훈': 'mys_jaehun', '문호': 'mys_munho', '태오': 'mys_taeo', '진우': 'mys_jinwoo'
+  };
+  function teacherVoice() {
+    try { return EL_ALIAS[(VRT.persona && VRT.persona.name) || ''] || ''; } catch (e) { return ''; }
+  }
+
+  /* 2026-12-13 2차 — 선생님별 재생속도·음높이 조작을 모두 없앴습니다.
+     · 1차에서 진우(9번)를 화면 playbackRate 0.82로 낮춰 음높이를 -18% 내렸는데, 인위적인 소리(기계음·탁함)라 대표님이 되돌리라고 하셨습니다.
+     · 이제 음색은 서버 성우 표(EL_TEACHERS)만으로 정해지고, 화면은 받은 소리를 그대로 1.0 속도로 재생합니다. */
+
   /* 서버에서 성우 목소리(mp3)를 받아 AudioBuffer 로 */
   function fetchSay(text) {
     var url = base() + '/ai/tts-el';
     return fetch(url, {
       method: 'POST', cache: 'no-store',
       headers: { 'Content-Type': 'application/json' },
-      /* 2026-12-12 — 남자 상담사(상담실장 도현·선생님 도경·문호·태오·진우·재훈)는 기존 남자 AI 성우(올드트리),
-         여성은 기존 미리(miri). 동호님(명운 원장님) 클론 목소리 'dongho' 는 원장님 전용이라 여기서는 보내지 않습니다. */
-      body: JSON.stringify({ text: text.slice(0, 600), gender: gender(), voiceId: '', speed: speed() })
+      /* 2026-12-13 — 선생님마다 다른 성우(teacherVoice). 속도는 서버가 선생님별로 고정합니다. */
+      body: JSON.stringify({ text: text.slice(0, 600), gender: gender(), voiceId: teacherVoice(), speed: speed() })
     }).then(function (res) {
       if (!res.ok) {
         return res.json().catch(function () { return {}; }).then(function (j) {
@@ -13716,6 +14196,8 @@ var ELTTS = (function () {
     /* 성우가 말하는 중(생성 중이거나 재생 중·대기 중) — OpenAI PCM·음성은 쉬게 합니다 */
     owns: function () { return usable() && (!!st.active || !!st.cur || !!st.greetSrc || st.queue.length > 0); },
     playing: function () { return !!st.cur; },
+    /* 검수용 — 지금 선생님의 재생속도(2026-12-13 2차부터 항상 1 — 음높이 변형 없음) */
+    rate: function () { return 1; },   /* 검수용 — 2026-12-13 2차부터 재생속도 변형 없음(항상 1) */
     /* 소리를 내고 있거나 낼 준비 중(문장 받는 중 포함) — 자막 싱크의 안전장치가 씁니다 */
     busy: function () { return !!(st.cur || st.queue.length || st.pumping || st.greetSrc); },
     /* 문장이 소리로 시작될 때 알림(자막 싱크용) — fn(글자수, 재생 길이ms) */
@@ -15226,12 +15708,15 @@ function adminOpen(){
     document.body.style.overflow = 'hidden';
   }
   admServerLoad(true).then(() => { adminRenderMembers(); adminRenderOrders(); admServerNote(); });
+  /* 2026-12-13 — 20초마다 서버 목록을 다시 읽어 KV 무료 한도(list 1,000회/일)를
+     금방 써 버렸습니다. 자동 새로고침을 60초로 늘리고, 서버도 30초 캐시를 씁니다.
+     창을 열 때와 탭을 바꿀 때는 그대로 최신 상태를 확인합니다. */
   if (!ADM_TIMER) ADM_TIMER = setInterval(() => {
     const mod = adm$('adminModal');
     if (!mod || !mod.classList.contains('open')) return;
     if (typeof document !== 'undefined' && document.hidden) return;
     admServerLoad(false).then(() => { adminRenderMembers(); adminRenderOrders(); });
-  }, 20000);
+  }, 60000);
 }
 function adminOnLogout(){
   const m = adm$('adminModal');
@@ -16509,6 +16994,62 @@ function adminPrefillLogin(){
 </style>
 <script src="mys_coupon.js?v=20261211sec1"></script>
 
+<!-- ══ 이미 입력한 방문자용 확인 시트 — body 직계 (2026-12-13 수정) ══════════════
+     이 시트를 .hero > .wrap(position:relative;z-index:2) 안에 두었더니 z-index 1200/1201 이
+     그 스태킹 컨텍스트에 갇혀 .core3(지금 바로 고르는 세 가지·상담사 10명, z-index:4)과
+     헤더·패밀리바 뒤로 깔렸습니다. body 직계로 옮겨 어떤 화면 상태에서도 맨 앞에 뜨게 합니다. -->
+<div class="m40c-bg" id="m40cBg"></div>
+<div class="m40c" id="m40c" role="dialog" aria-modal="true" aria-labelledby="m40cNm">
+  <button class="m40c-x" type="button" id="m40cX" aria-label="닫기">✕</button>
+  <div class="m40c-top">
+    <img id="m40cImg" src="assets/counselors/c10.jpg" alt="" />
+    <div>
+      <div class="m40c-nm" id="m40cNm">서연 선생님</div>
+      <div class="m40c-sp" id="m40cSp">연애 · 재회 · 속마음</div>
+    </div>
+  </div>
+  <div class="m40c-lab">이미 입력해 두신 사주</div>
+  <div class="m40c-sum" id="m40cSum"></div>
+  <button class="m40c-go" type="button" id="m40cGo">이 선생님과 바로 상담</button>
+  <button class="m40c-edit" type="button" id="m40cEdit">생년월일 수정하기</button>
+  <p class="m40c-hint">처음 1분은 체험이에요. 입력 즉시 음성과 문자가 함께 시작됩니다.</p>
+</div>
+
+<style id="mysOverlayTopCss">
+/* 2026-12-13 — 상담 시트·3단 상담창·인쇄 레이어의 층서를 한 곳에서 고정합니다.
+   (페이지 헤더 60 · 패밀리바 · .core3 4 · 메뉴 1500 보다 항상 위, 인쇄/영상 레이어는 그 위) */
+#m40l{ z-index:11950 !important; }
+#m40cBg, #vxQuickBg, .m40c-bg{ z-index:12000 !important; }
+#m40c, #vxQuick{ z-index:12010 !important; }
+#m40c{ word-break:keep-all; }
+#a4PrintRoot.open{ z-index:13000 !important; }
+.mvz{ z-index:14000 !important; }
+/* 누끼 상담실장(플로팅 오브)은 시트·상담창보다 아래 — 모바일 바텀시트의 '바로 상담' 버튼을 가리지 않게 */
+#mysSecretaryHost{ position:relative; z-index:11000 !important; }
+#m40c.on ~ #mysSecretaryHost,
+#vxQuick.on ~ #mysSecretaryHost,
+#m40l.on ~ #mysSecretaryHost{ display:none !important; }
+</style>
+<script id="mysOverlayTopJs">
+/* 2026-12-13 — 어떤 이유로든(추후 편집·주입) 상담 레이어가 스태킹 컨텍스트 안에 들어가면
+   열기 전에 body 직계로 끌어올려 항상 맨 앞에서 뜨게 합니다. */
+(function(){
+  var IDS = ['m40l','m40cBg','m40c','vxQuickBg','vxQuick','a4PrintRoot'];
+  function lift(){
+    for (var i=0;i<IDS.length;i++){
+      var el = document.getElementById(IDS[i]);
+      if (el && el.parentNode && el.parentNode !== document.body) {
+        try { document.body.appendChild(el); } catch(e){}
+      }
+    }
+  }
+  window.mysLiftOverlays = lift;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', lift);
+  else lift();
+  window.addEventListener('load', lift);
+})();
+</script>
+
 <!-- 5초 입력 시트 -->
 <div id="vxQuickBg"></div>
 <div id="vxQuick" role="dialog" aria-modal="true" aria-labelledby="vqTitle">
@@ -16593,6 +17134,7 @@ function adminPrefillLogin(){
   });
 
   window.vxQuickOpen = function(){
+    try { if (window.mysLiftOverlays) window.mysLiftOverlays(); } catch (e0) {}
     q('vxQuickBg').classList.add('on'); q('vxQuick').classList.add('on');
     setTimeout(function(){ try { q('vqY').focus(); } catch(e){} }, 120);
   };
@@ -16642,13 +17184,39 @@ function adminPrefillLogin(){
 <div class="m40l" id="m40l" role="dialog" aria-modal="true" aria-labelledby="m40lNm" hidden>
   <div class="m40l-card" id="m40lCard">
 
-    <!-- ── 맨 위: 홈으로 · 다른 선생님 · 닫기 (2026-12-11) ── -->
-    <div class="m40l-nav">
-      <button type="button" id="m40lHome" title="상담을 마치고 홈(선생님 목록)으로 돌아갑니다"><span aria-hidden="true">🏠</span><b class="nn">홈으로</b></button>
-      <button type="button" id="m40lSwap2" title="다른 선생님을 골라 새로 상담합니다"><span aria-hidden="true">🔄</span><b class="nn">다른 선생님</b></button>
-      <span class="m40l-navsp" aria-hidden="true"></span>
-      <button type="button" id="m40lClose" title="상담창을 닫습니다"><span aria-hidden="true">✕</span><b class="nn">닫기</b></button>
+    <!-- ── 상단 바: 로고 · 10인 AI 수제자 전환 · LIVE · 닫기 (2026-12-13 3단 통합 창) ── -->
+    <div class="uc-top" id="ucTop">
+      <div class="uc-brand">
+        <span class="uc-mark"><img src="assets/logo_mark.png" alt="" /></span>
+        <span class="uc-bt"><b>명운사주</b><i>AI 수제자 상담실 · 명운 원장님 직속</i></span>
+        <button type="button" id="m40lHome" title="상담을 마치고 홈(선생님 목록)으로 돌아갑니다"><span aria-hidden="true">🏠</span><b class="nn">홈</b></button>
+        <button type="button" id="m40lSwap2" title="다른 선생님을 골라 새로 상담합니다" aria-hidden="true" tabindex="-1"><span aria-hidden="true">🔄</span><b class="nn">다른 선생님</b></button>
+      </div>
+      <div class="uc-who" id="ucWho" role="tablist" aria-label="AI 수제자 10인 — 눌러서 선생님 바꾸기"></div>
+      <span class="uc-live" id="ucLive" aria-label="실시간 상담 연결"><i aria-hidden="true"></i>LIVE</span>
+      <button type="button" id="m40lClose" class="uc-x" title="상담창을 닫습니다"><span aria-hidden="true">✕</span><b class="nn">닫기</b></button>
     </div>
+
+    <!-- ══ 3단 통합 상담 창 ══ -->
+    <div class="uc-body" id="ucBody">
+
+      <!-- ── 좌: 한옥 서재 3D 모션 + 실시간 명리 분석(오행·원국) ── -->
+      <aside class="uc-left" id="ucLeft" aria-label="한옥 서재 · 실시간 명리 분석">
+        <video class="uc-left-vid" id="ucLeftVid" autoplay muted loop playsinline preload="auto"
+               poster="assets/hanok/myeongun_hanok_bg_2_web.jpg" aria-hidden="true">
+          <source src="assets/hanok/myeongun_hanok_motion_preview.mp4" type="video/mp4" />
+        </video>
+        <span class="uc-left-shade" aria-hidden="true"></span>
+        <div class="uc-left-in">
+          <div class="uc-badge"><span class="dot" aria-hidden="true"></span><b>명운 원장님 직속 수제자</b><i>실시간 명리 분석</i></div>
+          <div class="uc-eight" id="ucEight"></div>
+          <div class="uc-oheng" id="ucOheng" style="display:none"></div>
+          <div class="uc-left-foot" id="ucLeftFoot"></div>
+        </div>
+      </aside>
+
+      <!-- ── 중앙: 선생님 영상·음성·문자 상담 ── -->
+      <div class="uc-center" id="ucCenter">
 
     <!-- ── 대면 상담실 스테이지 ── -->
     <section class="m40l-stage" id="m40lStage" aria-label="대면 상담실">
@@ -16691,25 +17259,6 @@ function adminPrefillLogin(){
     <!-- ── 대화 열 ── -->
     <div class="m40l-side" id="m40lSide">
 
-      <div class="m40l-birth" id="m40lBirth">
-        <span class="k">내 사주</span>
-        <span class="v" id="m40lBirthTx">생년월일을 확인하고 있어요</span>
-        <button class="ed" id="m40lBirthEd" type="button">수정</button>
-      </div>
-
-      <!-- 내 만세력 — 상담실 안에서 바로 펼쳐 보기 (2026-12-12) · 기본은 한 줄 요약(접힘) -->
-      <div class="m40l-mk" id="m40lMk" hidden>
-        <button class="m40l-mk-h" id="m40lMkH" type="button" aria-expanded="false" aria-controls="m40lMkB">
-          <span class="m40l-mk-l">
-            <span class="m40l-mk-t"><span class="ic" aria-hidden="true">🀄</span><b>내 만세력</b><i id="m40lMk8">—</i></span>
-            <span class="m40l-mk-bd" id="m40lMkBd"></span>
-          </span>
-          <span class="m40l-mk-cta" id="m40lMkCta">만세력 표 보기</span>
-          <span class="ar" aria-hidden="true">▾</span>
-        </button>
-        <div class="m40l-mk-b" id="m40lMkB"></div>
-      </div>
-
       <!-- 말하기 속도 조절 (2026-12-11) — 누르면 바로 적용, 선택은 이 기기에 저장 -->
       <div class="m40l-spd" id="m40lSpd" role="group" aria-label="선생님 말하기 속도 조절">
         <span class="sp-lab">말 빠르기</span>
@@ -16741,6 +17290,91 @@ function adminPrefillLogin(){
         <span class="tp" id="m40lTip">말로 하면 목소리로, 글로 하면 같은 목소리로 답해 드려요.</span>
       </div>
     </div>
+      </div><!-- /.uc-center -->
+
+      <!-- ── 우: 만세력 입력 + 원클릭 결제·쿠폰 ── -->
+      <aside class="uc-right" id="ucRight" aria-label="만세력 입력 · 결제 · 쿠폰">
+        <div class="ucr-h"><b>🀄 만세력 세우기</b><span id="ucrState">대기</span></div>
+
+        <div class="m40l-birth" id="m40lBirth">
+          <span class="k">내 사주</span>
+          <span class="v" id="m40lBirthTx">생년월일을 확인하고 있어요</span>
+          <button class="ed" id="m40lBirthEd" type="button">수정</button>
+        </div>
+
+        <!-- 내 만세력 — 접힌 한 줄 요약, 누르면 정통 만세력 표 (2026-12-12) -->
+        <div class="m40l-mk" id="m40lMk" hidden>
+          <button class="m40l-mk-h" id="m40lMkH" type="button" aria-expanded="false" aria-controls="m40lMkB">
+            <span class="m40l-mk-l">
+              <span class="m40l-mk-t"><span class="ic" aria-hidden="true">🀄</span><b>내 만세력</b><i id="m40lMk8">—</i></span>
+              <span class="m40l-mk-bd" id="m40lMkBd"></span>
+            </span>
+            <span class="m40l-mk-cta" id="m40lMkCta">만세력 표 보기</span>
+            <span class="ar" aria-hidden="true">▾</span>
+          </button>
+          <div class="m40l-mk-b" id="m40lMkB"></div>
+        </div>
+
+        <div class="ucr-form" id="ucrForm">
+          <div class="ucr-lab">생년월일
+            <span class="ucr-seg seg" id="ucrCal" role="group" aria-label="양력 음력">
+              <button type="button" data-v="solar" class="on">양력</button><button type="button" data-v="lunar">음력</button>
+            </span>
+          </div>
+          <div class="ucr-date">
+            <input id="ucrY" type="text" inputmode="numeric" maxlength="4" placeholder="YYYY" aria-label="태어난 해" />
+            <select id="ucrM" aria-label="태어난 달"></select>
+            <select id="ucrD" aria-label="태어난 날"></select>
+          </div>
+          <div class="ucr-row2">
+            <label class="ucr-fld"><span>태어난 시</span><select id="ucrH" aria-label="태어난 시"></select></label>
+            <span class="ucr-fld"><span>성별</span>
+              <span class="ucr-seg" id="ucrGender" role="group" aria-label="성별">
+                <button type="button" data-v="여" class="on">여</button><button type="button" data-v="남">남</button>
+              </span>
+            </span>
+          </div>
+          <label class="ucr-fld"><span>상담 주제</span>
+            <select id="ucrTopic" aria-label="상담 주제">
+              <option value="사주 총운">사주 총운 · 전체 흐름</option>
+              <option value="연애 · 재회">연애 · 재회 · 속마음</option>
+              <option value="결혼 · 궁합">결혼 · 궁합 · 인연 시기</option>
+              <option value="직장 · 이직">직장 · 이직 · 커리어</option>
+              <option value="재물 · 사업">재물 · 사업 · 투자</option>
+              <option value="자녀 · 가족">자녀 · 가족 · 부모</option>
+              <option value="건강">건강 · 몸 · 생활 습관</option>
+              <option value="시험 · 자격">시험 · 자격 · 학업</option>
+              <option value="이사 · 해외">이사 · 해외 · 역마</option>
+            </select>
+          </label>
+          <button class="ucr-go" id="ucrGo" type="button">만세력 세우기 <span aria-hidden="true">›</span></button>
+          <p class="ucr-note" id="ucrNote">양·음력, 태어난 시까지 넣으면 원국 8자와 오행 균형이 왼쪽에 바로 뜹니다.</p>
+        </div>
+
+        <div class="ucr-res" id="ucrRes" hidden></div>
+
+        <div class="ucr-buy">
+          <div class="ucr-buy-h"><b>바로 결제 · 예약</b><span>1회 신청</span></div>
+          <button class="ucr-item" type="button" data-ucr-buy="ai">
+            <span class="n"><b>AI 수제자 상담</b><small>24시간 음성 · 문자</small></span>
+            <span class="p" id="ucrPai">9,900원</span><span class="go">신청 ›</span>
+          </button>
+          <button class="ucr-item" type="button" data-ucr-buy="pdf">
+            <span class="n"><b>정밀 PDF 리포트</b><small>A4 23쪽 소장 · 출력</small></span>
+            <span class="p" id="ucrPpdf">19,000원</span><span class="go">신청 ›</span>
+          </button>
+          <button class="ucr-item" type="button" data-ucr-buy="call">
+            <span class="n"><b>원장님 전화 상담</b><small>15 · 40 · 60분 1:1</small></span>
+            <span class="p" id="ucrPcall">15,000원~</span><span class="go">예약 ›</span>
+          </button>
+          <div class="ucr-cp">
+            <input id="ucrCpIn" type="text" autocomplete="off" autocapitalize="characters" placeholder="쿠폰 번호 (예: SJ-ABCD-2345)" aria-label="쿠폰 번호" />
+            <button id="ucrCpGo" type="button">쿠폰</button>
+          </div>
+          <p class="ucr-cpmsg" id="ucrCpMsg"></p>
+        </div>
+      </aside>
+    </div><!-- /.uc-body -->
 
     <!-- ── 시간 추가 · 쿠폰 시트(상담창을 닫지 않고 이 안에서 열립니다) ── -->
     <div class="m40l-sh" id="m40lTime" role="dialog" aria-modal="true" aria-labelledby="m40lTimeH">
@@ -16829,7 +17463,8 @@ function adminPrefillLogin(){
   var grid = q('m40Grid');
   if (!grid) return;
 
-  /* ── 10인 라인업 (2040 여성 고민 우선 순서) ── */
+  /* ── 10인 라인업 (2040 여성 고민 우선 순서)
+     · 2026-12-13 — 목소리는 C 의 voice(실시간 폴백)와 별개로, 서버 /ai/tts-el 의 선생님별 성우(mys_*)를 씁니다. ── */
   var C = [
     { n:'서연', img:'c10', age:'29', g:'여', sp:'연애 · 재회 · 속마음', q:'그 사람 속마음, 다시 연락 올까요?', voice:'coral',   speed:1.00, tone:'짧게 공감하고 속마음부터', k:'love', qs:['속마음이 궁금해요','다시 연락 올까요?','새 인연 언제?'], tp:['love','love','love'] },
     { n:'하윤', img:'c07', age:'36', g:'여', sp:'결혼 · 궁합 · 인연 시기', q:'올해 결혼운, 좋은 인연 언제 들어오나요?', voice:'shimmer', speed:0.98, tone:'차분하게 시기와 조건을 짚음', k:'marry', qs:['올해 결혼운','궁합이 맞나요?','인연 오는 시기'], tp:['love','love','love'] },
@@ -16932,6 +17567,36 @@ function adminPrefillLogin(){
       '</span></button>';
   }).join('');
 
+  /* ══════════════════════════════════════════════════════════════
+     2026-12-13 : 첫 화면(상단 3섹터 바로 아래) 상담사 얼굴 바
+     · 스크롤 없이 얼굴 10명이 먼저 보이고, 얼굴을 누르면 그 선생님으로 바로 상담
+     · 동작은 아래 카드 클릭과 완전히 동일합니다 (같은 pick 경로를 그대로 사용)
+     ══════════════════════════════════════════════════════════════ */
+  (function facesBar() {
+    var rail = q('c3fRail'), box = q('c3Faces');
+    if (!rail || !box) return;
+    rail.innerHTML = C.map(function (c, i) {
+      return '<button class="c3f-i" type="button" data-i="' + i + '" data-k="' + c.k + '"' +
+        ' aria-label="' + esc(c.n) + ' 선생님 — ' + esc(c.sp) + ' 바로 상담">' +
+        '<span class="c3f-ph"><img src="' + imgOf(c) + '" alt="" width="720" height="720" loading="eager" decoding="async" /></span>' +
+        '<span class="c3f-n">' + esc(c.n) + '</span>' +
+        '<span class="c3f-sp">' + esc(String(c.sp).split(' · ')[0]) + '</span></button>';
+    }).join('') +
+      '<button class="c3f-i c3f-more" type="button" data-more="1" aria-label="선생님 10명 전체 보기">' +
+      '<span class="c3f-ph c3f-plus" aria-hidden="true">＋</span>' +
+      '<span class="c3f-n">전체 보기</span><span class="c3f-sp">10명</span></button>';
+    box.hidden = false;
+    rail.addEventListener('click', function (e) {
+      var b = e.target.closest('.c3f-i');
+      if (!b) return;
+      if (b.getAttribute('data-more')) { if (window.coreGo) window.coreGo('ai'); return; }
+      var i = Number(b.getAttribute('data-i'));
+      var card = grid.querySelector('.m40-card[data-i="' + i + '"]');
+      if (card) card.click();
+      else pick(i);
+    });
+  })();
+
   function markSel(i) {
     S.sel = i;
     Array.prototype.forEach.call(grid.children, function (el) {
@@ -17013,6 +17678,7 @@ function adminPrefillLogin(){
   /* ── 확인 시트(이미 입력한 방문자) ── */
   var conf = q('m40c'), confBg = q('m40cBg');
   function openConf(i) {
+    try { if (window.mysLiftOverlays) window.mysLiftOverlays(); } catch (e0) {}
     var c = C[i];
     try { if (window.M40LPreGreet) window.M40LPreGreet(i); } catch (e0) {}
     var im = q('m40cImg'); if (im) im.src = imgOf(c);
@@ -17358,6 +18024,8 @@ function adminPrefillLogin(){
     지윤: { k: 'jiyun', t: '지윤입니다. 궁금하신 것부터 차분히 말씀해 주세요.' },
     도현: { k: 'dohyeon', t: '도현입니다. 마음에 걸리는 일부터 천천히 짚어 드릴게요.' }
   };
+  /* 날씨 조각(t-*)을 선생님 목소리로 구워 둔 10명 — 이 이름들만 t- 파일을 씁니다 */
+  var GREET_T_KEYS = { seoyeon:1, hayun:1, jian:1, yujin:1, sera:1, dogyeong:1, jaehun:1, munho:1, taeo:1, jinwoo:1 };
   var GREET_FLAVOR = {
     morning: '좋은 아침이네요,', day: '포근한 낮이네요,', evening: '잔잔한 저녁이네요,', night: '고요한 밤이네요,',
     cold: '쌀쌀한 날이네요,', rain: '비 내리는 날이네요,', snow: '눈 오는 날이네요,', cloud: '흐린 하늘이네요,',
@@ -17393,9 +18061,14 @@ function adminPrefillLogin(){
     var ft = GREET_FLAVOR[fk] || '';
     var N = GREET_NAME[nm] || null;
     var parts = [];
-    /* ?v= : 2026-12-12 0.85배속으로 다시 구운 파일 — 브라우저·CDN의 예전 mp3 캐시를 건너뛰게 */
-    if (ft) parts.push({ url: 'assets/greet/f-' + fk + '-' + g + '.mp3?v=20261212d', text: ft });
-    if (N) parts.push({ url: 'assets/greet/n-' + N.k + '.mp3?v=20261212d', text: N.t });
+    /* ?v= : 2026-12-13 선생님별 성우로 다시 구운 파일 — 브라우저·CDN의 예전 mp3 캐시를 건너뛰게
+       · 날씨 조각도 그 선생님 목소리(t-<key>-<날씨>.mp3)로 구워 두어, 인사 첫 소리부터 같은 사람이 말합니다.
+       · 상담실장(지윤·도현)처럼 t- 파일이 없는 이름은 예전 성별 조각(f-*)으로 갑니다. */
+    var tf = (N && GREET_T_KEYS[N.k])
+      ? ('assets/greet/t-' + N.k + '-' + fk + '.mp3?v=20261213e')
+      : ('assets/greet/f-' + fk + '-' + g + '.mp3?v=20261212d');
+    if (ft) parts.push({ url: tf, text: ft });
+    if (N) parts.push({ url: 'assets/greet/n-' + N.k + '.mp3?v=20261213e', text: N.t });
     var text = parts.map(function (p) { return p.text; }).join(' ').trim();
     if (!text) text = '안녕하세요, 어떤 게 궁금하십니까?';
     return { text: text, parts: parts };
@@ -17912,6 +18585,7 @@ function adminPrefillLogin(){
 
   /* ── 열기 / 닫기 ── */
   function open(i, quiet, fresh) {
+    try { if (window.mysLiftOverlays) window.mysLiftOverlays(); } catch (e0) {}
     if (i != null && i >= 0 && DATA[i]) M.i = i;
     if (fresh) {
       var cb0 = $('chatBody');
@@ -17986,7 +18660,10 @@ function adminPrefillLogin(){
   window.M40L = {
     open: open, close: close,
     isOpen: function () { return M.open; },
-    counselor: function () { return M.i; }
+    counselor: function () { return M.i; },
+    /* 2026-12-13 3단 통합 창 — 위 전환 바에서 선생님을 바꾸고, 만세력 줄을 새로 그립니다 */
+    switchTo: function (i) { switchTo(i); },
+    refreshBirth: function () { try { paintBirth(); } catch (e) {} }
   };
   window.M40LGreeted = function () { return !!M.greeted; };
 
@@ -18831,7 +19508,9 @@ function adminPrefillLogin(){
 
 <!-- ══ 실사 누끼 AI 비서 (요술 램프 · 2026-12-11) — shadow DOM 위젯 ══ -->
 <script src="assets/mys_daily.js?v=20261212j" defer></script>
-<script src="assets/mys_secretary.js?v=20261212quiet1" defer></script>
+<script src="assets/mys_secretary.js?v=20261213biz1" defer></script>
+<link rel="stylesheet" href="assets/mys_uc3.css?v=20261213a" />
+<script src="assets/mys_uc3.js?v=20261213a" defer></script>
 
 <style id="mzcss">
 /* ══════════════════════════════════════════════════════════════════
@@ -20058,5 +20737,214 @@ if (typeof window !== 'undefined') window.MZ = { data: mzData, table: mzTableHTM
 
 </script>
 <!-- llano-guard:js:end -->
+
+<!-- ═══ 2026-12-13 대표 비전 연설 · 상단 배너 + 영상/연설문 팝업 ═══ -->
+<style id="mys-vision-css">
+.mvz-bar{position:relative;z-index:60;display:block;width:100%;text-decoration:none;
+  background:linear-gradient(100deg,#0E1A2B 0%,#16283F 46%,#1D3550 100%);
+  border-top:1px solid rgba(193,148,35,.55);border-bottom:1px solid rgba(193,148,35,.55);
+  color:#F2F6FA;cursor:pointer;transition:filter .18s ease}
+.mvz-bar:hover{filter:brightness(1.12)}
+.mvz-bar-in{display:flex;align-items:center;gap:11px;padding:9px 0;max-width:1180px;margin:0 auto;padding-left:16px;padding-right:16px}
+.mvz-rec{display:inline-flex;align-items:center;gap:5px;height:21px;padding:0 8px;border-radius:999px;
+  background:#B3261E;color:#fff;font-size:10.5px;font-weight:900;letter-spacing:.06em}
+.mvz-rec i{width:6px;height:6px;border-radius:50%;background:#fff;animation:mvzBlink 1.4s ease-in-out infinite}
+@keyframes mvzBlink{0%,100%{opacity:1}50%{opacity:.25}}
+.mvz-bar b{font-size:14px;font-weight:800;color:#F7E7C2;letter-spacing:.01em}
+.mvz-bar em{font-style:normal;font-size:13.5px;color:#C9D6E2}
+.mvz-bar .mvz-go{margin-left:auto;display:inline-flex;align-items:center;gap:6px;flex:none;
+  padding:6px 13px;border-radius:999px;background:linear-gradient(180deg,#D9B978,#B8862D);
+  color:#241A0C;font-size:12.5px;font-weight:900;white-space:nowrap}
+@media (max-width:760px){
+  .mvz-bar-in{gap:8px;padding:8px 12px}
+  .mvz-bar b{font-size:12.5px}
+  .mvz-bar em{display:none}
+  .mvz-bar .mvz-go{padding:5px 10px;font-size:11.5px}
+}
+html.mvz-lock,html.mvz-lock body{overflow:hidden}
+.mvz{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px}
+.mvz[hidden]{display:none}
+.mvz-mask{position:absolute;inset:0;background:rgba(6,11,19,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.mvz-panel{position:relative;z-index:1;width:min(1080px,100%);max-height:92vh;display:flex;flex-direction:column;
+  background:#0E1A2B;border:1px solid rgba(193,148,35,.5);border-radius:18px;overflow:hidden;
+  box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.mvz-hd{display:flex;align-items:center;gap:10px;padding:12px 16px;background:linear-gradient(180deg,#132238,#0E1A2B);
+  border-bottom:1px solid rgba(193,148,35,.35)}
+.mvz-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;
+  background:rgba(193,148,35,.16);border:1px solid rgba(193,148,35,.5);color:#E7CE95;font-size:11.5px;font-weight:800}
+.mvz-hd b{color:#F7FAFC;font-size:15px;font-weight:800;letter-spacing:-.01em}
+.mvz-x{margin-left:auto;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.08);color:#EAF2FA;font-size:15px;cursor:pointer;flex:none}
+.mvz-x:hover{background:rgba(255,255,255,.18)}
+.mvz-body{overflow:auto;-webkit-overflow-scrolling:touch}
+.mvz-video{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+.mvz-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mvz-meta{display:flex;align-items:center;gap:9px;justify-content:center;flex-wrap:wrap;
+  padding:11px 16px 0;font-size:12px;color:#9FB2C3;letter-spacing:.02em}
+.mvz-meta .dot{width:3px;height:3px;border-radius:50%;background:#C19423;display:inline-block}
+.mvz-sites{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px 16px 2px}
+.mvz-sites a{display:inline-flex;align-items:center;gap:4px;padding:7px 13px;border-radius:999px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(193,148,35,.42);color:#F0DCA8;
+  font-size:12.5px;font-weight:800;text-decoration:none}
+.mvz-sites a:hover{background:rgba(193,148,35,.18)}
+.mvz-speech{padding:18px 26px 26px;color:#D7E3EE;font-size:14.5px;line-height:1.85}
+.mvz-sh{display:inline-block;margin-bottom:10px;padding:3px 10px;border-radius:6px;background:rgba(193,148,35,.16);
+  color:#E7CE95;font-size:11.5px;font-weight:800;letter-spacing:.06em}
+.mvz-speech p{margin:0 0 11px}
+.mvz-speech .lead{color:#F7E7C2;font-size:16px;font-weight:800}
+.mvz-speech .sign{margin-top:16px;color:#F2F6FA;font-weight:800;line-height:1.7}
+@media (max-width:640px){
+  .mvz{padding:0}
+  .mvz-panel{width:100%;max-height:100vh;height:100%;border-radius:0;border:0}
+  .mvz-speech{padding:16px 18px 30px;font-size:14px}
+}
+</style>
+
+<div class="mvz" id="mysVision" hidden role="dialog" aria-modal="true" aria-labelledby="mvzTitle">
+  <div class="mvz-mask" onclick="mysVisionClose()"></div>
+  <div class="mvz-panel">
+    <div class="mvz-hd">
+      <span class="mvz-badge">🎬 대표 비전 연설</span>
+      <b id="mvzTitle">미래를 향한 정확한 나침반</b>
+      <button class="mvz-x" type="button" onclick="mysVisionClose()" aria-label="닫기">✕</button>
+    </div>
+    <div class="mvz-body">
+      <div class="mvz-video">
+        <iframe id="mvzFrame" src="about:blank" title="라노 그룹 임동호 대표 글로벌 비전 선언 영상"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <div class="mvz-meta"><span>라노 그룹 · 글로벌 AI 기업</span><span class="dot"></span><span>대표 임동호</span><span class="dot"></span><span>1분 7초</span></div>
+      <div class="mvz-sites">
+        <a href="https://llano.co.kr" target="_blank" rel="noopener">라노 부동산·NPL</a>
+        <a href="https://myeongunsaju.com" target="_blank" rel="noopener">명운사주 24시 AI</a>
+        <a href="https://llanomarket.com" target="_blank" rel="noopener">라노마켓</a>
+        <a href="https://youtu.be/Fxdzzarw3AQ" target="_blank" rel="noopener">유튜브에서 보기 ↗</a>
+      </div>
+      <div class="mvz-speech">
+        <div class="mvz-sh">연설 전문</div>
+        <p class="lead">전 세계의 젊은이들이여!</p>
+        <p>지금 우리는 국경도, 시간의 한계도 사라진 새로운 시대의 문턱에 서 있습니다. 대한민국은 오늘날 반도체와 조선, 첨단 기계, 그리고 K-컬처로 세계를 선도하는 끊임없는 발전과 개척의 땅입니다.</p>
+        <p>우리가 어떻게 이 눈부신 발전을 이뤄냈을까요? 수많은 한국의 젊은이들이 근거 없는 미신이 아니라, 해와 달, 지구의 주기 속에서 인류가 축적해 온 과학적이고 논리적인 데이터를 통해 먼저 자신의 타고난 강점을 정확히 찾아내고, 그 길 위에서 치열하게 노력하고 있기 때문입니다.</p>
+        <p>불확실한 내일 앞에서 혼자 헤매지 마십시오. 당신의 오늘을 읽고 강점을 깨우며, 실질적인 도움과 더 나은 미래의 길을 열어 주는 정확한 나침반이 여기 있습니다.</p>
+        <p>한국에서 시작해 아시아와 유럽, 아메리카, 그리고 전 세계 모든 이의 손끝으로— 우리는 당신의 도전이 외롭지 않도록, 성공의 기쁨을 함께 나누는 든든한 동반자가 되겠습니다.</p>
+        <p class="sign">감사합니다.<br>라노 그룹 대표 임동호.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+/* 대표 비전 연설 팝업 — 열 때만 유튜브를 불러오고 닫으면 끊습니다 */
+(function(){
+  var ID='Fxdzzarw3AQ';
+  var box=null,fr=null;
+  function el(){ if(!box){ box=document.getElementById('mysVision'); fr=document.getElementById('mvzFrame'); } return box; }
+  window.mysVisionOpen=function(ev){
+    if(ev&&ev.preventDefault)ev.preventDefault();
+    if(!el())return;
+    box.hidden=false;
+    document.documentElement.classList.add('mvz-lock');
+    if(fr)fr.src='https://www.youtube.com/embed/'+ID+'?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+    var x=box.querySelector('.mvz-x'); if(x){try{x.focus({preventScroll:true});}catch(e){}}
+    return false;
+  };
+  window.mysVisionClose=function(){
+    if(!el())return;
+    box.hidden=true;
+    document.documentElement.classList.remove('mvz-lock');
+    if(fr)fr.src='about:blank';
+  };
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&box&&!box.hidden)window.mysVisionClose();
+  });
+})();
+</script>
+
+<style id="firsttidy20261213">
+/* ════════════════════════════════════════════════════════════════════════
+   2026-12-13 대표님 지시 — 첫 화면 위쪽 겹침·복잡한 띠 정리
+   ① '지금 고민에 맞는 선생님 10명' 제목 위에 겹치던 알약 제거 (HTML에서도 뺐습니다)
+   ② 섹션 라벨은 한 가지 모양(작은 유리 알약 + 옥빛 점)으로 통일, 위아래 간격 동일
+   ③ 고민 칩 9개가 한 줄에 들어오게 크기만 살짝 조정 (기능·순서 그대로)
+   ④ '내 만세력 바로 보기' 바 — 년·월·일·시·성별·버튼을 한 줄로 정렬
+   ════════════════════════════════════════════════════════════════════════ */
+.m40-eyebrow{ display:none !important; }
+
+/* 라벨 알약 공통 모양 */
+.core3-head{
+  display:inline-flex; align-items:center; height:28px; margin:10px 0 8px;
+  padding:0 12px 0 24px; border-radius:999px; position:relative;
+  background:rgba(255,255,255,.88); box-shadow:inset 0 0 0 1px var(--gold-ln2);
+  font-size:calc(11.8px*var(--fs)); font-weight:800; color:#3F3F3F; letter-spacing:-.01em;
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+}
+.core3-head .dot{
+  position:absolute; left:11px; top:50%; margin-top:-3px; width:6px; height:6px;
+  background:var(--emerald); box-shadow:0 0 0 3px rgba(15,81,50,.12);
+}
+.core3-head b{ color:var(--emerald); font-weight:900; }
+
+.c3f-top{
+  display:inline-flex; align-items:center; gap:5px; height:28px; margin:10px 0 8px;
+  padding:0 12px 0 24px; border-radius:999px; position:relative;
+  background:rgba(255,255,255,.88); box-shadow:inset 0 0 0 1px var(--gold-ln2);
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+}
+.c3f-t{ position:relative; font-size:calc(11.8px*var(--fs)); font-weight:800; color:#3F3F3F; letter-spacing:-.01em; }
+.c3f-t .dot{
+  position:absolute; left:-13px; top:50%; margin-top:-3px; width:6px; height:6px;
+  background:var(--emerald); box-shadow:0 0 0 3px rgba(15,81,50,.12);
+}
+.c3f-t b{ color:var(--emerald); font-weight:900; }
+.c3f-s{ margin-left:1px; font-size:calc(10.8px*var(--fs)); font-weight:800; color:#6B6B6B; }
+
+/* '지금 고민에 맞는 선생님' 제목 띠 — 위 라벨과 절대 겹치지 않게 */
+.m40-sec{
+  margin:0 -14px 10px !important; padding:9px 14px !important; border-radius:14px;
+}
+.m40{ margin-top:2px !important; }
+
+/* 고민 칩 — 9개가 한 줄에 서도록 (글씨 크기는 그대로 읽기 좋게) */
+.m40-chips{ gap:6px !important; margin:0 0 12px !important; }
+.m40-chip{ height:34px !important; padding:0 11px !important; font-size:calc(12.3px*var(--fs)) !important; }
+.m40-guide{ margin:0 0 12px !important; }
+
+/* '내 만세력 바로 보기' — 한 줄 정렬 */
+.mkbar{
+  display:flex !important; flex-wrap:wrap; align-items:center; gap:8px 10px;
+  padding:10px 12px !important; margin:12px 0 6px !important; border-radius:14px;
+}
+.mkbar .mk-h{ flex:0 0 auto; white-space:nowrap; }
+.mkbar .mk-f{
+  flex:1 1 auto; display:flex !important; flex-wrap:nowrap !important; align-items:center;
+  gap:5px !important; min-width:0;
+}
+.mkbar .mk-f input[type="number"]{ width:64px !important; flex:0 0 64px; height:32px; text-align:center; }
+.mkbar .mk-f select{ width:136px !important; flex:0 0 136px; height:32px; }
+.mkbar .mk-g{ flex:0 0 auto; height:32px; }
+.mkbar .mk-g button{ height:30px; padding:0 10px; }
+.mkbar .mk-go{ flex:0 0 auto; height:34px; padding:0 16px; }
+.mkbar .mk-tip{ flex:1 1 100%; margin-top:1px; }
+
+@media (max-width:900px){
+  .mkbar{ display:flex !important; flex-direction:column; align-items:stretch; gap:7px !important; }
+  .mkbar .mk-h{ font-size:calc(12px*var(--fs)); }
+  .mkbar .mk-f{
+    display:grid !important; grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:5px !important; width:100%;
+  }
+  .mkbar .mk-f input[type="number"],
+  .mkbar .mk-f select{ width:100% !important; flex:none; height:36px; }
+  .mkbar .mk-g{ grid-column:1 / -1; display:grid; grid-template-columns:1fr 1fr; width:100%; height:36px; }
+  .mkbar .mk-g button{ height:34px; font-size:calc(12.4px*var(--fs)); }
+  .mkbar .mk-go{ width:100%; height:42px; font-size:calc(13.4px*var(--fs)); }
+  .mkbar .mk-tip{ font-size:calc(10.4px*var(--fs)); line-height:1.5; }
+  .m40-chip{ height:33px !important; font-size:calc(12px*var(--fs)) !important; }
+}
+@media (max-width:430px){
+  .mkbar .mk-f{ grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .core3-head,.c3f-top{ font-size:calc(11.2px*var(--fs)); }
+}
+</style>
 </body>
 </html>
