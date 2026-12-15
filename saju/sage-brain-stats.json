@@ -1,0 +1,28 @@
+{
+  "schema": "sage-brain-stats/1",
+  "version": "v2.0",
+  "classics": 5,
+  "lectures": 216,
+  "rules": 198,
+  "dailyCases": 0,
+  "lastUpdated": "2026-12-16",
+  "capacity": {
+    "classics": 12,
+    "lectures": 300,
+    "rules": 300,
+    "dailyCases": 365
+  },
+  "capacityNote": "표시 게이지의 목표치(고정 설계값)입니다. 학습 실적 수치가 아니며, 실제 건수는 classics·lectures·rules·dailyCases 입니다.",
+  "baseline": {
+    "version": "v2.0",
+    "items": 419
+  },
+  "versionStepItems": 20,
+  "labels": {
+    "classics": "명리 고전 명서",
+    "lectures": "원장 직강",
+    "rules": "실전 통변 규칙",
+    "dailyCases": "일일 딥러닝 검증 사례"
+  },
+  "notes": "화면의 데이터 볼륨 바·시냅스 발광 강도·LEVEL은 이 파일의 실제 건수로만 계산합니다. 임의의 상승·랜덤 숫자는 쓰지 않습니다. 자룟수가 baseline.items(419건)보다 versionStepItems(20건)만큼 늘 때마다 v2.1, v2.2로 자동 승격되며, version 값을 직접 올리면 그 값이 우선합니다. dailyCases는 매일 08:00 7개 부서 딥러닝(세이지 사주부)에서 실제 검증한 사례로 누적합니다."
+}

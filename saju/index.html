@@ -3364,7 +3364,7 @@ h1.m40-h{ margin:0; }
 .mnb-head{ display:flex; align-items:baseline; gap:9px; flex-wrap:wrap; justify-content:center; margin:0 0 9px; }
 .mnb-head b{ font-size:calc(15px*var(--fs)); font-weight:900; color:#3E2C17; letter-spacing:-.03em; }
 .mnb-head span{ font-size:calc(11.5px*var(--fs)); font-weight:800; color:#9C8B72; }
-.mnb-grid{ display:grid; grid-template-columns:repeat(5,1fr); gap:9px; }
+.mnb-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:9px; }
 .mnb{ position:relative; overflow:hidden; display:flex; align-items:center; gap:9px; text-align:left;
   padding:11px 12px; border-radius:14px; border:1px solid #E7D9BE; font-family:inherit; cursor:pointer;
   background:linear-gradient(180deg,#FFFDF8,#FBF2E0);
@@ -3380,8 +3380,8 @@ h1.m40-h{ margin:0; }
 .mnb:hover::after, .mnb:focus-visible::after{ left:130%; }
 .mnb-ic{ font-size:calc(19px*var(--fs)); line-height:1; width:30px; text-align:center; flex:0 0 30px; }
 .mnb-tx{ display:flex; flex-direction:column; gap:1px; min-width:0; }
-.mnb-tx b{ font-size:calc(13px*var(--fs)); font-weight:900; color:#3E2C17; letter-spacing:-.03em; white-space:nowrap; }
-.mnb-tx i{ font-size:calc(10.6px*var(--fs)); font-style:normal; font-weight:800; color:#9C8B72; white-space:nowrap; }
+.mnb-tx b{ font-size:calc(13px*var(--fs)); font-weight:900; color:#3E2C17; letter-spacing:-.03em; white-space:normal; line-height:1.3; overflow-wrap:anywhere; }
+.mnb-tx i{ font-size:calc(10.6px*var(--fs)); font-style:normal; font-weight:800; color:#9C8B72; white-space:normal; line-height:1.35; overflow-wrap:anywhere; }
 .mnb-go{ margin-left:auto; color:#B8862D; font-weight:900; font-size:15px; }
 
 /* ── 뷰(모달) ── */
@@ -3490,33 +3490,57 @@ h1.m40-h{ margin:0; }
 .svc-slim .ss-i b{color:#A63428;font-weight:900;}
 .svc-slim .ss-go{margin-left:auto;height:30px;padding:0 12px;border-radius:999px;border:1px solid #C9A45C;
   background:linear-gradient(180deg,#7A5227,#5B3B1D);color:#FFF3D8;font-family:inherit;font-weight:900;font-size:calc(11.8px*var(--fs));}
-/* 내 만세력 바로 보기 — 10명 선생님 바로 아래 1줄 바 */
-.mkbar{margin:10px 0 4px;border:1px solid #E6D3A9;border-radius:14px;background:linear-gradient(180deg,#FFFDF7,#FBF1DC);
-  box-shadow:0 3px 12px rgba(150,105,40,.08);padding:8px 10px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
-.mkbar .mk-h{display:flex;align-items:center;gap:6px;font-size:calc(12.6px*var(--fs));font-weight:900;color:#5B3B1D;white-space:nowrap;}
-.mkbar .mk-h i{font-style:normal;font-size:calc(15px*var(--fs));}
-.mkbar .mk-f{display:flex;align-items:center;gap:4px;flex:1 1 auto;flex-wrap:wrap;min-width:0;}
-.mkbar input[type="number"],.mkbar select{height:30px;border:1px solid #DCC79F;border-radius:8px;background:#FFFDF6;
-  color:#3A2C18;font-family:inherit;font-size:calc(11.8px*var(--fs));font-weight:700;padding:0 6px;min-width:0;}
-.mkbar input[type="number"]{width:62px;}
-.mkbar .mk-g{display:inline-flex;border:1px solid #DCC79F;border-radius:8px;overflow:hidden;background:#FFFDF6;}
-.mkbar .mk-g button{height:30px;padding:0 8px;border:none;background:none;font-family:inherit;font-size:calc(11.4px*var(--fs));
-  font-weight:800;color:#8A6E45;}
-.mkbar .mk-g button.on{background:linear-gradient(180deg,#7A5227,#5B3B1D);color:#FFF3D8;}
-.mkbar .mk-go{height:32px;padding:0 13px;border-radius:9px;border:0;font-family:inherit;font-weight:900;
-  font-size:calc(12.2px*var(--fs));color:#FFF9EC;background:linear-gradient(180deg,#C9971F,#8A6714);
-  box-shadow:0 8px 18px -12px rgba(138,103,20,.9);white-space:nowrap;}
-.mkbar .mk-tip{flex:1 1 100%;font-size:calc(10.6px*var(--fs));font-weight:700;color:#9A7B45;}
-@media (max-width:520px){
-  .mkbar{display:flex;flex-wrap:wrap;gap:5px;padding:7px 9px;}
-  .mkbar .mk-h{flex:0 0 100%;font-size:calc(11.6px*var(--fs));}
-  .mkbar .mk-f{flex:0 0 100%;display:flex;flex-wrap:nowrap;gap:4px;}
-  .mkbar .mk-f input[type="number"]{flex:1 1 0;width:auto;min-width:0;height:30px;text-align:center;padding:0 2px;}
-  .mkbar .mk-f select{flex:1.7 1 0;min-width:0;width:auto;height:30px;padding:0 2px;}
-  .mkbar .mk-g{flex:0 0 auto;}
-  .mkbar .mk-go{flex:1 1 100%;width:100%;height:32px;padding:0 8px;font-size:calc(11.6px*var(--fs));}
-  .mkbar .mk-tip{display:none;}
-}
+/* ══ 내 만세력 바로 보기 — 정통 만세력 조회 카드 (2026-12-16 전면 개편) ══ */
+.mkbar{position:relative;margin:14px 0 6px;padding:15px 16px 14px;border:1px solid #E3D2AE;border-radius:18px;
+  background:radial-gradient(120% 80% at 100% 0%,rgba(201,151,31,.10),transparent 55%),
+             linear-gradient(180deg,#FFFDF8 0%,#FBF1DC 100%);
+  box-shadow:0 12px 28px -20px rgba(120,80,20,.6), inset 0 1px 0 #fff;display:block;}
+.mkbar:before{content:"";position:absolute;left:16px;right:16px;top:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(201,151,31,.55),transparent);}
+.mk-top{display:flex;align-items:center;gap:11px;padding:0 0 11px;border-bottom:1px dashed #E7D8B8;margin:0 0 12px;}
+.mk-seal{flex:0 0 38px;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(180deg,#16522F,#0F3D22);color:#FFE9B8;font-size:calc(18px*var(--fs));line-height:1;
+  box-shadow:inset 0 0 0 1px rgba(255,226,155,.5),0 8px 16px -10px rgba(15,61,34,.95);}
+.mk-tt{display:flex;flex-direction:column;gap:2px;min-width:0;}
+.mk-tt b{font-size:calc(16.2px*var(--fs)*var(--fx));font-weight:900;color:#2E2210;letter-spacing:-.03em;line-height:1.25;}
+.mk-tt i{font-size:calc(11.4px*var(--fs));font-style:normal;font-weight:700;color:#8A7550;line-height:1.45;}
+.mk-badge{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;
+  background:rgba(22,82,47,.08);border:1px solid rgba(22,82,47,.22);
+  font-size:calc(10.6px*var(--fs));font-weight:900;color:#16522F;white-space:nowrap;}
+.mk-f{display:grid;grid-template-columns:1.15fr .78fr .78fr 1.5fr auto;gap:9px;align-items:end;}
+.mk-field{display:flex;flex-direction:column;gap:5px;min-width:0;}
+.mk-lb{font-size:calc(10.8px*var(--fs));font-weight:800;color:#8A7550;letter-spacing:-.01em;padding-left:2px;line-height:1.2;}
+.mkbar input[type="number"],.mkbar select{width:100%;height:46px;border:1px solid #DCC79F;border-radius:11px;
+  background:#FFFEF9;color:#2E2210;font-family:inherit;font-size:calc(14.2px*var(--fs));font-weight:800;padding:0 12px;
+  box-shadow:inset 0 1px 2px rgba(120,80,20,.05);-webkit-appearance:none;appearance:none;text-align:left;}
+.mkbar input[type="number"]::placeholder{color:#BCA98A;font-weight:700;}
+.mkbar input[type="number"]:focus,.mkbar select:focus{outline:none;border-color:#B8862D;box-shadow:0 0 0 3px rgba(201,151,31,.16);}
+.mkbar select{background-image:linear-gradient(45deg,transparent 50%,#8A7550 50%),linear-gradient(135deg,#8A7550 50%,transparent 50%);
+  background-position:calc(100% - 17px) 21px,calc(100% - 12px) 21px;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:30px;}
+.mkbar .mk-g{display:grid;grid-template-columns:1fr 1fr;height:46px;border:1px solid #DCC79F;border-radius:11px;overflow:hidden;background:#FFFEF9;}
+.mkbar .mk-g button{height:100%;padding:0 14px;border:none;background:none;font-family:inherit;
+  font-size:calc(13.6px*var(--fs));font-weight:900;color:#8A7550;white-space:nowrap;}
+.mkbar .mk-g button.on{background:linear-gradient(180deg,#16522F,#0F3D22);color:#FFF3D8;}
+.mk-act{display:flex;align-items:center;gap:12px;margin:12px 0 0;flex-wrap:wrap;}
+.mkbar .mk-tip{flex:1 1 220px;font-size:calc(10.8px*var(--fs));font-weight:700;color:#9A7B45;line-height:1.55;}
+.mkbar .mk-go{flex:0 0 auto;min-width:238px;height:50px;padding:0 24px;border-radius:13px;border:0;font-family:inherit;
+  font-weight:900;font-size:calc(15px*var(--fs)*var(--fx));letter-spacing:.01em;color:#FFF9EC;
+  background:linear-gradient(180deg,#D2A233,#8A6714);
+  box-shadow:0 14px 26px -16px rgba(138,103,20,.95), inset 0 1px 0 rgba(255,255,255,.35);
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;}
+.mkbar .mk-go:hover{filter:brightness(1.06);}
+@media (max-width:900px){
+  .mkbar{padding:13px 13px 12px;}
+  .mk-badge{display:none;}
+  .mk-f{grid-template-columns:1fr 1fr;gap:8px;}
+  .mk-field.mk-year{grid-column:1 / -1;}
+  .mk-field.mk-hour{grid-column:1 / -1;}
+  .mkbar input[type="number"],.mkbar select{height:48px;font-size:calc(15px*var(--fs));}
+  .mkbar .mk-g{height:48px;}
+  .mkbar .mk-g button{font-size:calc(14.4px*var(--fs));}
+  .mk-act{flex-direction:column-reverse;align-items:stretch;gap:8px;}
+  .mkbar .mk-go{width:100%;min-width:0;height:52px;font-size:calc(15.4px*var(--fs)*var(--fx));}
+  .mkbar .mk-tip{flex:1 1 auto;text-align:center;font-size:calc(10.6px*var(--fs));}
 }
 /* 만세력 조회 모달 입력줄 */
 .mkm-in{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 10px;border:1px solid #E6D3A9;
@@ -3559,7 +3583,9 @@ h1.m40-h{ margin:0; }
 
 @media (max-width:900px){
   .mnb-grid{ grid-template-columns:repeat(2,1fr); }
-  .mnb:nth-child(5){ grid-column:1 / -1; }
+}
+@media (max-width:560px){
+  .mnb-grid{ grid-template-columns:1fr; }
 }
 @media (max-width:520px){
   .mnb-tx b{ font-size:calc(12.4px*var(--fs)); }
@@ -4063,7 +4089,7 @@ footer{margin-top:0 !important;}
         <span class="mc-tx"><b>대표 비전 연설</b><i>라노 그룹 임동호 대표 · 영상 + 연설문 전문</i></span>
         <span class="arr" aria-hidden="true">›</span>
       </a>
-      <a href="#guide" onclick="closeMenu()">이용안내 <span>›</span></a>
+      <a href="#guide" onclick="closeMenu(); try{MNV.open('intro');}catch(e){} return false;">이용안내 <span>›</span></a>
       <a href="#" onclick="memberMenuAuth(); return false;"><span id="mLoginLabel">로그인 / 정회원 안내</span> <span>›</span></a>
       <a href="#" onclick="closeMenu(); installApp(); return false;">앱 설치 (홈 화면에 추가) <span>›</span></a>
       <a href="#" id="mAdminLink" style="display:none;color:#7A4C12;font-weight:800;" onclick="closeMenu(); adminOpen(); return false;">⚙️ 관리자 메뉴 <span>›</span></a>
@@ -4305,27 +4331,54 @@ footer{margin-top:0 !important;}
   </p>
 
 
+  <!-- 2026-12-16 🧠 세이지 순수 과학 두뇌 — 실시간 학습 볼륨 (AI 수제자 · 학습 현황) -->
+  <div class="sage-vol" data-sage-volume></div>
+
   <!-- 🀄 내 만세력 바로 보기 — 10명 선생님 바로 아래 (2026-12-12) -->
   <div class="mkbar" id="mkBar" aria-label="내 만세력 바로 보기">
-    <span class="mk-h"><i aria-hidden="true">🀄</i>내 만세력 바로 보기</span>
-    <div class="mk-f">
-      <input type="number" id="mkY" inputmode="numeric" min="1900" max="2049" placeholder="년" aria-label="태어난 해" />
-      <input type="number" id="mkM" inputmode="numeric" min="1" max="12" placeholder="월" aria-label="태어난 달" />
-      <input type="number" id="mkD" inputmode="numeric" min="1" max="31" placeholder="일" aria-label="태어난 날" />
-      <select id="mkH" aria-label="태어난 시">
-        <option value="">시 모름</option>
-        <option value="0">자시 0시</option><option value="1">축시 1~2시</option><option value="3">인시 3~4시</option>
-        <option value="5">묘시 5~6시</option><option value="7">진시 7~8시</option><option value="9">사시 9~10시</option>
-        <option value="11">오시 11~12시</option><option value="13">미시 13~14시</option><option value="15">신시 15~16시</option>
-        <option value="17">유시 17~18시</option><option value="19">술시 19~20시</option><option value="21">해시 21~22시</option>
-        <option value="23">자시 23시</option>
-      </select>
-      <span class="mk-g" id="mkG" role="group" aria-label="성별">
-        <button type="button" data-v="남" class="on">남</button><button type="button" data-v="여">여</button>
+    <div class="mk-top">
+      <span class="mk-seal" aria-hidden="true">🀄</span>
+      <span class="mk-tt">
+        <b>내 만세력 바로 보기</b>
+        <i>생년월일만 넣으면 정통 만세력 표와 핵심 요약 3~4줄을 바로 보여 드립니다.</i>
       </span>
+      <span class="mk-badge" aria-hidden="true">정통 만세력 · 무료</span>
     </div>
-    <button type="button" class="mk-go" id="mkGo">만세력 바로 보기</button>
-    <span class="mk-tip">생년월일만 넣으면 정통 만세력 표(오행 색 · 지장간 · 12운성 · 대운 · 세운)와 핵심 요약 3~4줄을 바로 보여 드립니다.</span>
+    <div class="mk-f">
+      <label class="mk-field mk-year" for="mkY">
+        <span class="mk-lb">출생 연도</span>
+        <input type="number" id="mkY" inputmode="numeric" min="1900" max="2049" placeholder="예: 1990" aria-label="태어난 해" />
+      </label>
+      <label class="mk-field" for="mkM">
+        <span class="mk-lb">월</span>
+        <input type="number" id="mkM" inputmode="numeric" min="1" max="12" placeholder="예: 03" aria-label="태어난 달" />
+      </label>
+      <label class="mk-field" for="mkD">
+        <span class="mk-lb">일</span>
+        <input type="number" id="mkD" inputmode="numeric" min="1" max="31" placeholder="예: 15" aria-label="태어난 날" />
+      </label>
+      <label class="mk-field mk-hour" for="mkH">
+        <span class="mk-lb">태어난 시</span>
+        <select id="mkH" aria-label="태어난 시">
+          <option value="">시 모름 (모르시면 그대로)</option>
+          <option value="0">자시 0시</option><option value="1">축시 1~2시</option><option value="3">인시 3~4시</option>
+          <option value="5">묘시 5~6시</option><option value="7">진시 7~8시</option><option value="9">사시 9~10시</option>
+          <option value="11">오시 11~12시</option><option value="13">미시 13~14시</option><option value="15">신시 15~16시</option>
+          <option value="17">유시 17~18시</option><option value="19">술시 19~20시</option><option value="21">해시 21~22시</option>
+          <option value="23">자시 23시</option>
+        </select>
+      </label>
+      <div class="mk-field mk-sex">
+        <span class="mk-lb">성별</span>
+        <span class="mk-g" id="mkG" role="group" aria-label="성별">
+          <button type="button" data-v="남" class="on">남</button><button type="button" data-v="여">여</button>
+        </span>
+      </div>
+    </div>
+    <div class="mk-act">
+      <span class="mk-tip">오행 색 · 지장간 · 12운성 · 대운 · 세운까지 정통 만세력 표로 한 번에. 저장이나 결제 없이 바로 보실 수 있습니다.</span>
+      <button type="button" class="mk-go" id="mkGo"><span aria-hidden="true">🀄</span>만세력 바로 보기</button>
+    </div>
   </div>
 </div>
 <!-- /#m40 -->
@@ -4945,7 +4998,7 @@ footer{margin-top:0 !important;}
       <a href="#m40" onclick="coreGo('ai', event)">AI 수제자</a>
       <a href="#products" onclick="coreGo('print', event)">프린트 자료</a>
       <a href="#products" onclick="coreGo('call', event)">원장님 직접 상담</a>
-      <a href="#guide">이용안내</a>
+      <a href="#guide" onclick="try{MNV.open('intro');}catch(e){} return false;">이용안내</a>
     </nav>
   </div>
 </footer>
@@ -6270,9 +6323,10 @@ function memberRender(){
   const area = document.getElementById('authArea');
   if (area){
     if (memberIsAdmin()){
+      /* 2026-12-16 대표님 지시 — 「⚙️ 관리자 메뉴」는 상단 우측 제일 끝(앱 설치·메뉴 버튼 다음)으로 보냅니다.
+         회원가입·로그인·정회원 안내 노출 규칙은 그대로 두고, 관리자 버튼만 맨 끝으로 옮깁니다. */
       area.innerHTML =
         `<span class="mem-badge admin" title="대표 관리자(ADMIN) 계정"><span class="mb-ico" aria-hidden="true">👑</span>관리자(ADMIN)</span>` +
-        `<button class="admin-btn" type="button" onclick="adminOpen()" title="관리자 메뉴 — 회원·접수·PDF·가격"><span class="ab-ico" aria-hidden="true">⚙️</span><span class="ab-tx">관리자 메뉴</span></button>` +
         `<button class="logout-btn" type="button" onclick="memberLogout()">로그아웃</button>`;
     } else if (memberIsMember()){
       area.innerHTML =
@@ -6290,6 +6344,31 @@ function memberRender(){
         `<button class="join-btn" type="button" onclick="openAuth('intro')">정회원 안내</button>`;
     }
   }
+  /* 헤더 우측 제일 끝 관리자 메뉴 버튼 — 관리자일 때만 붙고, 아니면 즉시 사라집니다 */
+  (function(){
+    var hd = document.querySelector('.site-head .head-right');
+    var edge = document.getElementById('adminEdgeBtn');
+    if (!hd) return;
+    if (memberIsAdmin()){
+      if (!edge){
+        edge = document.createElement('button');
+        edge.id = 'adminEdgeBtn';
+        edge.type = 'button';
+        edge.className = 'admin-btn admin-edge';
+        edge.title = '관리자 메뉴 — 회원·접수·PDF·가격';
+        edge.setAttribute('aria-label', '관리자 메뉴');
+        edge.innerHTML = '<span class="ab-ico" aria-hidden="true">⚙️</span><span class="ab-tx">관리자 메뉴</span>';
+        edge.addEventListener('click', function(){ adminOpen(); }, false);
+      }
+      if (hd.lastElementChild !== edge) hd.appendChild(edge);
+      document.body.classList.add('has-admin-edge');
+    } else if (edge && edge.parentNode){
+      document.body.classList.remove('has-admin-edge');
+      edge.parentNode.removeChild(edge);
+    }
+  })();
+
+  if (!memberIsAdmin()) document.body.classList.remove('has-admin-edge');
   const mlogin = document.getElementById('mLoginLabel');
   if (mlogin){
     mlogin.textContent = memberIsAdmin() ? '👑 관리자(ADMIN) · 로그아웃'
@@ -20960,42 +21039,32 @@ html.mvz-lock,html.mvz-lock body{overflow:hidden}
 .m40-chip{ height:34px !important; padding:0 11px !important; font-size:calc(12.3px*var(--fs)) !important; }
 .m40-guide{ margin:0 0 12px !important; }
 
-/* '내 만세력 바로 보기' — 한 줄 정렬 */
+/* 2026-12-16 '내 만세력 바로 보기' — 정통 만세력 카드(한지 + 진녹 + 골드). 위 유리톤 규칙보다 우선합니다 */
 .mkbar{
-  display:flex !important; flex-wrap:wrap; align-items:center; gap:8px 10px;
-  padding:10px 12px !important; margin:12px 0 6px !important; border-radius:14px;
+  background:radial-gradient(120% 80% at 100% 0%,rgba(201,151,31,.10),transparent 55%),
+             linear-gradient(180deg,#FFFDF8 0%,#FBF1DC 100%) !important;
+  border-color:#E3D2AE !important;
+  box-shadow:0 12px 28px -20px rgba(120,80,20,.6), inset 0 1px 0 #fff !important;
 }
-.mkbar .mk-h{ flex:0 0 auto; white-space:nowrap; }
-.mkbar .mk-f{
-  flex:1 1 auto; display:flex !important; flex-wrap:nowrap !important; align-items:center;
-  gap:5px !important; min-width:0;
+.mkbar .mk-go{
+  background:linear-gradient(180deg,#D2A233,#8A6714) !important;color:#FFF9EC !important;
+  box-shadow:0 14px 26px -16px rgba(138,103,20,.95), inset 0 1px 0 rgba(255,255,255,.35) !important;
 }
-.mkbar .mk-f input[type="number"]{ width:64px !important; flex:0 0 64px; height:32px; text-align:center; }
-.mkbar .mk-f select{ width:136px !important; flex:0 0 136px; height:32px; }
-.mkbar .mk-g{ flex:0 0 auto; height:32px; }
-.mkbar .mk-g button{ height:30px; padding:0 10px; }
-.mkbar .mk-go{ flex:0 0 auto; height:34px; padding:0 16px; }
-.mkbar .mk-tip{ flex:1 1 100%; margin-top:1px; }
+.mkbar .mk-g button.on{background:linear-gradient(180deg,#16522F,#0F3D22) !important;color:#FFF3D8 !important;}
+
+/* 2026-12-16 관리자 로그인 시 — 「⚙️ 관리자 메뉴」가 우측 제일 끝에 서고, 이름 배지는 자리를 비켜 줍니다
+   (상단이 1100px 로 고정폭이라 배지까지 함께 두면 메뉴와 겹칩니다) */
+body.has-admin-edge .site-head .mem-badge.admin{display:none !important;}
+body.has-admin-edge .head-right{gap:9px;}
+.admin-edge{box-shadow:0 6px 16px -10px rgba(90,60,15,.75);}
 
 @media (max-width:900px){
-  .mkbar{ display:flex !important; flex-direction:column; align-items:stretch; gap:7px !important; }
-  .mkbar .mk-h{ font-size:calc(12px*var(--fs)); }
-  .mkbar .mk-f{
-    display:grid !important; grid-template-columns:repeat(4,minmax(0,1fr));
-    gap:5px !important; width:100%;
-  }
-  .mkbar .mk-f input[type="number"],
-  .mkbar .mk-f select{ width:100% !important; flex:none; height:36px; }
-  .mkbar .mk-g{ grid-column:1 / -1; display:grid; grid-template-columns:1fr 1fr; width:100%; height:36px; }
-  .mkbar .mk-g button{ height:34px; font-size:calc(12.4px*var(--fs)); }
-  .mkbar .mk-go{ width:100%; height:42px; font-size:calc(13.4px*var(--fs)); }
-  .mkbar .mk-tip{ font-size:calc(10.4px*var(--fs)); line-height:1.5; }
   .m40-chip{ height:33px !important; font-size:calc(12px*var(--fs)) !important; }
 }
 @media (max-width:430px){
-  .mkbar .mk-f{ grid-template-columns:repeat(4,minmax(0,1fr)); }
   .core3-head,.c3f-top{ font-size:calc(11.2px*var(--fs)); }
 }
 </style>
+<script src="assets/sage_brain_volume.js?v=1" defer></script>
 </body>
 </html>
