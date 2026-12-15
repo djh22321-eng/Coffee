@@ -1159,6 +1159,7 @@ html.llano-capture body{filter:blur(16px) saturate(.55);transition:filter .12s e
     w12: '카페 시럽 3종 세트 (250ml)'
   };
   var IMG = { w10: 'shop/img/w10.jpg', w11: 'shop/img/w11.jpg', w12: 'shop/img/w12.jpg' };
+  var HYDRATED = false;   /* 실제 판매 목록을 받아왔는지 — 받아온 뒤 사라진 상품은 카드에서 뺍니다 */
   var LIVE = {};        /* 실제 판매 목록(/shop/products · catalog-winter.json)으로 덮어쓸 값 */
   var cur = 'washed', hit = '';
 
@@ -1196,6 +1197,7 @@ html.llano-capture body{filter:blur(16px) saturate(.55);transition:filter .12s e
     return m.prods.map(function (it) {
       var id = it[0], why = it[1], L = live(id);
       if (L && L.hidden) return '';
+      if (HYDRATED && !L) return '';   /* 판매 목록에서 내려간 상품은 싣지 않습니다 */
       var sold = !!(L && L.soldout);
       return '<a class="cg-prod' + (sold ? ' is-sold' : '') + '" href="#p/' + id + '" data-cg-pid="' + id + '">' +
         '<span class="th"><img src="' + prodImg(id) + '" alt="" loading="lazy"></span>' +
@@ -1288,6 +1290,7 @@ html.llano-capture body{filter:blur(16px) saturate(.55);transition:filter .12s e
     ra.forEach(function (d) { all = all.concat((d && (d.products || d.list || d.items)) || []); });
     if (!all.length) return;
     all.forEach(function (p) { if (p && p.id) LIVE[p.id] = p; });
+    HYDRATED = true;
     paint();
   }).catch(function () { /* 실패하면 화면에 적힌 기본값 그대로 둡니다 */ });
 })();
