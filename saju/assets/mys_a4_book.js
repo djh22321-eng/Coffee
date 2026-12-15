@@ -548,7 +548,7 @@
       head(ctx, ctx.docno, ctx.issued, '심층 분석 리포트') +
       '<div class="bk-eye">DEEP READING</div>' +
       '<h1 class="bk-h1">심층 분석<br />리포트</h1>' +
-      '<p class="bk-sub">만세력 · 여덟 글자 판정 · 10년 흐름 · 올해의 운을 하나로 엮은 통변</p>' +
+      '<p class="bk-sub">대가의 통찰, AI의 정밀함 — 정통 명리학 · 만세력·십년 흐름·올해의 운</p>' +
       '<div class="bk-name-row"><span class="bk-name">' + esc(meta.name || '고객') + '</span>' +
       '<span class="bk-birth">' + b.y + '년 ' + b.m + '월 ' + b.d + '일 ' +
       (meta.hourUnknown ? '시간 미상' : a4Pad(r.regionClock.h) + '시 ' + a4Pad(r.regionClock.mi) + '분') +
