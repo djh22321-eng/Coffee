@@ -121,7 +121,7 @@
     + '        <button data-who="female" class="on"><img src="' + WHO.female.face + '" alt=""><span>미리<small>여성 성우</small></span></button>'
     + '        <button data-who="male"><img src="' + WHO.male.face + '" alt=""><span>올드트리<small>남성 성우</small></span></button>'
     + '      </div>'
-    + '      <span class="count" title="20초 동안 대화가 없으면 자동으로 들어갑니다">자동 수납 <b id="cdNum">20</b>초</span>'
+    + '      <span class="count" id="cdWrap" style="display:none" title="자동 수납 없음 — 손님이 숨기기를 누르거나 “들어가”라고 할 때만 들어갑니다">자동 수납 <b id="cdNum">20</b>초</span>'
     + '      <button id="hideBtn" aria-label="비서 숨기기"><span>비서 숨기기</span><i>✕</i></button>'
     + '    </div>'
     + '    <div class="bubble" id="bubble">'
@@ -241,6 +241,10 @@
       return g.name + ': ' + (g.values || []).map(function (v) { return v.label + (Number(v.add) ? '(+' + won(v.add) + ')' : ''); }).join(', ');
     }).join(' / ');
   }
+  /* 개별배송 착불 상품 — 상품명·부제·상세에 '착불' 표기가 있으면 택배비 별도 */
+  function hasCod(s) { return /착불/.test(String(s || '')); }
+  function isCodP(p) { return !!p && (hasCod(p.name) || hasCod(p.short) || hasCod(p.desc)); }
+  function shipText(p) { return isCodP(p) ? '개별배송 착불 — 수령 시 택배비 별도' : '기본 배송비 상품 금액에 포함'; }
   function catalogLine() {
     return PRODUCTS.filter(function (p) { return !p.soldout; }).slice(0, 40).map(function (p) {
       return p.name + ' ' + won(p.price) + '(' + (CATNAME[p.cat] || '') + ')';
@@ -283,7 +287,7 @@
 
   /* ══════════════════ 말풍선 ══════════════════ */
   var GREET = '안녕하세요, 라노마켓 비서 미리입니다. 찾으시는 상품을 말씀해 주세요.';
-  var CHIPS = ['선물세트 추천', '오늘 특가 상품', '커피·원두 추천', '배송·입금 안내', '라노 1건 무료 쿠폰'];
+  var CHIPS = ['선물세트 추천', '오늘 특가 상품', '커피·원두 추천', '커피 가공법·취향', '배송·입금 안내', '라노 1건 무료 쿠폰'];
   var statusEl = null, typeTimer = null;
 
   function showStatus(t) { if (statusEl) statusEl.textContent = t; }
@@ -319,7 +323,7 @@
       return '<button class="bb-prod" data-pid="' + esc(p.id) + '">'
         + '<img src="' + esc(imgUrl(p)) + '" alt="" loading="lazy">'
         + '<span class="tx"><b>' + esc(p.name) + '</b><span>' + won(pr.min) + (pr.vary ? '부터' : '')
-        + (p.soldout ? ' <em>품절</em>' : '') + '</span></span>'
+        + (p.soldout ? ' <em>품절</em>' : '') + (isCodP(p) ? ' <em>착불·택배비 별도</em>' : '') + '</span></span>'
         + '<span class="go">보기</span></button>';
     }).join('');
     box.hidden = false;
@@ -597,10 +601,13 @@
     L.push('도구를 부르면 화면 말풍선에 그 상품 카드가 함께 뜬다. 답할 때 "화면에 보이는 ○○ 카드를 눌러 보세요"처럼 한 번만 짚어 준다. 카드의 상품만 말하고 다른 상품을 섞지 않는다.');
     L.push('【가격·옵션】 가격은 원 단위로 정확히 읽는다. 예: 19,900원 → "만 구천구백 원". 옵션 추가금이 있으면 "옵션에 따라 조금 더"라고 한다.');
     L.push('【주문·입금】 무통장 입금만 받는다. ' + BANK.bank + ' ' + BANK.no + ', 예금주 ' + BANK.holder + '. 주문서를 내면 주문번호(LM-날짜-번호)와 입금 계좌가 바로 나온다. 입금자명 뒤에 주문번호를 남기면 자동 확인된다.');
-    L.push('【배송】 배송비는 상품 금액에 포함되어 있고, 입금 확인 후 영업일 기준 1~3일 안에 출고된다. 교환·반품은 수령 후 7일 이내이며, 원두는 개봉 후에는 제한된다.');
+    L.push('【배송】 기본 상품은 배송비가 상품 금액에 포함되어 있고, 입금 확인 후 영업일 기준 1~3일 안에 출고된다. 단, 상품명·부제·상세에 ‘개별배송 착불’로 표기된 상품은 택배비가 상품 금액에 포함되지 않아 수령 시 별도로 결제한다. 교환·반품은 수령 후 7일 이내이며, 원두는 개봉 후에는 제한된다.');
+    L.push('【착불 상품 — 꼭 집어 준다】 상품명에 ‘개별배송 착불’이 들어 있거나 도구 결과의 shipping이 ‘개별배송 착불’인 상품을 추천·안내할 때는 “이 상품은 착불이라 받으실 때 택배비를 따로 내세요”를 반드시 한 마디 덧붙인다. 착불이 아닌 상품에는 이 말을 하지 않는다.');
     L.push('【주문 조회】 손님이 주문번호와 연락처 뒤 4자리를 말하면 order_status 도구로 실제 상태를 확인해 입금 대기·배송 중·완료를 알려 준다. 둘 중 하나라도 없으면 "주문번호와 연락처 뒤 네 자리만 알려 주세요"라고 한 번만 부탁한다.');
     L.push('【장바구니】 손님이 "내 장바구니" "뭐 담았지"라고 물으면 get_cart 도구로 읽어 상품과 합계를 알려 준다. 담기·결제는 손님이 화면에서 직접 누르게 안내만 한다.');
     L.push('【쿠폰 혜택 — 꼭 안내】 주문 한 건마다 1회용 쿠폰 두 장이 함께 발급된다. ① 라노 부동산 리포트 1건 무료 쿠폰(LLANO-VIP-FREE) ② 명운사주 50% 할인 쿠폰(SAJU-VIP-50). 손님이 혜택·쿠폰을 물으면 이 두 가지를 밝고 또렷하게 알려 준다.');
+    L.push('【커피 가공법 지식 — 2026-12-16 가이드】 아래는 라노마켓 「커피 가공법 & 취향별 원두 찾기」에 실린 사실이다. 가공은 01 Picking(커피 체리 수확) → 02 Sorting(이물질 제거 및 분리) 뒤에 진행된다. ① 워시드(세미 워시드 포함): 펄핑으로 과육을 벗긴 뒤 물에서 발효해 점액질을 제거하고 자연·기계 건조 → 맛 노트 꽃·복숭아·시트러스, 깔끔한 산미. ② 내추럴(펄프드 내추럴 포함): 체리째(또는 점액질을 남긴 채) 파티오·베드에서 자연건조 → 포도·베리·말린과일, 과일향과 단맛. ③ 허니: 펄핑 후 점액질을 남긴 채 건조하며 남긴 양에 따라 화이트(약 20%)·옐로우(20~50%)·레드(70~80%)·블랙(90~100%) → 오렌지·바닐라·시럽. ④ 아나에어로빅(무산소발효, 슬로우·더블): 산소를 뺀 발효탱크에서 발효 → 리치·블랙베리·와인. 손님이 맛·가공법을 묻으면 이 네 가지만 짧게 설명하고, 같은 가공법도 농장·품종·로스팅에 따라 맛이 달라진다고 한 마디 덧붙인다.');
+    L.push('【가공법 → 상품】 손님이 특정 가공법이나 맛(꽃·복숭아·베리·리치·와인 등)을 원하면 search_products를 "커피"·"드립백"·"캡슐"로 불러 실제 상품만 안내한다. 라노마켓 상품에 적힌 가공법만 말하고, 표기가 없으면 그 상품의 가공법을 단정하지 않는다. 화면의 「커피 가공법 & 취향별 원두 찾기」에서 맛 노트를 누르면 그 취향의 상품으로 이어진다고 한 번만 짚어 준다.');
     L.push('【안내만 한다】 결제·주문 확정·개인정보 입력은 손님이 직접 한다. 대신 눌러 주거나 대신 입력하지 않는다.');
     L.push('【모르면】 확인되지 않은 것은 "그건 제가 바로 찾아 드릴게요" 하고 도구를 쓰고, 그래도 없으면 "사장님께 ' + BANK.mail + '로 문의해 주세요"라고 안내한다.');
     L.push('【말과 글이 함께】 네가 하는 말은 목소리로 나가고 화면에 글로도 그대로 뜬다. 이모지·목록 기호는 읽지 않는다.');
@@ -617,7 +624,7 @@
       '지금 응대하는 비서: ' + whoInfo().name + ' (' + whoInfo().gender + ' · 성우 ' + (whoInfo().voice === 'male' ? '올드트리' : '미리') + ')',
       '상품 수: ' + PRODUCTS.length + '종',
       '상품·가격은 search_products 도구 결과만 말한다.',
-      '주문은 무통장 입금(' + BANK.bank + ' ' + BANK.no + '), 배송비 포함, 입금 확인 후 1~3영업일 출고.',
+      '주문은 무통장 입금(' + BANK.bank + ' ' + BANK.no + '), 기본 배송비 상품 금액 포함(상품명에 개별배송 착불 표기된 상품은 수령 시 택배비 별도), 입금 확인 후 1~3영업일 출고.',
       '주문마다 라노 리포트 1건 무료 쿠폰과 명운사주 50% 쿠폰이 발급된다.'
     ].join('\n');
   }
@@ -874,6 +881,7 @@
       }
     }).then(function () {
       RT.on = true;
+      try { voiceMark(); } catch (e) {}
       return true;
     }).catch(function (e) {
       RT.on = false;
@@ -1026,6 +1034,13 @@
     if (t === 'input_audio_buffer.speech_stopped') { showStatus('생각하고 있어요…'); return; }
     if (t === 'conversation.item.input_audio_transcription.completed') {
       var txt = String(ev.transcript || '').trim();
+      /* 2026-12-12 — 실시간 음성에서도 “들어가·숨어”는 대답 없이 바로 들어갑니다 */
+      if (txt && isHidePhrase(txt)) {
+        try { if (RT.active) rtSend({ type: 'response.cancel' }); } catch (e) {}
+        hideByVoice();
+        return;
+      }
+      if (txt && isWakePhrase(txt) && !stripWake(txt)) { touch(); return; }
       if (txt) { RT.userSpoke = true; touch(); showStatus('말씀하신 걸 듣고 있어요'); }
       return;
     }
@@ -1132,7 +1147,7 @@
         return {
           id: p.id, name: p.name, brand: p.brand, category: CATNAME[p.cat] || p.cat,
           price: pr.min, priceMax: pr.vary ? pr.max : undefined, listPrice: p.listPrice || undefined,
-          options: optionsText(p), soldout: p.soldout, short: p.short,
+          options: optionsText(p), soldout: p.soldout, short: p.short, shipping: shipText(p),
           link: 'https://llanomarket.com/#p/' + p.id
         };
       })
@@ -1185,9 +1200,14 @@
     }
     if (has('쿠폰', '혜택', '무료', '사은')) return { text: '주문 한 건마다 1회용 쿠폰 두 장이 함께 나갑니다. 라노 부동산 리포트 1건 무료 쿠폰(LLANO-VIP-FREE)과 명운사주 50% 할인 쿠폰(SAJU-VIP-50)이에요. 주문서를 내면 그 자리에서 번호가 발급됩니다.', chips: ['배송·입금 안내', '선물세트 추천'] };
     if (has('입금', '계좌', '무통장', '송금')) return { text: '무통장 입금 계좌는 ' + BANK.bank + ' ' + BANK.no + ', 예금주 ' + BANK.holder + '입니다. 입금자명 뒤에 주문번호를 남겨 주시면 자동으로 확인됩니다.', chips: ['배송 안내', '주문 조회'] };
-    if (has('배송', '택배', '출고', '도착', '언제 와')) return { text: '배송비는 상품 금액에 포함되어 있고, 입금 확인 후 영업일 기준 1~3일 안에 출고됩니다. 주문번호와 연락처 뒤 4자리로 주문조회에서 실시간 상태를 보실 수 있어요.', chips: ['입금 계좌', '주문 조회'] };
+    if (has('배송', '택배', '출고', '도착', '언제 와')) return { text: '기본 상품은 배송비가 상품 금액에 포함되어 있고, 입금 확인 후 영업일 기준 1~3일 안에 출고됩니다. 다만 상품명에 개별배송 착불로 표기된 상품은 받으실 때 택배비를 따로 내세요. 주문번호와 연락처 뒤 4자리로 주문조회에서 실시간 상태를 보실 수 있어요.', chips: ['입금 계좌', '주문 조회'] };
     if (has('주문', '조회') && has('조회', '확인', '상태', '어디')) return { text: '주문 상태는 주문번호와 연락처 뒤 4자리로 바로 확인하실 수 있어요. 주문번호를 말씀해 주시면 조회해 드릴게요.', chips: ['배송 안내', '입금 계좌'] };
     if (has('교환', '반품', '환불', '취소')) return { text: '교환·반품은 상품 수령 후 7일 이내에 문의해 주세요. 원두는 개봉 후에는 제한됩니다. 주문번호와 함께 ' + BANK.mail + '로 보내주시면 바로 도와드릴게요.', chips: ['배송 안내', '입금 계좌'] };
+    if (has('가공', '워시드', '세미워시드', '내추럴', '펄프드', '허니', '아나에어로빅', '무산소', '발효', '스페셜티', '꽃향', '시트러스', '복숭아', '베리', '리치', '블랙베리', '와인향', '바닐라', '시럽', '말린과일')) {
+      var cp = PRODUCTS.filter(function (p) { return !p.hidden && (p.cat === 'drip' || p.cat === 'gear'); }).slice(0, 2);
+      if (cp.length) productCards(cp);
+      return { text: '가공법에 따라 맛이 달라져요. 워시드는 꽃·복숭아처럼 깔끔한 산미, 내추럴은 포도·베리 같은 과일향, 허니는 오렌지·바닐라 단맛, 아나에어로빅은 리치·와인 향입니다. 화면의 커피 가공법 가이드에서 맛으로 고르실 수 있어요.', chips: ['커피·원두 추천', '커피 가공법·취향'] };
+    }
     if (has('비싼', '싼', '저렴', '가성비', '가격')) {
       var cheap = PRODUCTS.filter(function (p) { return !p.soldout; }).sort(function (a, b) { return a.price - b.price; }).slice(0, 3);
       productCards(cheap);
@@ -1497,7 +1517,90 @@
   try { window.__marketFT = FT; } catch (e) {}
 
   /* ══════════════════ 열기 · 숨기기 · 자동 수납 ══════════════════ */
-  var opened = false, autoHide = true, lastAct = Date.now(), cdTimer = null, idleTimer = null, greetDone = false, greetTimer = null;
+  /* 2026-12-12 동호님 지시 — 자동 수납 없음. 손님이 [숨기기 ✕]를 누르거나 “들어가·숨어”라고 할 때만 들어갑니다. */
+  var opened = false, autoHide = false, lastAct = Date.now(), cdTimer = null, idleTimer = null, greetDone = false, greetTimer = null;
+
+  /* ══════════════════════════════════════════════════════════════════
+     호출어 — “자연아·자연화”라고 부르면 비서가 나오고 “들어가·숨어”라고 하면 들어갑니다.
+     · 마이크를 한 번이라도 허용한 손님에게만 듣습니다(권한·배터리 보호).
+     · 호출어·수납말만 알아듣고, 질문은 지금처럼 입력창·마이크로 받습니다.
+     ══════════════════════════════════════════════════════════════════ */
+  var WSR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  function flatText(v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim(); }
+  function isWakePhrase(v) {
+    var f = flatText(v).replace(/[\s,.!?~·\-\u201c\u201d\u2018\u2019"']/g, '');
+    return !!f && /(자연아|자연화|자연야|자연이|자여나|자현아|비서야|비서아|비서나와|비서불러|비서소환|쇼핑비서|마켓비서)/.test(f);
+  }
+  function isHidePhrase(v) {
+    var t = flatText(v);
+    if (!t) return false;
+    if (/(음악|노래|곡|라디오|소리|볼륨|음량|상품|가격|배송|주문|입금|결제|가입|조회|장바구니|리포트|기록|자료|저장|인쇄)/.test(t)) return false;
+    var f = t.replace(/[\s,.!?~·\-\u201c\u201d\u2018\u2019"']/g, '');
+    if (!f || f.length > 24) return false;
+    return /(들어가|들어가라|들어가줘|들어가주세요|들어가세요|숨어|숨어라|숨어줘|닫아|닫아라|닫아줘|꺼져|사라져|접어|접어라|내려가|비서닫|비서숨|비서꺼|잘있어)/.test(f);
+  }
+  function stripWake(v) {
+    return flatText(v).replace(/^[\s,.!?~]*(자연아|자연화|자연야|자연이|자여나|자현아|비서야|비서아|쇼핑비서|마켓비서)[\s,.!?~]*/, '').trim();
+  }
+  var WK = { rec: null, timer: null, denied: false };
+  function voiceEnabled() { try { return localStorage.getItem('lm.voice.on') === '1'; } catch (e) { return false; } }
+  function voiceMark() { try { localStorage.setItem('lm.voice.on', '1'); } catch (e) {} }
+  function wakeStop() {
+    clearTimeout(WK.timer); WK.timer = null;
+    if (WK.rec) { var r = WK.rec; WK.rec = null; try { r.abort(); } catch (e) {} }
+  }
+  function wakeStart() {
+    if (!WSR || WK.rec || WK.denied || !voiceEnabled()) return;
+    var r;
+    try { r = new WSR(); } catch (e) { return; }
+    r.lang = 'ko-KR'; r.continuous = true; r.interimResults = false; r.maxAlternatives = 1;
+    WK.rec = r;
+    r.onresult = function (ev) {
+      var fin = '';
+      for (var i = ev.resultIndex; i < ev.results.length; i += 1) {
+        var res = ev.results[i];
+        if (res.isFinal) fin += (res[0] && res[0].transcript) || '';
+      }
+      var t = flatText(fin);
+      if (!t) return;
+      if (isHidePhrase(t) || isWakePhrase(t)) onHeard(t);
+    };
+    r.onerror = function (ev) {
+      var er = ev && ev.error;
+      if (WK.rec === r) WK.rec = null;
+      if (er === 'aborted') return;
+      if (er === 'not-allowed' || er === 'service-not-allowed') { WK.denied = true; return; }
+      WK.timer = setTimeout(wakeStart, 2600);
+    };
+    r.onend = function () {
+      if (WK.rec === r) WK.rec = null;
+      WK.timer = setTimeout(wakeStart, 1200);
+    };
+    try { r.start(); } catch (e) { WK.rec = null; }
+  }
+  function bootWake() {
+    if (!WSR) return;
+    if (voiceEnabled()) { wakeStart(); return; }
+    try {
+      if (navigator.permissions && navigator.permissions.query) {
+        navigator.permissions.query({ name: 'microphone' }).then(function (p) {
+          if (p && p.state === 'granted') { voiceMark(); wakeStart(); }
+        }).catch(function () {});
+      }
+    } catch (e) {}
+  }
+  function onHeard(raw) {
+    var t = flatText(raw);
+    if (!t) return;
+    if (isHidePhrase(t)) { hideByVoice(); return; }
+    if (isWakePhrase(t)) { if (!opened) { try { openClerk(); } catch (e) {} } else { touch(); } }
+  }
+  function hideByVoice() {
+    if (!opened) { wakeStart(); return; }
+    try { EL.stop(); } catch (e) {}
+    try { toast('네, 들어가 있을게요 · “자연아”라고 부르면 다시 나옵니다'); } catch (e) {}
+    minimize('command');
+  }
 
   function playVideos() {
     ['#vm', '#vf'].forEach(function (sel) {
@@ -1667,6 +1770,9 @@
   function ask(text) {
     var msg = String(text || '').trim();
     if (!msg) return;
+    /* 2026-12-12 — “들어가·숨어”는 모델을 거치지 않고 바로 수납, “자연아”는 부르는 말 */
+    if (isHidePhrase(msg)) { hideByVoice(); return; }
+    if (isWakePhrase(msg) && !stripWake(msg)) { touch(); return; }
     touch();
     var vr = $('#vr');
     if (vr) vr.classList.remove('greet');
@@ -1743,20 +1849,28 @@
     openClerk();
   }, true);
 
-  /* 접속 후 2.5초 — 라노처럼 먼저 인사하며 등장 (?nogreet=1 로 끔) */
+  /* 접속 후 2.5초 — 라노처럼 먼저 인사하며 등장 (?nogreet=1 로 끔)
+     2026-12-12 동호님 지시 — 처음 온 손님의 화면을 가리지 않게 기본은 구석 [부르기] 버튼으로 조용히 대기.
+     (미리보기·검수는 ?greet=1 로 접속하면 예전처럼 먼저 인사합니다) */
   try {
     var qs = new URLSearchParams(location.search);
-    if (qs.get('nogreet') !== '1') setTimeout(function () { if (!opened) openClerk(); }, 2500);
+    if (qs.get('greet') === '1') setTimeout(function () { if (!opened) openClerk(); }, 2500);
   } catch (e) {}
 
   /* 바깥에서 열 수 있게 */
   setTimeout(function () { try { loadPersonaCfg(); } catch (e) {} }, 300);
+  /* 2026-12-12 — 호출어(“자연아·자연화”) 대기를 켜 둡니다(마이크를 허용한 손님만) */
+  try { bootWake(); } catch (e) {}
 
   window.LLANO_MARKET_CLERK = {
     open: openClerk,
     hide: minimize,
     who: setWho,
     ask: ask,
+    heard: onHeard,
+    isOpen: function () { return !!opened; },
+    isWake: isWakePhrase,
+    isHide: isHidePhrase,
     products: function () { return PRODUCTS; },
     debug: function () { return { on: RT.on, mode: RT.mode, lastErr: RT.lastErr, voice: RT.voice, el: EL.debug(), products: PRODUCTS.length, gender: whoInfo().voice, opened: opened, stats: STATS }; }
   };

@@ -651,6 +651,165 @@ img{display:block;max-width:100%}
 @media(max-width:600px){
   .ai-panel{right:0;left:0;bottom:0;width:100%;height:86vh;border-radius:20px 20px 0 0}
 }
+/* ══════ 2026-12-16 : 커피 가공법 & 취향별 원두 찾기 (라노마켓 전용) ══════ */
+.sec-guide-link{display:inline-flex;align-items:center;gap:5px;margin:7px 0 0 15px;font-size:12.5px;font-weight:800;color:var(--brand);letter-spacing:-.02em}
+.sec-guide-link:hover{color:var(--brand-2)}
+.sec-guide-link svg{width:14px;height:14px}
+@media(max-width:640px){.sec-guide-link{margin-left:13px;font-size:11.5px}}
+.story-guide-link{display:inline-flex;align-items:center;gap:6px;margin-top:16px;height:38px;padding:0 16px;border:1px solid rgba(255,255,255,.34);border-radius:999px;color:#fff;font-size:12.5px;font-weight:800;letter-spacing:-.01em;background:rgba(255,255,255,.07);transition:background .16s,border-color .16s}
+.story-guide-link:hover{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.55)}
+.story-guide-link svg{width:15px;height:15px}
+#coffeeGuide{scroll-margin-top:152px}
+.cg{position:relative;border:1px solid var(--brand-line);border-radius:26px;background:linear-gradient(180deg,#FFFFFF 0%,#F8FBF9 58%,#F2F8F5 100%);box-shadow:var(--shadow);overflow:hidden}
+.cg:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--brand),var(--brand-2) 46%,#C9A24A)}
+.cg-head{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:26px;align-items:center;padding:34px 34px 0}
+.cg-eyebrow{display:inline-flex;align-items:center;gap:7px;height:26px;padding:0 12px;border-radius:999px;background:#E9F6F0;color:var(--brand);font-size:11px;font-weight:900;letter-spacing:.16em}
+.cg-head h2{margin:15px 0 0;font-size:27px;font-weight:900;color:var(--navy);letter-spacing:-.05em;line-height:1.3;word-break:keep-all}
+.cg-head h2 em{font-style:normal;color:var(--brand);background:linear-gradient(transparent 64%,#D9F0E6 64%);padding:0 2px 1px}
+.cg-head p{margin:11px 0 0;color:var(--ink-2);font-size:14px;line-height:1.68;max-width:50ch;word-break:keep-all}
+.cg-head p b{color:var(--navy);font-weight:800}
+.cg-steps{display:flex;align-items:center;gap:9px;margin-top:16px;flex-wrap:wrap}
+.cg-step{display:inline-flex;align-items:center;gap:9px;height:36px;padding:0 14px 0 6px;border:1px solid var(--line-2);border-radius:999px;background:#fff;font-size:12.5px;font-weight:900;color:var(--navy);letter-spacing:-.02em}
+.cg-step b{width:24px;height:24px;border-radius:50%;background:var(--brand);color:#fff;font-size:10.5px;display:grid;place-items:center;font-weight:900;letter-spacing:.02em}
+.cg-step i{font-style:normal;font-weight:600;font-size:11.5px;color:var(--ink-3);letter-spacing:0}
+.cg-arrow{color:#AFC0CC;font-weight:900;font-size:13px}
+.cg-art{position:relative;display:grid;place-items:center;align-self:end;margin-bottom:-6px}
+.cg-art img{width:100%;max-width:300px;height:auto;mix-blend-mode:multiply}
+.cg-art .cap{position:absolute;left:0;bottom:6px;font-size:10px;letter-spacing:.14em;font-weight:800;color:#9DB0A7}
+
+/* 가공법 탭 */
+.cg-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;padding:24px 34px 0}
+.cg-tab{position:relative;display:flex;flex-direction:column;gap:4px;text-align:left;min-width:0;padding:13px 14px 12px;border:1px solid var(--line);border-radius:15px;background:#fff;transition:background .16s,border-color .16s,box-shadow .18s,transform .16s;color:inherit}
+.cg-tab:hover{border-color:var(--brand-line);box-shadow:0 10px 24px rgba(11,34,57,.07);transform:translateY(-1px)}
+.cg-tab .top{display:flex;align-items:center;gap:8px;min-width:0}
+.cg-tab .ic{width:28px;height:28px;border-radius:9px;background:var(--tint,#EAF6F1);color:var(--acc,#065F46);display:grid;place-items:center;flex:0 0 auto;transition:background .16s,color .16s}
+.cg-tab .ic svg{width:17px;height:17px}
+.cg-tab b{font-size:15.5px;font-weight:900;color:var(--navy);letter-spacing:-.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cg-tab .en{font-size:9px;font-weight:900;letter-spacing:.16em;color:var(--ink-3)}
+.cg-tab .ds{font-size:11px;color:var(--ink-3);line-height:1.4;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cg-tab.on{background:var(--acc,#065F46);border-color:transparent;box-shadow:0 12px 26px rgba(6,95,70,.22)}
+.cg-tab.on .ic{background:rgba(255,255,255,.2);color:#fff}
+.cg-tab.on b{color:#fff}
+.cg-tab.on .en{color:rgba(255,255,255,.72)}
+.cg-tab.on .ds{color:rgba(255,255,255,.88)}
+
+/* 맛으로 먼저 찾기 */
+.cg-taste{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:13px 34px 0;padding:11px 13px;border:1px dashed #CFE3DA;border-radius:14px;background:#fff}
+.cg-taste .lb{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:900;color:var(--brand);letter-spacing:.02em;margin-right:3px;white-space:nowrap}
+.cg-taste .lb svg{width:15px;height:15px}
+.cg-note{display:inline-flex;align-items:center;gap:6px;height:31px;padding:0 12px 0 9px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:12px;font-weight:800;color:var(--ink-2);letter-spacing:-.02em;transition:border-color .14s,background .14s,color .14s,box-shadow .14s;white-space:nowrap}
+.cg-note svg{width:16px;height:16px;color:var(--acc,#065F46);flex:0 0 auto}
+.cg-note em{font-style:normal;font-size:8.5px;letter-spacing:.1em;font-weight:900;color:var(--ink-3)}
+.cg-note:hover{border-color:var(--acc,#065F46);color:var(--navy)}
+.cg-note.hit{border-color:var(--acc,#065F46);background:#F3FAF7;color:var(--navy);box-shadow:0 0 0 3px rgba(6,95,70,.13)}
+
+/* 본문 패널 */
+.cg-panel{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:22px 26px;margin:16px 34px 0;padding:22px 22px 20px;border:1px solid var(--line);border-radius:20px;background:#fff}
+.cg-panel .lead{grid-column:1/-1;display:flex;align-items:flex-start;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.cg-panel .lead .tag{flex:0 0 auto;display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:999px;background:var(--tint,#EAF6F1);color:var(--acc,#065F46);font-size:10.5px;font-weight:900;letter-spacing:.08em;margin-top:2px}
+.cg-panel .lead h3{margin:0;font-size:19px;font-weight:900;color:var(--navy);letter-spacing:-.04em;line-height:1.35;word-break:keep-all}
+.cg-panel .lead h3 span{font-size:11px;letter-spacing:.14em;color:var(--ink-3);font-weight:900;margin-left:7px;vertical-align:2px}
+.cg-panel .lead p{margin:6px 0 0;font-size:13px;line-height:1.62;color:var(--ink-2);word-break:keep-all}
+.blk-t{display:flex;align-items:center;gap:7px;margin:0 0 10px;font-size:12px;font-weight:900;color:var(--ink-3);letter-spacing:.06em}
+.blk-t b{color:var(--acc,#065F46)}
+.cg-flow{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:cgf}
+.cg-flow li{position:relative;display:flex;gap:10px;font-size:12.5px;line-height:1.55;color:var(--ink-2);letter-spacing:-.01em;word-break:keep-all}
+.cg-flow li:before{counter-increment:cgf;content:counter(cgf);flex:0 0 auto;width:20px;height:20px;border-radius:6px;background:var(--tint,#EAF6F1);color:var(--acc,#065F46);font-size:10.5px;font-weight:900;display:grid;place-items:center;margin-top:1px}
+.cg-var{display:grid;gap:7px;margin-top:14px}
+.cg-var .v{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;align-items:baseline;padding-top:7px;border-top:1px dashed var(--line)}
+.cg-var .v:first-child{border-top:0;padding-top:0}
+.cg-var .v b{font-size:12.5px;font-weight:900;color:var(--navy);letter-spacing:-.02em}
+.cg-var .v .pc{justify-self:start;font-size:10.5px;font-weight:900;color:var(--acc,#065F46);background:var(--tint,#EAF6F1);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.cg-var .v .d{grid-column:1/-1;font-size:11.5px;color:var(--ink-3);line-height:1.45;word-break:keep-all}
+.cg-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.cg-notes{display:grid;gap:8px}
+.cg-ncard{display:flex;align-items:center;gap:12px;padding:11px 13px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(180deg,#FFFFFF,#F8FBF9);transition:border-color .14s,transform .14s}
+.cg-ncard:hover{border-color:var(--brand-line)}
+.cg-ncard .ic{width:36px;height:36px;border-radius:11px;background:var(--tint,#EAF6F1);color:var(--acc,#065F46);display:grid;place-items:center;flex:0 0 auto}
+.cg-ncard .ic svg{width:20px;height:20px}
+.cg-ncard b{display:block;font-size:13.5px;font-weight:900;color:var(--navy);letter-spacing:-.03em}
+.cg-ncard span{display:block;font-size:9px;font-weight:900;letter-spacing:.14em;color:var(--ink-3);margin-top:1px}
+.cg-tip{display:flex;align-items:flex-start;gap:8px;margin-top:2px;padding:10px 12px;border-radius:12px;background:#FCF7EC;color:#7A5511;font-size:11.5px;line-height:1.5;word-break:keep-all;letter-spacing:-.01em}
+.cg-tip svg{width:15px;height:15px;flex:0 0 auto;margin-top:1px;color:#B98A2E}
+
+/* 취향 → 상품 */
+.cg-buy{grid-column:1/-1;margin-top:4px;padding-top:18px;border-top:1px solid var(--line)}
+.cg-buy .bh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cg-buy h4{margin:0;word-break:keep-all;font-size:14.5px;font-weight:900;color:var(--navy);letter-spacing:-.03em;display:flex;align-items:center;gap:7px}
+.cg-buy h4 svg{width:16px;height:16px;color:var(--acc,#065F46)}
+.cg-buy .bh span{font-size:11px;color:var(--ink-3)}
+.cg-prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:11px}
+.cg-prod{display:flex;align-items:center;gap:10px;min-width:0;padding:9px;border:1px solid var(--line);border-radius:13px;background:#fff;transition:border-color .14s,box-shadow .16s,transform .16s}
+.cg-prod:hover{border-color:var(--brand-line);box-shadow:0 10px 22px rgba(11,34,57,.08);transform:translateY(-1px)}
+.cg-prod .th{flex:0 0 auto;width:50px;height:50px;border-radius:10px;background:var(--soft);overflow:hidden}
+.cg-prod .th img{width:100%;height:100%;object-fit:cover}
+.cg-prod .tx{min-width:0;display:flex;flex-direction:column;gap:1px}
+.cg-prod .nm{font-size:11.5px;font-weight:800;color:var(--navy);line-height:1.35;letter-spacing:-.02em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+.cg-prod .pr{font-size:12px;font-weight:900;color:var(--brand);letter-spacing:-.02em}
+.cg-prod .pr i{font-style:normal;font-size:10px;color:var(--ink-3);font-weight:700;margin-left:4px}
+.cg-prod .why{font-size:10px;color:var(--ink-3);line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cg-prod.is-sold .th{filter:grayscale(.5);opacity:.75}
+.cg-prod[hidden]{display:none}
+.cg-foot{word-break:keep-all;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:14px 34px 0;padding:0 0 24px;font-size:11px;color:var(--ink-3);line-height:1.5}
+.cg-foot .src{display:inline}
+.cg-foot .src b{color:var(--ink-2);font-weight:800;white-space:nowrap}
+.cg-foot a{display:inline-flex;align-items:center;gap:4px;font-weight:900;color:var(--brand);font-size:11.5px}
+
+@media(max-width:1100px){
+  .cg-head{grid-template-columns:minmax(0,1fr) 230px;gap:18px;padding:28px 26px 0}
+  .cg-head h2{font-size:24px}
+  .cg-tabs{padding:20px 26px 0;gap:8px}
+  .cg-taste{margin:12px 26px 0}
+  .cg-panel{margin:14px 26px 0;padding:20px;gap:20px}
+  .cg-foot{margin:12px 26px 0;padding-bottom:20px}
+}
+@media(max-width:860px){
+  .cg-head{grid-template-columns:1fr;padding:26px 20px 0}
+  .cg-art{display:none}
+  .cg-tabs{grid-template-columns:repeat(2,minmax(0,1fr));padding:18px 20px 0}
+  .cg-tab{padding:11px 12px}
+  .cg-tab b{font-size:14.5px}
+  .cg-taste{margin:11px 20px 0}
+  .cg-panel{grid-template-columns:1fr;margin:12px 20px 0;padding:18px 16px}
+  .cg-panel .lead{flex-direction:column;gap:7px;padding-bottom:13px}
+  .cg-panel .lead .tag{margin-top:0}
+  .cg-panel .lead h3{font-size:17px}
+  .cg-prods{grid-template-columns:1fr}
+  .cg-foot{margin:11px 20px 0;padding-bottom:18px}
+}
+@media(max-width:640px){
+  #coffeeGuide{scroll-margin-top:190px}
+  .cg{border-radius:20px}
+  .cg-head{padding:22px 16px 0}
+  .cg-head h2{font-size:21px;margin-top:12px}
+  .cg-head p{font-size:12.5px;margin-top:9px}
+  .cg-steps{gap:6px;margin-top:12px}
+  .cg-step{height:32px;font-size:11.5px;padding:0 11px 0 5px;gap:7px}
+  .cg-step b{width:21px;height:21px;font-size:9.5px}
+  .cg-step i{font-size:10.5px}
+  .cg-arrow{display:none}
+  .cg-tabs{padding:16px 16px 0;gap:7px}
+  .cg-tab{border-radius:13px;padding:10px 11px}
+  .cg-tab .ic{width:25px;height:25px;border-radius:8px}
+  .cg-tab .ic svg{width:15px;height:15px}
+  .cg-tab b{font-size:13.5px}
+  .cg-tab .en{font-size:8.5px}
+  .cg-tab .ds{font-size:10px}
+  .cg-taste{margin:10px 16px 0;padding:9px 10px}
+  .cg-note{height:29px;font-size:11.5px;padding:0 10px 0 8px;gap:5px}
+  .cg-note em{display:none}
+  .cg-taste .lb{flex:1 1 100%;margin:0 0 2px}
+  .cg-panel{margin:10px 16px 0;padding:15px 13px;border-radius:16px;gap:16px}
+  .cg-panel .lead h3{font-size:16px}
+  .cg-buy h4{font-size:13.5px}
+  .cg-panel .lead p{font-size:12px}
+  .cg-flow li{font-size:12px}
+  .cg-ncard{padding:9px 11px;gap:10px}
+  .cg-ncard .ic{width:32px;height:32px;border-radius:10px}
+  .cg-ncard b{font-size:12.5px}
+  .cg-prod .th{width:44px;height:44px}
+  .cg-foot{margin:10px 16px 0;padding-bottom:16px;font-size:10.5px}
+}
 </style>
 <!-- llano-guard:css:start (2026-12-12 3사 공통 콘텐츠 보호) -->
 <style id="llanoGuardCss">
@@ -755,6 +914,8 @@ html.llano-capture body{filter:blur(16px) saturate(.55);transition:filter .12s e
       <div>
         <h2 class="sec-title" id="listTitle">지금 가장 인기 있는 상품</h2>
         <p class="sec-sub" id="listSub">라노마켓이 직접 소싱해 바로 보내드리는 상품입니다.</p>
+        <a class="sec-guide-link" href="#coffeeGuide">☕ 커피 가공법 &amp; 취향별 원두 가이드
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 7l5 5-5 5"/></svg></a>
       </div>
       <span class="result-count" id="resultCount"></span>
     </div>
@@ -817,11 +978,320 @@ html.llano-capture body{filter:blur(16px) saturate(.55);transition:filter .12s e
           <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> 분쇄도 선택(홀빈·핸드드립·에스프레소·모카포트)</li>
           <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg> 5종 라인업 · 디카페인 포함</li>
         </ul>
+        <a class="story-guide-link" href="#coffeeGuide">☕ 커피 가공법 &amp; 취향별 원두 가이드
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h13M13 7l5 5-5 5"/></svg>
+        </a>
       </div>
       <div class="story-media"><img src="shop/img/p2.jpg" alt="볶다 로스팅 원두" loading="lazy"></div>
     </div>
   </div>
 </section>
+
+<!-- ══════ 2026-12-16 : 커피 가공법 & 취향별 원두 찾기 (라노마켓 전용 신규 섹션) ══════ -->
+<section class="section tight" id="coffeeGuide" aria-labelledby="cgTitle">
+  <div class="wrap">
+    <div class="cg" id="cgRoot">
+      <div class="cg-head">
+        <div>
+          <span class="cg-eyebrow">☕ COFFEE PROCESSING GUIDE</span>
+          <h2 id="cgTitle">커피 가공법 &amp; <em>취향별 원두 찾기</em></h2>
+          <p>같은 원두도 <b>가공법(Processing)</b>에 따라 향과 맛이 달라집니다. 수확한 체리를 어떻게 말리고 발효하느냐가 한 잔의 성격을 정하지요. 아래에서 네 가지 가공법과 각각의 맛 노트를 보고, 끌리는 맛으로 오늘의 커피를 골라 보세요.</p>
+          <div class="cg-steps">
+            <span class="cg-step"><b>01</b> Picking <i>커피 체리 수확</i></span>
+            <span class="cg-arrow">→</span>
+            <span class="cg-step"><b>02</b> Sorting <i>이물질 제거 및 분리</i></span>
+          </div>
+        </div>
+        <div class="cg-art">
+          <img src="shop/img/coffee_cherry_art.jpg?v=20261216" alt="잘 익은 커피 체리 일러스트" width="720" height="900" loading="lazy">
+          <span class="cap">LLANO MARKET</span>
+        </div>
+      </div>
+
+      <div class="cg-tabs" role="tablist" aria-label="커피 가공법 4가지" id="cgTabs"></div>
+
+      <div class="cg-taste" id="cgTaste">
+        <span class="lb">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 14c0-4.4 3.6-8 8-8s8 3.6 8 8"/><path d="M8 14a4 4 0 0 1 8 0"/><path d="M12 18v2"/></svg>
+          맛으로 먼저 찾기
+        </span>
+      </div>
+
+      <div class="cg-panel" id="cgPanel" role="tabpanel" aria-live="polite"></div>
+
+      <div class="cg-foot">
+        <span class="src"><b>참고</b> · 01 Picking(체리 수확) → 02 Sorting(이물질 제거·분리) 뒤의 가공 방식과 맛의 경향을 정리한 안내입니다. 같은 가공법도 농장·품종·로스팅에 따라 맛은 달라집니다.</span>
+        <a href="#products">라노마켓 커피 상품 전체 보기 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script id="coffeeGuideJs">
+/* ══════ 커피 가공법 가이드 (2026-12-16) — 위 섹션만 그립니다. 기존 화면·기능은 건드리지 않습니다. ══════ */
+(function () {
+  var root = document.getElementById('cgRoot');
+  if (!root) return;
+
+  var ICON = {
+    floral: '<circle cx="12" cy="12" r="2.1"/><circle cx="12" cy="6.6" r="2.2"/><circle cx="16.8" cy="10" r="2.2"/><circle cx="15" cy="15.8" r="2.2"/><circle cx="9" cy="15.8" r="2.2"/><circle cx="7.2" cy="10" r="2.2"/>',
+    peach: '<circle cx="11" cy="13.6" r="6.4"/><path d="M11 8.1c1.5 1.7 1.5 9.3 0 11"/><path d="M13.7 6.9c1.2-1.7 3.4-2.2 4.9-1.6-.3 1.8-2 3.2-4.9 1.6Z"/>',
+    citrus: '<circle cx="12" cy="12" r="8.1"/><path d="M12 3.9v16.2M4.7 8.1l14.6 7.8M19.3 8.1L4.7 15.9"/>',
+    grape: '<circle cx="9.2" cy="11.2" r="2.3"/><circle cx="14.2" cy="11.2" r="2.3"/><circle cx="11.7" cy="15.2" r="2.3"/><circle cx="16.6" cy="15.2" r="2.3"/><path d="M11.7 8.9V6.1"/><path d="M11.7 6.1c1.5-1.4 3.3-1.6 4.6-1.1-.5 1.6-2 2.4-4.6 1.1Z"/>',
+    berry: '<path d="M12 20.4c-3.7 0-6.6-3.1-6.6-6.7 0-2.5 2.2-3.9 4.4-3.9h4.4c2.2 0 4.4 1.4 4.4 3.9 0 3.6-2.9 6.7-6.6 6.7Z"/><path d="M9.7 9.8C9.7 7.4 10.7 6 12 6s2.3 1.4 2.3 3.8"/><path d="M12 6V4"/><circle cx="10.2" cy="12.7" r=".7"/><circle cx="13.8" cy="12.7" r=".7"/><circle cx="12" cy="15.6" r=".7"/>',
+    dryfruit: '<circle cx="12" cy="13.4" r="6.6"/><path d="M12 6.8c1.6 1.5 1.6 11.6 0 13.2M7.4 10.4c3.2.7 7.4.7 10.2-.4"/><path d="M12 6.8c.2-1.2 1-2 2-2.4"/>',
+    orange: '<circle cx="12" cy="13.6" r="6.8"/><path d="M12 10.4v6.4M8.8 13.6h6.4"/><path d="M12 6.8c.3-1.6 1.4-2.6 2.8-2.9"/>',
+    vanilla: '<path d="M7.6 3.6c-1.1 4.2 1.9 7.2 4.7 10.7 1.7 2.1 3.2 4.1 4 6.1"/><path d="M7.6 3.6c3 .6 5 3.8 4.6 7.3"/><path d="M16.4 20.4c1.4-.4 2.2-1.6 2.2-3"/>',
+    syrup: '<path d="M10.2 3.4h3.6v2.3h-3.6z"/><path d="M9.4 5.7h5.2l.9 2.4c.2.6.3 1.3.3 2v8.2a2 2 0 0 1-2 2h-3.6a2 2 0 0 1-2-2V10c0-.7.1-1.4.3-2z"/><path d="M9.6 11.8c1.6.8 3.2.8 4.8 0"/>',
+    litchi: '<circle cx="12" cy="13.6" r="6.6"/><path d="M12 7V4.4M10.4 12.3l.9.9M13.9 12.3l-.9.9M11 16l.9-.9M13.7 16l-.7-.7M8.2 14.6l1-.6M15.8 14.6l-1-.6"/>',
+    blackberry: '<circle cx="12" cy="7.4" r="1.7"/><circle cx="8.6" cy="10.6" r="1.7"/><circle cx="12" cy="10.6" r="1.7"/><circle cx="15.4" cy="10.6" r="1.7"/><circle cx="10.3" cy="13.8" r="1.7"/><circle cx="13.7" cy="13.8" r="1.7"/><circle cx="12" cy="17" r="1.7"/><path d="M12 5.7V3.6"/>',
+    wine: '<path d="M7.8 3.6h8.4v3.9a4.2 4.2 0 0 1-8.4 0z"/><path d="M12 11.7V20M8.9 20h6.2"/><path d="M7.9 7.1h8.2"/>'
+  };
+  var MI = {
+    washed: '<path d="M12 3.4c3.4 4.1 5.6 6.9 5.6 9.6a5.6 5.6 0 0 1-11.2 0c0-2.7 2.2-5.5 5.6-9.6Z"/><path d="M9.6 14.4a2.6 2.6 0 0 0 2.4 2.2"/>',
+    natural: '<circle cx="9" cy="14.4" r="3.4"/><circle cx="15.2" cy="15.6" r="2.8"/><circle cx="13.6" cy="9.6" r="2.4"/><path d="M8 9.6c1.4-2 3.6-3.2 6-3.2"/><path d="M14 6.4c1.6-1.4 3.4-1.6 4.6-1.1-.4 1.6-2 2.6-4.6 1.1Z"/>',
+    honey: '<path d="M8.6 6.6h6.8l1.4 3.2c.3.7.4 1.4.4 2.1v5.5a2 2 0 0 1-2 2H8.8a2 2 0 0 1-2-2v-5.5c0-.7.1-1.4.4-2.1z"/><path d="M8.6 6.6V5a1.4 1.4 0 0 1 1.4-1.4h2.6"/><path d="M9.6 14.2c1.4.9 3.4.9 4.8 0"/>',
+    anaerobic: '<path d="M5.8 8.2h12.4v8.4a2.6 2.6 0 0 1-2.6 2.6H8.4a2.6 2.6 0 0 1-2.6-2.6z"/><path d="M5.8 8.2c0-1.5 2.8-2.7 6.2-2.7s6.2 1.2 6.2 2.7"/><path d="M9.4 4.6V2.9M14.6 4.6V2.9"/><path d="M9.2 12.6c1 .7 2.4.7 3.4 0"/>'
+  };
+  var svg = function (inner, cls) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"' + (cls ? ' class="' + cls + '"' : '') + '>' + inner + '</svg>';
+  };
+
+  /* ── 맛 노트 12종 ── */
+  var NOTES = {
+    floral: { ko: '꽃', en: 'FLORAL', m: 'washed' },
+    peach: { ko: '복숭아', en: 'PEACH', m: 'washed' },
+    citrus: { ko: '시트러스', en: 'CITRUS', m: 'washed' },
+    grape: { ko: '포도', en: 'GRAPE', m: 'natural' },
+    berry: { ko: '베리', en: 'BERRY', m: 'natural' },
+    dryfruit: { ko: '말린과일', en: 'DRY FRUIT', m: 'natural' },
+    orange: { ko: '오렌지', en: 'ORANGE', m: 'honey' },
+    vanilla: { ko: '바닐라', en: 'VANILLA', m: 'honey' },
+    syrup: { ko: '시럽', en: 'SYRUP', m: 'honey' },
+    litchi: { ko: '리치', en: 'LITCHI', m: 'anaerobic' },
+    blackberry: { ko: '블랙베리', en: 'BLACKBERRY', m: 'anaerobic' },
+    wine: { ko: '와인', en: 'WINE', m: 'anaerobic' }
+  };
+
+  /* ── 가공법 4종 ── */
+  var METHODS = [
+    {
+      id: 'washed', ko: '워시드', en: 'WASHED', ds: '깔끔한 산미 · 꽃향', acc: '#0F766E', tint: '#E4F2EF', tag: '세미 워시드 포함',
+      lead: '과육을 먼저 벗기고 물로 씻어 점액질까지 제거한 뒤 말립니다. 향이 가장 깨끗하고 산뜻해, 원두 본연의 개성을 또렷하게 느끼고 싶을 때 좋습니다.',
+      flow: [
+        '펄핑(과육 제거) — 점액질이 남아 있는 생두가 됩니다.',
+        '물 속에서 발효시켜 점액질을 자연스럽게 씻어냅니다.',
+        '자연건조 또는 기계건조로 수분을 말립니다.'
+      ],
+      vars: [
+        { n: '워시드', pc: '', d: '물 발효로 점액질을 완전히 제거한 가장 깔끔한 방식' },
+        { n: '세미 워시드', pc: '', d: '펄핑 후 물로 점액질만 씻어내고 건조 — 부드러운 산미' }
+      ],
+      notes: ['floral', 'peach', 'citrus'],
+      tip: '92~94℃ 물로 드립하면 꽃향과 밝은 산미가 가장 잘 살아납니다.',
+      prods: [['lm2', '한 잔씩 갓 내려 향 비교하기'], ['lm3', '1~2인용 포트로 물 온도 맞추기'], ['w11', '커피 색과 향이 그대로 보이는 잔']]
+    },
+    {
+      id: 'natural', ko: '내추럴', en: 'NATURAL', ds: '과일향 · 묵직한 단맛', acc: '#B0512F', tint: '#FAEDE7', tag: '펄프드 내추럴 포함',
+      lead: '체리를 그대로, 또는 점액질을 남긴 채 파티오·베드에서 자연건조 합니다. 과육의 당분이 생두로 배어 과일 같은 달콤함과 묵직한 바디가 생깁니다.',
+      flow: [
+        '커피 체리 상태로 파티오(또는 베드)에 고르게 펼칩니다.',
+        '햇볕과 바람으로 천천히 말리며 자주 뒤집어 줍니다.',
+        '수분이 빠진 체리에서 생두를 꺼내 보관합니다.'
+      ],
+      vars: [
+        { n: '내추럴', pc: '', d: '커피 체리 상태 그대로 자연건조 — 진한 과일향' },
+        { n: '펄프드 내추럴', pc: '', d: '펄핑 후 점액질이 남은 상태로 건조 — 단맛과 깔끔함의 중간' }
+      ],
+      notes: ['grape', 'berry', 'dryfruit'],
+      tip: '에스프레소·콜드브루처럼 진하게 내려도 달콤함이 살아 있습니다.',
+      prods: [['lm2', '다크초콜릿 같은 여운의 드립백'], ['lm1', '진한 한 잔은 에스프레소 캡슐로'], ['lm10', '캡슐은 한눈에 모아 두기']]
+    },
+    {
+      id: 'honey', ko: '허니', en: 'HONEY', ds: '점액질 4단계 · 밸런스', acc: '#A97B24', tint: '#FBF2DF', tag: '점액질 잔여량 20~100%',
+      lead: '과육을 벗긴 뒤 점액질(뮤실리지)을 얼마나 남기고 말리느냐로 맛이 갈립니다. 남기는 양에 따라 화이트·옐로우·레드·블랙 네 단계로 나뉩니다.',
+      flow: [
+        '펄핑(과육 제거) — 점액질이 남아 있는 생두가 됩니다.',
+        '남길 점액질의 양을 정합니다 (화이트 20% → 블랙 90~100%).',
+        '파티오·아프리칸 베드에서 점액질째 자연건조 합니다.'
+      ],
+      vars: [
+        { n: '화이트 허니', pc: '약 20% 남김', d: '가장 깔끔한 단맛 · 산미와 꽃향이 살아 있음' },
+        { n: '옐로우 허니', pc: '20~50% 남김', d: '부드러운 단맛과 균형 잡힌 바디' },
+        { n: '레드 허니', pc: '70~80% 남김', d: '진한 단맛 · 묵직한 바디' },
+        { n: '블랙 허니', pc: '90~100% 남김', d: '시럽처럼 진하고 과일향이 강함' }
+      ],
+      notes: ['orange', 'vanilla', 'syrup'],
+      tip: '점액질을 많이 남길수록 진하고 끈적한 느낌이 강해지고, 단맛은 오히려 옅어질 수 있습니다.',
+      prods: [['lm1', '라떼·아메리카노로 단맛 즐기기'], ['w12', '집에서 카페 라떼 단맛 더하기'], ['w10', '30초 우유 거품으로 라떼']]
+    },
+    {
+      id: 'anaerobic', ko: '아나에어로빅', en: 'ANAEROBIC', ds: '무산소 발효 · 개성 강함', acc: '#065F46', tint: '#E9F6F1', tag: '슬로우 · 더블 포함',
+      lead: '산소를 뺀 발효 탱크에서 체리를 발효합니다. 탱크 안의 온도와 시간을 달리하면 리치·베리·와인 같은 개성 강한 향이 만들어집니다.',
+      flow: [
+        '발효 탱크에 커피 체리를 채웁니다 (농장에 따라 물을 넣거나 넣지 않음).',
+        '탱크 내부의 산소를 제거하고 온도에 따라 발효 환경을 맞춥니다.',
+        '무산소 상태에서 발효를 진행합니다.'
+      ],
+      vars: [
+        { n: '아나에어로빅', pc: '', d: '기본 무산소 발효 — 화사한 과일향' },
+        { n: '슬로우 아나에어로빅', pc: '', d: '더 오랜 시간 발효 후 펄핑, 점액질이 남은 채로 건조' },
+        { n: '더블 아나에어로빅', pc: '', d: '1차 발효한 생두를 조건을 바꿔 2차 발효 — 향이 겹겹이' }
+      ],
+      notes: ['litchi', 'blackberry', 'wine'],
+      tip: '향이 진한 만큼 소량을 천천히, 향을 음미하며 마시기 좋습니다.',
+      prods: [['lm1', '향을 진하게 응축한 에스프레소'], ['lm2', '한 잔씩 향을 비교하며 마시기'], ['w11', '향을 오래 음미하는 더블월 컵']]
+    }
+  ];
+  var BY = {};
+  METHODS.forEach(function (m) { BY[m.id] = m; });
+
+  var PRICE = { lm1: 14900, lm2: 13900, lm3: 21900, lm4: 19900, lm5: 15900, lm10: 15900, w10: 26900, w11: 19900, w12: 21900 };
+  var NAME = {
+    lm1: '킴보 에스프레소 인텐소 캡슐 10캡슐 (네스프레소 호환)',
+    lm2: '커피빈 드립백 콜롬비아 다크 5입 (10g x 5)',
+    lm3: '키친플라워 미니블루 무선 전기포트 0.8L',
+    lm4: '키친플라워 알파 스테인리스 무선 전기포트 1.8L',
+    lm5: '대용량 스테인리스 보온·보냉 텀블러 900ml',
+    lm10: '컵 모양 캡슐 커피 보관함 (대형)',
+    w10: 'USB 충전식 전동 밀크 프로더 400ml',
+    w11: '더블월 유리컵 2P 350ml',
+    w12: '카페 시럽 3종 세트 (250ml)'
+  };
+  var IMG = { w10: 'shop/img/w10.jpg', w11: 'shop/img/w11.jpg', w12: 'shop/img/w12.jpg' };
+  var LIVE = {};        /* 실제 판매 목록(/shop/products · catalog-winter.json)으로 덮어쓸 값 */
+  var cur = 'washed', hit = '';
+
+  function won(n) { return Number(n || 0).toLocaleString('ko-KR') + '원'; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function live(id) { return LIVE[id] || null; }
+  function prodName(id) { var L = live(id); return L && L.name ? L.name : (NAME[id] || id); }
+  function prodPrice(id) { var L = live(id); return L && typeof L.price === 'number' ? L.price : PRICE[id]; }
+  function prodImg(id) {
+    var L = live(id), s = String((L && L.image) || IMG[id] || '');
+    if (!s) return 'https://llano-api.djh22321.workers.dev/shop/image/' + id;
+    if (/^https?:/i.test(s)) return s;
+    if (s.charAt(0) === '/') return 'https://llano-api.djh22321.workers.dev' + s;
+    return s;
+  }
+
+  /* 탭 */
+  function tabsHtml() {
+    return METHODS.map(function (m) {
+      return '<button class="cg-tab" role="tab" data-cg-m="' + m.id + '" aria-selected="' + (m.id === cur) + '" aria-controls="cgPanel" tabindex="' + (m.id === cur ? '0' : '-1') + '" style="--acc:' + m.acc + ';--tint:' + m.tint + '">' +
+        '<span class="top"><span class="ic">' + svg(MI[m.id]) + '</span><b>' + m.ko + '</b></span>' +
+        '<span class="en">' + m.en + '</span><span class="ds">' + m.ds + '</span></button>';
+    }).join('');
+  }
+  /* 맛 노트 칩 */
+  function tasteHtml() {
+    return Object.keys(NOTES).map(function (k) {
+      var n = NOTES[k], m = BY[n.m];
+      return '<button class="cg-note" data-cg-note="' + k + '" style="--acc:' + m.acc + '" title="' + m.ko + '에서 나는 맛">' +
+        svg(ICON[k]) + esc(n.ko) + '<em>' + esc(n.en) + '</em></button>';
+    }).join('');
+  }
+  /* 취향 → 실제 상품 */
+  function prodsHtml(m) {
+    return m.prods.map(function (it) {
+      var id = it[0], why = it[1], L = live(id);
+      if (L && L.hidden) return '';
+      var sold = !!(L && L.soldout);
+      return '<a class="cg-prod' + (sold ? ' is-sold' : '') + '" href="#p/' + id + '" data-cg-pid="' + id + '">' +
+        '<span class="th"><img src="' + prodImg(id) + '" alt="" loading="lazy"></span>' +
+        '<span class="tx"><span class="nm">' + esc(prodName(id)) + '</span>' +
+        '<span class="pr">' + won(prodPrice(id)) + (sold ? '<i>품절</i>' : '') + '</span>' +
+        '<span class="why">' + esc(why) + '</span></span></a>';
+    }).join('');
+  }
+  /* 본문 */
+  function panelHtml(m) {
+    var lead = '<div class="lead"><span class="tag">' + m.en + '</span><div><h3>' + m.ko + '</h3><p>' + m.lead + '</p></div></div>';
+    var left = '<div><p class="blk-t"><b>01</b> 공정 흐름</p><ol class="cg-flow">' +
+      m.flow.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol>';
+    left += '<div class="cg-var"><p class="blk-t"><b>02</b> 세부 방식</p>' +
+      m.vars.map(function (v) {
+        return '<div class="v"><b>' + v.n + '</b>' + (v.pc ? '<span class="pc">' + v.pc + '</span>' : '') + '<span class="d">' + v.d + '</span></div>';
+      }).join('') + '</div></div>';
+    var notes = '<div class="cg-side"><p class="blk-t"><b>03</b> 이 가공법의 맛 노트</p><div class="cg-notes">' +
+      m.notes.map(function (k) {
+        var n = NOTES[k];
+        return '<div class="cg-ncard" data-cg-ncard="' + k + '"' + (k === hit ? ' style="border-color:var(--acc)"' : '') + '>' +
+          '<span class="ic">' + svg(ICON[k]) + '</span><span><b>' + n.ko + '</b><span>' + n.en + '</span></span></div>';
+      }).join('') + '</div>' +
+      '<div class="cg-tip">' + svg('<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 1 3.6 10.8c-.4.3-.6.8-.6 1.3V16H9v-.9c0-.5-.2-1-.6-1.3A6 6 0 0 1 12 3Z"/>') + '<span>' + m.tip + '</span></div></div>';
+    var buy = '<div class="cg-buy"><div class="bh"><h4>' + svg('<path d="M4 5h16l-1.4 9.2a2 2 0 0 1-2 1.8H7.4a2 2 0 0 1-2-1.8z"/><path d="M8.5 5a3.5 3.5 0 0 1 7 0"/><path d="M8 20h8"/>') +
+      '이 취향, 라노마켓에서 이렇게 즐기세요</h4><span>실제 판매 중인 상품 · 누르면 상세로 이동합니다</span></div>' +
+      '<div class="cg-prods">' + prodsHtml(m) + '</div></div>';
+    return lead + left + notes + buy;
+  }
+
+  var panel = document.getElementById('cgPanel');
+  function paint() {
+    var m = BY[cur];
+    panel.style.setProperty('--acc', m.acc);
+    panel.style.setProperty('--tint', m.tint);
+    panel.innerHTML = panelHtml(m);
+    var tabs = root.querySelectorAll('.cg-tab');
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute('data-cg-m') === cur;
+      tabs[i].classList.toggle('on', on);
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+      tabs[i].setAttribute('tabindex', on ? '0' : '-1');
+    }
+    var chips = root.querySelectorAll('.cg-note');
+    for (var j = 0; j < chips.length; j++) chips[j].classList.toggle('hit', chips[j].getAttribute('data-cg-note') === hit);
+  }
+  function pick(id, noteKey) {
+    if (!BY[id]) return;
+    cur = id;
+    hit = (noteKey && NOTES[noteKey] && NOTES[noteKey].m === id) ? noteKey : '';
+    paint();
+  }
+
+  document.getElementById('cgTabs').innerHTML = tabsHtml();
+  var taste = document.getElementById('cgTaste');
+  taste.insertAdjacentHTML('beforeend', tasteHtml());
+  paint();
+
+  /* 클릭·키보드 */
+  root.addEventListener('click', function (e) {
+    var tab = e.target.closest('[data-cg-m]');
+    if (tab) { pick(tab.getAttribute('data-cg-m'), ''); return; }
+    var note = e.target.closest('[data-cg-note]');
+    if (note) { var k = note.getAttribute('data-cg-note'); pick(NOTES[k].m, k); return; }
+  });
+  root.addEventListener('keydown', function (e) {
+    var tab = e.target.closest('[data-cg-m]');
+    if (!tab) return;
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'Home' && e.key !== 'End') return;
+    e.preventDefault();
+    var i = METHODS.findIndex(function (m) { return m.id === cur; });
+    if (e.key === 'ArrowRight') i = (i + 1) % METHODS.length;
+    else if (e.key === 'ArrowLeft') i = (i - 1 + METHODS.length) % METHODS.length;
+    else if (e.key === 'Home') i = 0;
+    else i = METHODS.length - 1;
+    pick(METHODS[i].id, '');
+    var t = root.querySelector('.cg-tab[data-cg-m="' + cur + '"]');
+    if (t) t.focus();
+  });
+
+  /* 실제 판매 목록으로 상품명·가격을 맞춥니다 (바뀌어도 화면이 어긋나지 않게) */
+  function loadLive(url) {
+    return fetch(url, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  }
+  Promise.all([
+    loadLive('https://llano-api.djh22321.workers.dev/shop/products'),
+    loadLive('shop/catalog-winter.json')
+  ]).then(function (ra) {
+    var all = [];
+    ra.forEach(function (d) { all = all.concat((d && (d.products || d.list || d.items)) || []); });
+    if (!all.length) return;
+    all.forEach(function (p) { if (p && p.id) LIVE[p.id] = p; });
+    paint();
+  }).catch(function () { /* 실패하면 화면에 적힌 기본값 그대로 둡니다 */ });
+})();
+</script>
 
 <!-- ══════ 2026-12-10 : 공인중개사·개업 답례품 묶음 주문 ══════ -->
 <section class="section tight" id="b2bdecor">
@@ -1974,7 +2444,7 @@ html.llano-capture body{filter:blur(16px) saturate(.55);transition:filter .12s e
 
   /* ══════════════════ 24시간 AI 쇼핑 비서 ══════════════════ */
   const aiState = { log: [], busy: false, open: false };
-  const AI_CHIPS = ['오늘 특가 상품', '선물세트 추천', '배송·출고 안내', '입금 계좌', '주문 조회', '커피·드립백 추천'];
+  const AI_CHIPS = ['오늘 특가 상품', '선물세트 추천', '커피 가공법', '배송·출고 안내', '입금 계좌', '주문 조회', '커피·드립백 추천'];
   const AI_HELLO = '안녕하세요, 라노마켓 <b>AI 쇼핑 비서</b>입니다 🙂\n24시간 언제든 상품 추천 · 배송/입금 안내 · 주문 확인을 도와드려요.\n아래 버튼을 누르거나 편하게 물어보세요.';
 
   function aiRender() {
@@ -2004,6 +2474,7 @@ html.llano-capture body{filter:blur(16px) saturate(.55);transition:filter .12s e
     if (!list || !list.length) return '';
     return '<div class="ai-btns">' + list.map((b) => {
       if (b.copy) return '<button data-copyai="1">' + esc(b.label) + '</button>';
+      if (b.guide) return '<button data-cgguide="1">' + esc(b.label) + '</button>';
       if (b.lookup != null) return '<button data-lookup="' + esc(b.lookup) + '">' + esc(b.label) + '</button>';
       return '<button data-aiask="' + esc(b.asks || b.label) + '">' + esc(b.label) + '</button>';
     }).join('') + '</div>';
@@ -2095,6 +2566,35 @@ html.llano-capture body{filter:blur(16px) saturate(.55);transition:filter .12s e
       if (!list.length) list = state.products.filter((p) => !p.hidden).slice(0, 3);
       aiChipSet = ['포장·메시지 카드', '배송·출고 안내', '주문 조회'];
       return { html: '선물로 가장 많이 나가는 상품이에요 🎁\n포장·메시지 카드 요청은 주문서 <b>배송 요청사항</b>에 적어 주시면 함께 준비합니다.' + aiProductBlock(list) };
+    }
+    // 9-1) 커피 가공법·취향 (2026-12-16 커피 가공법 가이드)
+    if (has('가공', '워시드', '세미워시드', '내추럴', '펄프드', '허니', '아나에어로빅', '무산소', '슬로우', '더블발효', '스페셜티', '발효', '꽃향', '시트러스', '복숭아', '베리', '리치', '블랙베리', '와인향', '바닐라', '시럽', '말린과일')) {
+      aiChipSet = ['커피·드립백 추천', '커피 가공법', '배송·출고 안내'];
+      const PACK = [
+        ['washed', ['워시드', '세미워시드', '꽃', '시트러스', '복숭아']],
+        ['natural', ['내추럴', '펄프드', '포도', '베리', '말린과일']],
+        ['honey', ['허니', '오렌지', '바닐라', '시럽']],
+        ['anaerobic', ['아나에어로빅', '무산소', '리치', '블랙베리', '와인']]
+      ];
+      const picked = PACK.filter((pk) => pk[1].some((k) => t.indexOf(k) >= 0)).map((pk) => pk[0]);
+      const LINES = {
+        washed: '워시드는 물로 점액질까지 씻어내 <b>꽃 · 복숭아 · 시트러스</b> 같은 깔끔한 산미가 납니다.',
+        natural: '내추럴은 체리째 말려 <b>포도 · 베리 · 말린과일</b> 같은 과일향과 묵직한 단맛이 납니다.',
+        honey: '허니는 점액질을 남긴 채 말려 <b>오렌지 · 바닐라 · 시럽</b> 같은 단맛이 납니다 (화이트 20% · 옐로우 20~50% · 레드 70~80% · 블랙 90~100%).',
+        anaerobic: '아나에어로빅은 산소를 뺀 탱크에서 발효해 <b>리치 · 블랙베리 · 와인</b> 같은 개성 강한 향이 납니다.'
+      };
+      const line = picked.length === 1 ? LINES[picked[0]]
+        : picked.length ? '네 가지 가공법의 맛은 이렇게 갈립니다. ' + picked.map((k) => LINES[k]).join(' ')
+        : '워시드는 <b>꽃 · 복숭아 · 시트러스</b>의 깔끔한 산미, 내추럴은 <b>포도 · 베리 · 말린과일</b>의 과일향, 허니는 <b>오렌지 · 바닐라 · 시럽</b>의 단맛, 아나에어로빅은 <b>리치 · 블랙베리 · 와인</b>의 개성 강한 향입니다.';
+      const list = state.products.filter((p) => !p.hidden && (p.cat === 'drip' || p.cat === 'gear' || p.cat === 'homecafe')).slice(0, 3);
+      return {
+        html: '커피 가공법에 따라 맛이 달라집니다 ☕\n' + line +
+          '\n· 워시드 — 깔끔한 산미 · 내추럴 — 과일향 · 허니 — 단맛 · 아나에어로빅 — 개성 강한 향\n' +
+          '모든 가공의 앞에는 <b>01 Picking(커피 체리 수확) → 02 Sorting(이물질 제거 및 분리)</b>이 있습니다.' +
+          aiProductBlock(list) +
+          '\n화면의 「커피 가공법 & 취향별 원두 찾기」에서 맛 노트를 눌러 보시면 그 취향에 맞는 상품으로 바로 이어집니다.' +
+          aiButtons([{ label: '가공법 가이드 열기', guide: true }])
+      };
     }
     // 9) 디카페인/산미/고소 등 취향
     if (has('디카페인', '산미', '고소', '쓴', '아이스', '핸드드립', '에스프레소', '라떼')) {
@@ -2277,6 +2777,12 @@ html.llano-capture body{filter:blur(16px) saturate(.55);transition:filter .12s e
       const lk = e.target.closest('[data-lookup]');
       if (lk) { aiOpen(false); openLookup(lk.dataset.lookup || ''); return; }
       if (e.target.closest('[data-copyai]')) { copyText(aiState.lastCopy || (BANK.bank + ' ' + BANK.no)); return; }
+      if (e.target.closest('[data-cgguide]')) {
+        aiOpen(false);
+        const g = document.getElementById('coffeeGuide');
+        if (g) g.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
       const aiP = e.target.closest('.ai-p');
       if (aiP) { aiOpen(false); openProduct(aiP.dataset.pid); return; }
     });
@@ -2556,7 +3062,7 @@ html.llano-capture body{filter:blur(16px) saturate(.55);transition:filter .12s e
 </script>
 
 <!-- 실사 누끼 AI 쇼핑 비서 (요술 램프 · 미리/올드트리 성우) -->
-<script src="shop/assistant/assistant.js?v=20261212quiet1" defer></script>
+<script src="shop/assistant/assistant.js?v=20261216cg" defer></script>
 <!-- llano-guard:js:start (2026-12-12 3사 공통 콘텐츠 보호) -->
 <script id="llanoGuardJs">
 /* ===== 3사 공통 콘텐츠 보호 — 복사·저장·유출 방지 (2026-12-12) =====
