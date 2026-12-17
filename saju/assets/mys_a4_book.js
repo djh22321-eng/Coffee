@@ -1229,6 +1229,7 @@
     inner += ruleCard(o.rules, o.chips);
     inner += '<div class="bk-client"><div class="ch"><b>의뢰인을 위한 쉬운 해설</b><span>여기서부터는 어려운 용어 없이 읽으시면 됩니다</span></div>';
     if (o.verdict) inner += '<div class="bk-lead">' + o.verdict + '</div>';
+    if (o.top) inner += o.top;   /* 결론 바로 아래 — 가장 잘하는 것 TOP 3 같은 핵심 블록 */
     inner += '<div class="bk-storyblock">' + (o.story || []).filter(Boolean).map(function (x) {
       return '<p class="bk-p" data-trim="story">' + x + '</p>';
     }).join('') + '</div></div>';
@@ -1328,8 +1329,12 @@
     var key = pct >= 55
       ? '당신의 힘은 사람을 이기는 데가 아니라 <b>한번 맡은 일을 끝까지 해내는 데</b> 있습니다. 이 무기를 내려놓는 순간 경쟁은 시작되지도 않습니다.'
       : '혼자 결정하고 혼자 책임지는 방식은 <b>당신에게 가장 비싼 선택</b>입니다. 사람 하나를 내 편으로 만드는 데 시간을 쓰십시오. 그 한 사람이 10년을 바꿉니다.';
+    /* ★ 가장 잘하는 것 TOP 3 — 판별 엔진(assets/saju_top3_strength.js)의 결과를 결론 바로 아래에 놓는다 */
+    var top3 = '';
+    try { if (global.SAJU_TOP3) top3 = global.SAJU_TOP3.bookHTML(CF); } catch (e) { top3 = ''; }
+    if (top3 && story.length > 3) story = story.slice(0, 3);   /* 한 쪽을 넘지 않게 뒤 문단을 덜어 낸다 */
     return page2(ctx, {
-      title: '나는 어떤 사람인가 — 기질과 무기', no: 1, rules: rules, chips: chips, verdict: verdict, story: story, key: key,
+      title: '나는 어떤 사람인가 — 기질과 무기', no: 1, rules: rules, chips: chips, verdict: verdict, story: story, key: key, top: top3,
       keep: ['결정 전에 한 사람에게 먼저 묻기', '내 이름이 걸린 일 하나만 정하기', '감정이 올라올 때 하루 묵혀 말하기'],
       avoid: ['혼자 다 짊어지고 설명 없이 밀어붙이기', '기분으로 사람을 자르는 결정', '남과 비교해 내 속도 버리기']
     });
@@ -2012,7 +2017,7 @@
       '<p class="bk-p" style="margin:1.6mm 0 0;font-size:9.4pt">어떤 고민과 막막함을 안고 오셨든, <b>왜 그런지 원인부터 앞으로 어떻게 풀리는지까지</b> 명운사주가 속 시원하게 전부 밝혀 드립니다. ' +
       '이 자료에 담지 못한 개별 사정(가족·회사·병력·계약 조건)까지 짚어 드리니, 궁금한 것은 무엇이든 물어보세요.</p>' +
       '<div class="bk-mini" style="margin-top:2mm"><div><h6>24시간 AI 상담</h6><p>밤에 갑자기 궁금해도 바로 묻고 답을 들을 수 있습니다. 이 리포트의 판정 기준을 그대로 쓰는 AI 선생님이 분야별로 답합니다.</p></div>' +
-      '<div><h6>1:1 전화 상담</h6><p>15분 15,000원 · 40분 35,000원 · 60분 50,000원. 가족을 함께 보면 30% 할인됩니다. myeongunsaju.com에서 바로 예약됩니다.</p></div></div></div>';
+      '<div><h6>1:1 전화 상담</h6><p>10분 20,000원 · 30분 40,000원 · 60분 70,000원. 가족을 함께 보면 30% 할인됩니다. myeongunsaju.com에서 바로 예약됩니다.</p></div></div></div>';
   }
 
   /* ── 조립 (v2.1 두 단 조판) ───────────────────────────── */

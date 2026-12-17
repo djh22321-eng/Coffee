@@ -1,0 +1,83 @@
+/* =============================================================================
+   명운사주 — 2026-12-17 : 모바일 상단 바에도 「로그인 · 회원가입」 바로 노출
+   -----------------------------------------------------------------------------
+   · PC(901px~) 는 지금과 똑같이 #authArea(로그인 · 정회원 안내) 를 쓰고,
+     모바일(900px 이하) 에서만 이 묶음(.head-auth-m)이 보입니다.
+   · 상태는 #authArea 와 같은 규칙입니다 (assets/mys_topbar_m.js 가 맞춰 줍니다).
+       비회원 → [로그인] [회원가입] / 일반회원 → [일반회원] [로그아웃]
+       정회원 → [정회원] [로그아웃] / 대표 → [관리자] [로그아웃]
+   · 가로 넘침 0 — 390px 기준 브랜드(112) + ☎(36) + 로그인·회원가입(약 105)
+     + 앱설치(34) + ☰(30) + 간격(24) = 341px (여유 17px)
+   ========================================================================== */
+.head-auth-m{display:none;}
+
+@media (max-width:900px){
+  /* PC 상단 묶음(#authArea)은 모바일에서 통째로 숨깁니다 — 방금 만든 .head-auth-m 이 같은 일을 하고,
+     로그인 상태의 '정회원' 배지가 폭을 밀어내던 넘침(360px에서 60px)도 함께 사라집니다. */
+  .site-head .head-right #authArea{display:none !important;}
+  /* 대표 관리자 버튼도 모바일에서는 ☰ 서랍의 「⚙️ 관리자 메뉴」와 모바일 묶음의 [👑 관리자]로 충분합니다. */
+  .site-head .head-right #adminEdgeBtn{display:none !important;}
+  /* 대표 계정일 때만 붙는 gap 9px 규칙이 모바일에서는 폭을 밀어내므로 6px 로 맞춥니다 */
+  body.has-admin-edge .site-head .head-right{gap:6px;}
+  /* 넘침 0 안전장치 — 폭이 모자라면 브랜드 칸이 먼저 줄고, 오른쪽 버튼은 절대 밀리지 않습니다 */
+  .site-head .head-inner{grid-template-columns:minmax(0,1fr) auto;}
+  .site-head .brand{min-width:0;overflow:hidden;}
+  .site-head .brand strong{overflow:hidden;text-overflow:ellipsis;}
+  .head-auth-m{
+    display:flex;align-items:center;gap:5px;
+    flex:0 0 auto;min-width:0;
+  }
+  .head-auth-m:empty{display:none;}
+  .head-auth-m .ham-btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    height:34px;padding:0 10px;border-radius:999px;
+    border:1px solid #E2D3B7;
+    background:rgba(255,255,255,.94);
+    color:#231A11;
+    font-size:calc(12px*var(--fs));
+    font-weight:800;letter-spacing:-.03em;line-height:1;
+    white-space:nowrap;
+    transition:background .15s,border-color .15s,color .15s,transform .12s;
+  }
+  .head-auth-m .ham-btn:active{transform:scale(.97);}
+  .head-auth-m .ham-btn.login:hover,
+  .head-auth-m .ham-btn.login:focus-visible{border-color:#0F5132;color:#0F5132;background:#fff;}
+  .head-auth-m .ham-btn.join{
+    border-color:#0B3B26;
+    background:linear-gradient(170deg,#14603F,#0B3B26);
+    color:#FFF7E4;
+    box-shadow:0 2px 6px rgba(11,59,38,.22);
+  }
+  .head-auth-m .ham-btn.join:hover,
+  .head-auth-m .ham-btn.join:focus-visible{
+    background:linear-gradient(170deg,#187049,#0D4730);color:#FFFDF6;
+  }
+  .head-auth-m .ham-btn.ghost{
+    background:rgba(255,255,255,.86);border-color:#DCC79F;color:#5B3B1D;
+  }
+}
+
+/* 440px 이하 — 로그인·회원가입이 한눈에 들어오도록 상단을 정리합니다 (넘침 0)
+     · 앱 설치는 ☰ 서랍의 「앱 설치 (홈 화면에 추가)」에 그대로 있습니다.
+     · ☎ 원장님 상담 버튼은 남기고(매출 동선), 브랜드와 버튼만 한 단계 아담하게. */
+@media (max-width:440px){
+  .head-auth-m{gap:4px;}
+  .head-auth-m .ham-btn{height:34px;padding:0 7px;font-size:calc(11.6px*var(--fs));letter-spacing:-.04em;}
+  .site-head .brand{gap:7px;}
+  .site-head .brand-mark{width:38px;height:38px;flex:0 0 38px;}
+  .site-head .brand strong{font-size:calc(20px*var(--fs)*var(--fx));}
+  .site-head .head-right .install-btn{display:none !important;}
+}
+
+/* 340px 이하 — 아주 좁은 화면에서는 ☎ 원장님 상담 버튼을 접습니다 (☰ 서랍·첫 화면 카드에 그대로) */
+@media (max-width:340px){
+  .site-head .head-right .head-call-m{display:none !important;}
+}
+
+/* 380px 이하 — 가장 좁은 폰에서도 한 줄에 (브랜드·버튼만 살짝 더 작게) */
+@media (max-width:380px){
+  .head-auth-m .ham-btn{height:32px;padding:0 6px;font-size:calc(11px*var(--fs));}
+  .site-head .brand strong{font-size:calc(18px*var(--fs)*var(--fx));}
+  .site-head .brand-mark{width:34px;height:34px;flex:0 0 34px;}
+  .site-head .head-right .burger{width:32px;}
+}

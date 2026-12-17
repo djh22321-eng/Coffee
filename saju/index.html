@@ -123,6 +123,7 @@ html.llano-guard .a4-page{background-image:url("data:image/svg+xml;charset=utf-8
 }
 </style>
 <link rel="stylesheet" href="assets/v1/s04-7ae8efb7.css">
+<link rel="stylesheet" href="assets/mys_topbar_m.css?v=20261217a" />
 <script>
 /* 헤더는 첫 화면에서만 유리, 스크롤하면 종이색으로 — 아래 내용이 비치지 않게 */
 (function(){function init(){var h=document.querySelector('.site-head');if(!h)return;var on=null;
@@ -291,8 +292,8 @@ body:has(#authModal:not([hidden])) #mz{display:none!important}
          title="정밀 사주 프린트 자료 — A4 23쪽 심층 리포트 소장·출력(PDF)"
          aria-label="정밀 사주 프린트 자료 — A4 23쪽 심층 리포트"><span class="nc-e" aria-hidden="true">🖨️</span><span class="nc-t">프린트 자료</span></a>
       <a href="#products" class="nav-core" onclick="coreGo('call', event)"
-         title="명운 원장님 직접 상담 예약 — 15분·40분·60분 1:1 전화·대면"
-         aria-label="명운 원장님 직접 상담 예약 — 15분·40분·60분 1:1 전화·대면"><span class="nc-e" aria-hidden="true">📞</span><span class="nc-t">원장님 직접 상담</span></a>
+         title="명운 원장님 직접 상담 예약 — 10분·30분·60분 1:1 전화·대면"
+         aria-label="명운 원장님 직접 상담 예약 — 10분·30분·60분 1:1 전화·대면"><span class="nc-e" aria-hidden="true">📞</span><span class="nc-t">원장님 직접 상담</span></a>
       <a href="#" class="nav-login">로그인</a>
     </nav>
 
@@ -306,6 +307,12 @@ body:has(#authModal:not([hidden])) #mz{display:none!important}
           로그인
         </button>
         <button class="join-btn" type="button" onclick="openAuth('intro')">정회원 안내</button>
+      </div>
+      <!-- 2026-12-17 : 모바일 상단에도 「로그인 · 회원가입」 바로 노출 (☰ 서랍 안 항목은 그대로 둡니다)
+           · 상태는 PC 상단과 같은 규칙으로 assets/mys_topbar_m.js 가 맞춰 줍니다. -->
+      <div class="head-auth-m" id="authAreaM" role="group" aria-label="로그인 · 회원가입">
+        <button class="ham-btn login" type="button" onclick="openAuth('login')" aria-label="로그인">로그인</button>
+        <button class="ham-btn join" type="button" onclick="openAuth('join')" aria-label="회원가입">회원가입</button>
       </div>
       <button class="install-btn" id="installBtn" type="button" onclick="installApp()" title="명운사주 앱 설치 (홈 화면에 추가)">
         <svg class="ib-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.6" y="2.8" width="10.8" height="18.4" rx="2.4"/><path d="M10.5 18.4h3"/></svg><span class="ib-tx">앱 설치</span>
@@ -327,7 +334,7 @@ body:has(#authModal:not([hidden])) #mz{display:none!important}
       </a>
       <a href="#products" class="m-core" onclick="coreGo('call'); closeMenu(); return false;">
         <span class="mc-ic" aria-hidden="true">📞</span>
-        <span class="mc-tx"><b>명운 원장님 직접 상담 예약</b><i>15분 · 40분 · 60분 1:1 전화·대면</i></span>
+        <span class="mc-tx"><b>명운 원장님 직접 상담 예약</b><i>10분 · 30분 · 60분 1:1 전화·대면</i></span>
         <span class="arr" aria-hidden="true">›</span>
       </a>
       <a href="#" class="m-core" onclick="closeMenu(); mysVisionOpen(); return false;">
@@ -420,11 +427,11 @@ body:has(#authModal:not([hidden])) #mz{display:none!important}
         <span class="c3-go" aria-hidden="true">›</span>
       </button>
       <button type="button" class="c3" onclick="coreGo('call', event)"
-              title="명운 원장님 직접 상담 예약 — 15분·40분·60분 1:1 전화·대면">
+              title="명운 원장님 직접 상담 예약 — 10분·30분·60분 1:1 전화·대면">
         <span class="c3-ic ph" aria-hidden="true"><img src="assets/profile.jpg" alt="" /><i>📞</i></span>
         <span class="c3-bd">
-          <span class="c3-t">명운 원장님 직접 상담 예약 <span class="c3-p" id="c3pCall">15,000원~</span></span>
-          <span class="c3-s">15분 · 40분 · 60분 — 1:1 전화 · 대면</span>
+          <span class="c3-t">명운 원장님 직접 상담 예약 <span class="c3-p" id="c3pCall">20,000원~</span></span>
+          <span class="c3-s">10분 · 30분 · 60분 — 1:1 전화 · 대면</span>
         </span>
         <span class="c3-go" aria-hidden="true">›</span>
       </button>
@@ -893,7 +900,7 @@ body:has(#authModal:not([hidden])) #mz{display:none!important}
       <span class="ss-h">상품·가격 한눈에</span>
       <span class="ss-i">24시간 AI 상담 <b id="ssAi">9,900원</b></span>
       <span class="ss-i">A4 23쪽 심층 리포트 <b id="ssPdf">19,000원</b></span>
-      <span class="ss-i">전화 상담 <b id="ssCall">15,000원~</b></span>
+      <span class="ss-i">전화 상담 <b id="ssCall">20,000원~</b></span>
       <button class="ss-go" type="button" onclick="MNV.open('intro')">자료실 메뉴판 열기 ›</button>
     </div>
 
@@ -945,13 +952,13 @@ body:has(#authModal:not([hidden])) #mz{display:none!important}
         </div>
         <ul class="svc-list">
           <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.6 12.2 2.3 2.4 4.6-4.8"/></svg>전문 사주 상담사 1:1 상담</li>
-          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.6 12.2 2.3 2.4 4.6-4.8"/></svg>15분 집중사주 <span id="prCall15">15,000</span>원</li>
-          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.6 12.2 2.3 2.4 4.6-4.8"/></svg>40분 무제한 사주 <span id="prCall40">35,000</span>원</li>
-          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.6 12.2 2.3 2.4 4.6-4.8"/></svg>60분 무제한 · 가족사주 <span id="prCall60">50,000</span>원</li>
+          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.6 12.2 2.3 2.4 4.6-4.8"/></svg>10분 집중사주 <span id="prCall15">20,000</span>원</li>
+          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.6 12.2 2.3 2.4 4.6-4.8"/></svg>30분 무제한 사주 <span id="prCall40">40,000</span>원</li>
+          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.6 12.2 2.3 2.4 4.6-4.8"/></svg>60분 무제한 · 가족사주 <span id="prCall60">70,000</span>원</li>
           <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.6 12.2 2.3 2.4 4.6-4.8"/></svg>예약제로 편리하게 상담</li>
         </ul>
-        <div class="price" id="prCall">15,000<small class="tilde">원~</small></div>
-        <button class="svc-btn gold" type="button" onclick="openPay('1:1 전문가 전화 상담', 15000, 'call')">상담 예약하기</button>
+        <div class="price" id="prCall">20,000<small class="tilde">원~</small></div>
+        <button class="svc-btn gold" type="button" onclick="openPay('1:1 전문가 전화 상담', 20000, 'call')">상담 예약하기</button>
       </article>
     </div>
 
@@ -1151,7 +1158,7 @@ body:has(#authModal:not([hidden])) #mz{display:none!important}
           </button>
         </div>
 
-        <a class="cta-call" href="#" onclick="openPay('1:1 전문가 전화 상담', 15000, 'call'); return false;">
+        <a class="cta-call" href="#" onclick="openPay('1:1 전문가 전화 상담', 20000, 'call'); return false;">
           <span class="ph"><img src="assets/profile.jpg" alt="명운사주 원장"  loading="lazy" decoding="async" /><i aria-hidden="true">📞</i></span>
           <div>
             <strong>1:1 전문가 전화 상담 예약하기</strong>
@@ -1312,7 +1319,7 @@ body:has(#authModal:not([hidden])) #mz{display:none!important}
           <input type="date" id="bookDate" class="book-date" aria-label="상담 날짜 직접 선택" onchange="bookSetDate(this.value)" />
         </div>
         <div class="book-durs" id="bookDurs" role="group" aria-label="상담 시간 선택"></div>
-        <div class="book-times-h"><b id="bookDurLabel">15분 상담</b><span id="bookState">시간을 고르면 그 시간이 잠깁니다.</span></div>
+        <div class="book-times-h"><b id="bookDurLabel">10분 상담</b><span id="bookState">시간을 고르면 그 시간이 잠깁니다.</span></div>
         <div class="book-times" id="bookTimes" role="group" aria-label="상담 시간"></div>
         <div class="book-sum" id="bookSum">날짜와 시간을 고르면 접수와 동시에 그 시간이 <b>예약 마감</b>으로 잠깁니다.</div>
       </div>
@@ -1605,7 +1612,7 @@ body:has(#authModal:not([hidden])) #mz{display:none!important}
             <div class="field"><label for="aiRegion">출생 지역 (진태양시 보정)</label><select id="aiRegion"><option value="-32" selected>서울·경기 (-32분)</option><option value="-33">인천 (-33분)</option><option value="-29">대전·충청 (-29분)</option><option value="-26">대구·경북 (-26분)</option><option value="-24">부산·울산·경남 (-24분)</option><option value="-32">광주·전라 (-32분)</option><option value="-29">강원 (-29분)</option><option value="-34">제주 (-34분)</option><option value="0">보정 안 함 (표준시)</option></select></div>
             <div class="field"><label for="aiJob">현재 상황 · 일</label><select id="aiJob"><option value="" selected>전체 (일반)</option><option value="직장인">직장인</option><option value="사업·자영업">사업·자영업</option><option value="준비·전환기">준비·전환기</option></select></div>
             <div class="field"><label for="aiMarital">현재 상황 · 관계</label><select id="aiMarital"><option value="" selected>전체 (일반)</option><option value="미혼·연애중">미혼·연애중</option><option value="기혼">기혼</option></select></div>
-            <div class="field"><label for="aiNote">메모 (발행 이력에 기록)</label><input type="text" id="aiNote" placeholder="예) 전화 40분 상담 후 발행" /></div>
+            <div class="field"><label for="aiNote">메모 (발행 이력에 기록)</label><input type="text" id="aiNote" placeholder="예) 전화 30분 상담 후 발행" /></div>
           </div>
           <div class="adm-row-acts">
             <button class="adm-btn primary" type="button" onclick="adminIssueA4()">A4 분석자료 미리보기 (23쪽)</button>
@@ -1634,8 +1641,8 @@ body:has(#authModal:not([hidden])) #mz{display:none!important}
           <div class="adm-form">
             <div class="field"><label for="stAi">AI 채팅 상담 (1회)</label><input type="number" id="stAi" min="0" step="100" /></div>
             <div class="field"><label for="stPdf">심층 리포트 PDF (단건)</label><input type="number" id="stPdf" min="0" step="100" /></div>
-            <div class="field"><label for="stCall15">전화 상담 15분</label><input type="number" id="stCall15" min="0" step="100" /></div>
-            <div class="field"><label for="stCall40">전화 상담 40분</label><input type="number" id="stCall40" min="0" step="100" /></div>
+            <div class="field"><label for="stCall15">전화 상담 10분</label><input type="number" id="stCall15" min="0" step="100" /></div>
+            <div class="field"><label for="stCall40">전화 상담 30분</label><input type="number" id="stCall40" min="0" step="100" /></div>
             <div class="field"><label for="stCall60">전화 상담 60분 · 가족사주</label><input type="number" id="stCall60" min="0" step="100" /></div>
           </div>
         </div>
@@ -1694,17 +1701,17 @@ body:has(#authModal:not([hidden])) #mz{display:none!important}
 <script src="assets/myeongun_plain.js?v=20261210a"></script>
 <script src="assets/myeongun_method.js?v=20261210f"></script>
 <script src="assets/myeongun_report.js?v=20261210b"></script>
-<script src="assets/mys_a4_book.js?v=20261217a"></script>
+<script src="assets/mys_a4_book.js?v=20261217c1"></script>
 <script src="assets/mys_ai_report.js?v=20261217a"></script>
 <script src="assets/v1/j05-2e3370ea.js?v=20261217b2"></script>
 <script src="assets/v1/j06-dc8537e0.js"></script>
 <script src="assets/v1/j07-c329211b.js"></script>
-<script src="assets/v1/j08-af9f7c5a.js"></script>
+<script src="assets/v1/j08-af9f7c5a.js?v=20261217c1"></script>
 <script src="assets/v1/j09-3cee5c86.js"></script>
 <script src="assets/v1/j10-541f52b1.js"></script>
 <script src="assets/v1/j11-54bae720.js"></script>
 <script src="assets/v1/j12-83f22827.js"></script>
-<script src="assets/v1/j13-ffd46350.js"></script>
+<script src="assets/v1/j13-ffd46350.js?v=20261217c1"></script>
 <script src="assets/v1/j14-7af33b53.js"></script>
 <script>
 /* =========================================================
@@ -1839,9 +1846,9 @@ function showInstallGuide(){
 
 </script>
 <script src="assets/v1/j15-59177f73.js"></script>
-<script src="assets/v1/j16-3fad09c0.js"></script>
-<script src="assets/v1/j17-9e70a726.js"></script>
-<script src="assets/v1/j18-dfd41ef3.js"></script>
+<script src="assets/v1/j16-3fad09c0.js?v=20261217b3"></script>
+<script src="assets/v1/j17-9e70a726.js?v=20261217c1"></script>
+<script src="assets/v1/j18-dfd41ef3.js?v=20261217c1"></script>
 
 <style id="vxQuickCss">
 /* ── 5초 입력 시트 (2026-12-11) — 생년월일·양음력·성별·시간만, 큰 글씨·큰 버튼 ── */
@@ -2249,8 +2256,8 @@ function showInstallGuide(){
             <span class="p" id="ucrPpdf">19,000원</span><span class="go">신청 ›</span>
           </button>
           <button class="ucr-item" type="button" data-ucr-buy="call">
-            <span class="n"><b>원장님 전화 상담</b><small>15 · 40 · 60분 1:1</small></span>
-            <span class="p" id="ucrPcall">15,000원~</span><span class="go">예약 ›</span>
+            <span class="n"><b>원장님 전화 상담</b><small>10 · 30 · 60분 1:1</small></span>
+            <span class="p" id="ucrPcall">20,000원~</span><span class="go">예약 ›</span>
           </button>
           <div class="ucr-cp">
             <input id="ucrCpIn" type="text" autocomplete="off" autocapitalize="characters" placeholder="쿠폰 번호 (예: SJ-ABCD-2345)" aria-label="쿠폰 번호" />
@@ -2334,14 +2341,15 @@ function showInstallGuide(){
   <span class="mz-v" id="mzV">100%</span>
 </div>
 
-<script src="assets/v1/j19-80bd13d3.js" id="m40js"></script>
-<script src="assets/v1/j20-63440374.js" id="m40ljs"></script>
+<script src="assets/v1/j19-80bd13d3.js?v=20261217b3" id="m40js"></script>
+<script src="assets/v1/j20-63440374.js?v=20261217c1" id="m40ljs"></script>
 
 <!-- ══ 실사 누끼 AI 비서 (요술 램프 · 2026-12-11) — shadow DOM 위젯 ══ -->
-<script src="assets/mys_daily.js?v=20261212j" defer></script>
-<script src="assets/mys_secretary.js?v=20261213biz1" defer></script>
-<link rel="stylesheet" href="assets/mys_uc3.css?v=20261213a" />
-<script src="assets/mys_uc3.js?v=20261213a" defer></script>
+<script src="assets/mys_daily.js?v=20261217b3" defer></script>
+<script src="assets/mys_secretary.js?v=20261217c1" defer></script>
+<link rel="stylesheet" href="assets/mys_uc3.css?v=20261217c1" />
+<script src="assets/mys_uc3.js?v=20261217c1" defer></script>
+<script src="assets/mys_topbar_m.js?v=20261217a" defer></script>
 
 <style id="mzcss">
 /* ══════════════════════════════════════════════════════════════════
@@ -2454,11 +2462,11 @@ function showInstallGuide(){
 </style>
 <script src="assets/v1/j21-7b762ef7.js" id="mzmanse"></script>
 
-<script src="assets/v1/j22-70435cb0.js" id="mnviewjs"></script>
+<script src="assets/v1/j22-70435cb0.js?v=20261217b3" id="mnviewjs"></script>
 
 <!-- ★ 가장 잘하는 것 TOP 3 판별 엔진 (2026-12-17) — 무료 만세력 카드·유료 리포트·AI 상담 자료에 함께 쓰입니다.
      j22(만세력 뷰) 뒤에 두어 #mmOut 이 생긴 다음에 붙습니다. -->
-<script src="assets/saju_top3_strength.js?v=20261217b2"></script>
+<script src="assets/saju_top3_strength.js?v=20261217b3"></script>
 
 <script id="wonjangTTSjs">
 /* ══════════════════════════════════════════════════════════════════

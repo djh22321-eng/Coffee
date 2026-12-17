@@ -24,7 +24,7 @@
     } catch (e) {}
     return 'assets/';
   })();
-  var CSS_HREF = ROOT_URL + 'mys_secretary.css?v=20261212a';
+  var CSS_HREF = ROOT_URL + 'mys_secretary.css?v=20261212quiet1';
   var IMG = ROOT_URL + 'sec/';
 
   /* ─────────── 비서 2인 ─────────── */
@@ -33,13 +33,13 @@
       key: 'female', name: '지윤', title: '명운 상담실장', full: '명운 상담실장 (지윤)', sub: '명운 상담실장 · 사주 안내 24시간',
       face: IMG + 'face_seoyeon.jpg', video: IMG + 'seoyeon.webm', poster: IMG + 'seoyeon.png',
       voice: 'female', cname: '지윤', gender: 'female', age: '29', field: '상담 안내·상품·바로가기', tone: '짧게 공감하고 핵심부터',
-      greet: '안녕하세요, 명운사주 명운 상담실장 지윤입니다. 무엇이 궁금하세요?'
+      greet: '지윤입니다. 궁금하신 것부터 차분히 말씀해 주세요.'
     },
     male: {
       key: 'male', name: '도현', title: '명운 상담실장', full: '명운 상담실장 (도현)', sub: '명운 상담실장 · 사주 안내 24시간',
       face: IMG + 'face_dogyeong.jpg', video: IMG + 'dogyeong.webm', poster: IMG + 'dogyeong.png',
       voice: 'male', cname: '도현', gender: 'male', age: '34', field: '상담 안내·상품·바로가기', tone: '낮고 안정되게, 숫자 또렷이',
-      greet: '안녕하세요, 명운사주 명운 상담실장 도현입니다. 사주 볼 것인가요, 상담일까요?'
+      greet: '도현입니다. 마음에 걸리는 일부터 천천히 짚어 드릴게요.'
     }
   };
   var cur = 'female';
@@ -548,7 +548,10 @@
       st.says++;
       return fetch(apiBase() + '/ai/tts-el', {
         method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text: text.slice(0, 600), gender: g, voiceId: PCFG_PERSONA.voiceId || '', speed: 1.06 })
+        /* 2026-12-12 — 남자 상담사는 기존 남자 AI 성우(oldtree), 여자는 각자 성우(miri 등)로 말합니다.
+           동호님(명운사주 원장) 클론 목소리 'dongho' 는 원장님 전용이라 여기서는 보내지 않습니다.
+           말 속도는 인사 mp3와 같은 0.85배속(차분하게). */
+        body: JSON.stringify({ text: text.slice(0, 600), gender: g, voiceId: (g === 'male' ? 'oldtree' : (PCFG_PERSONA.voiceId || '')), speed: 0.85 })
       }).then(function (res) {
         if (!res.ok) {
           return res.json().catch(function () { return {}; }).then(function (j) {
@@ -668,7 +671,7 @@
   /* ══════════════════════════════════════════════════════════════════
      화면
      ══════════════════════════════════════════════════════════════════ */
-  var typeTimer = null, cdTimer = null, lastAct = Date.now(), opened = false, autoHide = true;
+  var typeTimer = null, cdTimer = null, lastAct = Date.now(), opened = false, autoHide = false;
   var IDLE_MS = 20000, CD = 2 * Math.PI * 9;
 
   function setMode(m) {
@@ -837,17 +840,72 @@
   function isOpen() { return opened; }
   function greetingText() { return whoInfo().greet; }
 
+  /* ── 인사 — 말과 글자를 같은 순간에 (2026-12-12 동호님) ──
+     "간단하게 인사만 하고 '어떤 게 궁금하십니까' 이렇게만… 말하는 거하고 문자 찍는 거하고 동시에"
+     · 상담실과 같은 성우 mp3 조각(날씨 + 이름)을 이어 붙여 재생하고, 소리 속도에 맞춰 글자가 찍힙니다.
+     · 소리를 낼 수 없으면(자동으로 열린 화면·음소거·파일 없음) 예전처럼 글자만 찍어 막히지 않습니다. */
+  function greetPartsLamp() {
+    var male = (cur === 'male');
+    var N = male ? { k: 'dohyeon', t: '도현입니다. 마음에 걸리는 일부터 천천히 짚어 드릴게요.' }
+                 : { k: 'jiyun', t: '지윤입니다. 궁금하신 것부터 차분히 말씀해 주세요.' };
+    var parts = [];
+    var fl = null;
+    try { if (window.M40LGreetFlavor) fl = window.M40LGreetFlavor(male ? 'male' : 'female'); } catch (e) { fl = null; }
+    if (fl && fl.url) parts.push({ url: fl.url, text: fl.text });
+    parts.push({ url: ROOT_URL + 'greet/n-' + N.k + '.mp3?v=20261212c', text: N.t });
+    return { text: parts.map(function (p) { return p.text; }).join(' '), parts: parts };
+  }
+
+  function greetSay(fallback) {
+    var G = null;
+    try { G = greetPartsLamp(); } catch (e) { G = null; }
+    var box = $('#bbTxt');
+    var text = (G && G.text) ? G.text : String(fallback || '');
+    var can = false;
+    try { can = !!(box && G && G.parts && G.parts.length && window.ELTTS && typeof ELTTS.speakGreet === 'function'); } catch (e) { can = false; }
+    if (!can) { typeText(text); return; }
+    var started = false, plain = false, wd = null;
+    function show(s, caret) {
+      clearTimeout(typeTimer);
+      box.textContent = s;
+      if (caret) { var c = document.createElement('i'); c.className = 'cur'; box.appendChild(c); }
+      scrollBubble(); cutOn(); touch();
+    }
+    function typeOnly() {
+      if (plain) return;
+      plain = true;
+      if (wd) { clearTimeout(wd); wd = null; }
+      typeText(text);
+    }
+    /* 소리가 나기까지 1.8초를 넘기면 글자로 먼저 안내합니다 */
+    wd = setTimeout(function () { if (!started) typeOnly(); }, 1800);
+    try {
+      ELTTS.speakGreet(G.parts, function (s) {
+        started = true;
+        if (wd) { clearTimeout(wd); wd = null; }
+        if (plain) return;
+        show(s, true);
+      }, function () {
+        started = true;
+        if (wd) { clearTimeout(wd); wd = null; }
+        if (plain) return;
+        show(text, false);
+      }).then(function (ok) {
+        if (wd) { clearTimeout(wd); wd = null; }
+        if (!ok && !started) typeOnly();
+      }).catch(function () { if (!started) typeOnly(); });
+    } catch (e) { typeOnly(); }
+  }
+
   function greet() {
     if (!opened) return;
     setMode('greet');
     cutOn();
     chips(null); acts(null);
     status('listen', '말씀을 기다리고 있어요');
-    var t = greetingText();
-    typeText(t);
-    /* 2026-12-11 동호님 — “제가 질문하기 전에 답변 안 하면 되잖아.”
-       창을 열었다고 인사말을 소리로 읽지 않습니다. 손님이 묻으면 그때부터 목소리로 답합니다. */
+    /* 2026-12-11 — 손님이 묻기 전에 길게 답하지 않습니다. 인사는 아래 짧은 한 문장이 전부입니다. */
     try { if (window.ELTTS && window.ELTTS.stop) window.ELTTS.stop(); } catch (e) {}
+    greetSay(greetingText());
   }
 
   function openSecretary(opts) {
@@ -993,13 +1051,13 @@
       minimize('command');
       setTimeout(function () {
         try { if (typeof window.openA4SampleReport === 'function') { window.openA4SampleReport(); return; } } catch (e) {}
-        navTo('products', '17쪽 샘플은 상품 카드에서 보실 수 있어요');
+        navTo('products', '23쪽 샘플은 상품 카드에서 보실 수 있어요');
       }, 260);
     },
     book: function () {
       minimize('command');
       setTimeout(function () {
-        try { if (typeof window.openPay === 'function') { window.openPay('1:1 전문가 전화 상담', 15000, 'call'); return; } } catch (e) {}
+        try { if (typeof window.openPay === 'function') { window.openPay('1:1 전문가 전화 상담', 20000, 'call'); return; } } catch (e) {}
         navTo('products', '원장님 상담 예약은 상품 카드에서 하실 수 있어요');
       }, 260);
     },
@@ -1039,7 +1097,7 @@
   /* ══════════════════════════════════════════════════════════════════
      즉답 지식 (화면의 실제 값) — 상품·가격·예약·입금·바로가기
      ══════════════════════════════════════════════════════════════════ */
-  var PRICE = '24시간 AI 상담 <b>9,900원</b> · 심층 리포트 A4 17쪽 <b>19,000원</b> · 1:1 전화 15분 <b>15,000원</b> / 40분 <b>35,000원</b> / 60분 <b>50,000원</b>';
+  var PRICE = '24시간 AI 상담 <b>9,900원</b> · 심층 리포트 A4 23쪽 <b>19,000원</b> · 1:1 전화 10분 <b>20,000원</b> / 30분 <b>40,000원</b> / 60분 <b>70,000원</b>';
 
   function hasBirth() {
     try { if (typeof state !== 'undefined' && state && state.last) return true; } catch (e) {}
@@ -1052,12 +1110,12 @@
         return {
           say: '네, 안녕하세요. 명운사주 명운 상담실장 ' + firstName() + '입니다. 사주 상품 안내부터 바로가기까지 도와드릴게요.',
           html: '네, 안녕하세요. 명운사주 <b>명운 상담실장 ' + firstName() + '</b>입니다.<br>무엇이 궁금하신가요? 아래에서 바로 눌러 보셔도 됩니다.',
-          chips: ['가격 안내', 'AI 상담', '17쪽 리포트', '원장님 예약']
+          chips: ['가격 안내', 'AI 상담', '23쪽 리포트', '원장님 예약']
         };
       } },
     { k: 'price', re: /가격|얼마|비용|요금|금액|단가|가격표|비싸|싸/, build: function () {
         return {
-          say: '24시간 AI 상담은 9,900원, A4 17쪽 심층 리포트는 19,000원입니다. 1:1 전화 상담은 15분 15,000원, 40분 35,000원, 60분 50,000원이에요.',
+          say: '24시간 AI 상담은 9,900원, A4 23쪽 심층 리포트는 19,000원입니다. 1:1 전화 상담은 10분 20,000원, 30분 40,000원, 60분 70,000원이에요.',
           html: PRICE + '<br><span style="font-size:11.5px;color:#8C7A5E">기본 사주풀이(원국·오행·6가지 해석)는 그냥 보실 수 있어요. 가족은 2인부터 1인당 30% 할인입니다.</span>',
           acts: [{ label: '상품 자세히 보기', go: 1, run: ACTS.navProducts }, { label: 'AI 상담 신청', run: ACTS.payChat }],
           chips: ['가족 할인', '리포트 구성']
@@ -1071,18 +1129,18 @@
           chips: ['가격 안내', '쿠폰 사용법']
         };
       } },
-    { k: 'report', re: /리포트|pdf|17쪽|십칠|프린트|출력|자료|보고서/i, build: function () {
+    { k: 'report', re: /리포트|pdf|23쪽|십칠|프린트|출력|자료|보고서/i, build: function () {
         return {
-          say: '심층 리포트는 A4 17쪽이에요. 성격과 총론부터 연도별 운세, 직업과 재물, 지금 할 일까지 담겨 있습니다. 결제 전에 홍길동 예시 리포트로 전체를 그대로 보실 수 있어요.',
-          html: '🖨️ <b>심층 사주 분석 리포트 · A4 17쪽 · 19,000원</b><br>성격·총론 · 연도별 운세 · 직업·재물 · 지금 할 일까지 한 권으로 정리합니다.<br><span style="font-size:11.5px;color:#8C7A5E">결제 전에 <b>홍길동 예시 리포트(17쪽 전체)</b>를 그대로 확인하실 수 있어요.</span>',
-          acts: [{ label: '17쪽 샘플 보기', go: 1, run: ACTS.printSample }, { label: '리포트 신청', run: ACTS.payReport }],
+          say: '심층 리포트는 A4 23쪽이에요. 성격과 총론부터 연도별 운세, 직업과 재물, 지금 할 일까지 담겨 있습니다. 결제 전에 이하준 예시 리포트로 전체를 그대로 보실 수 있어요.',
+          html: '🖨️ <b>심층 사주 분석 리포트 · A4 23쪽 · 19,000원</b><br>성격·총론 · 연도별 운세 · 직업·재물 · 지금 할 일까지 한 권으로 정리합니다.<br><span style="font-size:11.5px;color:#8C7A5E">결제 전에 <b>이하준 예시 리포트(23쪽 전체)</b>를 그대로 확인하실 수 있어요.</span>',
+          acts: [{ label: '23쪽 샘플 보기', go: 1, run: ACTS.printSample }, { label: '리포트 신청', run: ACTS.payReport }],
           chips: ['가격 안내']
         };
       } },
     { k: 'call', re: /전화|통화|예약|원장님|원장|1:1|일대일|직접\s*상담/, build: function () {
         return {
-          say: '원장님 직접 상담은 매일 열 시부터 여덟 시까지 예약받습니다. 15분 15,000원, 40분 35,000원, 60분 가족사주 50,000원이에요.',
-          html: '📞 <b>명운 원장님 1:1 상담</b> — 매일 <b>10:00~20:00</b><br>15분 <b>15,000원</b> · 40분 <b>35,000원</b> · 60분 가족사주 <b>50,000원</b><br><span style="font-size:11.5px;color:#8C7A5E">예약 화면에서 날짜와 시간을 고르면 그 시간이 잠깁니다.</span>',
+          say: '원장님 직접 상담은 매일 열 시부터 여덟 시까지 예약받습니다. 10분 20,000원, 30분 40,000원, 60분 가족사주 70,000원이에요.',
+          html: '📞 <b>명운 원장님 1:1 상담</b> — 매일 <b>10:00~20:00</b><br>10분 <b>20,000원</b> · 30분 <b>40,000원</b> · 60분 가족사주 <b>70,000원</b><br><span style="font-size:11.5px;color:#8C7A5E">예약 화면에서 날짜와 시간을 고르면 그 시간이 잠깁니다.</span>',
           acts: [{ label: '예약 신청하기', go: 1, run: ACTS.book }, { label: '이용안내', run: ACTS.navGuide }],
           chips: ['가격 안내', 'AI 상담']
         };
@@ -1105,7 +1163,7 @@
     { k: 'how', re: /이용\s*방법|어떻게|절차|순서|시작|방법|사용법/, build: function () {
         return {
           say: '이름과 생년월일, 태어난 시간을 넣고 사주풀이를 시작하시면 원국과 오행, 여섯 가지 해석이 바로 나옵니다. 그다음 궁금한 점은 AI 상담으로 이어서 물으시면 돼요.',
-          html: '<b>1</b> 이름·생년월일·태어난 시간 입력 → 사주풀이<br><b>2</b> 원국·오행과 6가지 해석(재물·직업·연애·올해·보완) 확인<br><b>3</b> 궁금한 점은 AI 상담, 더 깊게는 17쪽 리포트나 전화 상담',
+          html: '<b>1</b> 이름·생년월일·태어난 시간 입력 → 사주풀이<br><b>2</b> 원국·오행과 6가지 해석(재물·직업·연애·올해·보완) 확인<br><b>3</b> 궁금한 점은 AI 상담, 더 깊게는 23쪽 리포트나 전화 상담',
           acts: [{ label: '사주풀이 시작', go: 1, run: ACTS.navForm }, { label: 'AI 상담', run: ACTS.openChat }]
         };
       } },
@@ -1125,8 +1183,8 @@
       } },
     { k: 'company', re: /사업자|회사|법인|이메일|메일|연락처|대표자/, build: function () {
         return {
-          say: '명운사주는 신성플라워센터에서 운영하고, 사업자등록번호는 140-90-73568입니다. 문의는 llano discovery 네이버 메일로 주시면 됩니다.',
-          html: '<b>신성플라워센터</b> · 사업자등록번호 <b>140-90-73568</b> · 대표 임동호<br>문의 <b>llanodiscovery@naver.com</b>',
+          say: '명운사주는 라노에서 운영하고, 사업자등록번호는 549-08-03264입니다. 사업장 주소는 서울특별시 강남구 언주로134길 18, 5층 가141호입니다. 문의는 llano discovery 네이버 메일로 주시면 됩니다.',
+          html: '<b>라노</b> · 사업자등록번호 <b>549-08-03264</b> · 대표 임동호<br>사업장 서울특별시 강남구 언주로134길 18, 5층 가141호(논현동, 신승빌딩)<br>문의 <b>llanodiscovery@naver.com</b>',
           chips: ['이용안내']
         };
       } },
@@ -1210,7 +1268,7 @@
         ? '지금 계산된 원국으로는 <b>서연 선생님</b>이 직접 읽어 드리는 게 가장 정확해요.<br>상담실로 들어오시면 방금 보신 사주 그대로 이어서 봐 드립니다.'
         : '사주 풀이는 <b>생년월일과 태어난 시간</b>이 있어야 정확히 봐 드릴 수 있어요.<br>5초면 넣으실 수 있습니다.',
       acts: b
-        ? [{ label: '선생님과 이어서 상담', go: 1, run: ACTS.openChat }, { label: '17쪽 리포트', run: ACTS.navProducts }]
+        ? [{ label: '선생님과 이어서 상담', go: 1, run: ACTS.openChat }, { label: '23쪽 리포트', run: ACTS.navProducts }]
         : [{ label: '생년월일 넣기', go: 1, run: ACTS.birth }, { label: '선생님 10명 보기', run: ACTS.navTeachers }]
     };
   }
@@ -1250,10 +1308,10 @@
     var guide = [
       '[이 화면 — 명운사주(myeongunsaju.com) 메인]',
       '너는 명운사주의 "명운 상담실장"이다(1번 상담사 서연과 다른 사람). 방문자의 사주 질문에 짧게 답하고, 상품·가격·바로가기는 아래 값만 말한다.',
-      '상품: 24시간 AI 사주 상담 9,900원(1회), 심층 사주 분석 리포트 A4 17쪽 19,000원, 1:1 전화 15분 15,000원·40분 35,000원·60분 50,000원.',
+      '상품: 24시간 AI 사주 상담 9,900원(1회), 심층 사주 분석 리포트 A4 23쪽 19,000원, 1:1 전화 10분 20,000원·30분 40,000원·60분 70,000원.',
       '가족은 2인부터 1인당 30% 할인(AI 6,900원·PDF 13,000원). 무통장 계좌는 신청 완료 직후 안내. 문의 llanodiscovery@naver.com.',
       'AI 상담은 24시간, 원장님 전화 상담은 매일 10:00~20:00 예약제.',
-      '바로가기: AI 선생님 10명, 프린트 자료(17쪽), 원장님 예약, 이용안내, 사주풀이.',
+      '바로가기: AI 선생님 10명, 프린트 자료(23쪽), 원장님 예약, 이용안내, 사주풀이.',
       '가격·계좌·일정은 위 값에서 벗어나 말하지 않는다.'
     ].join('\n');
     var ctx = '';
@@ -1465,7 +1523,7 @@
       AI.s.turns += 1;
       status('listen', '말씀을 기다리고 있어요');
       /* 이어서 물어보실 수 있게 칩 */
-      chips(['가격 안내', '원장님 예약', '17쪽 리포트']);
+      chips(['가격 안내', '원장님 예약', '23쪽 리포트']);
       if (cc.text && String(cc.text).trim()) {
         acts([{ label: 'AI 상담실에서 더 깊이', go: 1, run: ACTS.openChat }, { label: '사주풀이 보기', run: ACTS.navFortune }]);
       } else {
@@ -1490,6 +1548,9 @@
   function ask(text, fromChip) {
     text = String(text || '').trim();
     if (!text || busy) return;
+    /* 2026-12-12 동호님 지시 — “들어가·숨어”라고 하면 말로 바로 들어가고, “자연아”는 부르는 말입니다. */
+    if (isHidePhrase(text)) { hideByVoice(); return; }
+    if (isWakePhrase(text) && !stripWake(text)) { touch(); setMode('greet'); status('listen', '네, 말씀하세요'); return; }
     touch();
     var inp = $('#askInput'); if (inp) inp.value = '';
     showEcho(text);
@@ -1514,7 +1575,7 @@
       FT.ask(text, aiContext(), { name: whoInfo().cname }).then(function (rep) {
         busy = false;
         typeText(rep);
-        chips(['가격 안내', '원장님 예약', '17쪽 리포트']);
+        chips(['가격 안내', '원장님 예약', '23쪽 리포트']);
         status('speak', '말하고 있어요');
         FT.say(rep, whoInfo().voice, function () { if (opened) status('listen', '말씀을 기다리고 있어요'); });
       }).catch(function (e) {
@@ -1553,6 +1614,91 @@
      ══════════════════════════════════════════════════════════════════ */
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   var rec = null, recOn = false;
+
+  /* ══════════════════════════════════════════════════════════════════
+     2026-12-12 동호님 지시 — 명운 상담실장은 “자연아·자연화”라고 부르면 나오고,
+     “들어가·숨어”라고 하거나 ✕ 를 눌러야만 들어갑니다. 스스로 접히지 않습니다.
+     · 호출어·수납말만 듣습니다(질문은 지금처럼 마이크·입력창으로) — 손님 화면을 방해하지 않게.
+     · 마이크를 한 번이라도 허용한 손님에게만 듣습니다(권한·배터리 보호).
+     ══════════════════════════════════════════════════════════════════ */
+  function flatText(v) { return String(v == null ? '' : v).replace(/\s+/g, ' ').trim(); }
+  function isWakePhrase(v) {
+    var f = flatText(v).replace(/[\s,.!?~·\-\u201c\u201d\u2018\u2019"']/g, '');
+    return !!f && /(자연아|자연화|자연야|자연이|자여나|자현아|비서야|비서아|비서나와|비서불러|비서소환|상담실장|실장님)/.test(f);
+  }
+  function isHidePhrase(v) {
+    var t = flatText(v);
+    if (!t) return false;
+    if (/(음악|노래|곡|라디오|소리|볼륨|음량|사주|운세|가격|상품|예약|결제|가입|조회|리포트|기록|자료|저장|인쇄)/.test(t)) return false;
+    var f = t.replace(/[\s,.!?~·\-\u201c\u201d\u2018\u2019"']/g, '');
+    if (!f || f.length > 24) return false;
+    return /(들어가|들어가라|들어가줘|들어가주세요|들어가세요|숨어|숨어라|숨어줘|닫아|닫아라|닫아줘|꺼져|사라져|접어|접어라|내려가|비서닫|비서숨|비서꺼|잘있어)/.test(f);
+  }
+  function stripWake(v) {
+    return flatText(v).replace(/^[\s,.!?~]*(자연아|자연화|자연야|자연이|자여나|자현아|비서야|비서아|상담실장|실장님)[\s,.!?~]*/, '').trim();
+  }
+  var WK = { rec: null, timer: null, denied: false };
+  function voiceEnabled() { try { return localStorage.getItem('mys.voice.on') === '1'; } catch (e) { return false; } }
+  function voiceMark() { try { localStorage.setItem('mys.voice.on', '1'); } catch (e) {} }
+  function wakeStop() {
+    clearTimeout(WK.timer); WK.timer = null;
+    if (WK.rec) { var r = WK.rec; WK.rec = null; try { r.abort(); } catch (e) {} }
+  }
+  function wakeStart() {
+    if (!SR || WK.rec || WK.denied || !voiceEnabled()) return;
+    var r;
+    try { r = new SR(); } catch (e) { return; }
+    r.lang = 'ko-KR'; r.continuous = true; r.interimResults = false; r.maxAlternatives = 1;
+    WK.rec = r;
+    r.onresult = function (ev) {
+      var fin = '';
+      for (var i = ev.resultIndex; i < ev.results.length; i += 1) {
+        var res = ev.results[i];
+        if (res.isFinal) fin += (res[0] && res[0].transcript) || '';
+      }
+      var t = flatText(fin);
+      if (!t) return;
+      if (isHidePhrase(t) || isWakePhrase(t)) onHeard(t);
+    };
+    r.onerror = function (ev) {
+      var er = ev && ev.error;
+      if (WK.rec === r) WK.rec = null;
+      if (er === 'aborted') return;
+      if (er === 'not-allowed' || er === 'service-not-allowed') { WK.denied = true; return; }
+      WK.timer = setTimeout(wakeStart, 2600);
+    };
+    r.onend = function () {
+      if (WK.rec === r) WK.rec = null;
+      WK.timer = setTimeout(wakeStart, 1200);
+    };
+    try { r.start(); } catch (e) { WK.rec = null; }
+  }
+  function bootWake() {
+    if (!SR) return;
+    if (voiceEnabled()) { wakeStart(); return; }
+    try {
+      if (navigator.permissions && navigator.permissions.query) {
+        navigator.permissions.query({ name: 'microphone' }).then(function (p) {
+          if (p && p.state === 'granted') { voiceMark(); wakeStart(); }
+        }).catch(function () {});
+      }
+    } catch (e) {}
+  }
+  function onHeard(raw) {
+    var t = flatText(raw);
+    if (!t) return;
+    if (isHidePhrase(t)) { hideByVoice(); return; }
+    if (isWakePhrase(t)) {
+      if (!opened) { try { openSecretary(); } catch (e) {} }
+      else { touch(); }
+    }
+  }
+  function hideByVoice() {
+    if (!opened) { wakeStart(); return; }
+    try { VE.stop(); } catch (e) {}
+    try { toast('네, 들어가 있을게요 · “자연아”라고 부르면 다시 나옵니다'); } catch (e) {}
+    minimize('command');
+  }
   function micToggle() {
     if (!SR) { toast('이 브라우저에서는 말로 묻기가 안 됩니다 · 글로 적어 주세요'); return; }
     if (recOn) { try { rec.stop(); } catch (e) {} return; }
@@ -1564,7 +1710,7 @@
       rec.onresult = function (e) {
         var txt = '';
         try { txt = String(e.results[0][0].transcript || '').trim(); } catch (x) {}
-        if (txt) ask(txt);
+        if (txt) { try { voiceMark(); } catch (x2) {} ask(txt); }
       };
       rec.onerror = function () { toast('말소리를 듣지 못했어요 · 다시 눌러 주세요'); };
       rec.onend = function () { recOn = false; var b = $('#micBtn'); if (b) b.classList.remove('rec'); };
@@ -1604,7 +1750,7 @@
     if (opened) {
       setMode('greet');
       var t = greetingText();
-      typeText(t);
+      greetSay(t);
       chips(['가격 안내', 'AI 상담', '원장님 예약']);
     }
   });
@@ -1634,8 +1780,10 @@
   function autoGreet(tries) {
     tries = tries || 0;
     try { if (/[?&]nogreet=1/.test(location.search)) return; } catch (e) {}
-    /* 2026-12-11 — '탭 세션에 한 번만' 제한을 없앴습니다. 접속할 때마다 요술 램프 줌인으로 인사합니다.
-       (첫 방문 특가 팝업·입력 시트가 떠 있으면, 그 창이 닫힌 직후에 등장합니다) */
+    /* 2026-12-12 동호님 지시 — 처음 온 손님의 화면을 가리지 않습니다.
+       상담실장은 오른쪽 아래 작은 버튼으로 조용히 대기하고, 손님이 누르거나 “자연아”라고 부르면 인사하며 나옵니다.
+       (미리보기·검수는 ?greet=1 로 접속하면 예전처럼 먼저 인사합니다) */
+    try { if (!/[?&]greet=1/.test(location.search)) return; } catch (e) { return; }
     if (pageModalOpen()) {
       if (tries < 40) setTimeout(function () { autoGreet(tries + 1); }, 1200);
       return;
@@ -1652,6 +1800,9 @@
     try { detectVideo(); } catch (e) {}
     markWho(cur);
     paintCd(IDLE_MS);
+    /* 2026-12-12 — 자동 수납은 쓰지 않습니다(“들어가” 전에는 안 들어감). 카운트 버튼은 감춥니다. */
+    try { var _ab = $('#autoBox'); if (_ab) _ab.style.display = 'none'; } catch (e) {}
+    try { bootWake(); } catch (e) {}
     if (document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(function () { autoGreet(0); }, 700);
     else document.addEventListener('DOMContentLoaded', function () { autoGreet(0); });
   }
@@ -1681,6 +1832,10 @@
     open: function (o) { try { openSecretary(o || {}); } catch (e) {} },
     close: function () { try { minimize('api'); } catch (e) {} },
     ask: function (t) { try { if (!opened) openSecretary({ silentGreet: true }); setTimeout(function () { ask(t); }, 420); } catch (e) {} },
+    heard: function (t) { try { onHeard(t); } catch (e) {} },
+    isOpen: function () { return !!opened; },
+    isWake: function (t) { try { return isWakePhrase(t); } catch (e) { return false; } },
+    isHide: function (t) { try { return isHidePhrase(t); } catch (e) { return false; } },
     who: function (k) { try { setWho(k, { silent: true }); } catch (e) {} },
     debug: function () {
       return { opened: opened, who: cur, voice: whoInfo().voice, ve: { busy: VE.busy(), usable: VE.usable() }, ft: (function () { try { return { on: FT.on(), flag: FT.flagOn(), stats: FT.ttsStats() }; } catch (e) { return null; } })(), ai: { state: AI.s.state, turns: AI.s.turns, lastErr: AI.s.lastErr } };
